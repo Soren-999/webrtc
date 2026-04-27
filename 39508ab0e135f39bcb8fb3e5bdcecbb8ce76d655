@@ -33,6 +33,158 @@
       "message": "cc: danil who will probably have thoughts here.",
       "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c5054d_89880ae3",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:31:37Z",
+      "side": 1,
+      "message": "These are not going to be UTF8 always so the name does not make sense. I suggest instead making a templated version that does the reinterpret_cast safely from an arbirary span type ElemzntType to a ByteType. These can inherently handle the const and non-const variaints. Implementations can be ToByteSpan which would call this with ByteType `unt8_t` or ToCharSpan which would use `char`. \n\nYou can use Chromium as inspriation https://source.chromium.org/chromium/chromium/src/+/main:base/containers/span.h;l\u003d461;drc\u003d3d66a79c4a7db65e46ba9b02226475a77db52d46",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c30d49e_be9b9899",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// This include is needed for absl::string_view\n#include \"third_party/absl/strings/string_view.h\"\n"
+            },
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "// Converts a span of any type `T` to a span of `uint8_t`.\ntemplate \u003ctypename T\u003e\ninline std::span\u003cuint8_t\u003e ToByteSpan(std::span\u003cT\u003e span) {\n  static_assert(sizeof(T) \u003d\u003d 1, \"Source element type must be 1 byte.\");\n  return std::span\u003cuint8_t\u003e(reinterpret_cast\u003cuint8_t*\u003e(span.data()),\n                             span.size());\n"
+            },
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "// Converts a span of const any type `T` to a span of `const uint8_t`.\ntemplate \u003ctypename T\u003e\ninline std::span\u003cconst uint8_t\u003e ToByteSpan(std::span\u003cconst T\u003e span) {\n  static_assert(sizeof(T) \u003d\u003d 1, \"Source element type must be 1 byte.\");\n  return std::span\u003cconst uint8_t\u003e(reinterpret_cast\u003cconst uint8_t*\u003e(span.data()),\n                                   span.size());\n"
+            },
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "// Converts a span of any type `T` to a span of `char`.\ntemplate \u003ctypename T\u003e\ninline std::span\u003cchar\u003e ToCharSpan(std::span\u003cT\u003e span) {\n  static_assert(sizeof(T) \u003d\u003d 1, \"Source element type must be 1 byte.\");\n  return std::span\u003cchar\u003e(reinterpret_cast\u003cchar*\u003e(span.data()), span.size());\n"
+            },
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "// Converts a span of const any type `T` to a span of `const char`.\ntemplate \u003ctypename T\u003e\ninline std::span\u003cconst char\u003e ToCharSpan(std::span\u003cconst T\u003e span) {\n  static_assert(sizeof(T) \u003d\u003d 1, \"Source element type must be 1 byte.\");\n  return std::span\u003cconst char\u003e(reinterpret_cast\u003cconst char*\u003e(span.data()),\n                               span.size());\n"
+            },
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fffaba9_3db0d9f0",
+        "filename": "rtc_base/ssl_fingerprint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:31:37Z",
+      "side": 1,
+      "message": "`value` should probably use std::array or absl::InlineVector to remove the need to create a span from it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79d4567b_6b1c712f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ssl_fingerprint.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003carray\u003e\n"
+            },
+            {
+              "path": "rtc_base/ssl_fingerprint.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  std::array\u003cchar, MessageDigest::kMaxSize\u003e value;\n  size_t value_len \u003d hex_decode_with_delimiter(std::span\u003cchar\u003e(value),\n                                               fingerprint, \u0027:\u0027);\n"
+            },
+            {
+              "path": "rtc_base/ssl_fingerprint.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "      algorithm, AsUtf8Span(std::span(value.data(), value_len)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
