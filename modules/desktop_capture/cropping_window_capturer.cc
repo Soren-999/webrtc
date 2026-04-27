@@ -31,7 +31,8 @@ CroppingWindowCapturer::CroppingWindowCapturer(
       callback_(nullptr),
       window_capturer_(DesktopCapturer::CreateRawWindowCapturer(options)),
       selected_window_(kNullWindowId),
-      excluded_window_(kNullWindowId) {}
+      excluded_window_(kNullWindowId),
+      last_window_rect_(DesktopRect::MakeXYWH(0, 0, 0, 0)) {}
 
 CroppingWindowCapturer::~CroppingWindowCapturer() {}
 
@@ -47,6 +48,9 @@ void CroppingWindowCapturer::SetSharedMemoryFactory(
 
 void CroppingWindowCapturer::CaptureFrame() {
   if (ShouldUseScreenCapturer()) {
+    // We record the window position here at capture time; it may differ at
+    // frame delivery time.
+    last_window_rect_ = GetWindowRectInVirtualScreen();
     if (!screen_capturer_) {
       screen_capturer_ = DesktopCapturer::CreateRawScreenCapturer(options_);
       if (excluded_window_) {
@@ -74,6 +78,7 @@ bool CroppingWindowCapturer::GetSourceList(SourceList* sources) {
 bool CroppingWindowCapturer::SelectSource(SourceId id) {
   if (window_capturer_->SelectSource(id)) {
     selected_window_ = id;
+    last_window_rect_ = DesktopRect::MakeXYWH(0, 0, 0, 0);
     return true;
   }
   return false;
@@ -98,15 +103,14 @@ void CroppingWindowCapturer::OnCaptureResult(
     return;
   }
 
-  DesktopRect window_rect = GetWindowRectInVirtualScreen();
-  if (window_rect.is_empty()) {
+  if (last_window_rect_.is_empty()) {
     RTC_LOG(LS_WARNING) << "Window rect is empty";
     callback_->OnCaptureResult(Result::ERROR_TEMPORARY, nullptr);
     return;
   }
 
   std::unique_ptr<DesktopFrame> cropped_frame =
-      CreateCroppedDesktopFrame(std::move(screen_frame), window_rect);
+      CreateCroppedDesktopFrame(std::move(screen_frame), last_window_rect_);
 
   if (!cropped_frame) {
     RTC_LOG(LS_WARNING) << "Window is outside of the captured display";
