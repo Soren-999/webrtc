@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfa33e7_c491db00",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T13:17:20Z",
+      "side": 1,
+      "message": "what is the use case for moving CallbackList?\n\nit doesn\u0027t look used in the rest of this change, and moving might be non-trivial, e.g., moving doesn\u0027t look safe when `send_in_progress_` \u003d\u003d true",
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7dac73_7d92f1ac",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T13:17:20Z",
+      "side": 1,
+      "message": "adding receiver without a removal tag is deprecated below.\nWhy make exception for receiver added during construction?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 73
+      },
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67169d4a_26314b6e",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T13:17:20Z",
+      "side": 1,
+      "message": "can `on_network_changed` be nullptr here?\n\nif yes, may be to do not pass it to the callbacks_:\n\n```\n: newtorks_changed_callbacks_(\n   on_networks_changed \u003d\u003d nullptr ?\n     CallbackList\u003c\u003e():\n     CallbackList\u003c\u003e(tag, std::move(on_networks_changed)))\n```\n\n(I think such usage of the CallbackList shouldn\u0027t require a move constructor thanks to guaranteed copy elision)",
+      "fixSuggestions": [
+        {
+          "fixId": "2590772a_8816a510",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network.cc",
+              "range": {
+                "startLine": 335,
+                "startChar": 0,
+                "endLine": 336,
+                "endChar": 0
+              },
+              "replacement": "    : networks_changed_callbacks_(\n          on_networks_changed \u003d\u003d nullptr\n              ? CallbackList\u003c\u003e()\n              : CallbackList\u003c\u003e(tag, std::move(on_networks_changed))) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a640d49_3c68d8be",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T13:17:20Z",
+      "side": 1,
+      "message": "I\u0027m abit worried about duplicating constructor implementation.\n\nMy preference would be to have a single constructor that unites them all and make other constructor call that one main constructor.",
+      "fixSuggestions": [
+        {
+          "fixId": "7c11b5c9_98b78bc4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network.cc",
+              "range": {
+                "startLine": 605,
+                "startChar": 0,
+                "endLine": 614,
+                "endChar": 0
+              },
+              "replacement": "    : BasicNetworkManager(env,\n                          socket_factory,\n                          /*tag\u003d*/nullptr,\n                          /*on_networks_changed\u003d*/nullptr,\n                          network_monitor_factory) {}\n"
+            },
+            {
+              "path": "rtc_base/network.cc",
+              "range": {
+                "startLine": 620,
+                "startChar": 0,
+                "endLine": 630,
+                "endChar": 0
+              },
+              "replacement": "    : BasicNetworkManager(env,\n                          socket_factory,\n                          /*tag\u003d*/nullptr,\n                          std::move(on_networks_changed),\n                          network_monitor_factory) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5a5b76_e20e553c",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T13:17:20Z",
+      "side": 1,
+      "message": "this parameter at the very least deserves a comment. as is with current name is unclear it is related to the next \u0027on_networks_changes\u0027 parameter.\n\nAnother option might be to somehow join \u0027tag\u0027 and \u0027on_networks_changed\u0027 functor into a single type, and pass it around as single entity.",
+      "fixSuggestions": [
+        {
+          "fixId": "771b0729_5c07665b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // `tag` is an identifier used to manage the subscription for\n  // `on_networks_changed`. The callback will be unsubscribed when\n  // `UnsubscribeNetworksChanged(tag)` is called.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
