@@ -16,6 +16,292 @@
       "message": "Decided to stop expanding the scope of this CL - it\u0027s already huge. So will deprecate the non-span versions of ComputeCrc and ComputeHmac in a later CL.\n\nThe helpers caused some extensive revisions - I think readability was improved.",
       "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d7321d_b6f0dcc8",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:53:27Z",
+      "side": 1,
+      "message": "nice, same dcheck_notreached can be used here.",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c25e50cb_839b86fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK(ret \u003d\u003d hmac.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd02f0a_c2dc945d",
+        "filename": "api/transport/stun.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:53:27Z",
+      "side": 1,
+      "message": "Again from the dependency, name seems wrong to me.",
+      "range": {
+        "startLine": 316,
+        "startChar": 18,
+        "endLine": 316,
+        "endChar": 28
+      },
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b5fe74_bccb81c3",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:53:27Z",
+      "side": 1,
+      "message": "nit: using ::testing::ElementsAreArray.",
+      "range": {
+        "startLine": 521,
+        "startChar": 38,
+        "endLine": 521,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b339ed42_56eff8e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAreArray;\n\n"
+            },
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 521,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(msg.transaction_id(), ElementsAreArray(expectedID));\n"
+            },
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1684,
+                "startChar": 0,
+                "endLine": 1685,
+                "endChar": 0
+              },
+              "replacement": "              ElementsAreArray(expected_integrity_vector));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d44809_27084d2c",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:53:27Z",
+      "side": 1,
+      "message": "This should be ASSERT_THAT() because it will crash if false on the line below. While you\u0027re at is, use SizeIs() rather than .size()",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5a30b76a_99e04014",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAreArray;\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::SizeIs;\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, SizeIs(1));\n  EXPECT_THAT(recv_packets_.front(), ElementsAreArray(kStunMessageWithZeroLength));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "        recv_packets_.push_back(\n            std::vector\u003cuint8_t\u003e(packet.payload().begin(), packet.payload().end()));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, SizeIs(2));\n  EXPECT_THAT(recv_packets_.front(), ElementsAreArray(kStunMessageWithZeroLength));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_.front(), ElementsAreArray(kTurnChannelData));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, SizeIs(1));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "              ElementsAreArray(kTurnChannelDataMessageWithZeroLength));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, SizeIs(1));\n  EXPECT_THAT(recv_packets_.front(), ElementsAreArray(kTurnChannelDataMessage));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, SizeIs(1));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "              ElementsAreArray(kTurnChannelDataMessageWithOddLength));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 307,
+                "startChar": 0,
+                "endLine": 308,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, SizeIs(1));\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "              ElementsAreArray(kTurnChannelDataMessageWithOddLength));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
