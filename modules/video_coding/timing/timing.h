@@ -76,7 +76,7 @@ class VCMTiming {
 
   // Sets the minimum time the video must be delayed on the receiver to
   // get the desired jitter buffer level.
-  void SetJitterDelay(TimeDelta required_delay);
+  void SetMinimumDelay(TimeDelta minimum_delay);
 
   // Sets/gets the minimum playout delay from capture to render.
   TimeDelta min_playout_delay() const;
@@ -101,9 +101,9 @@ class VCMTiming {
                                  Timestamp last_packet_time);
 
   // Returns the receiver system time when the frame with timestamp
-  // `frame_timestamp` should be rendered, assuming that the system time
+  // `rtp_timestamp` should be rendered, assuming that the system time
   // currently is `now`.
-  virtual Timestamp RenderTime(uint32_t frame_timestamp, Timestamp now) const;
+  virtual Timestamp RenderTime(uint32_t rtp_timestamp, Timestamp now) const;
 
   // Returns the maximum time in ms that we can wait for a frame to become
   // complete before we must pass it to the decoder. render_time==0 indicates
@@ -116,7 +116,7 @@ class VCMTiming {
                                    Timestamp now,
                                    bool too_many_frames_queued) const;
 
-  // Returns the current target delay which is required delay + decode time +
+  // Returns the current target delay which is minimum delay + decode time +
   // render delay.
   TimeDelta TargetVideoDelay() const;
 
