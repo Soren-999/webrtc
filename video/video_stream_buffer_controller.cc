@@ -252,7 +252,7 @@ void VideoStreamBufferController::OnFrameReady(
                                        superframe_size);
     }
 
-    timing_->SetJitterDelay(jitter_estimator_.GetEstimate());
+    timing_->SetMinimumDelay(jitter_estimator_.GetEstimate());
     timing_->UpdateCurrentDelay(render_time, now);
   } else {
     jitter_estimator_.FrameNacked();
