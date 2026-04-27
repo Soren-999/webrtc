@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df7b9ea_acbb1176",
+        "filename": "api/video_codecs/video_decoder_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 6008
+      },
+      "writtenOn": "2026-04-27T21:35:01Z",
+      "side": 1,
+      "message": "Done I think, let me know if this is what you meant.",
+      "parentUuid": "4ed72ce1_ae314f0d",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "574d6c02ae3a9b1ebf6b84e45232b694948c22fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ebefd5_3145e1a2",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-27T19:50:04Z",
       "side": 1,
       "message": "dito here - add a new three parameter version and mark the old one as deprecated.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 58
+      },
+      "revId": "574d6c02ae3a9b1ebf6b84e45232b694948c22fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c8a0da_405dd210",
+        "filename": "api/video_codecs/video_encoder_factory_template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 6008
+      },
+      "writtenOn": "2026-04-27T21:35:01Z",
+      "side": 1,
+      "message": "Done, though I don\u0027t think this one needs a 2 param one since the parent class declares a default impl which calls the 3 param one.",
+      "parentUuid": "c7ebefd5_3145e1a2",
       "range": {
         "startLine": 74,
         "startChar": 0,
