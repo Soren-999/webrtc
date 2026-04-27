@@ -327,6 +327,13 @@ MdnsResponderInterface* NetworkManager::GetMdnsResponder() const {
   return nullptr;
 }
 
+NetworkManager::NetworkManager(absl::AnyInvocable<void()> on_networks_changed)
+    : networks_changed_callbacks_(std::move(on_networks_changed)) {}
+
+NetworkManager::NetworkManager(void* tag,
+                               absl::AnyInvocable<void()> on_networks_changed)
+    : networks_changed_callbacks_(tag, std::move(on_networks_changed)) {}
+
 void NetworkManager::SubscribeNetworksChanged(
     absl::AnyInvocable<void()> callback) {
   networks_changed_callbacks_.AddReceiver(std::move(callback));
@@ -353,6 +360,17 @@ void NetworkManager::UnsubscribeError(void* tag) {
 
 NetworkManagerBase::NetworkManagerBase()
     : enumeration_permission_(NetworkManager::ENUMERATION_ALLOWED) {}
+
+NetworkManagerBase::NetworkManagerBase(
+    absl::AnyInvocable<void()> on_networks_changed)
+    : NetworkManager(std::move(on_networks_changed)),
+      enumeration_permission_(NetworkManager::ENUMERATION_ALLOWED) {}
+
+NetworkManagerBase::NetworkManagerBase(
+    void* tag,
+    absl::AnyInvocable<void()> on_networks_changed)
+    : NetworkManager(tag, std::move(on_networks_changed)),
+      enumeration_permission_(NetworkManager::ENUMERATION_ALLOWED) {}
 
 NetworkManager::EnumerationPermission
 NetworkManagerBase::enumeration_permission() const {
@@ -585,6 +603,39 @@ BasicNetworkManager::BasicNetworkManager(
     SocketFactory* absl_nonnull socket_factory,
     NetworkMonitorFactory* absl_nullable network_monitor_factory)
     : env_(env),
+      network_monitor_factory_(network_monitor_factory),
+      socket_factory_(socket_factory),
+      allow_mac_based_ipv6_(
+          env_.field_trials().IsEnabled("WebRTC-AllowMACBasedIPv6")),
+      bind_using_ifname_(
+          !env_.field_trials().IsDisabled("WebRTC-BindUsingInterfaceName")) {
+  RTC_DCHECK(socket_factory_);
+}
+
+BasicNetworkManager::BasicNetworkManager(
+    const Environment& env,
+    SocketFactory* absl_nonnull socket_factory,
+    absl::AnyInvocable<void()> on_networks_changed,
+    NetworkMonitorFactory* absl_nullable network_monitor_factory)
+    : NetworkManagerBase(std::move(on_networks_changed)),
+      env_(env),
+      network_monitor_factory_(network_monitor_factory),
+      socket_factory_(socket_factory),
+      allow_mac_based_ipv6_(
+          env_.field_trials().IsEnabled("WebRTC-AllowMACBasedIPv6")),
+      bind_using_ifname_(
+          !env_.field_trials().IsDisabled("WebRTC-BindUsingInterfaceName")) {
+  RTC_DCHECK(socket_factory_);
+}
+
+BasicNetworkManager::BasicNetworkManager(
+    const Environment& env,
+    SocketFactory* absl_nonnull socket_factory,
+    void* tag,
+    absl::AnyInvocable<void()> on_networks_changed,
+    NetworkMonitorFactory* absl_nullable network_monitor_factory)
+    : NetworkManagerBase(tag, std::move(on_networks_changed)),
+      env_(env),
       network_monitor_factory_(network_monitor_factory),
       socket_factory_(socket_factory),
       allow_mac_based_ipv6_(
