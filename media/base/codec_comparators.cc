@@ -42,7 +42,7 @@ namespace {
 // TODO(bugs.webrtc.org/15847): remove code duplication of IsSameCodecSpecific
 // in api/video_codecs/sdp_video_format.cc
 std::string GetFmtpParameterOrDefault(const CodecParameterMap& params,
-                                      const std::string& name,
+                                      absl::string_view name,
                                       const std::string& default_value) {
   const auto it = params.find(name);
   if (it != params.end()) {
@@ -51,7 +51,7 @@ std::string GetFmtpParameterOrDefault(const CodecParameterMap& params,
   return default_value;
 }
 
-bool HasParameter(const CodecParameterMap& params, const std::string& name) {
+bool HasParameter(const CodecParameterMap& params, absl::string_view name) {
   return params.find(name) != params.end();
 }
 
@@ -212,15 +212,15 @@ bool MatchesWithReferenceAttributesAndComparator(
   return true;  // Not a codec with a PT-valued reference.
 }
 
-CodecParameterMap InsertDefaultParams(const std::string& name,
+CodecParameterMap InsertDefaultParams(absl::string_view name,
                                       const CodecParameterMap& params) {
   CodecParameterMap updated_params = params;
   if (absl::EqualsIgnoreCase(name, kVp9CodecName)) {
     if (!HasParameter(params, kVP9FmtpProfileId)) {
       if (std::optional<VP9Profile> default_profile =
               ParseSdpForVP9Profile({})) {
-        updated_params.insert(
-            {kVP9FmtpProfileId, VP9ProfileToString(*default_profile)});
+        updated_params.insert({std::string(kVP9FmtpProfileId),
+                               VP9ProfileToString(*default_profile)});
       }
     }
   }
@@ -228,15 +228,17 @@ CodecParameterMap InsertDefaultParams(const std::string& name,
     if (!HasParameter(params, kAv1FmtpProfile)) {
       if (std::optional<AV1Profile> default_profile =
               ParseSdpForAV1Profile({})) {
-        updated_params.insert(
-            {kAv1FmtpProfile, AV1ProfileToString(*default_profile).data()});
+        updated_params.insert({std::string(kAv1FmtpProfile),
+                               AV1ProfileToString(*default_profile).data()});
       }
     }
     if (!HasParameter(params, kAv1FmtpTier)) {
-      updated_params.insert({kAv1FmtpTier, AV1GetTierOrDefault({})});
+      updated_params.insert(
+          {std::string(kAv1FmtpTier), AV1GetTierOrDefault({})});
     }
     if (!HasParameter(params, kAv1FmtpLevelIdx)) {
-      updated_params.insert({kAv1FmtpLevelIdx, AV1GetLevelIdxOrDefault({})});
+      updated_params.insert(
+          {std::string(kAv1FmtpLevelIdx), AV1GetLevelIdxOrDefault({})});
     }
   }
   if (absl::EqualsIgnoreCase(name, kH264CodecName)) {

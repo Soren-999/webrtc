@@ -15,6 +15,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <utility>
 
 #include "absl/container/inlined_vector.h"
 #include "api/rtp_parameters.h"
@@ -26,13 +27,16 @@ namespace webrtc {
 // SDP specification for a single video codec.
 // NOTE: This class is still under development and may change without notice.
 struct RTC_EXPORT SdpVideoFormat {
-  using Parameters [[deprecated("Use CodecParameterMap")]] =
-      std::map<std::string, std::string>;
+  using Parameters [[deprecated("Use CodecParameterMap")]] = CodecParameterMap;
 
-  explicit SdpVideoFormat(const std::string& name);
-  SdpVideoFormat(const std::string& name, const CodecParameterMap& parameters);
+  explicit SdpVideoFormat(absl::string_view name);
+  SdpVideoFormat(absl::string_view name, const CodecParameterMap& parameters);
   SdpVideoFormat(
-      const std::string& name,
+      absl::string_view name,
+      std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+          parameters);
+  SdpVideoFormat(
+      absl::string_view name,
       const CodecParameterMap& parameters,
       const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
           scalability_modes);
