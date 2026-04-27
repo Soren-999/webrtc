@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "638aec30_ea9026d1",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T09:36:04Z",
+      "side": 1,
+      "message": "That addresses consistency issue too.\nwhat confuses me is check for \u0027is_outstanding()\u0027 which is almost the same as \u0027!is_acked()\u0027",
+      "parentUuid": "5c89bcb9_cfa0aee0",
+      "revId": "ab8ef4e185aabed97a2a5a5f42116e011d961231",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29ad166f_7f384cb0",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-27T08:25:37Z",
       "side": 1,
       "message": "60001",
+      "range": {
+        "startLine": 767,
+        "startChar": 66,
+        "endLine": 767,
+        "endChar": 70
+      },
+      "revId": "ab8ef4e185aabed97a2a5a5f42116e011d961231",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c9008c_56e4b117",
+        "filename": "net/dcsctp/tx/outstanding_data_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T09:36:04Z",
+      "side": 1,
+      "message": "oops, done.",
+      "parentUuid": "29ad166f_7f384cb0",
       "range": {
         "startLine": 767,
         "startChar": 66,
