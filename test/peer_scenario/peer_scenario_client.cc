@@ -378,7 +378,8 @@ void PeerScenarioClient::AddVideoReceiveSink(
 
 void PeerScenarioClient::CreateAndSetSdp(
     std::function<void(SessionDescriptionInterface*)> munge_offer,
-    std::function<void(std::string)> offer_handler) {
+    std::function<void(std::string)> offer_handler,
+    PeerConnectionInterface::RTCOfferAnswerOptions options) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   peer_connection_->CreateOffer(
       make_ref_counted<LambdaCreateSessionDescriptionObserver>(
@@ -398,7 +399,7 @@ void PeerScenarioClient::CreateAndSetSdp(
                     }));
           })
           .get(),
-      PeerConnectionInterface::RTCOfferAnswerOptions());
+      options);
 }
 
 void PeerScenarioClient::SetSdpOfferAndGetAnswer(

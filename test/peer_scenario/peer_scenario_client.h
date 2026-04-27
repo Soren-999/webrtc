@@ -165,7 +165,9 @@ class PeerScenarioClient {
   // scenarios even if they are not spec compliant.
   void CreateAndSetSdp(
       std::function<void(SessionDescriptionInterface*)> munge_offer,
-      std::function<void(std::string)> offer_handler);
+      std::function<void(std::string)> offer_handler,
+      PeerConnectionInterface::RTCOfferAnswerOptions options =
+          PeerConnectionInterface::RTCOfferAnswerOptions());
   void SetSdpOfferAndGetAnswer(std::string remote_offer,
                                std::function<void()> remote_description_set,
                                std::function<void(std::string)> answer_handler);

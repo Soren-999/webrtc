@@ -16,6 +16,7 @@
 #include <utility>
 
 #include "api/jsep.h"
+#include "api/peer_connection_interface.h"
 #include "api/test/network_emulation/cross_traffic.h"
 #include "rtc_base/checks.h"
 #include "test/peer_scenario/peer_scenario_client.h"
@@ -67,36 +68,40 @@ void StartSdpNegotiation(
     std::function<void(SessionDescriptionInterface* offer)> munge_offer,
     std::function<void(SessionDescriptionInterface*)> modify_offer,
     std::function<void()> callee_remote_description_set,
-    std::function<void(const SessionDescriptionInterface&)> exchange_finished) {
-  caller->CreateAndSetSdp(munge_offer, [=](std::string sdp_offer) {
-    if (modify_offer) {
-      std::unique_ptr<SessionDescriptionInterface> offer =
-          CreateSessionDescription(SdpType::kOffer, sdp_offer);
-      modify_offer(offer.get());
-      RTC_CHECK(offer->ToString(&sdp_offer));
-    }
-    auto action = [=] {
-      callee->SetSdpOfferAndGetAnswer(
-          sdp_offer, std::move(callee_remote_description_set),
-          [=](std::string answer) {
-            auto set_answer_action = [=] {
-              caller->SetSdpAnswer(std::move(answer),
-                                   std::move(exchange_finished));
-            };
-            if (send_sdp_using_network) {
-              ret_route->NetworkDelayedAction(kSdpPacketSize,
-                                              set_answer_action);
-            } else {
-              set_answer_action();
-            }
-          });
-    };
-    if (send_sdp_using_network) {
-      send_route->NetworkDelayedAction(kSdpPacketSize, action);
-    } else {
-      action();
-    }
-  });
+    std::function<void(const SessionDescriptionInterface&)> exchange_finished,
+    PeerConnectionInterface::RTCOfferAnswerOptions options) {
+  caller->CreateAndSetSdp(
+      munge_offer,
+      [=](std::string sdp_offer) {
+        if (modify_offer) {
+          std::unique_ptr<SessionDescriptionInterface> offer =
+              CreateSessionDescription(SdpType::kOffer, sdp_offer);
+          modify_offer(offer.get());
+          RTC_CHECK(offer->ToString(&sdp_offer));
+        }
+        auto action = [=] {
+          callee->SetSdpOfferAndGetAnswer(
+              sdp_offer, std::move(callee_remote_description_set),
+              [=](std::string answer) {
+                auto set_answer_action = [=] {
+                  caller->SetSdpAnswer(std::move(answer),
+                                       std::move(exchange_finished));
+                };
+                if (send_sdp_using_network) {
+                  ret_route->NetworkDelayedAction(kSdpPacketSize,
+                                                  set_answer_action);
+                } else {
+                  set_answer_action();
+                }
+              });
+        };
+        if (send_sdp_using_network) {
+          send_route->NetworkDelayedAction(kSdpPacketSize, action);
+        } else {
+          action();
+        }
+      },
+      options);
 }
 }  // namespace
 
@@ -121,10 +126,12 @@ void SignalingRoute::NegotiateSdp(
     std::function<void(SessionDescriptionInterface* offer)> modify_offer,
     std::function<void()> callee_remote_description_set,
     std::function<void(const SessionDescriptionInterface& answer)>
-        exchange_finished) {
+        exchange_finished,
+    PeerConnectionInterface::RTCOfferAnswerOptions options) {
   StartSdpNegotiation(send_sdp_via_network_, caller_, callee_, send_route_,
                       ret_route_, munge_offer, modify_offer,
-                      callee_remote_description_set, exchange_finished);
+                      callee_remote_description_set, exchange_finished,
+                      options);
 }
 
 void SignalingRoute::NegotiateSdp(
@@ -148,8 +155,9 @@ void SignalingRoute::NegotiateSdp(
 }
 
 void SignalingRoute::NegotiateSdp(
-    std::function<void(const SessionDescriptionInterface&)> exchange_finished) {
-  NegotiateSdp({}, {}, {}, exchange_finished);
+    std::function<void(const SessionDescriptionInterface&)> exchange_finished,
+    PeerConnectionInterface::RTCOfferAnswerOptions options) {
+  NegotiateSdp({}, {}, {}, exchange_finished, options);
 }
 
 }  // namespace test
