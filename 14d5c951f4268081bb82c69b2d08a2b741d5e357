@@ -16,6 +16,98 @@
       "message": "Let\u0027s see if this is submittable now.",
       "revId": "14d5c951f4268081bb82c69b2d08a2b741d5e357",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9802ec9c_ad4d8df1",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T12:16:27Z",
+      "side": 1,
+      "message": "nit: Perhaps you can add a version accepting an absl::string_view to avoid the intermediate std::span\u003cconst char\u003e?",
+      "range": {
+        "startLine": 1409,
+        "startChar": 18,
+        "endLine": 1409,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60cc288d_22bda1e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 1408,
+                "startChar": 0,
+                "endLine": 1410,
+                "endChar": 0
+              },
+              "replacement": "  size_t size \u003d ComputeDigest(DIGEST_MD5, AsUint8Span(input), digest);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14d5c951f4268081bb82c69b2d08a2b741d5e357",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e890189_c85a5a74",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T12:16:27Z",
+      "side": 1,
+      "message": "micro nit nit: IsEmpty()",
+      "range": {
+        "startLine": 243,
+        "startChar": 29,
+        "endLine": 243,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "31267391_4d4e34e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::IsEmpty;\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 243,
+                "startChar": 0,
+                "endLine": 244,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(recv_packets_, IsEmpty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "14d5c951f4268081bb82c69b2d08a2b741d5e357",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
