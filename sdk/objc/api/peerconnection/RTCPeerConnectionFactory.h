@@ -10,6 +10,7 @@
 
 #import <Foundation/Foundation.h>
 
+#import "RTCNetworkServiceType.h"
 #import "sdk/objc/base/RTCMacros.h"
 
 NS_ASSUME_NONNULL_BEGIN
@@ -133,6 +134,21 @@ RTC_OBJC_EXPORT
 /** Set the options to be used for subsequently created RTCPeerConnections */
 - (void)setOptions:
     (nonnull RTC_OBJC_TYPE(RTCPeerConnectionFactoryOptions) *)options;
+
+/** Asynchronously update the traffic-class hint applied to sockets created
+ *  or accepted by this factory's network thread. Sockets already in flight
+ *  retain their original tag. The hint is best-effort; the kernel may
+ *  ignore it.
+ *
+ *  Scope: factory-wide. All PeerConnections produced by this factory share
+ *  the network thread and therefore the same hint.
+ *
+ *  The optional completion fires on the network thread once the new value
+ *  is in effect for subsequent socket creation. Do not block in the handler;
+ *  re-dispatch to your own queue if needed.
+ */
+- (void)setNetworkServiceType:(RTCNetworkServiceType)networkServiceType
+            completionHandler:(nullable void (^)(void))completionHandler;
 
 /** Start an AecDump recording. This API call will likely change in the future.
  */

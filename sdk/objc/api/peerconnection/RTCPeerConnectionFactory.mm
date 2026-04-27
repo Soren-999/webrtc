@@ -8,6 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <sys/socket.h>
+
 #include <memory>
 #include <optional>
 
@@ -50,6 +52,7 @@
 #include "sdk/objc/native/api/objc_audio_device_module.h"
 #include "sdk/objc/native/api/video_decoder_factory.h"
 #include "sdk/objc/native/api/video_encoder_factory.h"
+#include "sdk/objc/native/src/net_service_type_physical_socket_server.h"
 #include "sdk/objc/native/src/objc_video_decoder_factory.h"
 #include "sdk/objc/native/src/objc_video_encoder_factory.h"
 #include "sdk/objc/native/src/objc_video_track_source.h"
@@ -58,11 +61,49 @@
 #import "sdk/objc/native/api/audio_device_module.h"
 #endif
 
+namespace {
+
+// Maps RTCNetworkServiceType to XNU's NET_SERVICE_TYPE_* values. See
+// https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/socket.h#L217-L308
+int NetServiceTypeFor(RTCNetworkServiceType type) {
+  switch (type) {
+    case RTCNetworkServiceTypeBestEffort:
+      return NET_SERVICE_TYPE_BE;
+    case RTCNetworkServiceTypeBackground:
+      return NET_SERVICE_TYPE_BK;
+    case RTCNetworkServiceTypeSignaling:
+      return NET_SERVICE_TYPE_SIG;
+    case RTCNetworkServiceTypeInteractiveVideo:
+      return NET_SERVICE_TYPE_VI;
+    case RTCNetworkServiceTypeInteractiveVoice:
+      return NET_SERVICE_TYPE_VO;
+    case RTCNetworkServiceTypeResponsiveMultimedia:
+      return NET_SERVICE_TYPE_RV;
+    case RTCNetworkServiceTypeMultimediaStreaming:
+      return NET_SERVICE_TYPE_AV;
+    case RTCNetworkServiceTypeOperationsAdministrationAndManagement:
+      return NET_SERVICE_TYPE_OAM;
+    case RTCNetworkServiceTypeResponsiveData:
+      return NET_SERVICE_TYPE_RD;
+  }
+  RTC_DCHECK_NOTREACHED();
+  return NET_SERVICE_TYPE_BE;
+}
+
+}  // namespace
+
 @implementation RTC_OBJC_TYPE (RTCPeerConnectionFactory) {
   std::optional<webrtc::Environment> _env;
   std::unique_ptr<webrtc::Thread> _networkThread;
   std::unique_ptr<webrtc::Thread> _workerThread;
   std::unique_ptr<webrtc::Thread> _signalingThread;
+  // Unowned alias of the SocketServer held inside `_networkThread`. The
+  // pointer is valid for the lifetime of `_networkThread`: it is set once in
+  // `-init` before `_networkThread` is started, never reassigned, and
+  // `_networkThread` is torn down in `-dealloc` only after all tasks posted
+  // to it (including those captured by `setNetworkServiceType:`) have
+  // drained. Do not dereference outside of a task posted to `_networkThread`.
+  webrtc::NetServiceTypePhysicalSocketServer *_netServiceTypeSocketServer;
   BOOL _hasStartedAecDump;
 }
 
@@ -135,7 +176,11 @@
     (webrtc::PeerConnectionFactoryDependencies &)dependencies {
   self = [super init];
   if (self) {
-    _networkThread = webrtc::Thread::CreateWithSocketServer();
+    auto socketServer =
+        std::make_unique<webrtc::NetServiceTypePhysicalSocketServer>(
+            NET_SERVICE_TYPE_BE);
+    _netServiceTypeSocketServer = socketServer.get();
+    _networkThread = std::make_unique<webrtc::Thread>(std::move(socketServer));
     _networkThread->SetName("network_thread", _networkThread.get());
     BOOL result = _networkThread->Start();
     RTC_DCHECK(result) << "Failed to start network thread.";
@@ -389,6 +434,18 @@
     (nonnull RTC_OBJC_TYPE(RTCPeerConnectionFactoryOptions) *)options {
   RTC_DCHECK(options != nil);
   _nativeFactory->SetOptions(options.nativeOptions);
+}
+
+- (void)setNetworkServiceType:(RTCNetworkServiceType)networkServiceType
+            completionHandler:(nullable void (^)(void))completionHandler {
+  _networkThread->PostTask([ss = _netServiceTypeSocketServer,
+                            value = NetServiceTypeFor(networkServiceType),
+                            handler = completionHandler] {
+    ss->set_net_service_type(value);
+    if (handler) {
+      handler();
+    }
+  });
 }
 
 - (BOOL)startAecDumpWithFilePath:(NSString *)filePath

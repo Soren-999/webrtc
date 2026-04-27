@@ -849,6 +849,15 @@ int PhysicalSocket::TranslateOption(Option opt, int* slevel, int* sopt) {
       RTC_LOG(LS_WARNING) << "Socket::OPT_TCP_USER_TIMEOUT not supported.";
       return -1;
 #endif
+    case OPT_NET_SERVICE_TYPE:
+#if defined(WEBRTC_IOS) || defined(WEBRTC_MAC)
+      *slevel = SOL_SOCKET;
+      *sopt = SO_NET_SERVICE_TYPE;
+      break;
+#else
+      RTC_LOG(LS_WARNING) << "Socket::OPT_NET_SERVICE_TYPE not supported.";
+      return -1;
+#endif
     default:
       RTC_DCHECK_NOTREACHED();
       return -1;

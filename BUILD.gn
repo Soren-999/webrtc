@@ -758,6 +758,9 @@ if (rtc_include_tests && !build_with_chromium) {
       "rtc_base:physical_socket_server_unittest",
       "rtc_base:socket_address_unittest",
     ]
+    if (is_ios || is_mac) {
+      tests += [ "sdk:net_service_type_physical_socket_server_test" ]
+    }
     if (is_android) {
       shard_timeout = 900
     }

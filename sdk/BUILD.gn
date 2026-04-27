@@ -1014,6 +1014,7 @@ if (is_ios || is_mac) {
         "objc/api/peerconnection/RTCMetricsSampleInfo+Private.h",
         "objc/api/peerconnection/RTCMetricsSampleInfo.h",
         "objc/api/peerconnection/RTCMetricsSampleInfo.mm",
+        "objc/api/peerconnection/RTCNetworkServiceType.h",
         "objc/api/peerconnection/RTCPeerConnection+DataChannel.mm",
         "objc/api/peerconnection/RTCPeerConnection+Private.h",
         "objc/api/peerconnection/RTCPeerConnection+Stats.mm",
@@ -1098,6 +1099,7 @@ if (is_ios || is_mac) {
         ":mediaconstraints_objc",
         ":mediasource_objc",
         ":native_api",
+        ":native_socket_server",
         ":native_video",
         ":objc_audio_device_module",
         ":videoframebuffer_objc",
@@ -1386,6 +1388,7 @@ if (is_ios || is_mac) {
           "objc/api/peerconnection/RTCMediaStreamTrack.h",
           "objc/api/peerconnection/RTCMetrics.h",
           "objc/api/peerconnection/RTCMetricsSampleInfo.h",
+          "objc/api/peerconnection/RTCNetworkServiceType.h",
           "objc/api/peerconnection/RTCPeerConnection.h",
           "objc/api/peerconnection/RTCPeerConnectionFactory.h",
           "objc/api/peerconnection/RTCPeerConnectionFactoryOptions.h",
@@ -1504,6 +1507,7 @@ if (is_ios || is_mac) {
           "objc/api/peerconnection/RTCMediaStreamTrack.h",
           "objc/api/peerconnection/RTCMetrics.h",
           "objc/api/peerconnection/RTCMetricsSampleInfo.h",
+          "objc/api/peerconnection/RTCNetworkServiceType.h",
           "objc/api/peerconnection/RTCPeerConnection.h",
           "objc/api/peerconnection/RTCPeerConnectionFactory.h",
           "objc/api/peerconnection/RTCPeerConnectionFactoryOptions.h",
@@ -1708,6 +1712,42 @@ if (is_ios || is_mac) {
           "../rtc_base:stringutils",
           "../rtc_base:threading",
           "//third_party/abseil-cpp/absl/strings:string_view",
+        ]
+      }
+    }
+
+    rtc_library("native_socket_server") {
+      visibility = [
+        ":net_service_type_physical_socket_server_test",
+        ":peerconnectionfactory_base_objc",
+      ]
+
+      sources = [
+        "objc/native/src/net_service_type_physical_socket_server.cc",
+        "objc/native/src/net_service_type_physical_socket_server.h",
+      ]
+
+      deps = [
+        "../api:sequence_checker",
+        "../rtc_base:logging",
+        "../rtc_base:macromagic",
+        "../rtc_base:socket",
+        "../rtc_base:threading",
+      ]
+    }
+
+    if (rtc_include_tests) {
+      rtc_cc_test("net_service_type_physical_socket_server_test") {
+        sources = [
+          "objc/native/src/net_service_type_physical_socket_server_test.cc",
+        ]
+        deps = [
+          ":native_socket_server",
+          "../rtc_base:checks",
+          "../rtc_base:net_helpers",
+          "../rtc_base:socket",
+          "../rtc_base:threading",
+          "../test:test_support",
         ]
       }
     }

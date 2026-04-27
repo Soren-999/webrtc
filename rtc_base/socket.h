@@ -152,6 +152,8 @@ class RTC_EXPORT Socket {
     OPT_TCP_KEEPIDLE,      // Set TCP keep alive idle time in seconds
     OPT_TCP_KEEPINTVL,     // Set TCP keep alive interval in seconds
     OPT_TCP_USER_TIMEOUT,  // Set TCP user timeout
+    OPT_NET_SERVICE_TYPE,  // Traffic-class hint (SO_NET_SERVICE_TYPE);
+                           // iOS/macOS only — SetOption returns -1 elsewhere.
   };
   virtual int GetOption(Option opt, int* value) = 0;
   virtual int SetOption(Option opt, int value) = 0;
