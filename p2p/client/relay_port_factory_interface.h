@@ -48,6 +48,7 @@ struct CreateRelayPortArgs {
   int relative_priority = 0;
   LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory =
       nullptr;
+  Port::Callbacks callbacks;
 };
 
 // A factory for creating RelayPort's.
@@ -57,11 +58,11 @@ class RelayPortFactoryInterface {
 
   // This variant is used for UDP connection to the relay server
   // using a already existing shared socket.
-  virtual std::unique_ptr<Port> Create(const CreateRelayPortArgs& args,
+  virtual std::unique_ptr<Port> Create(CreateRelayPortArgs args,
                                        AsyncPacketSocket* udp_socket) = 0;
 
   // This variant is used for the other cases.
-  virtual std::unique_ptr<Port> Create(const CreateRelayPortArgs& args,
+  virtual std::unique_ptr<Port> Create(CreateRelayPortArgs args,
                                        int min_port,
                                        int max_port) = 0;
 };

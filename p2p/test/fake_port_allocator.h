@@ -42,11 +42,11 @@ namespace webrtc {
 
 class TestUDPPort : public UDPPort {
  public:
-  static TestUDPPort* Create(const PortParametersRef& args,
+  static TestUDPPort* Create(PortParametersRef args,
                              uint16_t min_port,
                              uint16_t max_port,
                              bool emit_localhost_for_anyaddress) {
-    TestUDPPort* port = new TestUDPPort(args, min_port, max_port,
+    TestUDPPort* port = new TestUDPPort(std::move(args), min_port, max_port,
                                         emit_localhost_for_anyaddress);
     if (!port->Init()) {
       delete port;
@@ -56,11 +56,11 @@ class TestUDPPort : public UDPPort {
   }
 
   static std::unique_ptr<TestUDPPort> Create(
-      const PortParametersRef& args,
+      PortParametersRef args,
       AsyncPacketSocket* socket,
       bool emit_localhost_for_anyaddress) {
-    auto port = absl::WrapUnique(
-        new TestUDPPort(args, socket, emit_localhost_for_anyaddress));
+    auto port = absl::WrapUnique(new TestUDPPort(
+        std::move(args), socket, emit_localhost_for_anyaddress));
     if (!port->Init()) {
       return nullptr;
     }
@@ -68,20 +68,20 @@ class TestUDPPort : public UDPPort {
   }
 
  protected:
-  TestUDPPort(const PortParametersRef& args,
+  TestUDPPort(PortParametersRef args,
               uint16_t min_port,
               uint16_t max_port,
               bool emit_localhost_for_anyaddress)
-      : UDPPort(args,
+      : UDPPort(std::move(args),
                 IceCandidateType::kHost,
                 min_port,
                 max_port,
                 emit_localhost_for_anyaddress) {}
 
-  TestUDPPort(const PortParametersRef& args,
+  TestUDPPort(PortParametersRef args,
               AsyncPacketSocket* socket,
               bool emit_localhost_for_anyaddress)
-      : UDPPort(args,
+      : UDPPort(std::move(args),
                 IceCandidateType::kHost,
                 socket,
                 emit_localhost_for_anyaddress) {}

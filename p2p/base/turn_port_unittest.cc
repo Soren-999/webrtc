@@ -291,7 +291,7 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
     args.config = &config;
     args.turn_customizer = turn_customizer_.get();
 
-    turn_port_ = TurnPort::Create(args, 0, 0);
+    turn_port_ = TurnPort::Create(std::move(args), 0, 0);
     if (!turn_port_) {
       return false;
     }
@@ -337,7 +337,7 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
     args.server_address = &server_address;
     args.config = &config;
     args.turn_customizer = turn_customizer_.get();
-    turn_port_ = TurnPort::Create(args, socket_.get());
+    turn_port_ = TurnPort::Create(std::move(args), socket_.get());
     // This TURN port will be the controlling.
     turn_port_->SetIceRole(ICEROLE_CONTROLLING);
     turn_port_->SetIceTiebreaker(kTiebreakerDefault);
