@@ -25,13 +25,11 @@ TEST(CallbackList, NoReceiverSingleMessageTest) {
 }
 
 TEST(CallbackList, MultipleParameterMessageTest) {
-  CallbackList<const std::string&, std::string, std::string&&, int, int*,
-               std::string&>
-      c;
+  CallbackList<const std::string&, std::string, int, int*, std::string&> c;
   std::string str = "messege";
   int i = 10;
 
-  c.Send(str, "message1", "message0", 123, &i, str);
+  c.Send(str, "message1", 123, &i, str);
 }
 
 TEST(CallbackList, NoParameterMessageTest) {

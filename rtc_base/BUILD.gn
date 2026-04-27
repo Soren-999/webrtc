@@ -48,17 +48,12 @@ rtc_source_set("untyped_function") {
   deps = [ "system:assume" ]
 }
 
-rtc_library("callback_list") {
-  sources = [
-    "callback_list.cc",
-    "callback_list.h",
-  ]
+rtc_source_set("callback_list") {
+  sources = [ "callback_list.h" ]
   deps = [
     ":checks",
-    ":untyped_function",
-    "../api:function_view",
-    "system:inline",
     "system:rtc_export",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
 }
 
