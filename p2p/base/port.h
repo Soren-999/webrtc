@@ -151,6 +151,19 @@ typedef std::set<SocketAddress> ServerAddresses;
 // one add support for specific mechanisms like local UDP ports.
 class RTC_EXPORT Port : public PortInterface {
  public:
+  // Port callbacks. Each pair contains an optional removal tag and the
+  // callable.
+  struct Callbacks {
+    std::pair<const void*, absl::AnyInvocable<void(Port*, const Candidate&)>>
+        candidate_ready;
+    std::pair<const void*,
+              absl::AnyInvocable<void(Port*, const IceCandidateErrorEvent&)>>
+        candidate_error;
+    std::pair<const void*, absl::AnyInvocable<void(Port*)>> port_complete;
+    std::pair<const void*, absl::AnyInvocable<void(PortInterface*)>>
+        port_destroyed;
+    std::pair<const void*, absl::AnyInvocable<void(Port*)>> port_error;
+  };
   // A struct containing common arguments to creating a port. See also
   // CreateRelayPortArgs.
   struct PortParametersRef {
@@ -163,12 +176,13 @@ class RTC_EXPORT Port : public PortInterface {
     absl::string_view content_name;
     LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory =
         nullptr;
+    Callbacks callbacks;
   };
 
  protected:
   // Constructors for use only by via constructors in derived classes.
-  Port(const PortParametersRef& args, IceCandidateType type);
-  Port(const PortParametersRef& args,
+  Port(PortParametersRef args, IceCandidateType type);
+  Port(PortParametersRef args,
        IceCandidateType type,
        uint16_t min_port,
        uint16_t max_port,

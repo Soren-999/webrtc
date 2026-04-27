@@ -129,7 +129,8 @@ class LocalNetworkAccessPortTest
         .lna_permission_factory = &lna_permission_factory,
     };
 
-    auto turn_port = TurnPort::Create(args, /*min_port=*/0, /*max_port=*/0);
+    auto turn_port =
+        TurnPort::Create(std::move(args), /*min_port=*/0, /*max_port=*/0);
     // The tests wait for either of the callbacks to be fired by checking if
     // port_ready_ or port_error_ becomes true. If neither happens, the test
     // will fail after a timeout.
@@ -154,8 +155,9 @@ class LocalNetworkAccessPortTest
         .lna_permission_factory = &lna_permission_factory,
     };
 
-    auto stun_port = StunPort::Create(
-        params, 0, 0, {SocketAddress(server_address, 5000)}, std::nullopt);
+    auto stun_port =
+        StunPort::Create(std::move(params), 0, 0,
+                         {SocketAddress(server_address, 5000)}, std::nullopt);
     stun_port->SubscribePortComplete(
         this, [this](Port* port) { OnPortComplete(port); });
     stun_port->SubscribePortError(this,
