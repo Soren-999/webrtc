@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93f1ce5d_24819c62",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-27T14:28:26Z",
+      "side": 1,
+      "message": "The use case is to support setting multiple subscribers. A single subscriber at construction time is common, so I made that simple and separate from supporting multiple. For that case, I figured that the simplest way to support it would be to allow constructing a CallbackList, configuring and move it to a constructor before it\u0027s eventually used. For such a case we can have a check that `send_in_progress_` is always `false` (now added).\n\nI can also wait with adding that and do it if needed and then have an accompanied use case if you prefer?",
+      "parentUuid": "ddfa33e7_c491db00",
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea7dac73_7d92f1ac",
         "filename": "rtc_base/callback_list.h",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-27T13:17:20Z",
       "side": 1,
       "message": "adding receiver without a removal tag is deprecated below.\nWhy make exception for receiver added during construction?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 73
+      },
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c82c979_8411366a",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-27T14:28:26Z",
+      "side": 1,
+      "message": "No good reason. Removed",
+      "parentUuid": "ea7dac73_7d92f1ac",
       "range": {
         "startLine": 181,
         "startChar": 0,
@@ -72,6 +114,24 @@
           ]
         }
       ],
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c350e434_1080feb1",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-27T14:28:26Z",
+      "side": 1,
+      "message": "hopefully clearer now. I figured I\u0027d make it mandatory to provide a valid value since it\u0027s a special ctor.",
+      "parentUuid": "67169d4a_26314b6e",
       "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -121,6 +181,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "876fa636_b0e4aadf",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-27T14:28:26Z",
+      "side": 1,
+      "message": "agreed. Simplified a bit now.",
+      "parentUuid": "0a640d49_3c68d8be",
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e5a5b76_e20e553c",
@@ -152,6 +230,24 @@
           ]
         }
       ],
+      "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f983cc5_7a0ad4ec",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-27T14:28:26Z",
+      "side": 1,
+      "message": "added `NetworksChangedCallback` and documentation",
+      "parentUuid": "4e5a5b76_e20e553c",
       "revId": "f5e9a57454f204560b8c8a2e03442903b3f32d8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
