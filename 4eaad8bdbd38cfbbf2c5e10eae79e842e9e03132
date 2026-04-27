@@ -16,6 +16,29 @@
       "message": "Raman - I took a stab at adding tests for this, based on your CL here:\nhttps://webrtc-review.git.corp.google.com/c/src/+/464120\n\nThis CL has simpler checks for setting `init_parameters_` however. Thoughts?",
       "revId": "4eaad8bdbd38cfbbf2c5e10eae79e842e9e03132",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d34a0a_319ebc6f",
+        "filename": "pc/peer_connection_jsep_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2026-04-27T11:05:02Z",
+      "side": 1,
+      "message": "This probably won\u0027t be helpful once the associated bug is fixed and forgotten. I suggest removing it. Or even better, explain why init_send_encodings should be empty here",
+      "range": {
+        "startLine": 2405,
+        "startChar": 47,
+        "endLine": 2405,
+        "endChar": 72
+      },
+      "revId": "4eaad8bdbd38cfbbf2c5e10eae79e842e9e03132",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
