@@ -14,92 +14,10 @@
 #include <utility>
 #include <vector>
 
-#include "api/function_view.h"
+#include "absl/functional/any_invocable.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/system/inline.h"
-#include "rtc_base/system/rtc_export.h"
-#include "rtc_base/untyped_function.h"
 
 namespace webrtc {
-namespace callback_list_impl {
-
-class RTC_EXPORT CallbackListReceivers {
- public:
-  CallbackListReceivers();
-  CallbackListReceivers(const CallbackListReceivers&) = delete;
-  CallbackListReceivers& operator=(const CallbackListReceivers&) = delete;
-  CallbackListReceivers(CallbackListReceivers&&) = delete;
-  CallbackListReceivers& operator=(CallbackListReceivers&&) = delete;
-  ~CallbackListReceivers();
-
-  template <typename UntypedFunctionArgsT>
-  RTC_NO_INLINE void AddReceiver(const void* removal_tag,
-                                 UntypedFunctionArgsT args) {
-    RTC_CHECK(!send_in_progress_);
-    RTC_DCHECK(removal_tag != nullptr);
-    receivers_.push_back({removal_tag, UntypedFunction::Create(args)});
-  }
-
-  template <typename UntypedFunctionArgsT>
-  RTC_NO_INLINE void AddReceiver(UntypedFunctionArgsT args) {
-    RTC_CHECK(!send_in_progress_);
-    receivers_.push_back({nullptr, UntypedFunction::Create(args)});
-  }
-
-  void RemoveReceivers(const void* removal_tag);
-
-  void Foreach(FunctionView<void(UntypedFunction&)> fv);
-
- private:
-  // Special protected pointer value that's used as a removal_tag for
-  // receivers that want to unsubscribe from within a callback.
-  // Note we could use `&receivers_` too, but since it's the first member
-  // variable of the class, its address will be the same as the instance
-  // CallbackList instance, so we take an extra step to avoid collision.
-  const void* pending_removal_tag() const { return &send_in_progress_; }
-
-  struct Callback {
-    const void* removal_tag;
-    UntypedFunction function;
-  };
-
-  std::vector<Callback> receivers_;
-  bool send_in_progress_ = false;
-};
-
-extern template void CallbackListReceivers::AddReceiver(
-    const void*,
-    UntypedFunction::TrivialUntypedFunctionArgs<1>);
-extern template void CallbackListReceivers::AddReceiver(
-    const void*,
-    UntypedFunction::TrivialUntypedFunctionArgs<2>);
-extern template void CallbackListReceivers::AddReceiver(
-    const void*,
-    UntypedFunction::TrivialUntypedFunctionArgs<3>);
-extern template void CallbackListReceivers::AddReceiver(
-    const void*,
-    UntypedFunction::TrivialUntypedFunctionArgs<4>);
-extern template void CallbackListReceivers::AddReceiver(
-    const void*,
-    UntypedFunction::NontrivialUntypedFunctionArgs);
-extern template void CallbackListReceivers::AddReceiver(
-    const void*,
-    UntypedFunction::FunctionPointerUntypedFunctionArgs);
-
-extern template void CallbackListReceivers::AddReceiver(
-    UntypedFunction::TrivialUntypedFunctionArgs<1>);
-extern template void CallbackListReceivers::AddReceiver(
-    UntypedFunction::TrivialUntypedFunctionArgs<2>);
-extern template void CallbackListReceivers::AddReceiver(
-    UntypedFunction::TrivialUntypedFunctionArgs<3>);
-extern template void CallbackListReceivers::AddReceiver(
-    UntypedFunction::TrivialUntypedFunctionArgs<4>);
-extern template void CallbackListReceivers::AddReceiver(
-    UntypedFunction::NontrivialUntypedFunctionArgs);
-extern template void CallbackListReceivers::AddReceiver(
-    UntypedFunction::FunctionPointerUntypedFunctionArgs);
-
-}  // namespace callback_list_impl
 
 // A collection of receivers (callable objects) that can be called all at once.
 // Optimized for minimal binary size. The template arguments dictate what
@@ -181,23 +99,34 @@ class CallbackList {
   // you own, and that will stay alive until the CallbackList is gone, or until
   // all receivers using it as a removal tag have been removed; you can use it
   // to remove the receiver.
-  template <typename F>
-  void AddReceiver(const void* removal_tag, F&& f) {
-    receivers_.AddReceiver(
-        removal_tag,
-        UntypedFunction::PrepareArgs<void(ArgT...)>(std::forward<F>(f)));
+  void AddReceiver(const void* removal_tag,
+                   absl::AnyInvocable<void(ArgT...)> f) {
+    RTC_CHECK(!send_in_progress_);
+    RTC_DCHECK(removal_tag != nullptr);
+    receivers_.push_back({removal_tag, std::move(f)});
   }
 
   // Adds a new receiver with no removal tag.
-  template <typename F>
-  [[deprecated]] void AddReceiver(F&& f) {
-    receivers_.AddReceiver(
-        UntypedFunction::PrepareArgs<void(ArgT...)>(std::forward<F>(f)));
+  [[deprecated]] void AddReceiver(absl::AnyInvocable<void(ArgT...)> f) {
+    RTC_CHECK(!send_in_progress_);
+    receivers_.push_back({nullptr, std::move(f)});
   }
 
   // Removes all receivers that were added with the given removal tag.
   void RemoveReceivers(const void* removal_tag) {
-    receivers_.RemoveReceivers(removal_tag);
+    RTC_DCHECK(removal_tag != nullptr);
+
+    if (send_in_progress_) {
+      for (Callback& receiver : receivers_) {
+        if (receiver.removal_tag == removal_tag) {
+          receiver.removal_tag = pending_removal_tag();
+        }
+      }
+    } else {
+      std::erase_if(receivers_, [&](const Callback& receiver) {
+        return receiver.removal_tag == removal_tag;
+      });
+    }
   }
 
   // Calls all receivers with the given arguments. While the Send is in
@@ -206,15 +135,38 @@ class CallbackList {
   //
   // Note: Receivers are called serially, but not necessarily in the same order
   // they were added.
-  template <typename... ArgU>
-  void Send(ArgU&&... args) {
-    receivers_.Foreach([&](UntypedFunction& f) {
-      f.Call<void(ArgT...)>(std::forward<ArgU>(args)...);
-    });
+  void Send(ArgT... args) {
+    RTC_CHECK(!send_in_progress_);
+    bool removals_detected = false;
+    send_in_progress_ = true;
+    for (Callback& r : receivers_) {
+      RTC_DCHECK_NE(r.removal_tag, pending_removal_tag());
+      r.f(args...);
+      if (r.removal_tag == pending_removal_tag()) {
+        removals_detected = true;
+      }
+    }
+    send_in_progress_ = false;
+    if (removals_detected) {
+      RemoveReceivers(pending_removal_tag());
+    }
   }
 
  private:
-  callback_list_impl::CallbackListReceivers receivers_;
+  // Special protected pointer value that's used as a removal_tag for
+  // receivers that want to unsubscribe from within a callback.
+  // Note we could use `&receivers_` too, but since it's the first member
+  // variable of the class, its address will be the same as the instance
+  // CallbackList instance, so we take an extra step to avoid collision.
+  const void* pending_removal_tag() const { return &send_in_progress_; }
+
+  struct Callback {
+    const void* removal_tag;
+    absl::AnyInvocable<void(ArgT...)> f;
+  };
+
+  std::vector<Callback> receivers_;
+  bool send_in_progress_ = false;
 };
 
 }  // namespace webrtc
