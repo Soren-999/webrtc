@@ -13,6 +13,7 @@
 #include <functional>
 
 #include "api/jsep.h"
+#include "api/peer_connection_interface.h"
 #include "api/test/network_emulation/cross_traffic.h"
 #include "test/peer_scenario/peer_scenario_client.h"
 
@@ -46,7 +47,9 @@ class SignalingRoute {
       std::function<void(SessionDescriptionInterface* offer)> modify_offer,
       std::function<void()> callee_remote_description_set,
       std::function<void(const SessionDescriptionInterface& answer)>
-          exchange_finished);
+          exchange_finished,
+      PeerConnectionInterface::RTCOfferAnswerOptions options =
+          PeerConnectionInterface::RTCOfferAnswerOptions());
   void NegotiateSdp(
       std::function<void(SessionDescriptionInterface* offer)> munge_offer,
       std::function<void(SessionDescriptionInterface* offer)> modify_offer,
@@ -62,7 +65,9 @@ class SignalingRoute {
           exchange_finished);
   void NegotiateSdp(
       std::function<void(const SessionDescriptionInterface& answer)>
-          exchange_finished);
+          exchange_finished,
+      PeerConnectionInterface::RTCOfferAnswerOptions options =
+          PeerConnectionInterface::RTCOfferAnswerOptions());
   SignalingRoute reverse() {
     return SignalingRoute(send_sdp_via_network_, callee_, caller_, ret_route_,
                           send_route_);
