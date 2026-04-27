@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ddf70e_18cee09b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T10:26:51Z",
+      "side": 1,
+      "message": "Seems like a good change, but it\u0027s nice to be consistent when we\u0027re out touching this.",
+      "revId": "68fe845da24401e9d7460a7f17a75ecbcfa4882e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f4ca8b_ef5228b8",
+        "filename": "api/audio_codecs/opus/audio_decoder_multi_channel_opus.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T10:26:51Z",
+      "side": 1,
+      "message": "Makes a lot of sense to change these, but can you add these names to the media_constants file while you\u0027re at it?",
+      "fixSuggestions": [
+        {
+          "fixId": "dbb8db0f_c08c523b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_multi_channel_opus.cc",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "                                 {kCodecParamChannelMapping, \"0,4,1,2,3,5\"},\n                                 {kCodecParamNumStreams, \"4\"},\n                                 {kCodecParamCoupledStreams, \"2\"}}});\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_multi_channel_opus.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "                                 {kCodecParamChannelMapping, \"0,6,1,2,3,4,5,7\"},\n                                 {kCodecParamNumStreams, \"5\"},\n                                 {kCodecParamCoupledStreams, \"3\"}}});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "68fe845da24401e9d7460a7f17a75ecbcfa4882e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
