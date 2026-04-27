@@ -126,6 +126,8 @@ class RTC_EXPORT NetworkManager : public DefaultLocalAddressProvider,
                                   public MdnsResponderProvider {
  public:
   NetworkManager() = default;
+  explicit NetworkManager(absl::AnyInvocable<void()> on_networks_changed);
+  NetworkManager(void* tag, absl::AnyInvocable<void()> on_networks_changed);
   // This enum indicates whether adapter enumeration is allowed.
   enum EnumerationPermission {
     ENUMERATION_ALLOWED,  // Adapter enumeration is allowed. Getting 0 network
@@ -480,6 +482,8 @@ class RTC_EXPORT Network {
 class RTC_EXPORT NetworkManagerBase : public NetworkManager {
  public:
   NetworkManagerBase();
+  explicit NetworkManagerBase(absl::AnyInvocable<void()> on_networks_changed);
+  NetworkManagerBase(void* tag, absl::AnyInvocable<void()> on_networks_changed);
 
   std::vector<const Network*> GetNetworks() const override;
   std::vector<const Network*> GetAnyAddressNetworks() override;
@@ -553,6 +557,19 @@ class RTC_EXPORT BasicNetworkManager : public NetworkManagerBase,
   BasicNetworkManager(
       const Environment& env,
       SocketFactory* absl_nonnull socket_factory,
+      NetworkMonitorFactory* absl_nullable network_monitor_factory = nullptr);
+
+  BasicNetworkManager(
+      const Environment& env,
+      SocketFactory* absl_nonnull socket_factory,
+      absl::AnyInvocable<void()> on_networks_changed,
+      NetworkMonitorFactory* absl_nullable network_monitor_factory = nullptr);
+
+  BasicNetworkManager(
+      const Environment& env,
+      SocketFactory* absl_nonnull socket_factory,
+      void* tag,
+      absl::AnyInvocable<void()> on_networks_changed,
       NetworkMonitorFactory* absl_nullable network_monitor_factory = nullptr);
 
   ~BasicNetworkManager() override;
