@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938658d2_261d22c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T09:18:27Z",
+      "side": 1,
+      "message": "Further discussion of the usefulness of templating vs limited-functionality functions....",
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037f73d5_1bf0813e",
@@ -173,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b61c52c3_fd889a57",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T09:18:27Z",
+      "side": 1,
+      "message": "My mistype. I was intending to do AsUint8Span, and deliberately choosing to not use templates, in order to reduce the chance of introducing unintended conversions. The Chromium implementation is quite complex, with an inner templated function and a layer of explicitly-named converter functions that take narrower type ranges. I don\u0027t see a reason to make it that hard to read.",
+      "parentUuid": "d4c5054d_89880ae3",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b23e2df_3ab81cb5",
         "filename": "rtc_base/span_helpers.h",
         "patchSetId": 1
@@ -184,6 +225,30 @@
       "writtenOn": "2026-04-27T08:48:00Z",
       "side": 1,
       "message": "You should be able handle this generically with a template and the ToCharSpan variant. \n\ntemplate\u003ctypename ElementType\u003e\nabsl::string_view AsStringView(std::span\u003cconst ElementType\u003e span) {\n  return absl::string_view(AsCharSpan(span));\n}",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c92e397_df4cc87b",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T09:18:27Z",
+      "side": 1,
+      "message": "See my distrust of templates above....",
+      "parentUuid": "9b23e2df_3ab81cb5",
       "range": {
         "startLine": 38,
         "startChar": 25,
@@ -268,6 +333,30 @@
       "writtenOn": "2026-04-27T09:14:20Z",
       "side": 1,
       "message": "or use subspan to implicitly add safety checks:\n`std::span(value).first(value_len)`\n```suggestion\n      algorithm, AsUtf8Span(std::span(value).first(value_len)));\n```",
+      "parentUuid": "3fffaba9_3db0d9f0",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9829a79f_3dd35e0c",
+        "filename": "rtc_base/ssl_fingerprint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T09:18:27Z",
+      "side": 1,
+      "message": "This CL goes for minimal modifications to calling sites. The SSL functions need their own thorough going-over for antique coding techniques (but some parts of it, like use of char* for generic byte pointers, are bound by the antiqueness of the OpenSSL API).",
       "parentUuid": "3fffaba9_3db0d9f0",
       "range": {
         "startLine": 77,
