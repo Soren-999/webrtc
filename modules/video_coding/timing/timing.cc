@@ -16,16 +16,21 @@
 #include <optional>
 
 #include "api/field_trials_view.h"
+#include "api/sequence_checker.h"
+#include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_timing.h"
 #include "modules/video_coding/timing/decode_time_percentile_filter.h"
+#include "modules/video_coding/timing/inter_frame_delay_variation_calculator.h"
+#include "modules/video_coding/timing/jitter_estimator.h"
 #include "modules/video_coding/timing/timestamp_extrapolator.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/thread_annotations.h"
 #include "system_wrappers/include/clock.h"
 
 namespace webrtc {
@@ -83,15 +88,20 @@ VCMTiming::VCMTiming(Clock* clock, const FieldTrialsView& field_trials)
       ts_extrapolator_(
           std::make_unique<TimestampExtrapolator>(clock_->CurrentTime(),
                                                   field_trials)),
+      jitter_estimator_(clock_, field_trials),
       decode_time_filter_(std::make_unique<DecodeTimePercentileFilter>()),
       zero_playout_delay_min_pacing_("min_pacing",
                                      kZeroPlayoutDelayDefaultMinPacing),
       last_decode_scheduled_(Timestamp::Zero()) {
   ParseFieldTrial({&zero_playout_delay_min_pacing_},
                   field_trials.Lookup("WebRTC-ZeroPlayoutDelay"));
+  sequence_checker_.Detach();
 }
 
 void VCMTiming::Reset() {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  jitter_estimator_.Reset();
+
   MutexLock lock(&mutex_);
   ts_extrapolator_->Reset(clock_->CurrentTime());
   decode_time_filter_ = std::make_unique<DecodeTimePercentileFilter>();
@@ -124,7 +134,35 @@ void VCMTiming::set_playout_delay(const VideoPlayoutDelay& playout_delay) {
   timings_.max_playout_delay = playout_delay.max();
 }
 
-void VCMTiming::SetJitterDelay(TimeDelta minimum_delay) {
+void VCMTiming::OnCompleteTemporalUnit(uint32_t rtp_timestamp, Timestamp now) {
+  MutexLock lock(&mutex_);
+  ts_extrapolator_->Update(now, rtp_timestamp);
+}
+
+void VCMTiming::UpdateRtt(TimeDelta rtt) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  jitter_estimator_.UpdateRtt(rtt);
+}
+
+void VCMTiming::OnDecodableTemporalUnit(uint32_t rtp_timestamp,
+                                        DataSize frame_size,
+                                        Timestamp now) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  std::optional<TimeDelta> inter_frame_delay_variation =
+      ifdv_calculator_.Calculate(rtp_timestamp, now);
+  if (inter_frame_delay_variation) {
+    jitter_estimator_.UpdateEstimate(*inter_frame_delay_variation, frame_size);
+  }
+
+  SetMinimumDelay(jitter_estimator_.GetEstimate());
+}
+
+void VCMTiming::OnRetransmittedDecodableTemporalUnit() {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  jitter_estimator_.FrameNacked();
+}
+
+void VCMTiming::SetMinimumDelay(TimeDelta minimum_delay) {
   MutexLock lock(&mutex_);
   if (minimum_delay != timings_.minimum_delay) {
     timings_.minimum_delay = minimum_delay;
@@ -163,32 +201,20 @@ void VCMTiming::StopDecodeTimer(TimeDelta decode_time, Timestamp now) {
       TimeDelta::Millis(decode_time_filter_->GetPercentileMs());
 }
 
-void VCMTiming::IncomingTimestamp(uint32_t rtp_timestamp, Timestamp now) {
-  MutexLock lock(&mutex_);
-  ts_extrapolator_->Update(now, rtp_timestamp);
-}
-
 Timestamp VCMTiming::RenderTime(uint32_t frame_timestamp, Timestamp now) const {
   MutexLock lock(&mutex_);
   if (timings_.UseLowLatencyRendering()) {
     // Render as soon as possible or with low-latency renderer algorithm.
     return Timestamp::Zero();
   }
-  // Note that TimestampExtrapolator::ExtrapolateLocalTime is not a const
-  // method; it mutates the object's wraparound state.
   std::optional<Timestamp> local_time =
       ts_extrapolator_->ExtrapolateLocalTime(frame_timestamp);
   if (!local_time.has_value()) {
     return now;
   }
-  Timestamp estimated_complete_time = *local_time;
-
-  // Make sure the actual delay stays in the range of `min_playout_delay`
-  // and `max_playout_delay`.
-  TimeDelta actual_delay =
-      std::clamp(timings_.current_delay, timings_.min_playout_delay,
-                 timings_.max_playout_delay);
-  return estimated_complete_time + actual_delay;
+  return *local_time + std::clamp(timings_.current_delay,
+                                  timings_.min_playout_delay,
+                                  timings_.max_playout_delay);
 }
 
 void VCMTiming::SetLastDecodeScheduledTimestamp(

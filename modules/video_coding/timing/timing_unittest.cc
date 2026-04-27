@@ -26,7 +26,7 @@ namespace {
 
 constexpr Frequency k25Fps = Frequency::Hertz(25);
 constexpr Frequency k90kHz = Frequency::KiloHertz(90);
-constexpr TimeDelta kJitterDelay = TimeDelta::Millis(100);
+constexpr TimeDelta kMinimumDelay = TimeDelta::Millis(100);
 constexpr TimeDelta kDecodeTime = TimeDelta::Millis(20);
 constexpr TimeDelta kRenderDelay = TimeDelta::Millis(15);
 
@@ -102,7 +102,7 @@ TEST(VCMTimingTest, TimestampWrapAround) {
   constexpr uint32_t kRtpTicksPerFrame = k90kHz / k25Fps;
   uint32_t timestamp = 0xFFFFFFFFu - 3 * kRtpTicksPerFrame;
   for (int i = 0; i < 5; ++i) {
-    timing.IncomingTimestamp(timestamp, clock.CurrentTime());
+    timing.OnCompleteTemporalUnit(timestamp, clock.CurrentTime());
     clock.AdvanceTime(1 / k25Fps);
     timestamp += kRtpTicksPerFrame;
     EXPECT_EQ(kStartTime + 3 / k25Fps,
@@ -401,14 +401,14 @@ TEST(VCMTimingTest, GetTimings) {
   timing.set_playout_delay({min_playout_delay, max_playout_delay});
 
   // On complete.
-  timing.IncomingTimestamp(3000, clock.CurrentTime());
+  timing.OnCompleteTemporalUnit(3000, clock.CurrentTime());
   clock.AdvanceTimeMilliseconds(1);
 
   // On decodable.
   Timestamp render_time =
       timing.RenderTime(/*next_temporal_unit_rtp=*/3000, clock.CurrentTime());
   TimeDelta minimum_delay = TimeDelta::Millis(123);
-  timing.SetJitterDelay(minimum_delay);
+  timing.SetMinimumDelay(minimum_delay);
   timing.UpdateCurrentDelay(render_time, clock.CurrentTime());
   clock.AdvanceTimeMilliseconds(100);
 
@@ -438,11 +438,11 @@ TEST(VCMTimingTest, Reset) {
   timing.set_playout_delay({min_playout_delay, max_playout_delay});
 
   // On complete.
-  timing.IncomingTimestamp(3000, clock.CurrentTime());
+  timing.OnCompleteTemporalUnit(3000, clock.CurrentTime());
 
   // On decodable.
   Timestamp render_time = timing.RenderTime(3000, clock.CurrentTime());
-  timing.SetJitterDelay(TimeDelta::Millis(123));
+  timing.SetMinimumDelay(TimeDelta::Millis(123));
   timing.UpdateCurrentDelay(render_time, clock.CurrentTime());
 
   // On decoded.
@@ -485,14 +485,14 @@ TEST(VCMTimingTest, GetTimingsBeforeAndAfterValidRtpTimestamp) {
     rtp_ts += rtp_ts_delta_10fps;
 
     Timestamp render_time = timing.RenderTime(rtp_ts, clock.CurrentTime());
-    // Render time should be CurrentTime, because timing.IncomingTimestamp has
-    // not been called yet.
+    // Render time should be CurrentTime, because timing.OnCompleteTemporalUnit
+    // has not been called yet.
     EXPECT_EQ(render_time, clock.CurrentTime());
   }
 
   // On frame complete, which one not 'metadata.delayed_by_retransmission'
   Timestamp valid_frame_ts = clock.CurrentTime();
-  timing.IncomingTimestamp(rtp_ts, valid_frame_ts);
+  timing.OnCompleteTemporalUnit(rtp_ts, valid_frame_ts);
 
   clock.AdvanceTimeMilliseconds(any_time_elapsed);
   rtp_ts += rtp_ts_delta_10fps;
@@ -504,16 +504,55 @@ TEST(VCMTimingTest, GetTimingsBeforeAndAfterValidRtpTimestamp) {
                              min_playout_delay);
 }
 
+TEST(VCMTimingTest, RenderTimeReturnsCurrentDelay) {
+  FieldTrials field_trials = CreateTestFieldTrials();
+  SimulatedClock clock(Timestamp::Millis(0));
+  VCMTiming timing(&clock, field_trials);
+
+  timing.set_playout_delay({TimeDelta::Millis(100), TimeDelta::Millis(200)});
+  timing.OnCompleteTemporalUnit(0, clock.CurrentTime());
+  // Current delay is initialized to minimum delay.
+  timing.SetMinimumDelay(TimeDelta::Millis(123));
+
+  EXPECT_EQ(timing.RenderTime(0, clock.CurrentTime()), Timestamp::Millis(123));
+}
+
+TEST(VCMTimingTest, RenderTimeIsClampedToMinPlayoutDelay) {
+  FieldTrials field_trials = CreateTestFieldTrials();
+  SimulatedClock clock(Timestamp::Millis(0));
+  VCMTiming timing(&clock, field_trials);
+
+  timing.set_playout_delay({TimeDelta::Millis(100), TimeDelta::Millis(200)});
+  timing.OnCompleteTemporalUnit(0, clock.CurrentTime());
+  // Current delay is initialized to minimum delay.
+  timing.SetMinimumDelay(TimeDelta::Millis(90));
+
+  EXPECT_EQ(timing.RenderTime(0, clock.CurrentTime()), Timestamp::Millis(100));
+}
+
+TEST(VCMTimingTest, RenderTimeIsClampedToMaxPlayoutDelay) {
+  FieldTrials field_trials = CreateTestFieldTrials();
+  SimulatedClock clock(Timestamp::Millis(0));
+  VCMTiming timing(&clock, field_trials);
+
+  timing.set_playout_delay({TimeDelta::Millis(100), TimeDelta::Millis(200)});
+  timing.OnCompleteTemporalUnit(0, clock.CurrentTime());
+  // Current delay is initialized to minimum delay.
+  timing.SetMinimumDelay(TimeDelta::Millis(210));
+
+  EXPECT_EQ(timing.RenderTime(0, clock.CurrentTime()), Timestamp::Millis(200));
+}
+
 TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLate) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials);
-  timing.SetJitterDelay(kJitterDelay);
+  timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
-  // Current delay is initialized to jitter delay.
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(), kJitterDelay + kRenderDelay);
+  // Current delay is initialized to minimum delay.
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
+  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
 
   const TimeDelta kFrameDelay = TimeDelta::Millis(4);
   // Current delay should be increased to get closer to target delay.
@@ -521,19 +560,19 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLate) {
   Timestamp actual_decode_time = clock.CurrentTime() + kFrameDelay;
   timing.UpdateCurrentDelay(render_time, actual_decode_time);
 
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay + kFrameDelay);
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay + kFrameDelay);
 }
 
 TEST(VCMTimingTest, CapsCurrentDelayIncreaseToTarget) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials);
-  timing.SetJitterDelay(kJitterDelay);
+  timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
-  // Current delay is initialized to jitter delay.
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(), kJitterDelay + kRenderDelay);
+  // Current delay is initialized to minimum delay.
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
+  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
 
   const TimeDelta kFrameDelay = TimeDelta::Millis(588);
   // Current delay should be increased but not exceed target delay.
@@ -541,19 +580,19 @@ TEST(VCMTimingTest, CapsCurrentDelayIncreaseToTarget) {
   Timestamp actual_decode_time = clock.CurrentTime() + kFrameDelay;
   timing.UpdateCurrentDelay(render_time, actual_decode_time);
 
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay + kRenderDelay);
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay + kRenderDelay);
 }
 
 TEST(VCMTimingTest, KeepsCurrentDelayWhenFrameIsEarly) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials);
-  timing.SetJitterDelay(kJitterDelay);
+  timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
-  // Current delay is initialized to jitter delay.
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(), kJitterDelay + kRenderDelay);
+  // Current delay is initialized to minimum delay.
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
+  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
 
   // Frame is early.
   // Delay should remain unchanged.
@@ -561,21 +600,21 @@ TEST(VCMTimingTest, KeepsCurrentDelayWhenFrameIsEarly) {
   Timestamp actual_decode_time = clock.CurrentTime();
   timing.UpdateCurrentDelay(render_time, actual_decode_time);
 
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay);
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
 }
 
 TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials);
-  timing.SetJitterDelay(kJitterDelay);
+  timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
   UpdateDecodeTimer(timing, clock, kDecodeTime);
 
-  // Current delay is initialized to jitter delay.
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay);
+  // Current delay is initialized to minimum delay.
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
   EXPECT_EQ(timing.TargetVideoDelay(),
-            kJitterDelay + kDecodeTime + kRenderDelay);
+            kMinimumDelay + kDecodeTime + kRenderDelay);
 
   const TimeDelta kFrameDelay = TimeDelta::Millis(4);
   // Current delay should be increased to get closer to target delay.
@@ -583,14 +622,14 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
   Timestamp actual_decode_time = clock.CurrentTime() + kFrameDelay;
   timing.UpdateCurrentDelay(render_time, actual_decode_time);
 
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay + kFrameDelay);
+  EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay + kFrameDelay);
 }
 
 TEST(VCMTimingTest, DecreasesCurrentDelayToTarget) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials);
-  timing.SetJitterDelay(kJitterDelay);
+  timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
   // Current delay should be increased to target for late frame.
@@ -598,25 +637,26 @@ TEST(VCMTimingTest, DecreasesCurrentDelayToTarget) {
                             clock.CurrentTime() + TimeDelta::Millis(588));
   EXPECT_EQ(timing.GetTimings().current_delay, timing.TargetVideoDelay());
 
-  // Reduce jitter delay.
-  timing.SetJitterDelay(kJitterDelay / 2);
-  EXPECT_EQ(timing.TargetVideoDelay(), kJitterDelay / 2 + kRenderDelay);
+  // Reduce minimum delay.
+  timing.SetMinimumDelay(kMinimumDelay / 2);
+  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay / 2 + kRenderDelay);
 
   // Current delay should be decreased to new target for frame on-time.
   timing.UpdateCurrentDelay(clock.CurrentTime() + kRenderDelay,
                             clock.CurrentTime());
-  EXPECT_EQ(timing.GetTimings().current_delay, kJitterDelay / 2 + kRenderDelay);
+  EXPECT_EQ(timing.GetTimings().current_delay,
+            kMinimumDelay / 2 + kRenderDelay);
 }
 
 TEST(VCMTimingTest, MinPlayoutDelayUpdatesTargetDelay) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials);
-  timing.SetJitterDelay(kJitterDelay);
+  timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
   const TimeDelta kMinPlayout =
-      kJitterDelay + kRenderDelay + TimeDelta::Millis(50);
+      kMinimumDelay + kRenderDelay + TimeDelta::Millis(50);
   timing.set_min_playout_delay(kMinPlayout);
 
   EXPECT_EQ(timing.TargetVideoDelay(), kMinPlayout);
