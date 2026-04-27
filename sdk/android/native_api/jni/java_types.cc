@@ -183,10 +183,10 @@ std::string JavaToNativeString(JNIEnv* jni,
   return str;
 }
 
-std::map<std::string, std::string> JavaToNativeStringMap(
+std::map<std::string, std::string, std::less<>> JavaToNativeStringMap(
     JNIEnv* jni,
     const jni_zero::JavaRef<jobject>& j_map) {
-  return JavaToNativeMap<std::string, std::string>(
+  return JavaToNativeMap<std::string, std::string, std::less<>>(
       jni, j_map,
       [](JNIEnv* env, jni_zero::JavaRef<jobject> const& key,
          jni_zero::JavaRef<jobject> const& value) {
