@@ -16,6 +16,24 @@
       "message": "https://google.github.io/styleguide/cppguide.html#Structs_vs._Tuples\n\n“Prefer to use a struct instead of a pair or a tuple whenever the elements can have meaningful names.”\n\n```\nstruct NetworksChangedCallback {\n  const void* removal_tag ABSL_REQUIRE_EXPLICIT_INIT;\n  absl::AnyInvocable\u003cvoid()\u003e callback ABSL_REQUIRE_EXPLICIT_INIT;\n};\n```\n\nalso, this pairing might be helpful for any CallbackList users.\nso it might be good idea to have such pairing directly in the CallbackList type or next to it:\n\n```\ntemplate\u003ctypename Args...\u003e\nclass CallbackList {\n public:\n  struct Callback {\n    const void* removal_tag ABSL_REQUIRE_EXPLICIT_INIT;\n    absl::AnyInvocable\u003cvoid(Args...)\u003e callback ABSL_REQUIRE_EXPLICIT_INIT;\n  };\n  \n  ...\n  void AddReceiver(Callback receiver);\n};\n\n...\ncallback_list_.AddReceiver({.removal_tag \u003d this, .callback \u003d [] {...});\n\n...\nexplicit NetworkManager(CallbackList\u003c\u003e::Callback callback);\n```\n\n(or that could be a separate improvement)",
       "revId": "9376570b50128497d79d5663463c16c4a756ad6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d2dad3_a042adab",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-28T07:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a009c72_9a3c2cee",
+      "revId": "9376570b50128497d79d5663463c16c4a756ad6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
