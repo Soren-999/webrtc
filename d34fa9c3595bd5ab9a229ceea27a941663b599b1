@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bbcb95f_f6a55519",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T07:44:43Z",
+      "side": 1,
+      "message": "What would it test? That the two .data pointers point to the same underlying storage?\nGemini suggested some unittests, but I refused the suggestion, since it was harder to see that the unittests were correct than to see that the code is correct.",
+      "parentUuid": "467bf693_8c21ef97",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77f65054_45fa2e63",
         "filename": "rtc_base/span_helpers.h",
         "patchSetId": 2
@@ -113,6 +137,30 @@
           ]
         }
       ],
+      "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530447dd_0719f9d6",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T07:44:43Z",
+      "side": 1,
+      "message": "Because inlining these functions requires them to be in the .h file. These functions do nothing, they just tell the compiler about ignoring a certain type restriction when copying this span type, so I expect them to compile to zero machine instructions. Not inlining them would mean actually making calls.",
+      "parentUuid": "77f65054_45fa2e63",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
       "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
