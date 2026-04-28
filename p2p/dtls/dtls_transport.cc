@@ -271,6 +271,8 @@ DtlsTransportInternalImpl::DtlsTransportInternalImpl(
           [this](bool success) { CompleteDtlsInStun(success); }) {
   RTC_DCHECK(ice_transport_);
   ConnectToIceTransport();
+  // Initialized based on field trial for tests that don't do SDP
+  // negotiation.
   dtls_in_stun_ = env_.field_trials().IsEnabled("WebRTC-IceHandshakeDtls");
 }
 
