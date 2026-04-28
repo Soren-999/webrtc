@@ -71,6 +71,16 @@ typedef NS_ENUM(NSInteger, RTCSdpSemantics) {
   RTCSdpSemanticsUnifiedPlan,
 };
 
+/** Determines the preference for VPN connections when selecting ICE candidates.
+ */
+typedef NS_ENUM(NSInteger, RTCVpnPreference) {
+  RTCVpnPreferenceDefault,
+  RTCVpnPreferenceOnlyUseVpn,
+  RTCVpnPreferenceNeverUseVpn,
+  RTCVpnPreferencePreferVpn,
+  RTCVpnPreferenceAvoidVpn,
+};
+
 NS_ASSUME_NONNULL_BEGIN
 
 RTC_OBJC_EXPORT
@@ -133,6 +143,11 @@ RTC_OBJC_EXPORT
 
 /** ICE candidate pool size as defined in JSEP. Default is 0. */
 @property(nonatomic, assign) int iceCandidatePoolSize;
+
+/** Determines the preference for VPN connections during ICE candidate
+ * selection. Default is RTCVpnPreferenceDefault.
+ */
+@property(nonatomic, assign) RTCVpnPreference vpnPreference;
 
 /** Prune turn ports on the same network to the same turn server.
  *  Default is NO.

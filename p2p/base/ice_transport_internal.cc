@@ -147,7 +147,8 @@ IceConfig::IceConfig(const PeerConnectionInterface::RTCConfiguration& config)
       ice_inactive_timeout(ToOptionalMillis(config.ice_inactive_timeout)),
       stun_keepalive_interval(
           ToOptionalMillis(config.stun_candidate_keepalive_interval)),
-      network_preference(config.network_preference) {}
+      network_preference(config.network_preference),
+      vpn_preference(config.vpn_preference) {}
 
 IceConfig::~IceConfig() = default;
 
