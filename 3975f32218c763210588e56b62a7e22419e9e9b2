@@ -16,6 +16,23 @@
       "message": "Thanks for fixing!",
       "revId": "3975f32218c763210588e56b62a7e22419e9e9b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2aa6e04_2ca9b643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6008
+      },
+      "writtenOn": "2026-04-28T17:14:01Z",
+      "side": 1,
+      "message": "Will address the bot failures today. Unfortunately I don\u0027t have permission to mark WiP or change attention set, so sorry for the spam while I do that.",
+      "revId": "3975f32218c763210588e56b62a7e22419e9e9b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
