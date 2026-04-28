@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11436344_6f71ff0b",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T04:42:55Z",
+      "side": 1,
+      "message": "In fact it was added, but not used here.... changed.",
+      "parentUuid": "9802ec9c_ad4d8df1",
+      "range": {
+        "startLine": 1409,
+        "startChar": 18,
+        "endLine": 1409,
+        "endChar": 29
+      },
+      "revId": "14d5c951f4268081bb82c69b2d08a2b741d5e357",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e890189_c85a5a74",
@@ -106,6 +130,30 @@
           ]
         }
       ],
+      "revId": "14d5c951f4268081bb82c69b2d08a2b741d5e357",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b2d991_757360f8",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T04:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e890189_c85a5a74",
+      "range": {
+        "startLine": 243,
+        "startChar": 29,
+        "endLine": 243,
+        "endChar": 35
+      },
       "revId": "14d5c951f4268081bb82c69b2d08a2b741d5e357",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

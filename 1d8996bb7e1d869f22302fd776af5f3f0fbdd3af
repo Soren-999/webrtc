@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1daeee4b_7ebf9787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T04:42:55Z",
+      "side": 1,
+      "message": "Thanks! No outstanding comments, but waiting for depnded-on CL.",
+      "revId": "1d8996bb7e1d869f22302fd776af5f3f0fbdd3af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
