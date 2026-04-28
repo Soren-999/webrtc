@@ -81,6 +81,24 @@
       "parentUuid": "f4aec57a_8de76a79",
       "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f76ed22_51734721",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-28T12:34:39Z",
+      "side": 1,
+      "message": "Yep that\u0027s why the race checker is good here, but I don\u0027t see the point of using it if OnInstrumentedFrame/OnSkippedInstrumentedFrame are thread safe.\nCas omission sgtm.",
+      "parentUuid": "aa42e40b_814b578d",
+      "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
