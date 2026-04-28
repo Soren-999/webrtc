@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc13808_32f60bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-28T07:49:05Z",
+      "side": 1,
+      "message": "is it possible to include a diagram that provides an overview of how all this hangs together?",
+      "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
