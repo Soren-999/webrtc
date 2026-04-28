@@ -177,6 +177,9 @@ class OutstandingData {
   // as a breakpoint that a FORWARD-TSN shouldn't cross.
   void BeginResetStreams();
 
+  void AddHandoverState(DcSctpSocketHandoverState& state) const;
+  void RestoreFromState(const DcSctpSocketHandoverState& state);
+
  private:
   // A fragmented message's DATA chunk while in the retransmission queue, and
   // its associated metadata.
