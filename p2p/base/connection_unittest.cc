@@ -142,7 +142,7 @@ class ConnectionTest : public ::testing::Test {
         .network = MakeNetwork(addr),
         .ice_username_fragment = username,
         .ice_password = password};
-    auto port = std::make_unique<TestPort>(args, 0, 0);
+    auto port = std::make_unique<TestPort>(std::move(args), 0, 0);
     port->SubscribeRoleConflict([this]() { OnRoleConflict(); });
     return port;
   }
