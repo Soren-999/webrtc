@@ -99,6 +99,24 @@
       "parentUuid": "aa42e40b_814b578d",
       "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9010b46b_025f41a5",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-28T13:14:03Z",
+      "side": 1,
+      "message": "\u003e but I don\u0027t see the point of using it\n\nBy \"it\", are you referring to the `decode_callback_race_checker_` ? \nOnInstrumentedFrame/OnSkippedInstrumentedFrame are not inherently thread safe. In the earlier comment the statement about thread safety referred to the callback with the result (i.e. `ReceiveStatisticsProxy`). As long as calls are serialized we\u0027re fine, which was the case with the decoder callback sequencer and now with this change the post decode task queue.",
+      "parentUuid": "6f76ed22_51734721",
+      "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
