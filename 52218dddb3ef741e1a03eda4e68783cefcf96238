@@ -22,6 +22,30 @@
       },
       "revId": "52218dddb3ef741e1a03eda4e68783cefcf96238",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acefca49_06054098",
+        "filename": "sdk/android/src/jni/video_frame.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5098
+      },
+      "writtenOn": "2026-04-28T13:00:53Z",
+      "side": 1,
+      "message": "Thanks, added null checks in those two places as well.",
+      "parentUuid": "86977e40_502e4c0f",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 21
+      },
+      "revId": "52218dddb3ef741e1a03eda4e68783cefcf96238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
