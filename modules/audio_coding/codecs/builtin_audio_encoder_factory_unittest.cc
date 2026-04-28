@@ -24,6 +24,7 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/scoped_refptr.h"
+#include "media/base/media_constants.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/gmock.h"
@@ -144,7 +145,10 @@ TEST(BuiltinAudioEncoderFactoryTest, SupportsTheExpectedFormats) {
 
   const std::vector<SdpAudioFormat> expected_formats = {
 #ifdef WEBRTC_CODEC_OPUS
-      {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}},
+      {kOpusCodecName,
+       48000,
+       2,
+       {{kCodecParamMinPTime, "10"}, {kCodecParamUseInbandFec, "1"}}},
 #endif
 #if defined(WEBRTC_CODEC_ISAC) || defined(WEBRTC_CODEC_ISACFX)
       {"isac", 16000, 1},
@@ -165,12 +169,12 @@ TEST(BuiltinAudioEncoderFactoryTest, MaxNrOfChannels) {
   scoped_refptr<AudioEncoderFactory> aef = CreateBuiltinAudioEncoderFactory();
   std::vector<std::string> codecs = {
 #ifdef WEBRTC_CODEC_OPUS
-      "opus",
+      kOpusCodecName,
 #endif
 #if defined(WEBRTC_CODEC_ISAC) || defined(WEBRTC_CODEC_ISACFX)
       "isac",
 #endif
-      "pcmu", "pcma", "l16", "G722", "G711",
+      "pcmu",         "pcma", "l16", "G722", "G711",
   };
 
   for (auto codec : codecs) {

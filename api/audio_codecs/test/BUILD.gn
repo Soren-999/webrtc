@@ -23,6 +23,7 @@ if (rtc_include_tests) {
       "..:audio_codecs_api",
       "../..:make_ref_counted",
       "../..:scoped_refptr",
+      "../../../media:media_constants",
       "../../../test:audio_codec_mocks",
       "../../../test:test_support",
       "../../environment",

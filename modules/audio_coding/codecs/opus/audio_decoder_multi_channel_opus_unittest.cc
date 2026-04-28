@@ -18,6 +18,7 @@
 
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/opus/audio_coder_opus_common.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -27,30 +28,30 @@ using ::testing::NiceMock;
 using ::testing::Return;
 
 TEST(AudioDecoderMultiOpusTest, GetFormatParameter) {
-  const SdpAudioFormat sdp_format("multiopus", 48000, 4,
-                                  {{"channel_mapping", "0,1,2,3"},
-                                   {"coupled_streams", "2"},
-                                   {"num_streams", "2"}});
+  const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 4,
+                                  {{kCodecParamChannelMapping, "0,1,2,3"},
+                                   {kCodecParamCoupledStreams, "2"},
+                                   {kCodecParamNumStreams, "2"}});
 
-  EXPECT_EQ(GetFormatParameter(sdp_format, "channel_mapping"),
+  EXPECT_EQ(GetFormatParameter(sdp_format, kCodecParamChannelMapping),
             std::optional<std::string>("0,1,2,3"));
 
-  EXPECT_EQ(GetFormatParameter<int>(sdp_format, "coupled_streams"),
+  EXPECT_EQ(GetFormatParameter<int>(sdp_format, kCodecParamCoupledStreams),
             std::optional<int>(2));
 
   EXPECT_EQ(GetFormatParameter(sdp_format, "missing"), std::nullopt);
 
-  EXPECT_EQ(GetFormatParameter<int>(sdp_format, "channel_mapping"),
+  EXPECT_EQ(GetFormatParameter<int>(sdp_format, kCodecParamChannelMapping),
             std::nullopt);
 }
 
 TEST(AudioDecoderMultiOpusTest, InvalidChannelMappings) {
   {
     // Can't use channel 3 if there are only 2 channels.
-    const SdpAudioFormat sdp_format("multiopus", 48000, 2,
-                                    {{"channel_mapping", "3,0"},
-                                     {"coupled_streams", "1"},
-                                     {"num_streams", "2"}});
+    const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 2,
+                                    {{kCodecParamChannelMapping, "3,0"},
+                                     {kCodecParamCoupledStreams, "1"},
+                                     {kCodecParamNumStreams, "2"}});
     const std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
         AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);
     EXPECT_FALSE(decoder_config.has_value());
@@ -58,19 +59,19 @@ TEST(AudioDecoderMultiOpusTest, InvalidChannelMappings) {
   {
     // The mapping is too long. There are only 5 channels, but 6 elements in the
     // mapping.
-    const SdpAudioFormat sdp_format("multiopus", 48000, 5,
-                                    {{"channel_mapping", "0,1,2,3,4,5"},
-                                     {"coupled_streams", "0"},
-                                     {"num_streams", "2"}});
+    const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 5,
+                                    {{kCodecParamChannelMapping, "0,1,2,3,4,5"},
+                                     {kCodecParamCoupledStreams, "0"},
+                                     {kCodecParamNumStreams, "2"}});
     const std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
         AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);
     EXPECT_FALSE(decoder_config.has_value());
   }
   {
     // The mapping doesn't parse correctly.
-    const SdpAudioFormat sdp_format(
-        "multiopus", 48000, 5,
-        {{"channel_mapping", "0,1,two,3,4"}, {"coupled_streams", "0"}});
+    const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 5,
+                                    {{kCodecParamChannelMapping, "0,1,two,3,4"},
+                                     {kCodecParamCoupledStreams, "0"}});
     const std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
         AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);
     EXPECT_FALSE(decoder_config.has_value());
@@ -78,10 +79,10 @@ TEST(AudioDecoderMultiOpusTest, InvalidChannelMappings) {
 }
 
 TEST(AudioDecoderMultiOpusTest, ValidSdpToConfigProducesCorrectConfig) {
-  const SdpAudioFormat sdp_format("multiopus", 48000, 4,
-                                  {{"channel_mapping", "3,1,2,0"},
-                                   {"coupled_streams", "2"},
-                                   {"num_streams", "2"}});
+  const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 4,
+                                  {{kCodecParamChannelMapping, "3,1,2,0"},
+                                   {kCodecParamCoupledStreams, "2"},
+                                   {kCodecParamNumStreams, "2"}});
 
   const std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
       AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);
@@ -95,10 +96,10 @@ TEST(AudioDecoderMultiOpusTest, ValidSdpToConfigProducesCorrectConfig) {
 
 TEST(AudioDecoderMultiOpusTest, InvalidSdpToConfigDoesNotProduceConfig) {
   {
-    const SdpAudioFormat sdp_format("multiopus", 48000, 4,
-                                    {{"channel_mapping", "0,1,2,3"},
+    const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 4,
+                                    {{kCodecParamChannelMapping, "0,1,2,3"},
                                      {"coupled_stream", "2"},
-                                     {"num_streams", "2"}});
+                                     {kCodecParamNumStreams, "2"}});
 
     const std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
         AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);
@@ -107,10 +108,10 @@ TEST(AudioDecoderMultiOpusTest, InvalidSdpToConfigDoesNotProduceConfig) {
   }
 
   {
-    const SdpAudioFormat sdp_format("multiopus", 48000, 4,
-                                    {{"channel_mapping", "0,1,2 3"},
-                                     {"coupled_streams", "2"},
-                                     {"num_streams", "2"}});
+    const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 4,
+                                    {{kCodecParamChannelMapping, "0,1,2 3"},
+                                     {kCodecParamCoupledStreams, "2"},
+                                     {kCodecParamNumStreams, "2"}});
 
     const std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
         AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);
@@ -120,10 +121,10 @@ TEST(AudioDecoderMultiOpusTest, InvalidSdpToConfigDoesNotProduceConfig) {
 }
 
 TEST(AudioDecoderMultiOpusTest, CodecsCanBeCreated) {
-  const SdpAudioFormat sdp_format("multiopus", 48000, 4,
-                                  {{"channel_mapping", "0,1,2,3"},
-                                   {"coupled_streams", "2"},
-                                   {"num_streams", "2"}});
+  const SdpAudioFormat sdp_format(kMultiOpusCodecName, 48000, 4,
+                                  {{kCodecParamChannelMapping, "0,1,2,3"},
+                                   {kCodecParamCoupledStreams, "2"},
+                                   {kCodecParamNumStreams, "2"}});
 
   std::optional<AudioDecoderMultiChannelOpus::Config> decoder_config =
       AudioDecoderMultiChannelOpus::SdpToConfig(sdp_format);

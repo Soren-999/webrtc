@@ -34,6 +34,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "common_audio/smoothing_filter.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/audio_network_adaptor/audio_network_adaptor_impl.h"
 #include "modules/audio_coding/audio_network_adaptor/controller_manager.h"
 #include "modules/audio_coding/audio_network_adaptor/include/audio_network_adaptor.h"
@@ -127,7 +128,7 @@ int CalculateBitrate(int max_playback_rate_hz,
 }
 
 int GetChannelCount(const SdpAudioFormat& format) {
-  const auto param = GetFormatParameter(format, "stereo");
+  const auto param = GetFormatParameter(format, kCodecParamStereo);
   if (param == "1") {
     return 2;
   } else {
@@ -136,7 +137,8 @@ int GetChannelCount(const SdpAudioFormat& format) {
 }
 
 int GetMaxPlaybackRate(const SdpAudioFormat& format) {
-  const auto param = GetFormatParameter<int>(format, "maxplaybackrate");
+  const auto param =
+      GetFormatParameter<int>(format, kCodecParamMaxPlaybackRate);
   if (param && *param >= 8000) {
     return std::min(*param, kDefaultMaxPlaybackRate);
   }
@@ -144,7 +146,7 @@ int GetMaxPlaybackRate(const SdpAudioFormat& format) {
 }
 
 int GetFrameSizeMs(const SdpAudioFormat& format) {
-  const auto ptime = GetFormatParameter<int>(format, "ptime");
+  const auto ptime = GetFormatParameter<int>(format, kCodecParamPTime);
   if (ptime) {
     // Pick the next highest supported frame length from
     // kOpusSupportedFrameLengths.
@@ -222,10 +224,11 @@ int GetMultipliedBitrate(int bitrate, const std::vector<float>& multipliers) {
 
 void AudioEncoderOpusImpl::AppendSupportedEncoders(
     std::vector<AudioCodecSpec>* specs) {
-  const SdpAudioFormat fmt = {"opus",
-                              kRtpTimestampRateHz,
-                              2,
-                              {{"minptime", "10"}, {"useinbandfec", "1"}}};
+  const SdpAudioFormat fmt = {
+      kOpusCodecName,
+      kRtpTimestampRateHz,
+      2,
+      {{kCodecParamMinPTime, "10"}, {kCodecParamUseInbandFec, "1"}}};
   const AudioCodecInfo info = QueryAudioEncoder(*SdpToConfig(fmt));
   specs->push_back({fmt, info});
 }
@@ -244,7 +247,7 @@ AudioCodecInfo AudioEncoderOpusImpl::QueryAudioEncoder(
 
 std::optional<AudioEncoderOpusConfig> AudioEncoderOpusImpl::SdpToConfig(
     const SdpAudioFormat& format) {
-  if (!absl::EqualsIgnoreCase(format.name, "opus") ||
+  if (!absl::EqualsIgnoreCase(format.name, kOpusCodecName) ||
       format.clockrate_hz != kRtpTimestampRateHz || format.num_channels != 2) {
     return std::nullopt;
   }
@@ -253,12 +256,13 @@ std::optional<AudioEncoderOpusConfig> AudioEncoderOpusImpl::SdpToConfig(
   config.num_channels = GetChannelCount(format);
   config.frame_size_ms = GetFrameSizeMs(format);
   config.max_playback_rate_hz = GetMaxPlaybackRate(format);
-  config.fec_enabled = (GetFormatParameter(format, "useinbandfec") == "1");
-  config.dtx_enabled = (GetFormatParameter(format, "usedtx") == "1");
-  config.cbr_enabled = (GetFormatParameter(format, "cbr") == "1");
-  config.bitrate_bps =
-      CalculateBitrate(config.max_playback_rate_hz, config.num_channels,
-                       GetFormatParameter(format, "maxaveragebitrate"));
+  config.fec_enabled =
+      (GetFormatParameter(format, kCodecParamUseInbandFec) == "1");
+  config.dtx_enabled = (GetFormatParameter(format, kCodecParamUseDtx) == "1");
+  config.cbr_enabled = (GetFormatParameter(format, kCodecParamCbr) == "1");
+  config.bitrate_bps = CalculateBitrate(
+      config.max_playback_rate_hz, config.num_channels,
+      GetFormatParameter(format, kCodecParamMaxAverageBitrate));
   // TODO: https://issues.webrtc.org/376071290 - Use `contentHint` if available.
   config.application = config.num_channels == 1
                            ? AudioEncoderOpusConfig::ApplicationMode::kVoip
@@ -271,9 +275,11 @@ std::optional<AudioEncoderOpusConfig> AudioEncoderOpusImpl::SdpToConfig(
   // of this range, it will get adjusted once ANA takes hold. Ideally, we'd know
   // if ANA was to be used when setting up the config, and adjust accordingly.
   const int min_frame_length_ms =
-      GetFormatParameter<int>(format, "minptime").value_or(kMinANAFrameLength);
+      GetFormatParameter<int>(format, kCodecParamMinPTime)
+          .value_or(kMinANAFrameLength);
   const int max_frame_length_ms =
-      GetFormatParameter<int>(format, "maxptime").value_or(kMaxANAFrameLength);
+      GetFormatParameter<int>(format, kCodecParamMaxPTime)
+          .value_or(kMaxANAFrameLength);
 
   FindSupportedFrameLengths(min_frame_length_ms, max_frame_length_ms,
                             &config.supported_frame_lengths_ms);

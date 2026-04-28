@@ -3354,6 +3354,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../call:call_interfaces",
       "../common_video",
       "../media:media_channel",
+      "../media:media_constants",
       "../media:rtc_media_tests_utils",
       "../media:stream_params",
       "../modules/rtp_rtcp:rtp_rtcp_format",

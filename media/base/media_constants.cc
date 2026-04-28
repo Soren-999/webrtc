@@ -45,6 +45,7 @@ const char kCodecParamAssociatedCodecName[] = "acn";
 const char kCodecParamNotInNameValueFormat[] = "";
 
 const char kOpusCodecName[] = "opus";
+const char kMultiOpusCodecName[] = "multiopus";
 const char kL16CodecName[] = "L16";
 const char kG722CodecName[] = "G722";
 const char kPcmuCodecName[] = "PCMU";
@@ -63,6 +64,9 @@ const char kCodecParamUseDtx[] = "usedtx";
 const char kCodecParamCbr[] = "cbr";
 const char kCodecParamMaxAverageBitrate[] = "maxaveragebitrate";
 const char kCodecParamMaxPlaybackRate[] = "maxplaybackrate";
+const char kCodecParamChannelMapping[] = "channel_mapping";
+const char kCodecParamNumStreams[] = "num_streams";
+const char kCodecParamCoupledStreams[] = "coupled_streams";
 
 const char kParamValueTrue[] = "1";
 const char kParamValueEmpty[] = "";

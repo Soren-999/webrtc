@@ -27,6 +27,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "media/base/media_constants.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mock_audio_encoder.h"
@@ -319,18 +320,24 @@ TEST(AudioEncoderFactoryTemplateTest, Opus) {
   EXPECT_THAT(
       factory->GetSupportedEncoders(),
       ::testing::ElementsAre(AudioCodecSpec{
-          {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}},
+          {kOpusCodecName,
+           48000,
+           2,
+           {{kCodecParamMinPTime, "10"}, {kCodecParamUseInbandFec, "1"}}},
           info}));
   EXPECT_EQ(std::nullopt, factory->QueryAudioEncoder({"foo", 8000, 1}));
-  EXPECT_EQ(
-      info,
-      factory->QueryAudioEncoder(
-          {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}}));
+  EXPECT_EQ(info,
+            factory->QueryAudioEncoder({kOpusCodecName,
+                                        48000,
+                                        2,
+                                        {{kCodecParamMinPTime, "10"},
+                                         {kCodecParamUseInbandFec, "1"}}}));
 
   EXPECT_THAT(factory->Create(env, {"bar", 16000, 1}, {.payload_type = 17}),
               IsNull());
-  EXPECT_THAT(factory->Create(env, {"opus", 48000, 2}, {.payload_type = 17}),
-              Pointer(Property(&AudioEncoder::SampleRateHz, 48000)));
+  EXPECT_THAT(
+      factory->Create(env, {kOpusCodecName, 48000, 2}, {.payload_type = 17}),
+      Pointer(Property(&AudioEncoder::SampleRateHz, 48000)));
 }
 
 }  // namespace

@@ -31,7 +31,7 @@ TEST(CodecComparatorsTest, CodecMatchesItself) {
 }
 
 TEST(CodecComparatorsTest, MismatchedBasicParameters) {
-  Codec codec = CreateAudioCodec(SdpAudioFormat("opus", 48000, 2));
+  Codec codec = CreateAudioCodec(SdpAudioFormat(kOpusCodecName, 48000, 2));
   Codec nonmatch_codec = codec;
   nonmatch_codec.name = "g711";
   EXPECT_FALSE(MatchesWithCodecRules(nonmatch_codec, codec));
@@ -58,9 +58,9 @@ TEST(CodecComparatorsTest, H264PacketizationModeMismatch) {
 
 TEST(CodecComparatorsTest, AudioParametersIgnored) {
   // Currently, all parameters on audio codecs are ignored for matching.
-  Codec basic_opus = CreateAudioCodec(SdpAudioFormat("opus", 48000, 2));
+  Codec basic_opus = CreateAudioCodec(SdpAudioFormat(kOpusCodecName, 48000, 2));
   Codec opus_with_parameters = basic_opus;
-  opus_with_parameters.SetParam("stereo", "0");
+  opus_with_parameters.SetParam(kCodecParamStereo, "0");
   EXPECT_TRUE(MatchesWithCodecRules(basic_opus, opus_with_parameters));
   EXPECT_TRUE(MatchesWithCodecRules(opus_with_parameters, basic_opus));
   opus_with_parameters.SetParam("nonsense", "stuff");
@@ -438,9 +438,9 @@ TEST(CodecTest, TestCodecMatches) {
 }
 
 TEST(CodecTest, TestOpusAudioCodecWithDifferentParameters) {
-  Codec opus_with_fec = CreateAudioCodec(96, "opus", 48000, 2);
-  opus_with_fec.params["useinbandfec"] = "1";
-  Codec opus_without_fec = CreateAudioCodec(96, "opus", 48000, 2);
+  Codec opus_with_fec = CreateAudioCodec(96, kOpusCodecName, 48000, 2);
+  opus_with_fec.params[kCodecParamUseInbandFec] = "1";
+  Codec opus_without_fec = CreateAudioCodec(96, kOpusCodecName, 48000, 2);
 
   EXPECT_TRUE(opus_with_fec != opus_without_fec);
   // Matches does not compare parameters for audio.

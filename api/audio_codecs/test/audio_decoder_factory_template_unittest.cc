@@ -27,6 +27,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "media/base/media_constants.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/mock_audio_decoder.h"
@@ -290,13 +291,16 @@ TEST(AudioDecoderFactoryTemplateTest, Opus) {
   opus_info.allow_comfort_noise = false;
   opus_info.supports_network_adaption = true;
   const SdpAudioFormat opus_format(
-      {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}});
+      {kOpusCodecName,
+       48000,
+       2,
+       {{kCodecParamMinPTime, "10"}, {kCodecParamUseInbandFec, "1"}}});
   EXPECT_THAT(factory->GetSupportedDecoders(),
               ::testing::ElementsAre(AudioCodecSpec{opus_format, opus_info}));
-  EXPECT_FALSE(factory->IsSupportedDecoder({"opus", 48000, 1}));
-  EXPECT_TRUE(factory->IsSupportedDecoder({"opus", 48000, 2}));
+  EXPECT_FALSE(factory->IsSupportedDecoder({kOpusCodecName, 48000, 1}));
+  EXPECT_TRUE(factory->IsSupportedDecoder({kOpusCodecName, 48000, 2}));
   EXPECT_EQ(nullptr, factory->Create(env, {"bar", 16000, 1}, std::nullopt));
-  auto dec = factory->Create(env, {"opus", 48000, 2}, std::nullopt);
+  auto dec = factory->Create(env, {kOpusCodecName, 48000, 2}, std::nullopt);
   ASSERT_NE(nullptr, dec);
   EXPECT_EQ(48000, dec->SampleRateHz());
 }

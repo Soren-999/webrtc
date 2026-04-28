@@ -23,6 +23,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
+#include "media/base/media_constants.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -83,9 +84,9 @@ TEST(AudioDecoderFactoryTest, MaxNrOfChannels) {
   scoped_refptr<AudioDecoderFactory> adf = CreateBuiltinAudioDecoderFactory();
   std::vector<std::string> codecs = {
 #ifdef WEBRTC_CODEC_OPUS
-      "opus",
+      kOpusCodecName,
 #endif
-      "pcmu", "pcma", "l16", "G722", "G711",
+      "pcmu",         "pcma", "l16", "G722", "G711",
   };
 
   for (auto codec : codecs) {
@@ -127,14 +128,15 @@ TEST(AudioDecoderFactoryTest, CreateOpus) {
       for (std::string stereo : {"XX", "0", "1", "2"}) {
         CodecParameterMap params;
         if (stereo != "XX") {
-          params["stereo"] = stereo;
+          params[kCodecParamStereo] = stereo;
         }
         const bool good = (hz == 48000 && channels == 2 &&
                            (stereo == "XX" || stereo == "0" || stereo == "1"));
         EXPECT_EQ(
             good,
             static_cast<bool>(adf->Create(
-                env, SdpAudioFormat("opus", hz, channels, std::move(params)),
+                env,
+                SdpAudioFormat(kOpusCodecName, hz, channels, std::move(params)),
                 std::nullopt)));
       }
     }

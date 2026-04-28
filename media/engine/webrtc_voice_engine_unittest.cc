@@ -98,7 +98,7 @@ using ::testing::UnorderedElementsAreArray;
 constexpr uint32_t kMaxUnsignaledRecvStreams = 4;
 
 const Codec kPcmuCodec = CreateAudioCodec(0, "PCMU", 8000, 1);
-const Codec kOpusCodec = CreateAudioCodec(111, "opus", 48000, 2);
+const Codec kOpusCodec = CreateAudioCodec(111, kOpusCodecName, 48000, 2);
 const Codec kG722CodecVoE = CreateAudioCodec(9, "G722", 16000, 1);
 const Codec kG722CodecSdp = CreateAudioCodec(9, "G722", 8000, 1);
 const Codec kCn8000Codec = CreateAudioCodec(13, "CN", 8000, 1);
@@ -1003,9 +1003,10 @@ TEST_P(WebRtcVoiceEngineTestFake, SetRecvCodecsWithOpusNoStereo) {
   parameters.codecs.push_back(kOpusCodec);
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   EXPECT_TRUE(AddRecvStream(kSsrcX));
-  EXPECT_THAT(GetRecvStreamConfig(kSsrcX).decoder_map,
-              (ContainerEq<std::map<int, SdpAudioFormat>>(
-                  {{0, {"PCMU", 8000, 1}}, {111, {"opus", 48000, 2}}})));
+  EXPECT_THAT(
+      GetRecvStreamConfig(kSsrcX).decoder_map,
+      (ContainerEq<std::map<int, SdpAudioFormat>>(
+          {{0, {"PCMU", 8000, 1}}, {111, {kOpusCodecName, 48000, 2}}})));
 }
 
 // Test that we can decode OPUS with stereo = 0.
@@ -1014,13 +1015,14 @@ TEST_P(WebRtcVoiceEngineTestFake, SetRecvCodecsWithOpus0Stereo) {
   AudioReceiverParameters parameters;
   parameters.codecs.push_back(kPcmuCodec);
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[1].params["stereo"] = "0";
+  parameters.codecs[1].params[kCodecParamStereo] = "0";
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   EXPECT_TRUE(AddRecvStream(kSsrcX));
-  EXPECT_THAT(GetRecvStreamConfig(kSsrcX).decoder_map,
-              (ContainerEq<std::map<int, SdpAudioFormat>>(
-                  {{0, {"PCMU", 8000, 1}},
-                   {111, {"opus", 48000, 2, {{"stereo", "0"}}}}})));
+  EXPECT_THAT(
+      GetRecvStreamConfig(kSsrcX).decoder_map,
+      (ContainerEq<std::map<int, SdpAudioFormat>>(
+          {{0, {"PCMU", 8000, 1}},
+           {111, {kOpusCodecName, 48000, 2, {{kCodecParamStereo, "0"}}}}})));
 }
 
 // Test that we can decode OPUS with stereo = 1.
@@ -1029,13 +1031,14 @@ TEST_P(WebRtcVoiceEngineTestFake, SetRecvCodecsWithOpus1Stereo) {
   AudioReceiverParameters parameters;
   parameters.codecs.push_back(kPcmuCodec);
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[1].params["stereo"] = "1";
+  parameters.codecs[1].params[kCodecParamStereo] = "1";
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   EXPECT_TRUE(AddRecvStream(kSsrcX));
-  EXPECT_THAT(GetRecvStreamConfig(kSsrcX).decoder_map,
-              (ContainerEq<std::map<int, SdpAudioFormat>>(
-                  {{0, {"PCMU", 8000, 1}},
-                   {111, {"opus", 48000, 2, {{"stereo", "1"}}}}})));
+  EXPECT_THAT(
+      GetRecvStreamConfig(kSsrcX).decoder_map,
+      (ContainerEq<std::map<int, SdpAudioFormat>>(
+          {{0, {"PCMU", 8000, 1}},
+           {111, {kOpusCodecName, 48000, 2, {{kCodecParamStereo, "1"}}}}})));
 }
 
 // Test that changes to recv codecs are applied to all streams.
@@ -1069,7 +1072,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetRecvCodecsAfterAddingStreams) {
 
   const auto& dm = GetRecvStreamConfig(kSsrcX).decoder_map;
   ASSERT_EQ(1u, dm.count(106));
-  EXPECT_EQ(SdpAudioFormat("opus", 48000, 2), dm.at(106));
+  EXPECT_EQ(SdpAudioFormat(kOpusCodecName, 48000, 2), dm.at(106));
 }
 
 // Test that we can apply the same set of codecs again while playing.
@@ -1125,7 +1128,7 @@ TEST_P(WebRtcVoiceEngineTestFake, RecvRedDefault) {
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   EXPECT_THAT(GetRecvStreamConfig(kSsrcX).decoder_map,
               (ContainerEq<std::map<int, SdpAudioFormat>>(
-                  {{111, {"opus", 48000, 2}},
+                  {{111, {kOpusCodecName, 48000, 2}},
                    {112, {"red", 48000, 2, {{"", "111/111"}}}}})));
 }
 
@@ -1437,7 +1440,7 @@ TEST_P(WebRtcVoiceEngineTestFake,
   RtpParameters initial_params = send_channel_->GetRtpSendParameters(kSsrcX);
 
   RtpCodec opus_rtp_codec;
-  opus_rtp_codec.name = "opus";
+  opus_rtp_codec.name = kOpusCodecName;
   opus_rtp_codec.kind = MediaType::AUDIO;
   opus_rtp_codec.num_channels = 2;
   opus_rtp_codec.clock_rate = 48000;
@@ -1649,7 +1652,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsRed) {
   SetSenderParameters(parameters);
   const auto& send_codec_spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec.format.name.c_str());
   EXPECT_EQ(112, send_codec_spec.red_payload_type);
 }
 
@@ -1663,7 +1666,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsRedNoFmtp) {
   SetSenderParameters(parameters);
   const auto& send_codec_spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec.format.name.c_str());
   EXPECT_EQ(std::nullopt, send_codec_spec.red_payload_type);
 }
 
@@ -1677,7 +1680,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsRedDefault) {
   SetSenderParameters(parameters);
   const auto& send_codec_spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec.format.name.c_str());
   EXPECT_EQ(std::nullopt, send_codec_spec.red_payload_type);
 }
 
@@ -1691,7 +1694,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsRedFmtpMismatch) {
   SetSenderParameters(parameters);
   const auto& send_codec_spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec.format.name.c_str());
   EXPECT_EQ(std::nullopt, send_codec_spec.red_payload_type);
 }
 
@@ -1705,21 +1708,21 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsRedFmtpAmountOfRedundancy) {
   SetSenderParameters(parameters);
   const auto& send_codec_spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec.format.name.c_str());
   EXPECT_EQ(std::nullopt, send_codec_spec.red_payload_type);
   for (int i = 1; i < 32; i++) {
     parameters.codecs[0].params[""] += "/111";
     SetSenderParameters(parameters);
     const auto& send_codec_spec2 = *GetSendStreamConfig(kSsrcX).send_codec_spec;
     EXPECT_EQ(111, send_codec_spec2.payload_type);
-    EXPECT_STRCASEEQ("opus", send_codec_spec2.format.name.c_str());
+    EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec2.format.name.c_str());
     EXPECT_EQ(112, send_codec_spec2.red_payload_type);
   }
   parameters.codecs[0].params[""] += "/111";
   SetSenderParameters(parameters);
   const auto& send_codec_spec3 = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec3.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec3.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec3.format.name.c_str());
   EXPECT_EQ(std::nullopt, send_codec_spec3.red_payload_type);
 }
 
@@ -1735,7 +1738,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecRedWithUnknownCodec) {
   SetSenderParameters(parameters);
   const auto& send_codec_spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, send_codec_spec.payload_type);
-  EXPECT_STRCASEEQ("opus", send_codec_spec.format.name.c_str());
+  EXPECT_STRCASEEQ(kOpusCodecName, send_codec_spec.format.name.c_str());
   EXPECT_EQ(112, send_codec_spec.red_payload_type);
 }
 
@@ -1790,7 +1793,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusBad0Channels1Stereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   parameters.codecs[0].channels = 0;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
   EXPECT_EQ(send_channel_->GetSendCodec(), std::nullopt);
 }
@@ -1814,7 +1817,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusBad1Channel0Stereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   parameters.codecs[0].channels = 1;
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
   EXPECT_EQ(send_channel_->GetSendCodec(), std::nullopt);
 }
@@ -1826,7 +1829,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusBad1Channel1Stereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   parameters.codecs[0].channels = 1;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
   EXPECT_EQ(send_channel_->GetSendCodec(), std::nullopt);
 }
@@ -1838,7 +1841,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGood0BitrateNoStereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 32000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 32000);
 }
 
 // Test that with bitrate=0 and stereo=0, bitrate is 32000.
@@ -1847,9 +1850,9 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGood0Bitrate0Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 32000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 32000);
 }
 
 // Test that with bitrate=invalid and stereo=0, bitrate is 32000.
@@ -1857,15 +1860,15 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodXBitrate0Stereo) {
   EXPECT_TRUE(SetupSendStream());
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   // bitrate that's out of the range between 6000 and 510000 will be clamped.
   parameters.codecs[0].bitrate = 5999;
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 6000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 6000);
 
   parameters.codecs[0].bitrate = 510001;
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 510000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 510000);
 }
 
 // Test that with bitrate=0 and stereo=1, bitrate is 64000.
@@ -1874,9 +1877,9 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGood0Bitrate1Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 64000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 64000);
 }
 
 // Test that with bitrate=invalid and stereo=1, bitrate is 64000.
@@ -1884,15 +1887,15 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodXBitrate1Stereo) {
   EXPECT_TRUE(SetupSendStream());
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   // bitrate that's out of the range between 6000 and 510000 will be clamped.
   parameters.codecs[0].bitrate = 5999;
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 6000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 6000);
 
   parameters.codecs[0].bitrate = 510001;
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 510000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 510000);
 }
 
 // Test that with bitrate=N and stereo unset, bitrate is N.
@@ -1905,7 +1908,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodNBitrateNoStereo) {
   const auto& spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
   EXPECT_EQ(111, spec.payload_type);
   EXPECT_EQ(96000, spec.target_bitrate_bps);
-  EXPECT_EQ("opus", spec.format.name);
+  EXPECT_EQ(kOpusCodecName, spec.format.name);
   EXPECT_EQ(2u, spec.format.num_channels);
   EXPECT_EQ(48000, spec.format.clockrate_hz);
 }
@@ -1916,9 +1919,9 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodNBitrate0Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 30000;
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 30000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 30000);
 }
 
 // Test that with bitrate=N and without any parameters, bitrate is N.
@@ -1928,7 +1931,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodNBitrateNoParameters) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 30000;
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 30000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 30000);
 }
 
 // Test that with bitrate=N and stereo=1, bitrate is N.
@@ -1937,9 +1940,9 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodNBitrate1Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 30000;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   SetSenderParameters(parameters);
-  CheckSendCodecBitrate(kSsrcX, "opus", 30000);
+  CheckSendCodecBitrate(kSsrcX, kOpusCodecName, 30000);
 }
 
 TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsWithBitrates) {
@@ -2103,7 +2106,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsOpusPcmuSwitching) {
   {
     const auto& spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
     EXPECT_EQ(111, spec.payload_type);
-    EXPECT_STRCASEEQ("opus", spec.format.name.c_str());
+    EXPECT_STRCASEEQ(kOpusCodecName, spec.format.name.c_str());
   }
 
   AudioSenderParameter pcmu_parameters;
@@ -2121,7 +2124,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsOpusPcmuSwitching) {
   {
     const auto& spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
     EXPECT_EQ(111, spec.payload_type);
-    EXPECT_STRCASEEQ("opus", spec.format.name.c_str());
+    EXPECT_STRCASEEQ(kOpusCodecName, spec.format.name.c_str());
   }
 }
 
@@ -2153,7 +2156,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecsBitrate) {
   {
     const auto& spec = *GetSendStreamConfig(kSsrcX).send_codec_spec;
     EXPECT_EQ(111, spec.payload_type);
-    EXPECT_STREQ("opus", spec.format.name.c_str());
+    EXPECT_STREQ(kOpusCodecName, spec.format.name.c_str());
     EXPECT_EQ(32000, spec.target_bitrate_bps);
   }
 }
@@ -3860,12 +3863,14 @@ TEST(WebRtcVoiceEngineTest, HasCorrectPayloadTypeMapping) {
         EXPECT_EQ(112, codec.id);
       } else if (is_codec("telephone-event", 48000)) {
         EXPECT_EQ(110, codec.id);
-      } else if (is_codec("opus")) {
+      } else if (is_codec(kOpusCodecName)) {
         EXPECT_EQ(111, codec.id);
-        ASSERT_TRUE(codec.params.find("minptime") != codec.params.end());
-        EXPECT_EQ("10", codec.params.find("minptime")->second);
-        ASSERT_TRUE(codec.params.find("useinbandfec") != codec.params.end());
-        EXPECT_EQ("1", codec.params.find("useinbandfec")->second);
+        ASSERT_TRUE(codec.params.find(kCodecParamMinPTime) !=
+                    codec.params.end());
+        EXPECT_EQ("10", codec.params.find(kCodecParamMinPTime)->second);
+        ASSERT_TRUE(codec.params.find(kCodecParamUseInbandFec) !=
+                    codec.params.end());
+        EXPECT_EQ("1", codec.params.find(kCodecParamUseInbandFec)->second);
       }
     }
   }
@@ -3952,7 +3957,7 @@ TEST(WebRtcVoiceEngineTest, SetRtpSendParametersMaxBitrate) {
                                  CryptoOptions(), call.get());
   {
     AudioSenderParameter params;
-    params.codecs.push_back(CreateAudioCodec(1, "opus", 48000, 2));
+    params.codecs.push_back(CreateAudioCodec(1, kOpusCodecName, 48000, 2));
     params.extensions.push_back(
         RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1));
     EXPECT_TRUE(channel.SetSenderParameters(params));

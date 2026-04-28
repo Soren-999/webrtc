@@ -32,6 +32,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "common_audio/mocks/mock_smoothing_filter.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/audio_network_adaptor/include/audio_network_adaptor_config.h"
 #include "modules/audio_coding/audio_network_adaptor/mock/mock_audio_network_adaptor.h"
 #include "modules/audio_coding/codecs/opus/audio_encoder_opus.h"
@@ -59,7 +60,7 @@ constexpr int64_t kInitialTimeUs = 12345678;
 
 AudioEncoderOpusConfig CreateConfigWithParameters(
     const CodecParameterMap& params) {
-  const SdpAudioFormat format("opus", 48000, 2, params);
+  const SdpAudioFormat format(kOpusCodecName, 48000, 2, params);
   return *AudioEncoderOpus::SdpToConfig(format);
 }
 
@@ -563,7 +564,8 @@ TEST_P(AudioEncoderOpusTest, EncodeAtMinBitrate) {
 }
 
 TEST(AudioEncoderOpusTest, TestConfigDefaults) {
-  const auto config_opt = AudioEncoderOpus::SdpToConfig({"opus", 48000, 2});
+  const auto config_opt =
+      AudioEncoderOpus::SdpToConfig({kOpusCodecName, 48000, 2});
   ASSERT_TRUE(config_opt);
   EXPECT_EQ(48000, config_opt->max_playback_rate_hz);
   EXPECT_EQ(1u, config_opt->num_channels);
@@ -573,22 +575,24 @@ TEST(AudioEncoderOpusTest, TestConfigDefaults) {
 }
 
 TEST(AudioEncoderOpusTest, TestConfigFromParams) {
-  const auto config1 = CreateConfigWithParameters({{"stereo", "0"}});
+  const auto config1 = CreateConfigWithParameters({{kCodecParamStereo, "0"}});
   EXPECT_EQ(1U, config1.num_channels);
 
-  const auto config2 = CreateConfigWithParameters({{"stereo", "1"}});
+  const auto config2 = CreateConfigWithParameters({{kCodecParamStereo, "1"}});
   EXPECT_EQ(2U, config2.num_channels);
 
-  const auto config3 = CreateConfigWithParameters({{"useinbandfec", "0"}});
+  const auto config3 =
+      CreateConfigWithParameters({{kCodecParamUseInbandFec, "0"}});
   EXPECT_FALSE(config3.fec_enabled);
 
-  const auto config4 = CreateConfigWithParameters({{"useinbandfec", "1"}});
+  const auto config4 =
+      CreateConfigWithParameters({{kCodecParamUseInbandFec, "1"}});
   EXPECT_TRUE(config4.fec_enabled);
 
-  const auto config5 = CreateConfigWithParameters({{"usedtx", "0"}});
+  const auto config5 = CreateConfigWithParameters({{kCodecParamUseDtx, "0"}});
   EXPECT_FALSE(config5.dtx_enabled);
 
-  const auto config6 = CreateConfigWithParameters({{"usedtx", "1"}});
+  const auto config6 = CreateConfigWithParameters({{kCodecParamUseDtx, "1"}});
   EXPECT_TRUE(config6.dtx_enabled);
 
   const auto config7 = CreateConfigWithParameters({{"cbr", "0"}});
@@ -598,19 +602,21 @@ TEST(AudioEncoderOpusTest, TestConfigFromParams) {
   EXPECT_TRUE(config8.cbr_enabled);
 
   const auto config9 =
-      CreateConfigWithParameters({{"maxplaybackrate", "12345"}});
+      CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "12345"}});
   EXPECT_EQ(12345, config9.max_playback_rate_hz);
 
   const auto config10 =
-      CreateConfigWithParameters({{"maxaveragebitrate", "96000"}});
+      CreateConfigWithParameters({{kCodecParamMaxAverageBitrate, "96000"}});
   EXPECT_EQ(96000, config10.bitrate_bps);
 
-  const auto config11 = CreateConfigWithParameters({{"maxptime", "40"}});
+  const auto config11 =
+      CreateConfigWithParameters({{kCodecParamMaxPTime, "40"}});
   for (int frame_length : config11.supported_frame_lengths_ms) {
     EXPECT_LE(frame_length, 40);
   }
 
-  const auto config12 = CreateConfigWithParameters({{"minptime", "40"}});
+  const auto config12 =
+      CreateConfigWithParameters({{kCodecParamMinPTime, "40"}});
   for (int frame_length : config12.supported_frame_lengths_ms) {
     EXPECT_GE(frame_length, 40);
   }
@@ -630,7 +636,7 @@ TEST(AudioEncoderOpusTest, TestConfigFromParams) {
 }
 
 TEST(AudioEncoderOpusTest, TestConfigFromInvalidParams) {
-  const SdpAudioFormat format("opus", 48000, 2);
+  const SdpAudioFormat format(kOpusCodecName, 48000, 2);
   const auto default_config = *AudioEncoderOpus::SdpToConfig(format);
 #if WEBRTC_OPUS_SUPPORT_120MS_PTIME
   const std::vector<int> default_supported_frame_lengths_ms({20, 40, 60, 120});
@@ -639,44 +645,48 @@ TEST(AudioEncoderOpusTest, TestConfigFromInvalidParams) {
 #endif
 
   AudioEncoderOpusConfig config;
-  config = CreateConfigWithParameters({{"stereo", "invalid"}});
+  config = CreateConfigWithParameters({{kCodecParamStereo, "invalid"}});
   EXPECT_EQ(default_config.num_channels, config.num_channels);
 
-  config = CreateConfigWithParameters({{"useinbandfec", "invalid"}});
+  config = CreateConfigWithParameters({{kCodecParamUseInbandFec, "invalid"}});
   EXPECT_EQ(default_config.fec_enabled, config.fec_enabled);
 
-  config = CreateConfigWithParameters({{"usedtx", "invalid"}});
+  config = CreateConfigWithParameters({{kCodecParamUseDtx, "invalid"}});
   EXPECT_EQ(default_config.dtx_enabled, config.dtx_enabled);
 
   config = CreateConfigWithParameters({{"cbr", "invalid"}});
   EXPECT_EQ(default_config.dtx_enabled, config.dtx_enabled);
 
-  config = CreateConfigWithParameters({{"maxplaybackrate", "0"}});
+  config = CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "0"}});
   EXPECT_EQ(default_config.max_playback_rate_hz, config.max_playback_rate_hz);
 
-  config = CreateConfigWithParameters({{"maxplaybackrate", "-23"}});
+  config = CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "-23"}});
   EXPECT_EQ(default_config.max_playback_rate_hz, config.max_playback_rate_hz);
 
-  config = CreateConfigWithParameters({{"maxplaybackrate", "not a number!"}});
+  config = CreateConfigWithParameters(
+      {{kCodecParamMaxPlaybackRate, "not a number!"}});
   EXPECT_EQ(default_config.max_playback_rate_hz, config.max_playback_rate_hz);
 
-  config = CreateConfigWithParameters({{"maxaveragebitrate", "0"}});
+  config = CreateConfigWithParameters({{kCodecParamMaxAverageBitrate, "0"}});
   EXPECT_EQ(6000, config.bitrate_bps);
 
-  config = CreateConfigWithParameters({{"maxaveragebitrate", "-1000"}});
+  config =
+      CreateConfigWithParameters({{kCodecParamMaxAverageBitrate, "-1000"}});
   EXPECT_EQ(6000, config.bitrate_bps);
 
-  config = CreateConfigWithParameters({{"maxaveragebitrate", "1024000"}});
+  config =
+      CreateConfigWithParameters({{kCodecParamMaxAverageBitrate, "1024000"}});
   EXPECT_EQ(510000, config.bitrate_bps);
 
-  config = CreateConfigWithParameters({{"maxaveragebitrate", "not a number!"}});
+  config = CreateConfigWithParameters(
+      {{kCodecParamMaxAverageBitrate, "not a number!"}});
   EXPECT_EQ(default_config.bitrate_bps, config.bitrate_bps);
 
-  config = CreateConfigWithParameters({{"maxptime", "invalid"}});
+  config = CreateConfigWithParameters({{kCodecParamMaxPTime, "invalid"}});
   EXPECT_EQ(default_supported_frame_lengths_ms,
             config.supported_frame_lengths_ms);
 
-  config = CreateConfigWithParameters({{"minptime", "invalid"}});
+  config = CreateConfigWithParameters({{kCodecParamMinPTime, "invalid"}});
   EXPECT_EQ(default_supported_frame_lengths_ms,
             config.supported_frame_lengths_ms);
 
@@ -686,8 +696,8 @@ TEST(AudioEncoderOpusTest, TestConfigFromInvalidParams) {
 }
 
 TEST(AudioEncoderOpusTest, GetFrameLenghtRange) {
-  AudioEncoderOpusConfig config =
-      CreateConfigWithParameters({{"maxptime", "10"}, {"ptime", "10"}});
+  AudioEncoderOpusConfig config = CreateConfigWithParameters(
+      {{kCodecParamMaxPTime, "10"}, {"ptime", "10"}});
   std::unique_ptr<AudioEncoder> encoder = AudioEncoderOpus::MakeAudioEncoder(
       CreateEnvironment(), std::move(config),
       {.payload_type = kDefaultOpusPayloadType});
@@ -702,75 +712,80 @@ TEST(AudioEncoderOpusTest, GetFrameLenghtRange) {
 TEST(AudioEncoderOpusTest, SetSendCodecOpusMaxAverageBitrate) {
   // Ignore if less than 6000.
   const auto config1 = AudioEncoderOpus::SdpToConfig(
-      {"opus", 48000, 2, {{"maxaveragebitrate", "5999"}}});
+      {kOpusCodecName, 48000, 2, {{kCodecParamMaxAverageBitrate, "5999"}}});
   EXPECT_EQ(6000, config1->bitrate_bps);
 
   // Ignore if larger than 510000.
   const auto config2 = AudioEncoderOpus::SdpToConfig(
-      {"opus", 48000, 2, {{"maxaveragebitrate", "510001"}}});
+      {kOpusCodecName, 48000, 2, {{kCodecParamMaxAverageBitrate, "510001"}}});
   EXPECT_EQ(510000, config2->bitrate_bps);
 
   const auto config3 = AudioEncoderOpus::SdpToConfig(
-      {"opus", 48000, 2, {{"maxaveragebitrate", "200000"}}});
+      {kOpusCodecName, 48000, 2, {{kCodecParamMaxAverageBitrate, "200000"}}});
   EXPECT_EQ(200000, config3->bitrate_bps);
 }
 
 // Test maxplaybackrate <= 8000 triggers Opus narrow band mode.
 TEST(AudioEncoderOpusTest, SetMaxPlaybackRateNb) {
-  auto config = CreateConfigWithParameters({{"maxplaybackrate", "8000"}});
+  auto config =
+      CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "8000"}});
   EXPECT_EQ(8000, config.max_playback_rate_hz);
   EXPECT_EQ(12000, config.bitrate_bps);
 
   config = CreateConfigWithParameters(
-      {{"maxplaybackrate", "8000"}, {"stereo", "1"}});
+      {{kCodecParamMaxPlaybackRate, "8000"}, {kCodecParamStereo, "1"}});
   EXPECT_EQ(8000, config.max_playback_rate_hz);
   EXPECT_EQ(24000, config.bitrate_bps);
 }
 
 // Test 8000 < maxplaybackrate <= 12000 triggers Opus medium band mode.
 TEST(AudioEncoderOpusTest, SetMaxPlaybackRateMb) {
-  auto config = CreateConfigWithParameters({{"maxplaybackrate", "8001"}});
+  auto config =
+      CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "8001"}});
   EXPECT_EQ(8001, config.max_playback_rate_hz);
   EXPECT_EQ(20000, config.bitrate_bps);
 
   config = CreateConfigWithParameters(
-      {{"maxplaybackrate", "8001"}, {"stereo", "1"}});
+      {{kCodecParamMaxPlaybackRate, "8001"}, {kCodecParamStereo, "1"}});
   EXPECT_EQ(8001, config.max_playback_rate_hz);
   EXPECT_EQ(40000, config.bitrate_bps);
 }
 
 // Test 12000 < maxplaybackrate <= 16000 triggers Opus wide band mode.
 TEST(AudioEncoderOpusTest, SetMaxPlaybackRateWb) {
-  auto config = CreateConfigWithParameters({{"maxplaybackrate", "12001"}});
+  auto config =
+      CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "12001"}});
   EXPECT_EQ(12001, config.max_playback_rate_hz);
   EXPECT_EQ(20000, config.bitrate_bps);
 
   config = CreateConfigWithParameters(
-      {{"maxplaybackrate", "12001"}, {"stereo", "1"}});
+      {{kCodecParamMaxPlaybackRate, "12001"}, {kCodecParamStereo, "1"}});
   EXPECT_EQ(12001, config.max_playback_rate_hz);
   EXPECT_EQ(40000, config.bitrate_bps);
 }
 
 // Test 16000 < maxplaybackrate <= 24000 triggers Opus super wide band mode.
 TEST(AudioEncoderOpusTest, SetMaxPlaybackRateSwb) {
-  auto config = CreateConfigWithParameters({{"maxplaybackrate", "16001"}});
+  auto config =
+      CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "16001"}});
   EXPECT_EQ(16001, config.max_playback_rate_hz);
   EXPECT_EQ(32000, config.bitrate_bps);
 
   config = CreateConfigWithParameters(
-      {{"maxplaybackrate", "16001"}, {"stereo", "1"}});
+      {{kCodecParamMaxPlaybackRate, "16001"}, {kCodecParamStereo, "1"}});
   EXPECT_EQ(16001, config.max_playback_rate_hz);
   EXPECT_EQ(64000, config.bitrate_bps);
 }
 
 // Test 24000 < maxplaybackrate triggers Opus full band mode.
 TEST(AudioEncoderOpusTest, SetMaxPlaybackRateFb) {
-  auto config = CreateConfigWithParameters({{"maxplaybackrate", "24001"}});
+  auto config =
+      CreateConfigWithParameters({{kCodecParamMaxPlaybackRate, "24001"}});
   EXPECT_EQ(24001, config.max_playback_rate_hz);
   EXPECT_EQ(32000, config.bitrate_bps);
 
   config = CreateConfigWithParameters(
-      {{"maxplaybackrate", "24001"}, {"stereo", "1"}});
+      {{kCodecParamMaxPlaybackRate, "24001"}, {kCodecParamStereo, "1"}});
   EXPECT_EQ(24001, config.max_playback_rate_hz);
   EXPECT_EQ(64000, config.bitrate_bps);
 }

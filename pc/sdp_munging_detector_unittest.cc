@@ -1056,10 +1056,10 @@ TEST_F(SdpMungingTest, MultiOpus) {
   ASSERT_THAT(media_description, Not(IsNull()));
   std::vector<Codec> codecs = media_description->codecs();
   auto multiopus =
-      CreateAudioCodec(SdpAudioFormat("multiopus", 48000, 4,
-                                      {{"channel_mapping", "0,1,2,3"},
-                                       {"coupled_streams", "2"},
-                                       {"num_streams", "2"}}));
+      CreateAudioCodec(SdpAudioFormat(kMultiOpusCodecName, 48000, 4,
+                                      {{kCodecParamChannelMapping, "0,1,2,3"},
+                                       {kCodecParamCoupledStreams, "2"},
+                                       {kCodecParamNumStreams, "2"}}));
   multiopus.id = 19;  // IANA reserved payload type, should not conflict.
   codecs.push_back(multiopus);
   media_description->set_codecs(codecs);

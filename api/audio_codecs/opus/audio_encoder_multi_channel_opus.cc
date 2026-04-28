@@ -20,6 +20,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h"
 #include "api/field_trials_view.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus_impl.h"
 
 namespace webrtc {
@@ -39,14 +40,14 @@ void AudioEncoderMultiChannelOpus::AppendSupportedEncoders(
                                           /* default_bitrate_bps= */ 128000};
     surround_5_1_opus_info.allow_comfort_noise = false;
     surround_5_1_opus_info.supports_network_adaption = false;
-    SdpAudioFormat opus_format({"multiopus",
+    SdpAudioFormat opus_format({kMultiOpusCodecName,
                                 48000,
                                 6,
-                                {{"minptime", "10"},
-                                 {"useinbandfec", "1"},
-                                 {"channel_mapping", "0,4,1,2,3,5"},
-                                 {"num_streams", "4"},
-                                 {"coupled_streams", "2"}}});
+                                {{kCodecParamMinPTime, "10"},
+                                 {kCodecParamUseInbandFec, "1"},
+                                 {kCodecParamChannelMapping, "0,4,1,2,3,5"},
+                                 {kCodecParamNumStreams, "4"},
+                                 {kCodecParamCoupledStreams, "2"}}});
     specs->push_back(
         {.format = std::move(opus_format), .info = surround_5_1_opus_info});
   }
@@ -55,14 +56,14 @@ void AudioEncoderMultiChannelOpus::AppendSupportedEncoders(
                                           /* default_bitrate_bps= */ 200000};
     surround_7_1_opus_info.allow_comfort_noise = false;
     surround_7_1_opus_info.supports_network_adaption = false;
-    SdpAudioFormat opus_format({"multiopus",
+    SdpAudioFormat opus_format({kMultiOpusCodecName,
                                 48000,
                                 8,
-                                {{"minptime", "10"},
-                                 {"useinbandfec", "1"},
-                                 {"channel_mapping", "0,6,1,2,3,4,5,7"},
-                                 {"num_streams", "5"},
-                                 {"coupled_streams", "3"}}});
+                                {{kCodecParamMinPTime, "10"},
+                                 {kCodecParamUseInbandFec, "1"},
+                                 {kCodecParamChannelMapping, "0,6,1,2,3,4,5,7"},
+                                 {kCodecParamNumStreams, "5"},
+                                 {kCodecParamCoupledStreams, "3"}}});
     specs->push_back(
         {.format = std::move(opus_format), .info = surround_7_1_opus_info});
   }
