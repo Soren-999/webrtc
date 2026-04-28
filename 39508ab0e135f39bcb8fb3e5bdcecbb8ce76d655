@@ -151,6 +151,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6d6e2b_7ebe48bf",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-28T07:51:49Z",
+      "side": 1,
+      "message": "My primary concern is #2 - ambiguity: https://godbolt.org/z/G3hYaEcrY",
+      "parentUuid": "e45f13b2_0ab3d125",
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c5054d_89880ae3",
