@@ -100,6 +100,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8029156c_f7513b8d",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-28T07:45:47Z",
+      "side": 1,
+      "message": "Mostly a test for compilation, agree its optional.",
+      "parentUuid": "3bbcb95f_f6a55519",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77f65054_45fa2e63",
