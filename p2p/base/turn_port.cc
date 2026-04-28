@@ -225,7 +225,7 @@ class TurnEntry {
   ScopedTaskSafety task_safety_;
 };
 
-TurnPort::TurnPort(const PortParametersRef& args,
+TurnPort::TurnPort(PortParametersRef args,
                    AsyncPacketSocket* socket,
                    const ProtocolAddress& server_address,
                    const RelayCredentials& credentials,
@@ -234,7 +234,7 @@ TurnPort::TurnPort(const PortParametersRef& args,
                    const std::vector<std::string>& tls_elliptic_curves,
                    TurnCustomizer* customizer,
                    SSLCertificateVerifier* tls_cert_verifier)
-    : Port(args, IceCandidateType::kRelay),
+    : Port(std::move(args), IceCandidateType::kRelay),
       server_address_(server_address),
       server_url_(ReconstructServerUrl()),
       tls_alpn_protocols_(tls_alpn_protocols),
@@ -255,7 +255,7 @@ TurnPort::TurnPort(const PortParametersRef& args,
       allocate_mismatch_retries_(0),
       turn_customizer_(customizer) {}
 
-TurnPort::TurnPort(const PortParametersRef& args,
+TurnPort::TurnPort(PortParametersRef args,
                    uint16_t min_port,
                    uint16_t max_port,
                    const ProtocolAddress& server_address,
@@ -265,7 +265,7 @@ TurnPort::TurnPort(const PortParametersRef& args,
                    const std::vector<std::string>& tls_elliptic_curves,
                    TurnCustomizer* customizer,
                    SSLCertificateVerifier* tls_cert_verifier)
-    : Port(args, IceCandidateType::kRelay, min_port, max_port),
+    : Port(std::move(args), IceCandidateType::kRelay, min_port, max_port),
       server_address_(server_address),
       server_url_(ReconstructServerUrl()),
       tls_alpn_protocols_(tls_alpn_protocols),

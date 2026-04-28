@@ -198,13 +198,24 @@ class StunPortTest : public ::testing::Test {
     env_factory.Set(field_trials);
     Environment env = env_factory.Create();
 
+    Port::Callbacks callbacks;
+    callbacks.port_complete =
+        std::make_pair(this, [this](Port* port) { OnPortComplete(port); });
+    callbacks.port_error =
+        std::make_pair(this, [this](Port* port) { OnPortError(port); });
+    callbacks.candidate_error = std::make_pair(
+        this, [this](Port* port, const IceCandidateErrorEvent& event) {
+          OnCandidateError(port, event);
+        });
+
     stun_port_ =
         StunPort::Create({.env = env,
                           .network_thread = network_thread_,
                           .socket_factory = socket_factory(),
                           .network = network_,
                           .ice_username_fragment = CreateRandomString(16),
-                          .ice_password = CreateRandomString(22)},
+                          .ice_password = CreateRandomString(22),
+                          .callbacks = std::move(callbacks)},
                          0, 0, stun_servers, std::nullopt);
     stun_port_->SetIceTiebreaker(kTiebreakerDefault);
     stun_port_->set_stun_keepalive_delay(stun_keepalive_delay_);
@@ -213,15 +224,6 @@ class StunPortTest : public ::testing::Test {
     if (stun_keepalive_lifetime_.has_value()) {
       stun_port_->set_stun_keepalive_lifetime(*stun_keepalive_lifetime_);
     }
-    stun_port_->SubscribePortComplete(
-        this, [this](Port* port) { OnPortComplete(port); });
-    stun_port_->SubscribePortError(this,
-                                   [this](Port* port) { OnPortError(port); });
-
-    stun_port_->SubscribeCandidateError(
-        this, [this](Port* port, const IceCandidateErrorEvent& event) {
-          OnCandidateError(port, event);
-        });
   }
 
   void CreateSharedUdpPort(const SocketAddress& server_addr,
@@ -243,21 +245,24 @@ class StunPortTest : public ::testing::Test {
         });
     ServerAddresses stun_servers;
     stun_servers.insert(server_addr);
+    Port::Callbacks callbacks;
+    callbacks.port_complete =
+        std::make_pair(this, [this](Port* port) { OnPortComplete(port); });
+    callbacks.port_error =
+        std::make_pair(this, [this](Port* port) { OnPortError(port); });
+
     stun_port_ =
         UDPPort::Create({.env = env_,
                          .network_thread = network_thread_,
                          .socket_factory = socket_factory(),
                          .network = network_,
                          .ice_username_fragment = CreateRandomString(16),
-                         .ice_password = CreateRandomString(22)},
+                         .ice_password = CreateRandomString(22),
+                         .callbacks = std::move(callbacks)},
                         socket_.get(), false, std::nullopt);
     stun_port_->set_server_addresses(stun_servers);
     ASSERT_TRUE(stun_port_ != nullptr);
     stun_port_->SetIceTiebreaker(kTiebreakerDefault);
-    stun_port_->SubscribePortComplete(
-        this, [this](Port* port) { OnPortComplete(port); });
-    stun_port_->SubscribePortError(this,
-                                   [this](Port* port) { OnPortError(port); });
   }
 
   void PrepareAddress() {
