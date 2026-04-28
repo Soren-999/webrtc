@@ -77,33 +77,51 @@ The new strategy is not yet implemented for video codecs.
 ## Implementation Strategy for Video
 
 The goal is to transition video codec handling to the same late-assignment model
-used for audio.
+used for audio, using a new internal representation to handle resiliency
+mechanisms.
 
-### 1. Unified Codec Collection
+### 1. CodecConfiguration and ResiliencyInfo
 
-- Implement `VideoCodecsFromFactory` in `pc/typed_codec_vendor.cc`. This will
-  query the `VideoEncoderFactory` and `VideoDecoderFactory` to gather supported
-  `SdpVideoFormat`s.
-- These codecs will be initialized with `kIdNotSet`, allowing
-  `SdpPayloadTypeSuggester` to assign payload types only during the creation of
-  an offer or answer.
+To support late assignment without modifying the global `webrtc::Codec` class, a
+new internal representation `CodecConfiguration` will be introduced in the `pc/`
+directory.
 
-### 2. Payload Type Suggester Integration
+- **`ResiliencyInfo`**: Encapsulates the redundancy requirements for a codec
+  (e.g., RTX, RED, ULPFEC, FlexFEC). It supports combined requirements (RED +
+  ULPFEC) and identifies whether a mechanism is shared across the media section.
+- **`CodecConfiguration`**: Stores codec attributes (excluding payload type) and
+  the associated `ResiliencyInfo`. This is the primary representation used
+  during capability gathering and the initial stages of negotiation.
 
-- Ensure `PayloadTypePicker` has a complete list of preferred payload types for
-  video codecs (VP8, VP9, H.264, AV1, etc.) to maintain stable and conventional
-  assignments.
-- Update `CodecVendor` to use the unassigned video codec list when the
-  `WebRTC-PayloadTypesInTransport` trial is active.
+### 2. Unified Codec Collection with Bifurcated Paths
 
-### 3. Resiliency and Parameter Linking
+- `TypedCodecVendor` will be updated to store either a legacy `CodecList` or a
+  collection of `CodecConfiguration` objects, depending on the
+  `WebRTC-PayloadTypesInTransport` field trial.
+- When the trial is active, `CollectVideoCodecs` and `VideoCodecsFromFactory`
+  will populate `CodecConfiguration` objects, tagging media codecs with their
+  required `ResiliencyInfo` (e.g., VP8 gets an RTX companion; all video codecs
+  get shared RED and FlexFEC companions).
 
-- Refine `MergeCodecs` and `AssignCodecIdsAndLinkRed` to handle video-specific
-  resiliency:
-  - **RTX:** Correctly link RTX codecs to their primary video codecs by matching
-    names and specific parameters (like `profile-level-id` for H.264).
-  - **RED/ULPFEC:** Ensure parameters for video redundancy are correctly
-    populated once the primary codec PTs are assigned.
+### 3. Late Expansion and Parameter Linking
+
+`CodecVendor` will bifurcate its negotiation logic:
+
+- **Legacy Path**: Continues to use the existing `MergeCodecs` logic with
+  pre-assigned payload types.
+- **Late Assignment Path**: Uses a new `MergeCodecsFromConfigurations` function
+  that:
+  1. Assigns a payload type to the primary media codec via
+     `SdpPayloadTypeSuggester`.
+  2. Expands the `ResiliencyInfo` into one or more redundancy `Codec` objects.
+  3. Links these redundancy codecs to the primary codec's payload type (e.g.,
+     setting the `apt` parameter for RTX).
+  4. Assigns payload types to the redundancy codecs, following conventional
+     rules where possible (e.g., `RTX_PT = Primary_PT + 1`).
+
+This strategy ensures that redundancy codecs are correctly linked only after the
+primary payload types are known, while strictly preserving legacy behavior when
+the field trial is disabled.
 
 ### 4. Verification and Testing
 
