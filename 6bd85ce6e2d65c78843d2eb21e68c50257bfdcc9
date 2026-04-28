@@ -34,6 +34,29 @@
       "parentUuid": "cfc13808_32f60bff",
       "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdbf76c_811e6c0c",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-28T08:52:30Z",
+      "side": 1,
+      "message": "Not really related to this document, but my mental model regarding payload types is different.\n\nPayload type describes format of the RTP payload of the RTP packets.\nMost of the the time that maps to a media codec (e.g. VP8 bitstream packetized according to some given standanrd)\n\nIn theory, and in practice, same bitstream formats/codec may be packetized differently. E.g. H265X and H265 both packetize HEVC bitstream, but at the RTP payload level they do that differently.\n\nResilence payload types are also describe format of the RTP payload, but may not have 1:1 mapping with with the media payload types.\nRTX has 1:1 mapping. RTX(VP8) and RTX(VP9) are similar, yet different payload types.\nRED can wrap multiple payload types.\nFLEXFEC may combine packets of completely different payload types (and multiple SSRCs, in particular may mix audio and video) and thus isn\u0027t associated with any particular media codec, but still it has strict description what RTP payload contains.\n\nSo overall I prefer not to call payload types \"codecs\". Though they are often associated with media codecs, they are something different.",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
