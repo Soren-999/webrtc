@@ -16,6 +16,24 @@
       "message": "Note changed here, to avoid including media_constants in .h\nNot sure if it\u0027s needed though. Maybe it wouldnt be an issue including it here aswell",
       "revId": "710b4f1c005f2dffe276da3dd2a21c2de50d85d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6cc890_6885cf38",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T07:27:55Z",
+      "side": 1,
+      "message": "OK, we can make that a separate CL. But I\u0027m also considering refactoring media_constants to not use C-style arrays, so maybe do it after that.\n+1 on this CL.",
+      "parentUuid": "6cf4fe21_c134422b",
+      "revId": "710b4f1c005f2dffe276da3dd2a21c2de50d85d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
