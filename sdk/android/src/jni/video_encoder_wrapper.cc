@@ -192,6 +192,12 @@ int32_t VideoEncoderWrapper::Encode(
   }
 
   ScopedJavaLocalRef<jobject> j_frame = NativeToJavaVideoFrame(jni, frame);
+  if (!j_frame) {
+    RTC_LOG(LS_WARNING) << "NativeToJavaVideoFrame failed. Dropping frame.";
+    MutexLock lock(&frame_extra_infos_lock_);
+    frame_extra_infos_.pop_back();
+    return WEBRTC_VIDEO_CODEC_OK;
+  }
   ScopedJavaLocalRef<jobject> ret =
       Java_VideoEncoder_encode(jni, encoder_, j_frame, encode_info);
   ReleaseJavaVideoFrame(jni, j_frame);
