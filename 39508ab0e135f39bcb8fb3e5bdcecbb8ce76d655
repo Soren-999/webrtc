@@ -117,6 +117,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92a7658f_e9927794",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-28T07:22:26Z",
+      "side": 1,
+      "message": "+1 for Writable here for consistancy.",
+      "parentUuid": "827b8100_4617e84e",
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4c5054d_89880ae3",
         "filename": "rtc_base/span_helpers.h",
         "patchSetId": 1

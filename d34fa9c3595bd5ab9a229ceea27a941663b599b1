@@ -33,6 +33,88 @@
       "message": "Replying to comments....",
       "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467bf693_8c21ef97",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-28T07:22:26Z",
+      "side": 1,
+      "message": "Would be good to have unit tests for these.",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e4a2129_b8312779",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "inline absl::string_view AsStringView(std::span\u003cconst char\u003e span) {\n  return absl::string_view(span.data(), span.size());\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f65054_45fa2e63",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-28T07:22:26Z",
+      "side": 1,
+      "message": "If templates are not being used here, why not separate the implementation into a .cc file?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d55b1789_a86c3390",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
