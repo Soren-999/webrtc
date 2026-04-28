@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db348fa1_b84ca0cc",
+        "filename": "api/video/corruption_detection/frame_instrumentation_evaluation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-28T11:30:55Z",
+      "side": 1,
+      "message": "Yes. We want to update the sequence index even if there are no samples (sync message). We currently don\u0027t send those in practice, but the implementation should still follow the spec.",
+      "parentUuid": "fca8cf6f_799ec9c9",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 58
+      },
+      "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4aec57a_8de76a79",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-28T09:18:45Z",
       "side": 1,
       "message": "Let\u0027s simplify as per offline discussion,\n- atomic not needed\n- cas-style decision - transfer decision to lambda\n- race checker can\u0027t exist on post decode queue",
+      "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa42e40b_814b578d",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-28T11:30:55Z",
+      "side": 1,
+      "message": "I\u0027m going to go back on what we said offline:\n* the atomic is still needed - we don\u0027t want to put more reference counted VideoFrames on the queue than needed otherwise we risk the frame buffer pool getting exhausted. That implies we can\u0027t postpone the decision until we are on the queue. Having a single lambda where two of the optionals\n* sequencing the atomic is easy - incrementing always happens sequentially on the decoder callback sequence, decrementing always happens sequentially on the decode queue. I don\u0027t think it\u0027s wort the complexity of a CAS-style operation here. We don\u0027t risk ending up in a weird state, at worst we miss posting a frame if the previous instrumentation evaluation finishes at exactly the wrong time and that\u0027s very benign.\n* I\u0027ve removed the race checker wrt `frame_evaluator_`. We can\u0027t at compile time infer which sequence it\u0027s accessed on....",
+      "parentUuid": "f4aec57a_8de76a79",
       "revId": "6ea293b5fb6d11d4ec83f0efc3faf1e379d9dee1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
