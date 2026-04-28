@@ -781,7 +781,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     }
   }
   // Add our codecs that are not in the current description.
-  if (trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+  if (!trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
     if (media_description_options.type == MediaType::AUDIO) {
       MergeCodecsFromConfigurations(audio_recv_codecs_.configurations(), mid,
                                     codecs, pt_suggester, MediaType::AUDIO);
@@ -812,7 +812,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     if (!media_description_options.codec_preferences.empty()) {
       // Add the codecs from the current transceiver's codec preferences.
       // They override any existing codecs from previous negotiations.
-      if (trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+      if (!trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
         std::vector<CodecConfiguration> supported_configurations =
             media_description_options.type == MediaType::AUDIO
                 ? GetAudioConfigurationsForOffer(
@@ -866,7 +866,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
           }
         }
       }
-      if (trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+      if (!trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
         std::vector<CodecConfiguration> supported_configurations =
             media_description_options.type == MediaType::AUDIO
                 ? GetAudioConfigurationsForOffer(
@@ -977,7 +977,7 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
     }
   }
   // Add all our supported codecs
-  if (trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+  if (!trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
     if (media_description_options.type == MediaType::AUDIO) {
       MergeCodecsFromConfigurations(audio_send_codecs_.configurations(), mid,
                                     codecs, pt_suggester, MediaType::AUDIO);
@@ -1001,7 +1001,7 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
   CodecList filtered_codecs;
   CodecList negotiated_codecs;
   if (media_description_options.codecs_to_include.empty()) {
-    if (trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    if (!trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
       std::vector<CodecConfiguration> supported_configurations =
           media_description_options.type == MediaType::AUDIO
               ? GetAudioConfigurationsForAnswer(offer_rtd, answer_rtd)

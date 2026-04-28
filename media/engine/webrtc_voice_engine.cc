@@ -474,7 +474,7 @@ WebRtcVoiceEngine::WebRtcVoiceEngine(
           env_.field_trials().IsEnabled(
               "WebRTC-Audio-MinimizeResamplingOnMobile")),
       payload_types_in_transport_trial_enabled_(
-          env_.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")),
+          !env_.field_trials().IsDisabled("WebRTC-PayloadTypesInTransport")),
       adm_(EnsureAudioDeviceModule(env, adm)),
       encoder_factory_(std::move(encoder_factory)),
       decoder_factory_(std::move(decoder_factory)),
