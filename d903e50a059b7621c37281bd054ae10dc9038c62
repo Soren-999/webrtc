@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870202c3_df242f53",
+        "filename": "modules/video_capture/linux/video_capture_pipewire.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-28T07:38:55Z",
+      "side": 1,
+      "message": "Can you really guarantee that `IncomingFrame`\u0027s stride assumption will hold for every plane here?",
+      "revId": "d903e50a059b7621c37281bd054ae10dc9038c62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3101b456_1adf45dc",
+        "filename": "modules/video_capture/linux/video_capture_pipewire.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-28T07:38:55Z",
+      "side": 1,
+      "message": "This is annoying, and allocating + copying every captured frame is not great. Ideally we should make a `VideoFrameBuffer` subclass that owns `buffer` and can release it appropriately, and then call another `IncomingFrame` variant, since `VideoFrameBuffer` supports planar formats properly.\n\nAt a minimum however, use a buffer pool to at least avoid allocating *on every frame*. Allocations have terrible worst-case performance. The buffer pool also ensures the allocations are fallible, which this use of `std::vector` is not.",
+      "revId": "d903e50a059b7621c37281bd054ae10dc9038c62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
