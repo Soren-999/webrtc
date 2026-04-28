@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1770ff20_423bb357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T07:24:26Z",
+      "side": 1,
+      "message": "If this makes sense to you, I\u0027ll start implementing.",
+      "revId": "ddd6689a16e4b17b9a519eb81fb619c3e3efd1b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
