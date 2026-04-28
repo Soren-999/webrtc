@@ -21,6 +21,7 @@
 
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/byte_order.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/socket_address.h"
 #include "system_wrappers/include/metrics.h"
@@ -1759,5 +1760,19 @@ TEST_F(StunTest, ByteStringAsVectorOfUint32) {
   EXPECT_THAT(*integrity_vector,
               ::testing::ElementsAreArray(expected_integrity_vector));
 }
+
+#if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+TEST_F(StunTest, AddingAttributesAfterSigningCrashesDeathTest) {
+  IceMessage msg;
+  ByteBufferReader buf(kRfc5769SampleRequestWithoutMI);
+  EXPECT_TRUE(msg.Read(&buf));
+  EXPECT_TRUE(msg.AddMessageIntegrity(kRfc5769SampleMsgPassword));
+  ASSERT_TRUE(msg.IntegrityOk());
+  auto attr = StunAttribute::CreateByteString(STUN_ATTR_USERNAME);
+  attr->CopyBytes("keso", sizeof("keso"));
+
+  EXPECT_DEATH(msg.AddAttribute(std::move(attr)), "");
+}
+#endif
 
 }  // namespace webrtc
