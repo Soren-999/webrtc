@@ -61,6 +61,24 @@
       ],
       "revId": "68fe845da24401e9d7460a7f17a75ecbcfa4882e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6297f9dc_222c2cc6",
+        "filename": "api/audio_codecs/opus/audio_decoder_multi_channel_opus.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-28T07:20:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76f4ca8b_ef5228b8",
+      "revId": "68fe845da24401e9d7460a7f17a75ecbcfa4882e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
