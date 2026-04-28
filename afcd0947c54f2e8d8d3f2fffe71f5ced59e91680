@@ -1,0 +1,117 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266c9c89_ccd2cc98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T14:26:40Z",
+      "side": 1,
+      "message": "Some commentary....",
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f51dfc4_f5a70fb0",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T14:26:40Z",
+      "side": 1,
+      "message": "Explain the relationship between a test binary, a test suite and an rtc_cc_test in more detail. rtc_test seems to define a standalone binary that is not part of any test suite.",
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4538332b_c8aee77c",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T14:26:40Z",
+      "side": 1,
+      "message": "Should the example have an \"using\" statement to reinforce the recommendation to do \"using\" for testing names?",
+      "fixSuggestions": [
+        {
+          "fixId": "1c82872c_d032cfb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::NotNull;\n\n"
+            },
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "EXPECT_THAT(pointer, NotNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1efc0f5d_47b16d14",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T14:26:40Z",
+      "side": 1,
+      "message": "limited to tests that instantiate environment-using objects?\n(I know, there aren\u0027t many of those left that don\u0027t use it...)",
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ed7a4a_60fd16e1",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T14:26:40Z",
+      "side": 1,
+      "message": "Should we actively recommend against pc/test/integration_test_helpers.h?",
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
