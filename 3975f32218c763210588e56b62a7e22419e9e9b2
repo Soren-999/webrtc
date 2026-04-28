@@ -33,6 +33,24 @@
       "message": "Will address the bot failures today. Unfortunately I don\u0027t have permission to mark WiP or change attention set, so sorry for the spam while I do that.",
       "revId": "3975f32218c763210588e56b62a7e22419e9e9b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057d9f6e_2a3d679b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5574
+      },
+      "writtenOn": "2026-04-28T20:38:42Z",
+      "side": 1,
+      "message": "Hopefully this resolves are the compile issues, but I can\u0027t CQ Dry Run to see. Please kick off a CQ for me!",
+      "parentUuid": "f2aa6e04_2ca9b643",
+      "revId": "3975f32218c763210588e56b62a7e22419e9e9b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
