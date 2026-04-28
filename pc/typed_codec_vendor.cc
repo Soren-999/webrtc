@@ -12,26 +12,31 @@
 
 #include <functional>
 #include <map>
+#include <set>
+#include <string>
 #include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
+#include "api/payload_type.h"
 #include "media/base/codec.h"
 #include "media/base/codec_list.h"
 #include "media/base/media_constants.h"
 #include "media/base/media_engine.h"
+#include "pc/codec_configuration.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
 
 namespace {
 
-// Create the voice codecs. Do not allocate payload types at this time.
-std::vector<Codec> CollectAudioCodecs(
+// Create the voice codec configurations. Do not allocate payload types at this
+// time.
+std::vector<CodecConfiguration> CollectAudioCodecConfigurations(
     const std::vector<AudioCodecSpec>& specs) {
-  std::vector<Codec> out;
+  std::vector<CodecConfiguration> out;
 
   // Only generate CN payload types for these clockrates:
   std::map<int, bool, std::greater<int>> generate_cn = {{8000, false}};
@@ -40,9 +45,10 @@ std::vector<Codec> CollectAudioCodecs(
                                                           {48000, false}};
 
   for (const auto& spec : specs) {
-    Codec codec = CreateAudioCodec(spec.format);
+    CodecConfiguration config;
+    config.codec = CreateAudioCodec(spec.format);
     if (spec.info.supports_network_adaption) {
-      codec.AddFeedbackParam(
+      config.codec.AddFeedbackParam(
           FeedbackParam(kRtcpFbParamTransportCc, kParamValueEmpty));
     }
 
@@ -61,43 +67,98 @@ std::vector<Codec> CollectAudioCodecs(
       dtmf->second = true;
     }
 
-    out.push_back(codec);
-
-    // TODO(hta):  Don't assign RED codecs until we know that the PT for Opus
-    // is final
-    if (codec.name == kOpusCodecName) {
-      // We don't know the PT to put into the RED fmtp parameter yet.
-      // Leave it out.
-      Codec red_codec = CreateAudioCodec({kRedCodecName, 48000, 2});
-      out.push_back(red_codec);
+    if (config.codec.name == kOpusCodecName) {
+      config.resiliency.red = true;
     }
+    out.push_back(config);
   }
 
   // Add CN codecs after "proper" audio codecs.
   for (const auto& cn : generate_cn) {
     if (cn.second) {
-      Codec cn_codec = CreateAudioCodec({kCnCodecName, cn.first, 1});
-      out.push_back(cn_codec);
+      CodecConfiguration cn_config;
+      cn_config.codec = CreateAudioCodec({kCnCodecName, cn.first, 1});
+      out.push_back(cn_config);
     }
   }
 
   // Add telephone-event codecs last.
   for (const auto& dtmf : generate_dtmf) {
     if (dtmf.second) {
-      Codec dtmf_codec = CreateAudioCodec({kDtmfCodecName, dtmf.first, 1});
-      out.push_back(dtmf_codec);
+      CodecConfiguration dtmf_config;
+      dtmf_config.codec = CreateAudioCodec({kDtmfCodecName, dtmf.first, 1});
+      out.push_back(dtmf_config);
     }
   }
   return out;
 }
 
-Codecs AudioCodecsFromFactory(const VoiceEngineInterface& voice,
-                              bool is_sender) {
+std::vector<CodecConfiguration> AudioCodecConfigurationsFromFactory(
+    const VoiceEngineInterface& voice,
+    bool is_sender) {
   RTC_DCHECK(!is_sender || voice.encoder_factory()) << "No encoder factory";
   RTC_DCHECK(is_sender || voice.decoder_factory()) << "No decoder factory";
-  return CollectAudioCodecs(
+  return CollectAudioCodecConfigurations(
       is_sender ? voice.encoder_factory()->GetSupportedEncoders()
                 : voice.decoder_factory()->GetSupportedDecoders());
+}
+
+std::vector<CodecConfiguration> VideoCodecConfigurationsFromFactory(
+    const VideoEngineInterface& video,
+    bool is_sender,
+    bool rtx_enabled) {
+  std::vector<CodecConfiguration> configurations;
+  Codecs codecs = is_sender ? video.LegacySendCodecs(rtx_enabled)
+                            : video.LegacyRecvCodecs(rtx_enabled);
+  for (const auto& codec : codecs) {
+    if (codec.IsResiliencyCodec()) {
+      continue;
+    }
+    CodecConfiguration config;
+    config.codec = codec;
+    config.codec.id = PayloadType::NotSet();
+    if (rtx_enabled) {
+      config.resiliency.rtx = true;
+    }
+    config.resiliency.red = true;
+    config.resiliency.ulpfec = true;
+    config.resiliency.flexfec = true;
+    configurations.push_back(config);
+  }
+  return configurations;
+}
+
+Codecs CodecsFromConfigurations(
+    const std::vector<CodecConfiguration>& configurations,
+    MediaType type) {
+  Codecs out;
+  std::set<std::string> shared_added;
+  for (const auto& config : configurations) {
+    out.push_back(config.codec);
+    if (type == MediaType::AUDIO) {
+      if (config.resiliency.red && shared_added.insert(kRedCodecName).second) {
+        out.push_back(CreateAudioCodec({kRedCodecName, 48000, 2}));
+      }
+    } else {
+      if (config.resiliency.rtx) {
+        out.push_back(CreateVideoCodec(PayloadType::NotSet(), kRtxCodecName));
+      }
+      if (config.resiliency.red && shared_added.insert(kRedCodecName).second) {
+        out.push_back(CreateVideoCodec(kRedCodecName));
+        // Video RED also gets an RTX codec.
+        out.push_back(CreateVideoCodec(PayloadType::NotSet(), kRtxCodecName));
+      }
+      if (config.resiliency.ulpfec &&
+          shared_added.insert(kUlpfecCodecName).second) {
+        out.push_back(CreateVideoCodec(kUlpfecCodecName));
+      }
+      if (config.resiliency.flexfec &&
+          shared_added.insert(kFlexfecCodecName).second) {
+        out.push_back(CreateVideoCodec(kFlexfecCodecName));
+      }
+    }
+  }
+  return out;
 }
 
 Codecs GetLegacyVideoCodecs(const VideoEngineInterface& video,
@@ -110,18 +171,9 @@ Codecs GetLegacyVideoCodecs(const VideoEngineInterface& video,
 Codecs GetCodecs(const MediaEngineInterface* media_engine,
                  MediaType type,
                  bool is_sender,
-                 bool rtx_enabled,
-                 const FieldTrialsView& trials) {
+                 bool rtx_enabled) {
   const VoiceEngineInterface& voice = media_engine->voice();
   const VideoEngineInterface& video = media_engine->video();
-  if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
-    // Use legacy mechanisms for getting codecs from video engine.
-    // TODO: https://issues.webrtc.org/360058654 - apply late assign to video.
-    return (type == MediaType::AUDIO)
-               ? AudioCodecsFromFactory(voice, is_sender)
-               : GetLegacyVideoCodecs(video, is_sender, rtx_enabled);
-  }
-
   // Use current mechanisms for getting codecs from media engine.
   return (type == MediaType::AUDIO)
              ? (is_sender ? voice.LegacySendCodecs() : voice.LegacyRecvCodecs())
@@ -134,8 +186,25 @@ TypedCodecVendor::TypedCodecVendor(const MediaEngineInterface* media_engine,
                                    MediaType type,
                                    bool is_sender,
                                    bool rtx_enabled,
-                                   const FieldTrialsView& trials)
-    : codecs_(CodecList::CreateFromTrustedData(
-          GetCodecs(media_engine, type, is_sender, rtx_enabled, trials))) {}
+                                   const FieldTrialsView& trials) {
+  if (media_engine == nullptr) {
+    return;
+  }
+
+  if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    if (type == MediaType::AUDIO) {
+      configurations_ =
+          AudioCodecConfigurationsFromFactory(media_engine->voice(), is_sender);
+    } else {
+      configurations_ = VideoCodecConfigurationsFromFactory(
+          media_engine->video(), is_sender, rtx_enabled);
+    }
+    codecs_ = CodecList::CreateFromTrustedData(
+        CodecsFromConfigurations(configurations_, type));
+  } else {
+    codecs_ = CodecList::CreateFromTrustedData(
+        GetCodecs(media_engine, type, is_sender, rtx_enabled));
+  }
+}
 
 }  // namespace webrtc
