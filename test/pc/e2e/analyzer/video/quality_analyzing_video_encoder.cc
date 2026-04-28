@@ -422,8 +422,9 @@ QualityAnalyzingVideoEncoderFactory::GetSupportedFormats() const {
 VideoEncoderFactory::CodecSupport
 QualityAnalyzingVideoEncoderFactory::QueryCodecSupport(
     const SdpVideoFormat& format,
-    std::optional<std::string> scalability_mode) const {
-  return delegate_->QueryCodecSupport(format, scalability_mode);
+    std::optional<std::string> scalability_mode,
+    std::optional<Resolution> resolution) const {
+  return delegate_->QueryCodecSupport(format, scalability_mode, resolution);
 }
 
 std::unique_ptr<VideoEncoder> QualityAnalyzingVideoEncoderFactory::Create(
