@@ -28,7 +28,9 @@ using ::testing::Contains;
 using ::testing::Field;
 
 TEST(TypedCodecVendorTest, VideoCodecsFromFactoryWhenTrialEnabled) {
-  FieldTrials trials("WebRTC-PayloadTypesInTransport/Enabled/");
+  FieldTrials trials(
+      "WebRTC-PayloadTypesInTransport/Enabled/"
+      "WebRTC-FlexFEC-03-Advertised/Enabled/");
   FakeMediaEngine media_engine;
   std::vector<Codec> video_codecs({
       CreateVideoCodec(97, "vp8"),

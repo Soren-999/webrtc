@@ -106,7 +106,8 @@ std::vector<CodecConfiguration> AudioCodecConfigurationsFromFactory(
 std::vector<CodecConfiguration> VideoCodecConfigurationsFromFactory(
     const VideoEngineInterface& video,
     bool is_sender,
-    bool rtx_enabled) {
+    bool rtx_enabled,
+    const FieldTrialsView& trials) {
   std::vector<CodecConfiguration> configurations;
   Codecs codecs = is_sender ? video.LegacySendCodecs(rtx_enabled)
                             : video.LegacyRecvCodecs(rtx_enabled);
@@ -122,7 +123,9 @@ std::vector<CodecConfiguration> VideoCodecConfigurationsFromFactory(
     }
     config.resiliency.red = true;
     config.resiliency.ulpfec = true;
-    config.resiliency.flexfec = true;
+    if (trials.IsEnabled("WebRTC-FlexFEC-03-Advertised")) {
+      config.resiliency.flexfec = true;
+    }
     configurations.push_back(config);
   }
   return configurations;
@@ -197,7 +200,7 @@ TypedCodecVendor::TypedCodecVendor(const MediaEngineInterface* media_engine,
           AudioCodecConfigurationsFromFactory(media_engine->voice(), is_sender);
     } else {
       configurations_ = VideoCodecConfigurationsFromFactory(
-          media_engine->video(), is_sender, rtx_enabled);
+          media_engine->video(), is_sender, rtx_enabled, trials);
     }
     codecs_ = CodecList::CreateFromTrustedData(
         CodecsFromConfigurations(configurations_, type));
