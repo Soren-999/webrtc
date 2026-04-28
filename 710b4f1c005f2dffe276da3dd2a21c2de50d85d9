@@ -34,6 +34,24 @@
       "parentUuid": "6cf4fe21_c134422b",
       "revId": "710b4f1c005f2dffe276da3dd2a21c2de50d85d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be033741_c9007f6a",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-28T07:32:12Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m happy to work on follow up PR. Could you suggest whom I shall ask for the second approval?",
+      "parentUuid": "cd6cc890_6885cf38",
+      "revId": "710b4f1c005f2dffe276da3dd2a21c2de50d85d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
