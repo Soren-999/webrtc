@@ -57,6 +57,30 @@
       },
       "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dff5301_6759f458",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T08:59:29Z",
+      "side": 1,
+      "message": "The difference in packetization is why H265 and H265x are different codecs (in all senses of the word).... (and H265x was a bad mistake that we should erase from the codebase).\n\nThe reference to these things as \"codecs\" is because that\u0027s how they\u0027re represented in the current code - as instances of the class called \"Codec\". The PT is used as an index into the map of \"codec\"s. I\u0027m not enamored of the naming either, but it\u0027s what it is.",
+      "parentUuid": "4bdbf76c_811e6c0c",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
