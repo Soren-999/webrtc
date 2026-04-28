@@ -105,6 +105,30 @@
       },
       "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667632f2_518cabd7",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-28T10:55:44Z",
+      "side": 1,
+      "message": "I think it\u0027s a good point to make in an introduction section, for ease of comprehension for the reader. We have so many classes with \"codec\" in their names that don\u0027t represent a codec (in the encoder/decoder sense) that it\u0027s not funny... and they form important parts of our API, so it\u0027s not that easy to change either.\n\nBut we can describe it.",
+      "parentUuid": "7004a951_ef31eb92",
+      "range": {
+        "startLine": 45,
+        "startChar": 33,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "6bd85ce6e2d65c78843d2eb21e68c50257bfdcc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
