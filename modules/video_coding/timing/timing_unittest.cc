@@ -554,7 +554,7 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLate) {
   timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
-  // Current delay is initialized to jitter delay.
+  // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
   EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
 
@@ -574,7 +574,7 @@ TEST(VCMTimingTest, CapsCurrentDelayIncreaseToTarget) {
   timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
-  // Current delay is initialized to jitter delay.
+  // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
   EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
 
@@ -594,7 +594,7 @@ TEST(VCMTimingTest, KeepsCurrentDelayWhenFrameIsEarly) {
   timing.SetMinimumDelay(kMinimumDelay);
   timing.set_render_delay(kRenderDelay);
 
-  // Current delay is initialized to jitter delay.
+  // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
   EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
 
@@ -615,7 +615,7 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
   timing.set_render_delay(kRenderDelay);
   UpdateDecodeTimer(timing, clock, kDecodeTime);
 
-  // Current delay is initialized to jitter delay.
+  // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
   EXPECT_EQ(timing.TargetVideoDelay(),
             kMinimumDelay + kDecodeTime + kRenderDelay);
@@ -641,7 +641,7 @@ TEST(VCMTimingTest, DecreasesCurrentDelayToTarget) {
                             clock.CurrentTime() + TimeDelta::Millis(588));
   EXPECT_EQ(timing.GetTimings().current_delay, timing.TargetVideoDelay());
 
-  // Reduce jitter delay.
+  // Reduce minimum delay.
   timing.SetMinimumDelay(kMinimumDelay / 2);
   EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay / 2 + kRenderDelay);
 

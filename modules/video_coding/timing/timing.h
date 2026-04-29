@@ -17,11 +17,15 @@
 #include <optional>
 
 #include "api/field_trials_view.h"
+#include "api/sequence_checker.h"
+#include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_timing.h"
 #include "modules/video_coding/timing/decode_time_percentile_filter.h"
+#include "modules/video_coding/timing/inter_frame_delay_variation_calculator.h"
+#include "modules/video_coding/timing/jitter_estimator.h"
 #include "modules/video_coding/timing/timestamp_extrapolator.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -85,6 +89,14 @@ class VCMTiming {
   // Sets the minimum and maximum playout delay from capture to render.
   void set_playout_delay(const VideoPlayoutDelay& playout_delay);
 
+  // Methods for updating the jitter estimator.
+  void UpdateRtt(TimeDelta rtt);
+  virtual void OnCompleteTemporalUnit(uint32_t rtp_timestamp, Timestamp now);
+  void OnDecodableTemporalUnit(uint32_t rtp_timestamp,
+                               DataSize frame_size,
+                               Timestamp now);
+  void OnRetransmittedDecodableTemporalUnit();
+
   // Increases or decreases the current delay to get closer to the target delay.
   // Given the actual decode time in ms and the render time in ms for a frame,
   // this function calculates how late the frame is and increases the delay
@@ -94,10 +106,6 @@ class VCMTiming {
   // Stops the decoder timer, should be called when the decoder returns a frame
   // or when the decoded frame callback is called.
   void StopDecodeTimer(TimeDelta decode_time, Timestamp now);
-
-  // Used to report that a frame is passed to decoding. Updates the timestamp
-  // filter which is used to map between timestamps and receiver system time.
-  virtual void OnCompleteTemporalUnit(uint32_t rtp_timestamp, Timestamp now);
 
   // Returns the receiver system time when the frame with `rtp_timestamp`
   // should be rendered, assuming that the system time currently is `now`.
@@ -134,6 +142,10 @@ class VCMTiming {
   Clock* const clock_;
   const std::unique_ptr<TimestampExtrapolator> ts_extrapolator_
       RTC_PT_GUARDED_BY(mutex_);
+  RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_;
+  JitterEstimator jitter_estimator_ RTC_GUARDED_BY(&sequence_checker_);
+  InterFrameDelayVariationCalculator ifdv_calculator_
+      RTC_GUARDED_BY(&sequence_checker_);
   std::unique_ptr<DecodeTimePercentileFilter> decode_time_filter_
       RTC_GUARDED_BY(mutex_) RTC_PT_GUARDED_BY(mutex_);
 
