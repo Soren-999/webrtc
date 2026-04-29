@@ -16,6 +16,75 @@
       "message": "lgtm, but then I don\u0027t know this code at all.",
       "revId": "7d9533245019c8a9119c4b688397f25db76dc121",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ddcdc9_51b93eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T12:08:23Z",
+      "side": 1,
+      "message": "Want to make sure we\u0027ve thought about reoffers.. I don\u0027t think rollbacks are an issue here.",
+      "revId": "7d9533245019c8a9119c4b688397f25db76dc121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d9b8f4_b78a09d0",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T12:08:23Z",
+      "side": 1,
+      "message": "This will offer ICE_OPTION_GOOG_SPED_V1 on every offer, including reoffers. Do you want that? (If you don\u0027t want it if already negotiated away, check if current_description is null or already has the option).",
+      "fixSuggestions": [
+        {
+          "fixId": "5b433f31_7e389e4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/transport_description_factory.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  if (field_trials_.IsEnabled(\"WebRTC-IceHandshakeDtls\") \u0026\u0026\n      (!current_description ||\n       current_description-\u003eHasOption(ICE_OPTION_GOOG_SPED_V1))) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7d9533245019c8a9119c4b688397f25db76dc121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1756ab81_a78b64b3",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T12:08:23Z",
+      "side": 1,
+      "message": "Checking: If this was originally off when the offer/answer was first exchanged, and then turned on in a later O/A, will that cause SPED to be used if we switch to a new candidate pair (new DTLS session)?\nNot sure if it matters much, just want to make sure we know what\u0027s intended.",
+      "revId": "7d9533245019c8a9119c4b688397f25db76dc121",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
