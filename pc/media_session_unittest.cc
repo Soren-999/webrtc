@@ -63,7 +63,6 @@
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/plan_b_only.h"
 #include "rtc_base/unique_id_generator.h"
-#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/pc/sctp/fake_sctp_transport.h"
@@ -603,7 +602,9 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
  public:
   MediaSessionDescriptionFactoryTest(absl::string_view field_trials_string = "")
       : env_(CreateEnvironment(std::make_unique<FieldTrials>(
-            CreateTestFieldTrials(field_trials_string)))),
+            field_trials_string.empty()
+                ? "WebRTC-PayloadTypesInTransport/Disabled/"
+                : std::string(field_trials_string)))),
         tdf1_(env_.field_trials()),
         tdf2_(env_.field_trials()),
         codec_lookup_helper_1_(env_.field_trials()),

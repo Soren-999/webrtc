@@ -11,6 +11,7 @@
 #ifndef MEDIA_BASE_FAKE_MEDIA_ENGINE_H_
 #define MEDIA_BASE_FAKE_MEDIA_ENGINE_H_
 
+#include <algorithm>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -836,9 +837,10 @@ class FakeVoiceEngine : public VoiceEngineInterface {
       // engine's "send_codecs/recv_codecs" and have them show up later.
       std::vector<AudioCodecSpec> specs;
       for (const auto& codec : owner_->send_codecs_) {
-        specs.push_back(AudioCodecSpec{
-            .format = {codec.name, codec.clockrate, codec.channels},
-            .info = {codec.clockrate, codec.channels, codec.bitrate}});
+        size_t channels = std::max<size_t>(1, codec.channels);
+        specs.push_back(
+            AudioCodecSpec{.format = {codec.name, codec.clockrate, channels},
+                           .info = {codec.clockrate, channels, codec.bitrate}});
       }
       return specs;
     }
@@ -863,9 +865,10 @@ class FakeVoiceEngine : public VoiceEngineInterface {
       // engine's "send_codecs/recv_codecs" and have them show up later.
       std::vector<AudioCodecSpec> specs;
       for (const auto& codec : owner_->recv_codecs_) {
-        specs.push_back(AudioCodecSpec{
-            .format = {codec.name, codec.clockrate, codec.channels},
-            .info = {codec.clockrate, codec.channels, codec.bitrate}});
+        size_t channels = std::max<size_t>(1, codec.channels);
+        specs.push_back(
+            AudioCodecSpec{.format = {codec.name, codec.clockrate, channels},
+                           .info = {codec.clockrate, channels, codec.bitrate}});
       }
       return specs;
     }
