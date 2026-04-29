@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254a7671_90222bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T13:23:29Z",
+      "side": 1,
+      "message": "First step in the redesign implementation. Second step is in burn-down-the-bug-list mode, but this part seems stable.",
+      "revId": "f79812d6c8756ec8523d840b338615cef6067f96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
