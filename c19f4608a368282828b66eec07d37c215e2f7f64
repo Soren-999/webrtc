@@ -16,6 +16,292 @@
       "message": "This CL begins work necessary to support sframe in the video receive pipeline. I\u0027ve posted some high level description as CL description, and more insights can be found in provided link.\nAt first I would like to get a agreement on provided proposals how we are planning to implement sframe, and then we will move on with the implementation of following components necessary to get video receive pipeline to handle sframe.\nAppriciate all the feedback you might have!\nThank you in advance!",
       "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9955ab2_900859ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "Several design issues, reducing the amount of copying is perhaps the most glaring one. Do consider if it is the API you want, given the structure of the code that will call this.\n\nWrite tests for error cases (buffer full before E, receiving S(101) followed by S(102), E followed by E, frames with a mix of T\u003dfalse and T\u003dtrue (although I\u0027m not sure this layer cares about that one).... edge cases (S being near the end of buffer, E being near the start of the ring, buffer size expanding while a packet crosses the end-of-buffer...)\n\nAre you sure we don\u0027t have a ring buffer abstraction somewhere that is fit for the purpose?",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bc612f_37cf3875",
+        "filename": "modules/rtp_rtcp/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "Note: you can actually use rtc_library on stuff with just .h files too - there\u0027s magic inside that does the Right Thing. (That used to not be the case, which is why you still find a lot of rtc_source_set entries that could be rtc_library around).\n\nBoth work, however.",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091f163a_ea8328e8",
+        "filename": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "Choosing to inherit the class forces you to copy the RtpPacketReceived. Consider if you should instead let it wrap it using a std::unique_ptr. I\u0027m not sure where it\u0027s supposed to come from, but just move()ing the buffer around should be more efficient.",
+      "fixSuggestions": [
+        {
+          "fixId": "b727d808_02b4695d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmemory\u003e\n#include \u003cutility\u003e\n\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "// Wraps an RtpPacketReceived whose 1-byte SFrame payload descriptor has already\n// been parsed and stripped from the payload. Carries the parsed\n// SFrameDescriptor alongside the packet so the SFramePacketBuffer can use\n// S/E/T bits for assembly without re-parsing.\nclass SframeRtpPacketReceived {\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  SframeRtpPacketReceived(std::unique_ptr\u003cRtpPacketReceived\u003e packet,\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "      : packet_(std::move(packet)), descriptor_(descriptor) {}\n\n  // Returns a const reference to the wrapped RtpPacketReceived.\n  const RtpPacketReceived\u0026 packet() const { return *packet_; }\n  // Returns a mutable reference to the wrapped RtpPacketReceived.\n  RtpPacketReceived\u0026 packet() { return *packet_; }\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Returns the parsed SFrameDescriptor.\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/sframe_rtp_packet_received.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cRtpPacketReceived\u003e packet_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74658c0_a2273255",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "As a matter of taste, I prefer \"while\" or \"do\" for loops with no conditions.",
+      "fixSuggestions": [
+        {
+          "fixId": "ff1cffe2_b081f3d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "  while (true) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9586d0b6_8f5bd327",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "If something goes seriously wrong (like switching to a bad key), this is going to trigger once per packet. Consider reducing the amount of logging, or doing the logging on a higher level where you can log only on state transitions.",
+      "fixSuggestions": [
+        {
+          "fixId": "d869dd51_8e82ec03",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.cc",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "    RTC_LOG_EVERY_N(LS_WARNING, 100) \u003c\u003c \"SFramePacketBuffer: \" \u003c\u003c reason\n                                     \u003c\u003c \", seq\u003d\" \u003c\u003c bad_seq \u003c\u003c \". Dropping frame.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2641165_800fd1c5",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "Is this present on all insertions, or only for inserts that complete a frame?\n(I could look at the .cc, but the header file should say this.)\n\nAlso, is the returned frame always the one that the inserted packet belongs to (which means that frames can arrive out of order), or is this not always true?",
+      "fixSuggestions": [
+        {
+          "fixId": "ba9db990_26a63549",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "    // The RTP packets forming the validated S-\u003eE run, in sequence-number order,\n    // if the inserted packet completed a frame. Otherwise, this is empty.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c70364_cdaa6675",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "Having Insert return the packet in the status value may seem efficient, but it is likely to make the downstream code less readable. I\u0027d suggest making InsertResult a simple enum and have a separate GetAssembledPacket method.",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55233f58_99d8fed8",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:28:22Z",
+      "side": 1,
+      "message": "Are you sure this is the type you want? This enforces copying of the packet on both entry and exit - it would seem that a std::unique_ptr would save some copying.",
+      "fixSuggestions": [
+        {
+          "fixId": "7de34ef4_b69177af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmemory\u003e\n"
+            },
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.h",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cstd::unique_ptr\u003cSframeRtpPacketReceived\u003e\u003e buffer_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
