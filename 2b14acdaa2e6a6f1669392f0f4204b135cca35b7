@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef73a1e_dd1d67ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:01:20Z",
+      "side": 1,
+      "message": "Note - this is related to https://github.com/fippo/warp-snap-sped/issues/16 - adding this comment just to have the link in the CL....",
+      "revId": "2b14acdaa2e6a6f1669392f0f4204b135cca35b7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
