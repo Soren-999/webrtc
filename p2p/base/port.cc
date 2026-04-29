@@ -81,10 +81,10 @@ const int kPortTimeoutDelay = STUN_TOTAL_TIMEOUT + 5000;
 
 }  // namespace
 
-Port::Port(const PortParametersRef& args, IceCandidateType type)
-    : Port(args, type, 0, 0, true) {}
+Port::Port(PortParametersRef args, IceCandidateType type)
+    : Port(std::move(args), type, 0, 0, true) {}
 
-Port::Port(const PortParametersRef& args,
+Port::Port(PortParametersRef args,
            IceCandidateType type,
            uint16_t min_port,
            uint16_t max_port,
@@ -130,6 +130,37 @@ Port::Port(const PortParametersRef& args,
       this, [this](const ::webrtc::Network* network) {
         OnNetworkSliceChanged(network);
       });
+
+  if (args.callbacks.candidate_ready.second) {
+    candidate_ready_callback_list_.AddReceiver(
+        args.callbacks.candidate_ready.first,
+        std::move(args.callbacks.candidate_ready.second));
+  }
+  if (args.callbacks.candidate_error.second) {
+    candidate_error_callback_list_.AddReceiver(
+        args.callbacks.candidate_error.first,
+        std::move(args.callbacks.candidate_error.second));
+  }
+  if (args.callbacks.port_complete.second) {
+    port_complete_callback_list_.AddReceiver(
+        args.callbacks.port_complete.first,
+        std::move(args.callbacks.port_complete.second));
+  }
+  if (args.callbacks.port_destroyed.second) {
+    port_destroyed_callback_list_.AddReceiver(
+        args.callbacks.port_destroyed.first,
+        std::move(args.callbacks.port_destroyed.second));
+  }
+  if (args.callbacks.port_error.second) {
+    port_error_callback_list_.AddReceiver(
+        args.callbacks.port_error.first,
+        std::move(args.callbacks.port_error.second));
+  }
+  if (args.callbacks.unknown_address.second) {
+    unknown_address_callbacks_.AddReceiver(
+        args.callbacks.unknown_address.first,
+        std::move(args.callbacks.unknown_address.second));
+  }
 
   PostDestroyIfDead(/*delayed=*/true);
   RTC_LOG(LS_INFO) << ToString() << ": Port created with network cost "

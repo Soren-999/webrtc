@@ -292,8 +292,9 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
     args.server_address = &server_address;
     args.config = &config;
     args.turn_customizer = turn_customizer_.get();
+    args.callbacks = GetCallbacks();
 
-    turn_port_ = TurnPort::Create(args, 0, 0);
+    turn_port_ = TurnPort::Create(std::move(args), 0, 0);
     if (!turn_port_) {
       return false;
     }
@@ -301,7 +302,8 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
     turn_port_->SetIceRole(ICEROLE_CONTROLLING);
     turn_port_->SetIceTiebreaker(kTiebreakerDefault);
     turn_port_->SetOption(Socket::OPT_RECV_ECN, 1);
-    ConnectSignals();
+
+    turn_port_->SetCallbacksForTest(this);
 
     if (server_address.proto == PROTO_TLS) {
       // The test TURN server has a self-signed certificate so will not pass
@@ -339,31 +341,35 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
     args.server_address = &server_address;
     args.config = &config;
     args.turn_customizer = turn_customizer_.get();
-    turn_port_ = TurnPort::Create(args, socket_.get());
+    args.callbacks = GetCallbacks();
+
+    turn_port_ = TurnPort::Create(std::move(args), socket_.get());
     // This TURN port will be the controlling.
     turn_port_->SetIceRole(ICEROLE_CONTROLLING);
     turn_port_->SetIceTiebreaker(kTiebreakerDefault);
-    ConnectSignals();
+
+    turn_port_->SetCallbacksForTest(this);
   }
 
-  void ConnectSignals() {
-    turn_port_->SubscribePortComplete(
-        this, [this](Port* port) { OnTurnPortComplete(port); });
-    turn_port_->SubscribePortError(
-        this, [this](Port* port) { OnTurnPortError(port); });
-    turn_port_->SubscribeCandidateError(
+  Port::Callbacks GetCallbacks() {
+    Port::Callbacks callbacks;
+    callbacks.port_complete =
+        std::make_pair(this, [this](Port* port) { OnTurnPortComplete(port); });
+    callbacks.port_error =
+        std::make_pair(this, [this](Port* port) { OnTurnPortError(port); });
+    callbacks.candidate_error = std::make_pair(
         this, [this](Port* port, const IceCandidateErrorEvent& event) {
           OnCandidateError(port, event);
         });
-    turn_port_->SubscribeUnknownAddress(
-        this, [this](PortInterface* port, const SocketAddress& address,
-                     ProtocolType proto, IceMessage* stun_msg,
-                     const std::string& rf, bool port_muxed) {
-          OnTurnUnknownAddress(port, address, proto, stun_msg, rf, port_muxed);
-        });
-    turn_port_->SubscribePortDestroyed(
+    callbacks.port_destroyed = std::make_pair(
         this, [this](PortInterface* port) { OnTurnPortDestroyed(port); });
-    turn_port_->SetCallbacksForTest(this);
+    callbacks.unknown_address = std::make_pair(
+        this, [this](PortInterface* port, const SocketAddress& address,
+                     ProtocolType proto, IceMessage* msg, const std::string& rf,
+                     bool port_muxed) {
+          OnTurnUnknownAddress(port, address, proto, msg, rf, port_muxed);
+        });
+    return callbacks;
   }
 
   void CreateUdpPort() { CreateUdpPort(kLocalAddr2); }
