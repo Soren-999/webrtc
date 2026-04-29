@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e185a8_afd3838c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-29T09:42:54Z",
+      "side": 1,
+      "message": "I needed to switch from `std::tmpfile()` unfortunately (errors on Android) and subsequently update the dependencies. So the approval go dropped",
+      "revId": "afa7cd94ed54880af4c4289bd756d86abbea7bae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
