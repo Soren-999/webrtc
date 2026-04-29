@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dddd4d7_639b983a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T19:31:58Z",
+      "side": 1,
+      "message": "I take it some check has been enabled downstream?",
+      "revId": "b43072d56930f84fc8ea886858a3d889f69f4e3c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74e893b_4126fbe8",
+        "filename": "rtc_base/network_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T19:31:58Z",
+      "side": 1,
+      "message": "Seems odd that you need this, since all the variables involved are marked as uint16_t. (but kNetworkCostSlice is negative, so that makes uint16_t look strange).",
+      "fixSuggestions": [
+        {
+          "fixId": "147b2ff4_4f3867b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network_constants.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "// Aliases for correct wrap-around with network slice cost. The static_cast is\n// used because `kNetworkCostSlice` is negative, ensuring the result wraps\n// around as a uint16_t.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b43072d56930f84fc8ea886858a3d889f69f4e3c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
