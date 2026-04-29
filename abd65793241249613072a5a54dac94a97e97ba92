@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274785df_c6e53224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:57:47Z",
+      "side": 1,
+      "message": "Looks like a good move.",
+      "revId": "abd65793241249613072a5a54dac94a97e97ba92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcb3ab3_9d5d7bcf",
+        "filename": "p2p/dtls/fake_dtls_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-29T14:57:47Z",
+      "side": 1,
+      "message": "Why the cast here? The constructor takes a TaskQueueBase* and network_thread() returns a TaskQueueBase*.",
+      "fixSuggestions": [
+        {
+          "fixId": "3d141098_ec8780fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/fake_dtls_transport.h",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "      : DtlsTransportInternal(ice-\u003enetwork_thread()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "abd65793241249613072a5a54dac94a97e97ba92",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
