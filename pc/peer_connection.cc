@@ -482,6 +482,7 @@ bool PeerConnectionInterface::RTCConfiguration::operator==(
     std::optional<TimeDelta> pacer_burst_interval;
     bool always_negotiate_data_channels;
     int max_sctp_streams;
+    bool enable_sctp_snap;
   };
   static_assert(sizeof(stuff_being_tested_for_equality) == sizeof(*this),
                 "Did you add something to RTCConfiguration and forget to "
@@ -624,6 +625,12 @@ PeerConnection::PeerConnection(
       weak_factory_(this) {
   // Field trials specific to the peerconnection should be owned by the `env`,
   RTC_DCHECK(dependencies.trials == nullptr);
+
+  // Enable SNAP from field trial unless enabled explicitly.
+  if (!configuration_.enable_sctp_snap) {
+    configuration_.enable_sctp_snap =
+        env.field_trials().IsEnabled("WebRTC-Sctp-Snap");
+  }
 
   std::vector<IceParameters> pooled_credentials;
   std::tie(transport_controller_copy_, pooled_credentials) =
