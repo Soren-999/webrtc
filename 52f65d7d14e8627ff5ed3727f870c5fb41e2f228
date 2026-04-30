@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82665127_8714baf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-30T21:02:54Z",
+      "side": 1,
+      "message": "Looks like the downstream blockers for this one have all cleared up.",
+      "revId": "52f65d7d14e8627ff5ed3727f870c5fb41e2f228",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
