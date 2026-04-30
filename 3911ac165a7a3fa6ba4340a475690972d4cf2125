@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78300ec2_e72c445d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T08:51:45Z",
+      "side": 1,
+      "message": "From what Guido tells me this will be necessary if we want to do an OT. Chromium would wire up the RTCConfiguration to a blink flag.\n\nWhich still lets us make changes in case of IETF feedback. Are we ready for that?\n\n(modification via SetConfiguration should be disallowed, let me know if you want a negative test. This should not be web-exposed)",
+      "revId": "3911ac165a7a3fa6ba4340a475690972d4cf2125",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49746e21_123690b8",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T08:51:45Z",
+      "side": 1,
+      "message": "is it just me asking \"why does this live in peer_connection.cc, not peer_connection_interface.cc\"?",
+      "revId": "3911ac165a7a3fa6ba4340a475690972d4cf2125",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
