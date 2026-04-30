@@ -125,6 +125,22 @@ rtc_library("h26x_packet_buffer") {
   ]
 }
 
+rtc_library("sframe_packet_buffer") {
+  sources = [
+    "sframe_packet_buffer.cc",
+    "sframe_packet_buffer.h",
+  ]
+  deps = [
+    "../../rtc_base:checks",
+    "../../rtc_base:logging",
+    "../../rtc_base:mod_ops",
+    "../../rtc_base:rtc_numerics",
+    "../rtp_rtcp:rtp_rtcp_format",
+    "../rtp_rtcp:sframe_descriptor",
+    "../rtp_rtcp:sframe_rtp_packet_received",
+  ]
+}
+
 rtc_library("frame_helpers") {
   sources = [
     "frame_helpers.cc",
