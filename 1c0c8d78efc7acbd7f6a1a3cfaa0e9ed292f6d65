@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2544d9_dd3bb418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T04:00:23Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/428980 has existed for over a year...\n\nWhy does this not need the \"other side did not negotiate this, turn off dtls-in-stun regardless of your field trial configuration\"?\n\nNote that you are explicitly not in SDP land (and not even touching the SDP parser) but this is Jingle.",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e84d92f_83c087c1",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T04:00:23Z",
+      "side": 1,
+      "message": "this should be based on a transport option which the SDP parser sets, not the field trial?\n\nSee below for how ice-options behave.",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee54beb_1d3d39b1",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T04:00:23Z",
+      "side": 1,
+      "message": "ice options are declarative not negotiated, see e.g. trickle above which is added by default and renominiation which is added based on the config. Neither depend on the presence of the option in the offer.",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49445edd_80958e9b",
+        "filename": "pc/jsep_transport.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T04:00:23Z",
+      "side": 1,
+      "message": "I don\u0027t see any equivalent to the DisableDtlsInStun I had to add to the DTLS transport which lets it inform the piggybacking controller that it\u0027s services are not needed or desired.\n\nThe piggybacking controller should be told that the other side does not want or need sped, no?",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
