@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bccd57b_408c6f42",
+        "filename": "api/video_codecs/video_decoder_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5574
+      },
+      "writtenOn": "2026-04-30T00:25:31Z",
+      "side": 1,
+      "message": "Actually, we can\u0027t yet mark this as deprecated until after Chromium is switched over. I\u0027ve commented it out for now and marked it as a TODO. All internal calls should be converted now though.",
+      "parentUuid": "5df7b9ea_acbb1176",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "574d6c02ae3a9b1ebf6b84e45232b694948c22fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7ebefd5_3145e1a2",
         "filename": "api/video_codecs/video_encoder_factory_template.h",
         "patchSetId": 2
