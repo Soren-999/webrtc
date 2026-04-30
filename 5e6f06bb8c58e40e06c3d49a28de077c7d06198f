@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e44d666_2046799a",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-04-30T05:49:26Z",
+      "side": 1,
+      "message": "why keep all previous stats if you only need one int to calculate a new metric? And you only need it for logging?",
+      "range": {
+        "startLine": 688,
+        "startChar": 54,
+        "endLine": 688,
+        "endChar": 69
+      },
+      "revId": "5e6f06bb8c58e40e06c3d49a28de077c7d06198f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
