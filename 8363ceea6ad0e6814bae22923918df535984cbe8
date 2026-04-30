@@ -16,6 +16,24 @@
       "message": "Please wait for internal-tests bot to turn green before landing",
       "revId": "8363ceea6ad0e6814bae22923918df535984cbe8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120dc61b_95c50a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-30T12:23:42Z",
+      "side": 1,
+      "message": "Thanks Evan! Internal tests are green.",
+      "parentUuid": "03aab4a5_03615c00",
+      "revId": "8363ceea6ad0e6814bae22923918df535984cbe8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
