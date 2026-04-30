@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aab4a5_03615c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-30T11:29:29Z",
+      "side": 1,
+      "message": "Please wait for internal-tests bot to turn green before landing",
+      "revId": "8363ceea6ad0e6814bae22923918df535984cbe8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
