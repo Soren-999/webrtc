@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73ee50c9_f5b2c5c2",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-30T06:03:30Z",
+      "side": 1,
+      "message": "I found that too but it means the current ice options are handled the wrong way...",
+      "parentUuid": "eb5b2a5b_9fdaafab",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49445edd_80958e9b",
         "filename": "pc/jsep_transport.cc",
         "patchSetId": 6
