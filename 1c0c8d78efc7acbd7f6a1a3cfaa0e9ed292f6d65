@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce337d2_5bdaf10d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-30T08:41:06Z",
+      "side": 1,
+      "message": "given the indications that ice-options are declarative, indicating support only, we should probably signal support always (and fix the code for whenever we don\u0027t conform to that).",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e84d92f_83c087c1",
