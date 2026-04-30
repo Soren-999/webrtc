@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb5b2a5b_9fdaafab",
+        "filename": "p2p/base/transport_description_factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-30T06:01:30Z",
+      "side": 1,
+      "message": "The best reference for this that I was able to find is https://datatracker.ietf.org/doc/html/rfc8839#section-5.6 which says:\n\n\"The existence of an \"ice-options\" in an offer indicates that a certain extension is supported by the agent, and it is willing to use it if the peer agent also includes the same extension in the answer.\"\n\nThe implementation here seems compatible with the rfc8839#section-5.6 wording. Is there another RFC passage that specifies that ice-options must be purely declarative?",
+      "parentUuid": "dee54beb_1d3d39b1",
+      "revId": "1c0c8d78efc7acbd7f6a1a3cfaa0e9ed292f6d65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49445edd_80958e9b",
         "filename": "pc/jsep_transport.cc",
         "patchSetId": 6
