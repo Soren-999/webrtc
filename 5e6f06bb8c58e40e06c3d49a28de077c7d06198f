@@ -22,6 +22,30 @@
       },
       "revId": "5e6f06bb8c58e40e06c3d49a28de077c7d06198f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d787ac_d21a92f4",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-30T07:14:22Z",
+      "side": 1,
+      "message": "This is just a first step. We should imo be removing the instantaneous metrics wherever possible a base the logging on aggregate deltas. Currently we are hiding things by logging (often, but it varies) one second averages - but we do it every 10s (see `kStatsLogIntervalMs`) so any big spike that happened at the beginning of the interval is essentially invisible. \n\nThis change is a step towards harmonizing the internal usage with how the externaal GetStats() / JS API works.\n\nBut I don\u0027t want to make this particular CL bigger than necessary.",
+      "parentUuid": "7e44d666_2046799a",
+      "range": {
+        "startLine": 688,
+        "startChar": 54,
+        "endLine": 688,
+        "endChar": 69
+      },
+      "revId": "5e6f06bb8c58e40e06c3d49a28de077c7d06198f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
