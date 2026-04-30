@@ -11,6 +11,13 @@
 #ifndef CALL_FAKE_PAYLOAD_TYPE_SUGGESTER_H_
 #define CALL_FAKE_PAYLOAD_TYPE_SUGGESTER_H_
 
+#include <map>
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+
+#include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/payload_type.h"
 #include "api/rtc_error.h"
@@ -20,6 +27,7 @@
 #include "media/base/codec.h"
 
 namespace webrtc {
+
 // Fake payload type suggester, for use in tests.
 // It uses a real PayloadTypePicker in order to do consistent PT
 // assignment.
@@ -27,14 +35,61 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
  public:
   RTCErrorOr<PayloadType> SuggestPayloadType(absl::string_view mid,
                                              const Codec& codec) override {
+    auto it =
+        forced_suggestions_.find(std::make_pair(std::string(mid), codec.name));
+    if (it != forced_suggestions_.end()) {
+      return it->second;
+    }
+    PayloadTypeRecorder& recorder = LookupRecorder(mid);
+    auto current_pt = recorder.LookupPayloadType(codec);
+    if (current_pt.ok()) {
+      return current_pt;
+    }
+    if (codec.id.IsSet()) {
+      if (!IsPayloadTypeConflict(codec.id, codec.name)) {
+        pt_picker_.AddMapping(codec.id, codec);
+        recorder.AddMapping(codec.id, codec);
+        return codec.id;
+      }
+    }
     // Ignores mid argument.
-    return pt_picker_.SuggestMapping(codec, nullptr);
+    auto result = pt_picker_.SuggestMapping(codec, &recorder);
+    if (result.ok()) {
+      recorder.AddMapping(result.value(), codec);
+    }
+    return result;
   }
-  RTCError AddLocalMapping(absl::string_view,
+
+  std::optional<Codec> LookupCodecGlobal(PayloadType payload_type) const {
+    return pt_picker_.LookupCodec(payload_type);
+  }
+
+  bool IsPayloadTypeConflict(PayloadType payload_type,
+                             const std::string& codec_name) const {
+    for (const auto& [mid, recorder] : recorders_) {
+      auto existing = recorder->LookupCodec(payload_type);
+      if (existing.ok() &&
+          !absl::EqualsIgnoreCase(existing.value().name, codec_name)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void SetSuggestion(absl::string_view mid,
+                     const std::string& codec_name,
+                     PayloadType suggestion) {
+    forced_suggestions_[std::make_pair(std::string(mid), codec_name)] =
+        suggestion;
+  }
+
+  RTCError AddLocalMapping(absl::string_view mid,
                            PayloadType payload_type,
                            const Codec& codec) override {
-    return RTCError::OK();
+    LookupRecorder(mid).AddMapping(payload_type, codec);
+    return pt_picker_.AddMapping(payload_type, codec);
   }
+
   RTCErrorOr<int> SuggestRtpHeaderExtensionId(
       absl::string_view mid,
       const RtpExtension& extension,
@@ -50,8 +105,23 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
   }
 
  private:
+  PayloadTypeRecorder& LookupRecorder(absl::string_view mid) {
+    auto it = recorders_.find(std::string(mid));
+    if (it == recorders_.end()) {
+      it = recorders_
+               .emplace(std::make_pair(
+                   std::string(mid),
+                   std::make_unique<PayloadTypeRecorder>(pt_picker_)))
+               .first;
+    }
+    return *it->second;
+  }
+
   PayloadTypePicker pt_picker_;
   RtpHeaderExtensionPicker rtp_extension_picker_;
+  std::map<std::pair<std::string, std::string>, PayloadType>
+      forced_suggestions_;
+  std::map<std::string, std::unique_ptr<PayloadTypeRecorder>> recorders_;
 };
 
 }  // namespace webrtc
