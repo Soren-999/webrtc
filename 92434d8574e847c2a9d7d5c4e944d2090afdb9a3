@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bd1d1f_d46dff95",
+        "filename": ".gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5509
+      },
+      "writtenOn": "2026-04-30T14:16:36Z",
+      "side": 1,
+      "message": "Update this comment\n\nMaybe replace with \", WebRTC supports older SDK versions\"",
+      "revId": "92434d8574e847c2a9d7d5c4e944d2090afdb9a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
