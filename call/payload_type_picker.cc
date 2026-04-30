@@ -11,6 +11,7 @@
 #include "call/payload_type_picker.h"
 
 #include <algorithm>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -245,6 +246,17 @@ RTCError PayloadTypePicker::AddMapping(PayloadType payload_type, Codec codec) {
   entries_.emplace_back(MapEntry(payload_type, codec));
   seen_payload_types_.emplace(payload_type);
   return RTCError::OK();
+}
+
+std::optional<Codec> PayloadTypePicker::LookupCodec(
+    PayloadType payload_type) const {
+  std::optional<Codec> result;
+  for (const auto& entry : entries_) {
+    if (entry.payload_type() == payload_type) {
+      result = entry.codec();
+    }
+  }
+  return result;
 }
 
 RTCError PayloadTypeRecorder::AddMapping(PayloadType payload_type,
