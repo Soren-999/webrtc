@@ -489,7 +489,8 @@ bool Port::GetStunMessage(std::span<const uint8_t> data,
     // Check for the presence of USERNAME and MESSAGE-INTEGRITY (if ICE) first.
     // If not present, fail with a 400 Bad Request.
     if (!stun_msg->GetByteString(STUN_ATTR_USERNAME) ||
-        !stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY)) {
+        (!stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) &&
+         !stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256))) {
       RTC_LOG(LS_ERROR) << ToString() << ": Received "
                         << StunMethodToString(stun_msg->type())
                         << " without username/M-I from: "
