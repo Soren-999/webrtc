@@ -2507,6 +2507,51 @@ TEST_F(PortTest, TestHandleStunMessageBadUsername) {
   EXPECT_EQ(STUN_ERROR_UNAUTHORIZED, port->last_stun_error_code());
 }
 
+// Test handling STUN messages with MI256 flag disabled.
+TEST_F(PortTest, TestMessageIntegrity256Flag) {
+  auto port = CreateTestPort(kLocalAddr2, "rfrag", "rpass");
+  port->set_enable_message_integrity256(false);
+
+  std::unique_ptr<IceMessage> in_msg, out_msg;
+  auto buf = std::make_unique<ByteBufferWriter>();
+  SocketAddress addr(kLocalAddr1);
+  std::string username;
+
+  // BINDING-REQUEST with MI256 should be rejected if disabled.
+  in_msg = CreateStunMessageWithUsername(STUN_BINDING_REQUEST, "rfrag:lfrag");
+  in_msg->AddMessageIntegrity256("rpass");
+  in_msg->AddFingerprint();
+  WriteStunMessage(*in_msg, buf.get());
+  EXPECT_TRUE(GetStunMessageFromBufferWriter(port.get(), buf.get(), addr,
+                                             &out_msg, &username));
+  EXPECT_TRUE(out_msg.get() == nullptr);
+  EXPECT_EQ(0, port->last_stun_error_code());
+}
+
+// Test that MI256 is used for serialization when enabled.
+TEST_F(PortTest, TestMessageIntegrity256Serialization) {
+  auto port = CreateTestPort(kLocalAddr1, "lfrag", "lpass");
+  port->set_enable_message_integrity256(true);
+
+  std::unique_ptr<IceMessage> request = CreateStunMessage(STUN_BINDING_REQUEST);
+  request->AddAttribute(std::make_unique<StunByteStringAttribute>(
+      STUN_ATTR_USERNAME, "rfrag:lfrag"));
+
+  // Trigger an error response which uses MI.
+  port->SendBindingErrorResponse(request.get(), kLocalAddr2,
+                                 STUN_ERROR_SERVER_ERROR,
+                                 STUN_ERROR_REASON_SERVER_ERROR);
+
+  ASSERT_THAT(
+      WaitUntil([&] { return port->last_stun_msg(); }, NotNull(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  IceMessage* response = port->last_stun_msg();
+  EXPECT_TRUE(response->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) !=
+              nullptr);
+  EXPECT_TRUE(response->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) == nullptr);
+}
+
 // Test handling STUN messages with missing or malformed M-I.
 TEST_F(PortTest, TestHandleStunMessageBadMessageIntegrity) {
   // Our port will act as the "remote" port.

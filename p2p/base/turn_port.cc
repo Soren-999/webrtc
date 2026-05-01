@@ -1195,7 +1195,14 @@ void TurnPort::AddRequestAuthInfo(StunMessage* msg) {
       std::make_unique<StunByteStringAttribute>(STUN_ATTR_REALM, realm_));
   msg->AddAttribute(
       std::make_unique<StunByteStringAttribute>(STUN_ATTR_NONCE, nonce_));
-  const bool success = msg->AddMessageIntegrity(hash());
+
+  RTC_DCHECK(enable_message_integrity256().has_value());
+  bool success = false;
+  if (*enable_message_integrity256()) {
+    success = msg->AddMessageIntegrity256(hash());
+  } else {
+    success = msg->AddMessageIntegrity(hash());
+  }
   RTC_DCHECK(success);
 }
 

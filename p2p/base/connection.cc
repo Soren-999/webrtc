@@ -577,6 +577,14 @@ void Connection::OnReadPacket(const ReceivedIpPacket& packet) {
       // id's match.
     case STUN_BINDING_RESPONSE:
     case STUN_BINDING_ERROR_RESPONSE:
+      if (msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) &&
+          port_->enable_message_integrity256().has_value() &&
+          !*port_->enable_message_integrity256()) {
+        RTC_LOG(LS_ERROR)
+            << ToString()
+            << ": Received response with MI256 but it is disabled.";
+        return;
+      }
       requests_.CheckResponse(msg.get());
       break;
 
@@ -839,7 +847,12 @@ void Connection::SendStunBindingResponse(const StunMessage* message) {
 
   MaybeAddDtlsPiggybackingAttributes(&response);
 
-  response.AddMessageIntegrity(local_candidate().password());
+  RTC_DCHECK(port_->enable_message_integrity256().has_value());
+  if (*port_->enable_message_integrity256()) {
+    response.AddMessageIntegrity256(local_candidate().password());
+  } else {
+    response.AddMessageIntegrity(local_candidate().password());
+  }
   response.AddFingerprint();
 
   SendResponseMessage(response);
@@ -1191,7 +1204,12 @@ std::unique_ptr<IceMessage> Connection::BuildPingRequest(
 
   MaybeAddDtlsPiggybackingAttributes(message.get());
 
-  message->AddMessageIntegrity(remote_candidate_.password());
+  RTC_DCHECK(port_->enable_message_integrity256().has_value());
+  if (*port_->enable_message_integrity256()) {
+    message->AddMessageIntegrity256(remote_candidate_.password());
+  } else {
+    message->AddMessageIntegrity(remote_candidate_.password());
+  }
   message->AddFingerprint();
 
   return message;

@@ -235,6 +235,9 @@ class PortInterface {
   // For debugging purposes.
   virtual const std::string& content_name() const = 0;
 
+  virtual std::optional<bool> enable_message_integrity256() const = 0;
+  virtual void set_enable_message_integrity256(std::optional<bool> enable) = 0;
+
   // Called when the Connection discovers a local peer reflexive candidate.
   virtual void AddPrflxCandidate(const Candidate& local) = 0;
 

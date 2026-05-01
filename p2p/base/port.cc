@@ -108,6 +108,7 @@ Port::Port(const PortParametersRef& args,
       ice_role_(ICEROLE_UNKNOWN),
       tiebreaker_(0),
       shared_socket_(shared_socket),
+      enable_message_integrity256_(args.enable_message_integrity256),
       network_cost_(args.network->GetCost(env_.field_trials())),
       role_conflict_callback_(nullptr),
       weak_factory_(this) {
@@ -488,9 +489,18 @@ bool Port::GetStunMessage(std::span<const uint8_t> data,
   if (stun_msg->type() == STUN_BINDING_REQUEST) {
     // Check for the presence of USERNAME and MESSAGE-INTEGRITY (if ICE) first.
     // If not present, fail with a 400 Bad Request.
+    if (stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) &&
+        enable_message_integrity256_.has_value() &&
+        !*enable_message_integrity256_) {
+      RTC_LOG(LS_ERROR)
+          << ToString()
+          << ": Received BINDING_REQUEST with MI256 but it is disabled.";
+      return true;
+    }
+    bool has_mi256 =
+        stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) != nullptr;
     if (!stun_msg->GetByteString(STUN_ATTR_USERNAME) ||
-        (!stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) &&
-         !stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256))) {
+        (!stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) && !has_mi256)) {
       RTC_LOG(LS_ERROR) << ToString() << ": Received "
                         << StunMethodToString(stun_msg->type())
                         << " without username/M-I from: "
@@ -582,6 +592,14 @@ bool Port::GetStunMessage(std::span<const uint8_t> data,
     // No stun attributes will be verified, if it's stun indication message.
     // Returning from end of the this method.
   } else if (stun_msg->type() == GOOG_PING_REQUEST) {
+    if (stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) &&
+        enable_message_integrity256_.has_value() &&
+        !*enable_message_integrity256_) {
+      RTC_LOG(LS_ERROR)
+          << ToString()
+          << ": Received GOOG_PING_REQUEST with MI256 but it is disabled.";
+      return true;
+    }
     if (stun_msg->ValidateMessageIntegrity(password_) !=
         StunMessage::IntegrityStatus::kIntegrityOk) {
       RTC_LOG(LS_ERROR) << ToString() << ": Received "
@@ -784,7 +802,12 @@ void Port::SendBindingErrorResponse(StunMessage* message,
       error_code != STUN_ERROR_UNAUTHORIZED &&
       message->type() != GOOG_PING_REQUEST) {
     if (message->type() == STUN_BINDING_REQUEST) {
-      response.AddMessageIntegrity(password_);
+      RTC_DCHECK(enable_message_integrity256_.has_value());
+      if (*enable_message_integrity256_) {
+        response.AddMessageIntegrity256(password_);
+      } else {
+        response.AddMessageIntegrity(password_);
+      }
     } else {
       response.AddMessageIntegrity32(password_);
     }
@@ -829,7 +852,12 @@ void Port::SendUnknownAttributesErrorResponse(
   }
   response.AddAttribute(std::move(unknown_attr));
 
-  response.AddMessageIntegrity(password_);
+  RTC_DCHECK(enable_message_integrity256_.has_value());
+  if (*enable_message_integrity256_) {
+    response.AddMessageIntegrity256(password_);
+  } else {
+    response.AddMessageIntegrity(password_);
+  }
   response.AddFingerprint();
 
   // Send the response message.
