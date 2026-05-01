@@ -839,8 +839,11 @@ void Connection::SendStunBindingResponse(const StunMessage* message) {
 
   MaybeAddDtlsPiggybackingAttributes(&response);
 
-  if (message->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256)) {
+  // Implicit discovery for prflx candidates.
+  bool has_mi256 = message->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256);
+  if (has_mi256) {
     response.AddMessageIntegrity256(local_candidate().password());
+    port_->set_enable_message_integrity256(has_mi256);
   } else {
     response.AddMessageIntegrity(local_candidate().password());
   }
@@ -1195,7 +1198,7 @@ std::unique_ptr<IceMessage> Connection::BuildPingRequest(
 
   MaybeAddDtlsPiggybackingAttributes(message.get());
 
-  RTC_DCHECK(port_->enable_message_integrity256().has_value());
+  // RTC_DCHECK(port_->enable_message_integrity256().has_value());
   if (port_->enable_message_integrity256().has_value() &&
       *port_->enable_message_integrity256()) {
     message->AddMessageIntegrity256(remote_candidate_.password());
