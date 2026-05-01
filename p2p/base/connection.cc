@@ -1878,6 +1878,7 @@ bool Connection::ShouldSendGoogPing(const StunMessage* message) {
         // STUN_ATTR_GOOG_MISC_INFO
         return type != STUN_ATTR_FINGERPRINT &&
                type != STUN_ATTR_MESSAGE_INTEGRITY &&
+               type != STUN_ATTR_MESSAGE_INTEGRITY256 &&
                type != STUN_ATTR_RETRANSMIT_COUNT &&
                type != STUN_ATTR_GOOG_MISC_INFO;
       })) {

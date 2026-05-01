@@ -283,6 +283,9 @@ bool TurnServer::CheckAuthorization(TurnServerConnection* conn,
   RTC_DCHECK(IsStunRequestType(msg->type()));
   const StunByteStringAttribute* mi_attr =
       msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY);
+  if (!mi_attr) {
+    mi_attr = msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256);
+  }
   const StunByteStringAttribute* username_attr =
       msg->GetByteString(STUN_ATTR_USERNAME);
   const StunByteStringAttribute* realm_attr =
