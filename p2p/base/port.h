@@ -164,7 +164,7 @@ class RTC_EXPORT Port : public PortInterface {
     absl::string_view content_name;
     LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory =
         nullptr;
-    std::optional<bool> enable_message_integrity256 = true;
+    std::optional<bool> enable_message_integrity256;
   };
 
  protected:
