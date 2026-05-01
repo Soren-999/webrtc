@@ -235,6 +235,12 @@ class PortInterface {
   // For debugging purposes.
   virtual const std::string& content_name() const = 0;
 
+  // TODO: bugs.webrtc.org/42225240 - make pure after roll.
+  virtual std::optional<bool> enable_message_integrity256() const {
+    return false;
+  }
+  virtual void set_enable_message_integrity256(std::optional<bool> enable) {}
+
   // Called when the Connection discovers a local peer reflexive candidate.
   virtual void AddPrflxCandidate(const Candidate& local) = 0;
 

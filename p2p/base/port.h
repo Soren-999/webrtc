@@ -164,6 +164,7 @@ class RTC_EXPORT Port : public PortInterface {
     absl::string_view content_name;
     LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory =
         nullptr;
+    std::optional<bool> enable_message_integrity256;
   };
 
  protected:
@@ -226,6 +227,15 @@ class RTC_EXPORT Port : public PortInterface {
   void set_content_name(absl::string_view content_name) {
     RTC_DCHECK_RUN_ON(thread_);
     content_name_ = std::string(content_name);
+  }
+
+  void set_enable_message_integrity256(std::optional<bool> enable) override {
+    RTC_DCHECK_RUN_ON(thread_);
+    enable_message_integrity256_ = enable;
+  }
+  std::optional<bool> enable_message_integrity256() const override {
+    RTC_DCHECK_RUN_ON(thread_);
+    return enable_message_integrity256_;
   }
 
   int component() const {
@@ -604,6 +614,7 @@ class RTC_EXPORT Port : public PortInterface {
   IceRole ice_role_ RTC_GUARDED_BY(thread_);
   uint64_t tiebreaker_ RTC_GUARDED_BY(thread_);
   bool shared_socket_ RTC_GUARDED_BY(thread_);
+  std::optional<bool> enable_message_integrity256_ RTC_GUARDED_BY(thread_);
 
   // A virtual cost perceived by the user, usually based on the network type
   // (WiFi. vs. Cellular). It takes precedence over the priority when

@@ -108,6 +108,7 @@ Port::Port(const PortParametersRef& args,
       ice_role_(ICEROLE_UNKNOWN),
       tiebreaker_(0),
       shared_socket_(shared_socket),
+      enable_message_integrity256_(args.enable_message_integrity256),
       network_cost_(args.network->GetCost(env_.field_trials())),
       role_conflict_callback_(nullptr),
       weak_factory_(this) {
@@ -486,11 +487,13 @@ bool Port::GetStunMessage(std::span<const uint8_t> data,
       stun_msg->GetNonComprehendedAttributes();
 
   if (stun_msg->type() == STUN_BINDING_REQUEST) {
-    // Check for the presence of USERNAME and MESSAGE-INTEGRITY (if ICE) first.
-    // If not present, fail with a 400 Bad Request.
+    // Check for the presence of USERNAME and MESSAGE-INTEGRITY(256) (if ICE)
+    // first. If not present, fail with a 400 Bad Request.
+    // TODO: bugs.webrtc.org/42225240 - Should -256 be accepted when disabled?
     if (!stun_msg->GetByteString(STUN_ATTR_USERNAME) ||
-        (!stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) &&
-         !stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256))) {
+        !((stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) !=
+           nullptr) ||
+          (stun_msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) != nullptr))) {
       RTC_LOG(LS_ERROR) << ToString() << ": Received "
                         << StunMethodToString(stun_msg->type())
                         << " without username/M-I from: "
@@ -784,7 +787,11 @@ void Port::SendBindingErrorResponse(StunMessage* message,
       error_code != STUN_ERROR_UNAUTHORIZED &&
       message->type() != GOOG_PING_REQUEST) {
     if (message->type() == STUN_BINDING_REQUEST) {
-      response.AddMessageIntegrity(password_);
+      if (message->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256)) {
+        response.AddMessageIntegrity256(password_);
+      } else {
+        response.AddMessageIntegrity(password_);
+      }
     } else {
       response.AddMessageIntegrity32(password_);
     }
@@ -829,7 +836,11 @@ void Port::SendUnknownAttributesErrorResponse(
   }
   response.AddAttribute(std::move(unknown_attr));
 
-  response.AddMessageIntegrity(password_);
+  if (message->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256)) {
+    response.AddMessageIntegrity256(password_);
+  } else {
+    response.AddMessageIntegrity(password_);
+  }
   response.AddFingerprint();
 
   // Send the response message.
