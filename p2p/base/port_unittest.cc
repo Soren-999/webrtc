@@ -262,10 +262,12 @@ class TestChannel {
         msg->GetUInt32(STUN_ATTR_PRIORITY);
     const StunByteStringAttribute* mi_attr =
         msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY);
+    const StunByteStringAttribute* mi_attr256 =
+        msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256);
     const StunUInt32Attribute* fingerprint_attr =
         msg->GetUInt32(STUN_ATTR_FINGERPRINT);
     EXPECT_TRUE(priority_attr != nullptr);
-    EXPECT_TRUE(mi_attr != nullptr);
+    EXPECT_TRUE(mi_attr != nullptr || mi_attr256 != nullptr);
     EXPECT_TRUE(fingerprint_attr != nullptr);
     remote_address_ = addr;
     remote_request_ = CopyStunMessage(*msg);
@@ -457,7 +459,8 @@ class PortTest : public ::testing::Test {
                                  .socket_factory = socket_factory,
                                  .network = MakeNetwork(addr),
                                  .ice_username_fragment = username_,
-                                 .ice_password = password_},
+                                 .ice_password = password_,
+                                 .enable_message_integrity256 = false},
                                 0, 0, true, std::nullopt);
     port->SetIceTiebreaker(kTiebreakerDefault);
     return port;
@@ -787,7 +790,8 @@ class PortTest : public ::testing::Test {
         .socket_factory = &socket_factory_,
         .network = MakeNetwork(addr),
         .ice_username_fragment = username,
-        .ice_password = password};
+        .ice_password = password,
+        .enable_message_integrity256 = false};
     auto port = std::make_unique<TestPort>(args, 0, 0);
     port->SubscribeRoleConflict([this]() { OnRoleConflict(); });
     return port;
@@ -2505,6 +2509,52 @@ TEST_F(PortTest, TestHandleStunMessageBadUsername) {
   EXPECT_TRUE(out_msg.get() == nullptr);
   EXPECT_EQ("", username);
   EXPECT_EQ(STUN_ERROR_UNAUTHORIZED, port->last_stun_error_code());
+}
+
+// Test handling STUN request with MI256 when explictly disabled.
+TEST_F(PortTest, TestMessageIntegrity256Disabled) {
+  auto port = CreateTestPort(kLocalAddr2, "rfrag", "rpass");
+  port->set_enable_message_integrity256(false);
+
+  std::unique_ptr<IceMessage> in_msg, out_msg;
+  auto buf = std::make_unique<ByteBufferWriter>();
+  SocketAddress addr(kLocalAddr1);
+  std::string username;
+
+  // BINDING-REQUEST with MI256 is ok-ish even when disabled.
+  in_msg = CreateStunMessageWithUsername(STUN_BINDING_REQUEST, "rfrag:lfrag");
+  in_msg->AddMessageIntegrity256("rpass");
+  in_msg->AddFingerprint();
+  WriteStunMessage(*in_msg, buf.get());
+  EXPECT_TRUE(GetStunMessageFromBufferWriter(port.get(), buf.get(), addr,
+                                             &out_msg, &username));
+  EXPECT_FALSE(out_msg.get() == nullptr);
+  EXPECT_EQ(0, port->last_stun_error_code());
+}
+
+// Test that MI256 is used for error responses if request used it.
+TEST_F(PortTest, TestMessageIntegrity256ErrorResponse) {
+  auto port = CreateTestPort(kLocalAddr1, "lfrag", "lpass");
+  port->set_enable_message_integrity256(false);
+
+  std::unique_ptr<IceMessage> request = CreateStunMessage(STUN_BINDING_REQUEST);
+  request->AddAttribute(std::make_unique<StunByteStringAttribute>(
+      STUN_ATTR_USERNAME, "rfrag:lfrag"));
+  request->AddMessageIntegrity256("lpass");
+
+  // Trigger an error response which uses MI.
+  port->SendBindingErrorResponse(request.get(), kLocalAddr2,
+                                 STUN_ERROR_SERVER_ERROR,
+                                 STUN_ERROR_REASON_SERVER_ERROR);
+
+  ASSERT_THAT(
+      WaitUntil([&] { return port->last_stun_msg(); }, NotNull(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  IceMessage* response = port->last_stun_msg();
+  EXPECT_TRUE(response->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) !=
+              nullptr);
+  EXPECT_TRUE(response->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY) == nullptr);
 }
 
 // Test handling STUN messages with missing or malformed M-I.

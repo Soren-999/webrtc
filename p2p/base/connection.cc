@@ -839,7 +839,12 @@ void Connection::SendStunBindingResponse(const StunMessage* message) {
 
   MaybeAddDtlsPiggybackingAttributes(&response);
 
-  response.AddMessageIntegrity(local_candidate().password());
+  RTC_DCHECK(port_->enable_message_integrity256().has_value());
+  if (*port_->enable_message_integrity256()) {
+    response.AddMessageIntegrity256(local_candidate().password());
+  } else {
+    response.AddMessageIntegrity(local_candidate().password());
+  }
   response.AddFingerprint();
 
   SendResponseMessage(response);
@@ -1191,7 +1196,12 @@ std::unique_ptr<IceMessage> Connection::BuildPingRequest(
 
   MaybeAddDtlsPiggybackingAttributes(message.get());
 
-  message->AddMessageIntegrity(remote_candidate_.password());
+  RTC_DCHECK(port_->enable_message_integrity256().has_value());
+  if (*port_->enable_message_integrity256()) {
+    message->AddMessageIntegrity256(remote_candidate_.password());
+  } else {
+    message->AddMessageIntegrity(remote_candidate_.password());
+  }
   message->AddFingerprint();
 
   return message;
