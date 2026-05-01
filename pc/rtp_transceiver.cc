@@ -1369,7 +1369,6 @@ void RtpTransceiver::OnNegotiationUpdate(
 
 bool RtpTransceiver::SetRtpTransport(RtpTransportInternal* transport) {
   RTC_DCHECK_RUN_ON(context()->network_thread());
-  RTC_DCHECK(channel_);
 
   if (transport == rtp_transport_) {
     return true;
@@ -1377,7 +1376,7 @@ bool RtpTransceiver::SetRtpTransport(RtpTransportInternal* transport) {
 
   ClearRtpTransportState();
 
-  if (!channel_->SetRtpTransport(transport)) {
+  if (channel_ && !channel_->SetRtpTransport(transport)) {
     return false;
   }
 
