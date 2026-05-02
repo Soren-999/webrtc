@@ -56,18 +56,19 @@ enum StunMessageType : uint16_t {
 // RETRANSMIT_COUNT is the number of outstanding pings without a response at
 // the time the packet is generated.
 enum StunAttributeType {
-  STUN_ATTR_MAPPED_ADDRESS = 0x0001,      // Address
-  STUN_ATTR_USERNAME = 0x0006,            // ByteString
-  STUN_ATTR_MESSAGE_INTEGRITY = 0x0008,   // ByteString, 20 bytes
-  STUN_ATTR_ERROR_CODE = 0x0009,          // ErrorCode
-  STUN_ATTR_UNKNOWN_ATTRIBUTES = 0x000a,  // UInt16List
-  STUN_ATTR_REALM = 0x0014,               // ByteString
-  STUN_ATTR_NONCE = 0x0015,               // ByteString
-  STUN_ATTR_XOR_MAPPED_ADDRESS = 0x0020,  // XorAddress
-  STUN_ATTR_SOFTWARE = 0x8022,            // ByteString
-  STUN_ATTR_ALTERNATE_SERVER = 0x8023,    // Address
-  STUN_ATTR_FINGERPRINT = 0x8028,         // UInt32
-  STUN_ATTR_RETRANSMIT_COUNT = 0xFF00     // UInt32
+  STUN_ATTR_MAPPED_ADDRESS = 0x0001,        // Address
+  STUN_ATTR_USERNAME = 0x0006,              // ByteString
+  STUN_ATTR_MESSAGE_INTEGRITY = 0x0008,     // ByteString, 20 bytes
+  STUN_ATTR_MESSAGE_INTEGRITY256 = 0x001C,  // ByteString, 32 bytes
+  STUN_ATTR_ERROR_CODE = 0x0009,            // ErrorCode
+  STUN_ATTR_UNKNOWN_ATTRIBUTES = 0x000a,    // UInt16List
+  STUN_ATTR_REALM = 0x0014,                 // ByteString
+  STUN_ATTR_NONCE = 0x0015,                 // ByteString
+  STUN_ATTR_XOR_MAPPED_ADDRESS = 0x0020,    // XorAddress
+  STUN_ATTR_SOFTWARE = 0x8022,              // ByteString
+  STUN_ATTR_ALTERNATE_SERVER = 0x8023,      // Address
+  STUN_ATTR_FINGERPRINT = 0x8028,           // UInt32
+  STUN_ATTR_RETRANSMIT_COUNT = 0xFF00       // UInt32
 };
 
 // These are the types of the values associated with the attributes above.
@@ -135,6 +136,7 @@ const size_t kStunLegacyTransactionIdLength = 16;
 
 // STUN Message Integrity HMAC length.
 const size_t kStunMessageIntegritySize = 20;
+const size_t kStunMessageIntegrity256Size = 32;
 // Size of STUN_ATTR_MESSAGE_INTEGRITY_32
 const size_t kStunMessageIntegrity32Size = 4;
 
@@ -251,6 +253,10 @@ class StunMessage {
   // Adds a MESSAGE-INTEGRITY attribute that is valid for the current message.
   bool AddMessageIntegrity(absl::string_view password);
 
+  // Adds a MESSAGE-INTEGRITY256 attribute that is valid for the current
+  // message.
+  bool AddMessageIntegrity256(absl::string_view password);
+
   // Adds a STUN_ATTR_GOOG_MESSAGE_INTEGRITY_32 attribute that is valid for the
   // current message.
   bool AddMessageIntegrity32(absl::string_view password);
@@ -315,6 +321,11 @@ class StunMessage {
     return ValidateMessageIntegrityForTesting(
         password, AsUint8Span(std::span(data, size)));
   }
+
+  // Expose raw-buffer ValidateMessageIntegrity256 function for testing.
+  static bool ValidateMessageIntegrity256ForTesting(
+      const std::string& password,
+      std::span<const uint8_t> data);
 
   // Expose raw-buffer ValidateMessageIntegrity function for testing.
   static bool ValidateMessageIntegrity32ForTesting(

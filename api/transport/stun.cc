@@ -45,7 +45,6 @@ namespace webrtc {
 namespace {
 
 const int k127Utf8CharactersLengthInBytes = 508;
-const int kMessageIntegrityAttributeLength = 20;
 const int kTheoreticalMaximumAttributeLength = 65535;
 
 uint32_t ReduceTransactionId(absl::string_view transaction_id) {
@@ -72,8 +71,9 @@ bool LengthValid(int type, int length) {
       return length <=
              k127Utf8CharactersLengthInBytes;  // RFC 8489 section 14.3
     case STUN_ATTR_MESSAGE_INTEGRITY:
-      return length ==
-             kMessageIntegrityAttributeLength;  // RFC 8489 section 14.5
+      return length == kStunMessageIntegritySize;  // RFC 8489 section 14.5
+    case STUN_ATTR_MESSAGE_INTEGRITY256:
+      return length == kStunMessageIntegrity256Size;  // RFC 8489 section 14.6
     case STUN_ATTR_REALM:
       return length <=
              k127Utf8CharactersLengthInBytes;  // RFC 8489 section 14.9
@@ -254,7 +254,15 @@ StunMessage::IntegrityStatus StunMessage::ValidateMessageIntegrity(
   RTC_DCHECK(integrity_ == IntegrityStatus::kNotSet)
       << "Usage error: Verification should only be done once";
   password_ = password;
-  if (GetByteString(STUN_ATTR_MESSAGE_INTEGRITY)) {
+  if (GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256)) {
+    if (ValidateMessageIntegrityOfType(STUN_ATTR_MESSAGE_INTEGRITY256,
+                                       kStunMessageIntegrity256Size, buffer_,
+                                       password)) {
+      integrity_ = IntegrityStatus::kIntegrityOk;
+    } else {
+      integrity_ = IntegrityStatus::kIntegrityBad;
+    }
+  } else if (GetByteString(STUN_ATTR_MESSAGE_INTEGRITY)) {
     if (ValidateMessageIntegrityOfType(STUN_ATTR_MESSAGE_INTEGRITY,
                                        kStunMessageIntegritySize, buffer_,
                                        password)) {
@@ -356,6 +364,14 @@ bool StunMessage::ValidateMessageIntegrityForTesting(
       STUN_ATTR_MESSAGE_INTEGRITY, kStunMessageIntegritySize, data, password);
 }
 
+bool StunMessage::ValidateMessageIntegrity256ForTesting(
+    const std::string& password,
+    std::span<const uint8_t> data) {
+  return ValidateMessageIntegrityOfType(STUN_ATTR_MESSAGE_INTEGRITY256,
+                                        kStunMessageIntegrity256Size, data,
+                                        password);
+}
+
 bool StunMessage::ValidateMessageIntegrity32ForTesting(
     const std::string& password,
     std::span<const uint8_t> data) {
@@ -370,7 +386,7 @@ bool StunMessage::ValidateMessageIntegrityOfType(int mi_attr_type,
                                                  size_t mi_attr_size,
                                                  std::span<const uint8_t> data,
                                                  const std::string& password) {
-  RTC_DCHECK(mi_attr_size <= kStunMessageIntegritySize);
+  RTC_DCHECK(mi_attr_size <= kStunMessageIntegrity256Size);
 
   // Verifying the size of the message.
   if ((data.size() % 4) != 0 || data.size() < kStunHeaderSize) {
@@ -435,11 +451,15 @@ bool StunMessage::ValidateMessageIntegrityOfType(int mi_attr_type,
             static_cast<uint16_t>(new_adjusted_len));
   }
 
-  std::array<uint8_t, kStunMessageIntegritySize> hmac;
-  size_t ret = ComputeHmac(DIGEST_SHA_1, AsUint8Span(password),
+  const char* hash_method = (mi_attr_type == STUN_ATTR_MESSAGE_INTEGRITY256)
+                                ? DIGEST_SHA_256
+                                : DIGEST_SHA_1;
+
+  std::array<uint8_t, kStunMessageIntegrity256Size> hmac;
+  size_t ret = ComputeHmac(hash_method, AsUint8Span(password),
                            std::span(temp_data.get(), mi_pos), hmac);
-  if (ret != hmac.size()) {
-    RTC_DCHECK_NOTREACHED() << "hmac return != hmac.size()";
+  if (ret < mi_attr_size) {
+    RTC_DCHECK_NOTREACHED() << "hmac return < mi_attr_size";
     return false;
   }
 
@@ -454,6 +474,11 @@ bool StunMessage::AddMessageIntegrity(absl::string_view password) {
                                    kStunMessageIntegritySize, password);
 }
 
+bool StunMessage::AddMessageIntegrity256(absl::string_view password) {
+  return AddMessageIntegrityOfType(STUN_ATTR_MESSAGE_INTEGRITY256,
+                                   kStunMessageIntegrity256Size, password);
+}
+
 bool StunMessage::AddMessageIntegrity32(absl::string_view password) {
   return AddMessageIntegrityOfType(STUN_ATTR_GOOG_MESSAGE_INTEGRITY_32,
                                    kStunMessageIntegrity32Size, password);
@@ -464,7 +489,7 @@ bool StunMessage::AddMessageIntegrityOfType(int attr_type,
                                             absl::string_view key) {
   // Add the attribute with a dummy value. Since this is a known attribute, it
   // can't fail.
-  RTC_DCHECK(attr_size <= kStunMessageIntegritySize);
+  RTC_DCHECK(attr_size <= MessageDigest::kMaxSize);
   auto msg_integrity_attr_ptr = std::make_unique<StunByteStringAttribute>(
       attr_type, std::string(attr_size, '0'));
   auto* msg_integrity_attr = msg_integrity_attr_ptr.get();
@@ -477,10 +502,15 @@ bool StunMessage::AddMessageIntegrityOfType(int attr_type,
 
   int msg_len_for_hmac = static_cast<int>(
       buf.Length() - kStunAttributeHeaderSize - msg_integrity_attr->length());
-  std::array<uint8_t, kStunMessageIntegritySize> hmac;
-  size_t ret = ComputeHmac(DIGEST_SHA_1, AsUint8Span(key),
+
+  const char* hash_method = (attr_type == STUN_ATTR_MESSAGE_INTEGRITY256)
+                                ? DIGEST_SHA_256
+                                : DIGEST_SHA_1;
+
+  std::array<uint8_t, MessageDigest::kMaxSize> hmac;
+  size_t ret = ComputeHmac(hash_method, AsUint8Span(key),
                            std::span(buf.Data(), msg_len_for_hmac), hmac);
-  if (ret != hmac.size()) {
+  if (ret < attr_size) {
     RTC_DCHECK_NOTREACHED();
     RTC_LOG(LS_ERROR) << "HMAC computation failed. Message-Integrity "
                          "has dummy value.";
@@ -690,6 +720,8 @@ StunAttributeValueType StunMessage::GetAttributeValueType(int type) const {
     case STUN_ATTR_USERNAME:
       return STUN_VALUE_BYTE_STRING;
     case STUN_ATTR_MESSAGE_INTEGRITY:
+      return STUN_VALUE_BYTE_STRING;
+    case STUN_ATTR_MESSAGE_INTEGRITY256:
       return STUN_VALUE_BYTE_STRING;
     case STUN_ATTR_ERROR_CODE:
       return STUN_VALUE_ERROR_CODE;
