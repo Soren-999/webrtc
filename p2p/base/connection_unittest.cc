@@ -141,7 +141,8 @@ class ConnectionTest : public ::testing::Test {
         .socket_factory = &socket_factory_,
         .network = MakeNetwork(addr),
         .ice_username_fragment = username,
-        .ice_password = password};
+        .ice_password = password,
+        .enable_message_integrity256 = false};
     auto port = std::make_unique<TestPort>(args, 0, 0);
     port->SubscribeRoleConflict([this]() { OnRoleConflict(); });
     return port;
