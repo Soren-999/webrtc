@@ -74,6 +74,12 @@ class FakeIceLiteAgent : public ActiveIceControllerInterface {
                 args_.ice_agent->UpdateConnectionStates();
               }
             }
+            if (selected_ == nullptr) {
+              selected_ = connection;
+              MarkConnectionInUse(selected_);
+              args_.ice_agent->SwitchSelectedConnection(
+                  connection, IceSwitchReason::DATA_RECEIVED);
+            }
           }
         }));
   }
@@ -110,12 +116,25 @@ class FakeIceLiteAgent : public ActiveIceControllerInterface {
       // APPLICATION_REQUESTED,
       case IceSwitchReason::NOMINATION_ON_CONTROLLED_SIDE:
       case IceSwitchReason::DATA_RECEIVED:
+        if (selected == nullptr) {
+          return false;
+        }
+        if (selected_ == selected) {
+          return true;
+        }
+        if (selected_) {
+          UnmarkConnection(selected_);
+        }
+
         if (selected) {
-          // selected->set_writable_for_fake_ice_lite();
+          selected_ = selected;
+          MarkConnectionInUse(selected);
+          selected->set_writable_for_fake_ice_lite();
           args_.ice_agent->SwitchSelectedConnection(selected, reason);
           args_.ice_agent->UpdateConnectionStates();
           return true;
         }
+        return true;
         break;
       default:
         // All the other can happen, which is ok
@@ -133,6 +152,7 @@ class FakeIceLiteAgent : public ActiveIceControllerInterface {
   TaskQueueBase* const network_thread_;
   ScopedTaskSafety task_safety_;
   std::map<const Connection*, int> connections_in_use_;
+  const Connection* selected_ = nullptr;
 
   void MarkConnectionInUse(const Connection* con) {
     connections_in_use_[con]++;

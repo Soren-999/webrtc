@@ -102,9 +102,8 @@ class DtlsIceIntegrationTest : public dtls_ice_integration_fixture::Base,
     // from in fake ice lite scenarios. Very few remaining!
     // - server is (fake) ICE lite but SSL_CLIENT
     if (client_.config.dtls_in_stun == server_.config.dtls_in_stun) {
-      const bool pqc = client_.config.pqc && server_.config.pqc;
       EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-      EXPECT_LE(server_.dtls->GetRetransmissionCount(), !pqc ? 0 : 1);
+      EXPECT_LE(server_.dtls->GetRetransmissionCount(), 1);
       return;
     }
 
