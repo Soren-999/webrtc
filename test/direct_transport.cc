@@ -58,7 +58,7 @@ MediaType Demuxer::GetMediaType(const uint8_t* packet_data,
 }
 
 DirectTransport::DirectTransport(
-    TaskQueueBase* task_queue,
+    Thread* network_thread,
     std::unique_ptr<SimulatedPacketReceiverInterface> pipe,
     Call* send_call,
     const std::map<uint8_t, MediaType>& payload_type_map,
@@ -66,17 +66,22 @@ DirectTransport::DirectTransport(
     std::span<const RtpExtension> video_extensions)
     : clock_(*Clock::GetRealTimeClock()),
       send_call_(send_call),
-      task_queue_(task_queue),
+      network_thread_(network_thread),
       demuxer_(payload_type_map),
       fake_network_(std::move(pipe)),
       audio_extensions_(audio_extensions),
       video_extensions_(video_extensions) {
+  RTC_DCHECK(network_thread);
+  if (send_call) {
+    RTC_DCHECK_EQ(static_cast<TaskQueueBase*>(network_thread),
+                  send_call->network_thread());
+  }
   Start();
 }
 
 DirectTransport::DirectTransport(
     const Environment& env,
-    TaskQueueBase* task_queue,
+    Thread* network_thread,
     std::unique_ptr<SimulatedPacketReceiverInterface> pipe,
     Call* send_call,
     const std::map<uint8_t, MediaType>& payload_type_map,
@@ -85,31 +90,53 @@ DirectTransport::DirectTransport(
     : env_(env),
       clock_(env.clock()),
       send_call_(send_call),
-      task_queue_(task_queue),
+      network_thread_(network_thread),
       demuxer_(payload_type_map),
       fake_network_(std::move(pipe)),
       audio_extensions_(audio_extensions),
       video_extensions_(video_extensions) {
+  RTC_DCHECK(network_thread);
+  if (send_call) {
+    RTC_DCHECK_EQ(static_cast<TaskQueueBase*>(network_thread),
+                  send_call->network_thread());
+  }
   Start();
 }
 
 DirectTransport::~DirectTransport() {
-  next_process_task_.Stop();
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  // Synchronously stop delayed packet processing on the network thread. This
+  // prevents use-after-free crashes if a scheduled process task executes after
+  // the DirectTransport instance is destroyed.
+  network_thread_->BlockingCall([this] {
+    // process_lock_ protects next_process_task_ state mutations and satisfies
+    // the RTC_GUARDED_BY thread annotation static analysis.
+    MutexLock lock(&process_lock_);
+    next_process_task_.Stop();
+  });
 }
 
 void DirectTransport::SetReceiver(PacketReceiver* receiver) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   fake_network_->SetReceiver(receiver);
 }
 
 bool DirectTransport::SendRtp(std::span<const uint8_t> data,
                               const PacketOptions& options) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   if (send_call_) {
     SentPacketInfo sent_packet(options.packet_id, clock_.TimeInMilliseconds());
     sent_packet.info.included_in_feedback = options.included_in_feedback;
     sent_packet.info.included_in_allocation = options.included_in_allocation;
     sent_packet.info.packet_size_bytes = data.size();
     sent_packet.info.packet_type = PacketType::kData;
-    send_call_->OnSentPacket(sent_packet);
+    if (!network_thread_->IsCurrent()) {
+      network_thread_->PostTask([send_call = send_call_, sent_packet]() {
+        send_call->OnSentPacket(sent_packet);
+      });
+    } else {
+      send_call_->OnSentPacket(sent_packet);
+    }
   }
 
   const RtpHeaderExtensionMap* extensions = nullptr;
@@ -141,6 +168,7 @@ bool DirectTransport::SendRtp(std::span<const uint8_t> data,
 
 bool DirectTransport::SendRtcp(std::span<const uint8_t> data,
                                const PacketOptions& /* options */) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   fake_network_->DeliverRtcpPacket(CopyOnWriteBuffer(data));
   MutexLock lock(&process_lock_);
   if (!next_process_task_.Running())
@@ -153,10 +181,13 @@ int DirectTransport::GetAverageDelayMs() {
 }
 
 void DirectTransport::Start() {
-  RTC_DCHECK(task_queue_);
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_DCHECK(network_thread_);
   if (send_call_) {
-    send_call_->SignalChannelNetworkState(MediaType::AUDIO, kNetworkUp);
-    send_call_->SignalChannelNetworkState(MediaType::VIDEO, kNetworkUp);
+    network_thread_->BlockingCall([this]() {
+      send_call_->SignalChannelNetworkState(MediaType::AUDIO, kNetworkUp);
+      send_call_->SignalChannelNetworkState(MediaType::VIDEO, kNetworkUp);
+    });
   }
 }
 
@@ -167,7 +198,7 @@ void DirectTransport::ProcessPackets() {
     return;
 
   next_process_task_ = RepeatingTaskHandle::DelayedStart(
-      task_queue_, TimeDelta::Millis(*initial_delay_ms), [this] {
+      network_thread_, TimeDelta::Millis(*initial_delay_ms), [this] {
         fake_network_->Process();
         if (auto delay_ms = fake_network_->TimeUntilNextProcess())
           return TimeDelta::Millis(*delay_ms);
