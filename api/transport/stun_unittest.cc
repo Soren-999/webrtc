@@ -1227,6 +1227,36 @@ TEST_F(StunTest, AddMessageIntegrity) {
 }
 
 // Check our STUN message validation code against the RFC5769 test messages.
+TEST_F(StunTest, ValidateMessageIntegrity256) {
+  StunMessage msg(STUN_BINDING_REQUEST);
+  msg.AddMessageIntegrity256("password");
+  ByteBufferWriter out;
+  EXPECT_TRUE(msg.Write(&out));
+
+  EXPECT_TRUE(StunMessage::ValidateMessageIntegrity256ForTesting(
+      "password", out.DataView()));
+  EXPECT_FALSE(StunMessage::ValidateMessageIntegrity256ForTesting(
+      "InvalidPassword", out.DataView()));
+}
+
+TEST_F(StunTest, AddMessageIntegrity256) {
+  StunMessage msg(STUN_BINDING_REQUEST);
+  EXPECT_TRUE(msg.AddMessageIntegrity256("password"));
+  const StunByteStringAttribute* mi256_attr =
+      msg.GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256);
+  ASSERT_TRUE(mi256_attr != nullptr);
+  EXPECT_EQ(kStunMessageIntegrity256Size, mi256_attr->length());
+
+  ByteBufferWriter out;
+  EXPECT_TRUE(msg.Write(&out));
+
+  StunMessage msg2;
+  ByteBufferReader reader(out.DataView());
+  EXPECT_TRUE(msg2.Read(&reader));
+  EXPECT_EQ(msg2.ValidateMessageIntegrity("password"),
+            StunMessage::IntegrityStatus::kIntegrityOk);
+}
+
 TEST_F(StunTest, ValidateMessageIntegrity32) {
   // Try the messages from RFC 5769.
   EXPECT_TRUE(StunMessage::ValidateMessageIntegrity32ForTesting(
