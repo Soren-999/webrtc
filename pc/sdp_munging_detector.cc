@@ -99,6 +99,18 @@ SdpMungingType DetermineTransportModification(
       if (created_trickle && !set_trickle) {
         return SdpMungingType::kIceOptionsTrickle;
       }
+      bool created_mi256 =
+          absl::c_find(
+              last_created_transport_infos[i].description.transport_options,
+              ICE_OPTION_MI256) !=
+          last_created_transport_infos[i].description.transport_options.end();
+      bool set_mi256 =
+          absl::c_find(transport_infos_to_set[i].description.transport_options,
+                       ICE_OPTION_MI256) !=
+          transport_infos_to_set[i].description.transport_options.end();
+      if (created_mi256 != set_mi256) {
+        return SdpMungingType::kIceOptionsMi256;
+      }
       return SdpMungingType::kIceOptions;
     }
   }
@@ -742,6 +754,8 @@ bool IsSdpMungingAllowed(SdpMungingType sdp_munging_type,
     case SdpMungingType::kSframe:
       return false;
     case SdpMungingType::kDataChannelSctpInit:
+      return false;
+    case SdpMungingType::kIceOptionsMi256:
       return false;
     default:
       // Handled below.
