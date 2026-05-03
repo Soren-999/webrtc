@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10b19a8_ba5a40ea",
+        "filename": "test/pc/e2e/analyzer/video/dvqa/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-05-03T13:29:42Z",
+      "side": 1,
+      "message": "this looks weird to me, thought build targets where always visible from the same folder",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "04c10a147cc33de6dabf42cf6a0bd67410715286",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
