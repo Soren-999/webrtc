@@ -235,6 +235,10 @@ class PortInterface {
   // For debugging purposes.
   virtual const std::string& content_name() const = 0;
 
+  // TODO: bugs.webrtc.org/42225240 - make pure after roll.
+  virtual bool EnableIceMessageIntegrity256() const { return false; }
+  virtual void SetEnableIceMessageIntegrity256(bool enable) {}
+
   // Called when the Connection discovers a local peer reflexive candidate.
   virtual void AddPrflxCandidate(const Candidate& local) = 0;
 
