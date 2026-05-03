@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cda421_b6b51a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-03T15:47:47Z",
+      "side": 1,
+      "message": "Will the code fail to compile if compiling against an earlier BoringSSL version (or an OpenSSL version), or will it just silently fail because of a missing retransmit?",
+      "revId": "9929c338939c891caa1576ca154e5414665a5895",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
