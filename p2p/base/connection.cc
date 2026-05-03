@@ -697,6 +697,10 @@ void Connection::HandleStunBindingOrGoogPingRequest(IceMessage* msg) {
 
   const SocketAddress& remote_addr = remote_candidate_.address();
   if (msg->type() == STUN_BINDING_REQUEST) {
+    // Discover MI-256 usage for the prflx case.
+    port_->SetEnableIceMessageIntegrity256(
+        msg->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256) != nullptr);
+
     // Check for role conflicts.
     const std::string& remote_ufrag = remote_candidate_.username();
     if (!port_->MaybeIceRoleConflict(remote_addr, msg, remote_ufrag)) {
@@ -839,7 +843,11 @@ void Connection::SendStunBindingResponse(const StunMessage* message) {
 
   MaybeAddDtlsPiggybackingAttributes(&response);
 
-  response.AddMessageIntegrity(local_candidate().password());
+  if (message->GetByteString(STUN_ATTR_MESSAGE_INTEGRITY256)) {
+    response.AddMessageIntegrity256(local_candidate().password());
+  } else {
+    response.AddMessageIntegrity(local_candidate().password());
+  }
   response.AddFingerprint();
 
   SendResponseMessage(response);
@@ -1191,7 +1199,11 @@ std::unique_ptr<IceMessage> Connection::BuildPingRequest(
 
   MaybeAddDtlsPiggybackingAttributes(message.get());
 
-  message->AddMessageIntegrity(remote_candidate_.password());
+  if (port_->EnableIceMessageIntegrity256()) {
+    message->AddMessageIntegrity256(remote_candidate_.password());
+  } else {
+    message->AddMessageIntegrity(remote_candidate_.password());
+  }
   message->AddFingerprint();
 
   return message;
