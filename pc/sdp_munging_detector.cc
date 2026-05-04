@@ -434,6 +434,31 @@ SdpMungingType DetermineVideoSdpModification(
   return SdpMungingType::kNoModification;
 }
 
+SdpMungingType DetermineMsidModification(
+    const MediaContentDescription* last_created_media_description,
+    const MediaContentDescription* media_description_to_set) {
+  RTC_DCHECK(last_created_media_description);
+  RTC_DCHECK(media_description_to_set);
+  // Only streams()[0] is serialized as a=msid in Unified Plan.
+  if (last_created_media_description->streams().empty() &&
+      media_description_to_set->streams().empty()) {
+    return SdpMungingType::kNoModification;
+  }
+  const StreamParams& created_stream_params =
+      last_created_media_description->streams()[0];
+  const StreamParams& set_stream_params =
+      media_description_to_set->streams()[0];
+  if (created_stream_params.stream_ids() != set_stream_params.stream_ids()) {
+    RTC_LOG(LS_WARNING) << "SDP munging: msid stream modified.";
+    return SdpMungingType::kMsidStream;
+  }
+  if (created_stream_params.id != set_stream_params.id) {
+    RTC_LOG(LS_WARNING) << "SDP munging: msid track (deprecated) modified.";
+    return SdpMungingType::kMsidTrack;
+  }
+  return SdpMungingType::kNoModification;
+}
+
 SdpMungingType DetermineDataSdpModification(
     const MediaContentDescription* last_created_media_description,
     const MediaContentDescription* media_description_to_set) {
@@ -549,6 +574,14 @@ SdpMungingType DetermineContentsModification(
         media_description_to_set->sframe_enabled()) {
       RTC_LOG(LS_ERROR) << "SDP munging: sframe attribute modified.";
       return SdpMungingType::kSframe;
+    }
+
+    // Validate msid attribute (stream id and track id).
+    // This implicitly validates the first ssrc-specific msid too.
+    type = DetermineMsidModification(last_created_media_description,
+                                     media_description_to_set);
+    if (type != SdpMungingType::kNoModification) {
+      return type;
     }
 
     // Validate media streams.
