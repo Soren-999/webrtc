@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7143dcca_94a5f3e5",
+        "filename": "rtc_base/strings/string_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-05-04T07:42:10Z",
+      "side": 1,
+      "message": "Move this to some internal namespace to avoid namespace poisoning.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "bd28687d922349b13f8edb81441bff4da95965f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fda11ef_ce85e32b",
+        "filename": "rtc_base/strings/string_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-05-04T07:42:10Z",
+      "side": 1,
+      "message": "append() with a string_view should work. Otherwise use (part.begin(), part.end()) which is slightly safer and more idomatic..",
+      "range": {
+        "startLine": 26,
+        "startChar": 49,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c8adbec_9894cda4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/strings/string_builder.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  void Append(absl::string_view part) { s.append(part); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd28687d922349b13f8edb81441bff4da95965f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7b77ed_89e2e4e5",
+        "filename": "rtc_base/strings/string_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-05-04T07:42:10Z",
+      "side": 1,
+      "message": "Add a comment to why this is needed.\n\nAlso, perhaps put this inside the class as a friend method, again avoid poisoning the namespace.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "bd28687d922349b13f8edb81441bff4da95965f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
