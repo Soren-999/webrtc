@@ -685,10 +685,6 @@ StunMessage* StunMessage::CreateNew() const {
   return new StunMessage();
 }
 
-void StunMessage::SetStunMagicCookie(uint32_t val) {
-  stun_magic_cookie_ = val;
-}
-
 void StunMessage::SetTransactionIdForTesting(absl::string_view transaction_id) {
   RTC_DCHECK(IsValidTransactionId(transaction_id));
   transaction_id_ = std::string(transaction_id);
