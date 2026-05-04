@@ -783,7 +783,11 @@ if (rtc_include_tests && !build_with_chromium) {
 
   if (rtc_rust && !is_android) {
     rtc_rust_test_suite("rust_tests") {
-      deps = [ "api/units:units_rust_unit_tests" ]
+      testonly = true
+      deps = [
+        "api/units:units_rust_unit_tests",
+        "rust/webrtc_import:tests",
+      ]
     }
   } else {
     # This fallback target is needed because the `rust_tests` target is listed in

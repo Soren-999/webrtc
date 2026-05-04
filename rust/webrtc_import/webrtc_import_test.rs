@@ -6,8 +6,11 @@
 // in the file PATENTS.  All contributing project authors may
 // be found in the AUTHORS file in the root of the source tree.
 
-pub mod time_delta;
-pub mod timestamp;
-
-pub use self::time_delta::TimeDelta;
-pub use self::timestamp::Timestamp;
+#[test]
+fn test_import_standalone() {
+    webrtc::import! {
+        // Updated to the new subdirectory location
+        "//rust/webrtc_import:webrtc_import_test_lib";
+    }
+    assert_eq!(webrtc_import_test_lib::hello(), 42);
+}

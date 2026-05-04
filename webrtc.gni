@@ -1436,8 +1436,24 @@ template("rtc_test_suite") {
 template("rtc_rust_library") {
   import("//build/config/rust.gni")
   import("//build/rust/rust_static_library.gni")
+  assert(
+      !defined(invoker.crate_name),
+      "Custom crate_name is not allowed in WebRTC. Use webrtc::import! instead.")
   rust_static_library(target_name) {
-    forward_variables_from(invoker, "*", [ "test_deps" ])
+    forward_variables_from(invoker,
+                           "*",
+                           [
+                             "test_deps",
+                             "deps",
+                             "rustenv",
+                           ])
+
+    if (defined(invoker.rustenv)) {
+      rustenv = invoker.rustenv
+    } else {
+      rustenv = []
+    }
+    rustenv += [ "WEBRTC_GN_PREFIX=$webrtc_root" ]
 
     if (defined(invoker.test_deps)) {
       if (rtc_include_tests && can_build_rust_unit_tests) {
@@ -1445,6 +1461,11 @@ template("rtc_rust_library") {
       } else {
         not_needed(invoker, [ "test_deps" ])
       }
+    }
+
+    deps = [ "//rust/webrtc_import" ]
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
     }
 
     build_native_rust_unit_tests = rtc_include_tests
@@ -1471,8 +1492,15 @@ template("rtc_rust_cxx_bridge") {
                              "testonly",
                              "visibility",
                            ])
+    if (defined(invoker.rustenv)) {
+      rustenv = invoker.rustenv
+    } else {
+      rustenv = []
+    }
+    rustenv += [ "WEBRTC_GN_PREFIX=$webrtc_root" ]
+    deps = [ "//rust/webrtc_import" ]
     if (defined(invoker.deps)) {
-      deps = invoker.deps
+      deps += invoker.deps
     }
     if (!defined(crate_root)) {
       crate_root = invoker.source

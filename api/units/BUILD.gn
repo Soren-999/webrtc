@@ -118,23 +118,30 @@ if (rtc_rust) {
     source = "units_ffi.rs"
     deps = [
       ":time_delta",
+      ":time_delta_rs",
       ":timestamp",
-      ":units_rs",
+      ":timestamp_rs",
       "//build/rust:cxx_rustdeps",
     ]
   }
 
-  rtc_rust_library("units_rs") {
+  rtc_rust_library("time_delta_rs") {
     allow_unsafe = true
-    crate_name = "units"
-    crate_root = "lib.rs"
-    sources = [
-      "lib.rs",
-      "time_delta.rs",
-      "timestamp.rs",
-    ]
+    crate_root = "time_delta.rs"
+    sources = [ "time_delta.rs" ]
     deps = [
       ":time_delta",
+      "//build/rust:cxx_rustdeps",
+    ]
+    test_deps = [ "//build/rust:cxx_cppdeps" ]
+  }
+
+  rtc_rust_library("timestamp_rs") {
+    allow_unsafe = true
+    crate_root = "timestamp.rs"
+    sources = [ "timestamp.rs" ]
+    deps = [
+      ":time_delta_rs",
       ":timestamp",
       "//build/rust:cxx_rustdeps",
     ]
@@ -143,19 +150,21 @@ if (rtc_rust) {
 
   if (rtc_include_tests) {
     rtc_rust_test_suite("units_rust_unit_tests") {
-      deps = [ ":units_rs_unittests" ]
+      deps = [
+        ":time_delta_rs_unittests",
+        ":timestamp_rs_unittests",
+      ]
     }
 
-    # This is just a temporary to demonstrate unit interop rust interop.
-    rust_static_library("demo_unit_interop") {
+    rtc_rust_cxx_bridge("demo_unit_interop") {
       testonly = true
       allow_unsafe = true
-      crate_name = "demo_unit_interop"
-      crate_root = "demo_unit_interop.rs"
-      sources = [ "demo_unit_interop.rs" ]
-      cxx_bindings = [ "demo_unit_interop.rs" ]
+      source = "demo_unit_interop.rs"
       deps = [
-        ":units_rs",
+        ":time_delta",
+        ":time_delta_rs",
+        ":timestamp",
+        ":timestamp_rs",
         "//third_party/abseil-cpp/absl/strings",
       ]
     }

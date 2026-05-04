@@ -6,8 +6,11 @@
 // in the file PATENTS.  All contributing project authors may
 // be found in the AUTHORS file in the root of the source tree.
 
-use crate::TimeDelta;
+webrtc::import! {
+  "//api/units:time_delta_rs" as time_delta;
+}
 use cxx::{type_id, ExternType};
+use time_delta::TimeDelta;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(transparent)]

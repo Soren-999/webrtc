@@ -6,16 +6,21 @@
 // in the file PATENTS.  All contributing project authors may
 // be found in the AUTHORS file in the root of the source tree.
 
-use units::TimeDelta;
-use units::Timestamp;
+webrtc::import! {
+  "//api/units:time_delta_rs" as time_delta;
+  "//api/units:timestamp_rs" as timestamp;
+}
+
+use time_delta::TimeDelta;
+use timestamp::Timestamp;
 
 #[cxx::bridge(namespace = "webrtc")]
 mod ffi {
     unsafe extern "C++" {
         include!("api/units/timestamp.h");
-        type Timestamp = units::Timestamp;
+        type Timestamp = super::timestamp::Timestamp;
         include!("api/units/time_delta.h");
-        type TimeDelta = units::TimeDelta;
+        type TimeDelta = super::time_delta::TimeDelta;
     }
     extern "Rust" {
         fn add_timestamp_with_time_delta(ts: Timestamp, td: TimeDelta) -> Timestamp;
