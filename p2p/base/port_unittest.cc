@@ -4088,11 +4088,9 @@ class TestPortWrapper : public TurnPort {
                  /*tls_elliptic_curves=*/{"ecc"},
                  /*customizer=*/nullptr,
                  /*tls_cert_verifier=*/nullptr) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    SubscribeReadPacket([](PortInterface* port, const char* data, size_t size,
+    SubscribeReadPacket(this,
+                        [](PortInterface* port, std::span<const uint8_t> data,
                            const SocketAddress& addr) {});
-#pragma clang diagnostic pop
   }
 
  private:
