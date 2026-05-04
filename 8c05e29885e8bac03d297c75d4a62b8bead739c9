@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7afe6d_4a76e4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-05-04T15:35:19Z",
+      "side": 1,
+      "message": "Thanks Jeremy!",
+      "revId": "8c05e29885e8bac03d297c75d4a62b8bead739c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7460b53_6a2e1b2b",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-05-04T15:35:19Z",
+      "side": 1,
+      "message": "Wow, happy to see we are starting to use https://github.com/rui314/mold.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "8c05e29885e8bac03d297c75d4a62b8bead739c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
