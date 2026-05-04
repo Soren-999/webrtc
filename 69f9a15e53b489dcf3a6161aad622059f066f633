@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea99e0c_784a880c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T11:19:04Z",
+      "side": 1,
+      "message": "Yay, more threading consistency!\n\nA few questions, they\u0027re style not (really) substance.",
+      "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2de8e74_a0b041c3",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T11:19:04Z",
+      "side": 1,
+      "message": "Public member variables in classes are a code smell. Perhaps too much bother to fix it here, but can we move the newly added one into the private section?",
+      "fixSuggestions": [
+        {
+          "fixId": "37a6770c_f5096bdd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1175,
+                "startChar": 0,
+                "endLine": 1176,
+                "endChar": 0
+              },
+              "replacement": "      : mid_(transceiver-\u003emid().value_or(\"\")),\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1189,
+                "startChar": 0,
+                "endLine": 1190,
+                "endChar": 0
+              },
+              "replacement": "  const std::string\u0026 mid() const { return mid_; }\n\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  const std::string mid_;\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1353,
+                "startChar": 0,
+                "endLine": 1354,
+                "endChar": 0
+              },
+              "replacement": "                          \u003c\u003c gatherer-\u003emid();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07c46e2_0f1f841d",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T11:19:04Z",
+      "side": 1,
+      "message": "I like this!",
+      "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e75573_6ef6b808",
+        "filename": "pc/test/fake_peer_connection_for_stats.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T11:19:04Z",
+      "side": 1,
+      "message": "The need for this loop indicates that transport_names is not up to date at the calling site. Is that a consistency error, or is it to be expected under some conditions? Are transport_names even relevant if we get them all from the transport_names_by_mid_ map?",
+      "fixSuggestions": [
+        {
+          "fixId": "cfa206e0_995589ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/fake_peer_connection_for_stats.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    // Start with the explicitly requested transport names.\n"
+            },
+            {
+              "path": "pc/test/fake_peer_connection_for_stats.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    // Add all transport names currently associated with MIDs. This ensures that\n    // stats are reported for all transports used by the internal JSEP\n    // transport controller, even if they were not explicitly listed in the\n    // `transport_names` argument. This handles cases where the stats collector\n    // might be querying based on active MIDs.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
