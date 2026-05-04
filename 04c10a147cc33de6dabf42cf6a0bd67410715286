@@ -46,6 +46,30 @@
       },
       "revId": "04c10a147cc33de6dabf42cf6a0bd67410715286",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57fdb15_9d30755a",
+        "filename": "test/pc/e2e/analyzer/video/dvqa/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-05-04T09:06:43Z",
+      "side": 1,
+      "message": "ack, guess it is more common to use \":*\" but LGTM.",
+      "parentUuid": "905a9d00_23a753d1",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "04c10a147cc33de6dabf42cf6a0bd67410715286",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
