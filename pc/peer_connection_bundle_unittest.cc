@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <ostream>
@@ -22,8 +23,10 @@
 #include "api/jsep.h"
 #include "api/media_types.h"
 #include "api/peer_connection_interface.h"
+#include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/rtp_sender_interface.h"
+#include "api/rtp_transceiver_direction.h"
 #include "api/rtp_transceiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/stats/rtc_stats_report.h"
@@ -78,6 +81,11 @@ using RTCOfferAnswerOptions = PeerConnectionInterface::RTCOfferAnswerOptions;
 using RtcpMuxPolicy = PeerConnectionInterface::RtcpMuxPolicy;
 
 using ::testing::Combine;
+using ::testing::Contains;
+using ::testing::Field;
+using ::testing::Not;
+using ::testing::NotNull;
+using ::testing::SizeIs;
 using ::testing::UnorderedElementsAre;
 using ::testing::Values;
 
@@ -1051,6 +1059,77 @@ TEST_F(PeerConnectionBundleTestUnifiedPlan, AddNonBundledSection) {
   auto receiver2_transport = receivers[2]->dtls_transport();
   EXPECT_EQ(receiver0_transport, receiver1_transport);
   EXPECT_NE(receiver0_transport, receiver2_transport);
+}
+
+TEST_P(PeerConnectionBundleTest, SdpMungingRemembersHeaderExtensionAndId) {
+  if (sdp_semantics_ != SdpSemantics::kUnifiedPlan) {
+    return;
+  }
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto audio_transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  auto extensions_to_negotiate =
+      audio_transceiver->GetHeaderExtensionsToNegotiate();
+
+  auto it =
+      std::find_if(extensions_to_negotiate.begin(),
+                   extensions_to_negotiate.end(), [](const auto& e) {
+                     return e.uri == RtpExtension::kAbsoluteCaptureTimeUri;
+                   });
+  ASSERT_NE(it, extensions_to_negotiate.end());
+
+  // Ensure it is stopped so it's not in the offer by default.
+  it->direction = RtpTransceiverDirection::kStopped;
+  audio_transceiver->SetHeaderExtensionsToNegotiate(extensions_to_negotiate);
+
+  auto offer = caller->CreateOffer();
+  auto& contents = offer->description()->contents();
+  ASSERT_THAT(contents, SizeIs(1));
+  auto* media_description = contents[0].media_description();
+  ASSERT_THAT(media_description, NotNull());
+  const auto extensions = media_description->rtp_header_extensions();
+  // Verify the extension is not in the offer.
+  EXPECT_THAT(extensions,
+              Not(Contains(Field(&RtpExtension::uri,
+                                 RtpExtension::kAbsoluteCaptureTimeUri))));
+
+  // Munge it in. Next free id is length + 2.
+  media_description->AddRtpHeaderExtension(
+      {RtpExtension(RtpExtension::kAbsoluteCaptureTimeUri,
+                    static_cast<int>(extensions.size() + 2))});
+  EXPECT_GT(media_description->rtp_header_extensions().size(),
+            extensions.size());
+
+  auto offer_for_remote = offer->Clone();
+  ASSERT_TRUE(caller->SetLocalDescription(std::move(offer)));
+  ASSERT_TRUE(callee->SetRemoteDescription(std::move(offer_for_remote)));
+
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  ASSERT_THAT(answer, NotNull());
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  // Add another transceiver to trigger a new offer.
+  caller->AddTransceiver(MediaType::VIDEO);
+  auto offer2 = caller->CreateOffer();
+
+  ASSERT_THAT(offer2->description()->contents(), SizeIs(2));
+  // Audio section should still have abs-capture-time because it was negotiated.
+  EXPECT_THAT(offer2->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->rtp_header_extensions(),
+              Contains(Field(&RtpExtension::uri,
+                             RtpExtension::kAbsoluteCaptureTimeUri)));
+  // Video section should NOT have abs-capture-time.
+  EXPECT_THAT(offer2->description()
+                  ->contents()[1]
+                  .media_description()
+                  ->rtp_header_extensions(),
+              Not(Contains(Field(&RtpExtension::uri,
+                                 RtpExtension::kAbsoluteCaptureTimeUri))));
+  // But there is an issue...
+  EXPECT_TRUE(caller->SetLocalDescription(std::move(offer2)));
 }
 
 }  // namespace webrtc
