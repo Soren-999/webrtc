@@ -85,6 +85,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee6968bd_7935cd51",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-04T14:09:54Z",
+      "side": 1,
+      "message": "Done. Ended up moving the newly added one to the private section. Two of the existing ones are at least const now, but I\u0027ll get rid of the smell in a later CL.",
+      "parentUuid": "e2de8e74_a0b041c3",
+      "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c07c46e2_0f1f841d",
         "filename": "pc/rtp_transceiver.h",
         "patchSetId": 9
@@ -141,6 +159,24 @@
           ]
         }
       ],
+      "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e372b9a8_d2af8b76",
+        "filename": "pc/test/fake_peer_connection_for_stats.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-04T14:09:54Z",
+      "side": 1,
+      "message": "Done. Yes, this is related to how these particular tests are written (and are due for an overhaul). Added a comment explaining this.",
+      "parentUuid": "39e75573_6ef6b808",
       "revId": "69f9a15e53b489dcf3a6161aad622059f066f633",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
