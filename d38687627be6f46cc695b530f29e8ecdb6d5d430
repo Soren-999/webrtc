@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a017af67_f4eca04b",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-04T08:27:37Z",
+      "side": 1,
+      "message": "in c++20 you can now use concepts to conditionally enable a function:\n\n```suggestion\ntemplate\u003ctypename T\u003e\nrequires(std::is_same_v\u003cT, std::string_view\u003e() \u0026\u0026 !std::is_same_v\u003cT, absl::string_view\u003e())\n```",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 76
+      },
+      "revId": "d38687627be6f46cc695b530f29e8ecdb6d5d430",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
