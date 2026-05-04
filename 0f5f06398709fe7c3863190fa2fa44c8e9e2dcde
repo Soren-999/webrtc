@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fcacf5_9a9356b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T11:22:18Z",
+      "side": 1,
+      "message": "You can also run an origin trial off the webrtc field trial - ask Guido how. But embedders might like the explicit configuration at the C++ level.",
+      "revId": "0f5f06398709fe7c3863190fa2fa44c8e9e2dcde",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
