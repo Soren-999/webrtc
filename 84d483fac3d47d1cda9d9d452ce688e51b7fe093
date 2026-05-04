@@ -16,6 +16,99 @@
       "message": "This was the one that found all the blockers for the other one. Now they\u0027re all gone too.",
       "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6d283d_4febc640",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-04T09:35:08Z",
+      "side": 1,
+      "message": "it ok to to remove fingerprint atttribute?",
+      "fixSuggestions": [
+        {
+          "fixId": "d7646c25_7a56775b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "      type !\u003d STUN_ATTR_GOOG_MESSAGE_INTEGRITY_32 \u0026\u0026\n      type !\u003d STUN_ATTR_FINGERPRINT) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d13851b_b148970e",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-04T09:35:08Z",
+      "side": 1,
+      "message": "was wondering why explicit conversion to absl::string_view is needed, then realized that \"keso\" implicitly convertible both to `absl::string_view` and to `std::span\u003cconst char\u003e`.\nSuch conversions produce different results:\nabsl::string_view(\"keso\") will convert into 4 bytes, while std::span\u003cconst char\u003e(\"keso\") will convert to 5 bytes.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 30,
+        "endLine": 1699,
+        "endChar": 55
+      },
+      "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faac5986_62eb59b0",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-04T09:35:08Z",
+      "side": 1,
+      "message": "do you want to have a test that removing signing attributes makes the message unsigned and allow to add new attributes?",
+      "fixSuggestions": [
+        {
+          "fixId": "dc976d45_82f32d97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "TEST_F(StunTest, RemovingSigningAttributesAllowsAddingNewAttributes) {\n  IceMessage msg;\n  ByteBufferReader buf(kRfc5769SampleRequestWithoutMI);\n  EXPECT_TRUE(msg.Read(\u0026buf));\n  EXPECT_TRUE(msg.AddMessageIntegrity(kRfc5769SampleMsgPassword));\n  ASSERT_TRUE(msg.IntegrityOk());\n\n  // Removing the MI attribute should make the message unsigned.\n  auto removed_attr \u003d msg.RemoveAttribute(STUN_ATTR_MESSAGE_INTEGRITY);\n  ASSERT_NE(removed_attr, nullptr);\n  EXPECT_FALSE(msg.IntegrityOk());\n\n  // Now, adding a new attribute should be possible.\n  auto attr \u003d StunAttribute::CreateByteString(STUN_ATTR_USERNAME);\n  attr-\u003eCopyBytes(AsUint8Span(absl::string_view(\"newuser\")));\n  msg.AddAttribute(std::move(attr));\n\n  const StunByteStringAttribute* username \u003d\n      msg.GetByteString(STUN_ATTR_USERNAME);\n  ASSERT_TRUE(username !\u003d nullptr);\n  EXPECT_EQ(\"newuser\", username-\u003estring_view());\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
