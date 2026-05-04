@@ -306,22 +306,10 @@ void Port::PostAddAddress(bool is_final) {
   }
 }
 
-[[deprecated]] void Port::SubscribePortComplete(
-    absl::AnyInvocable<void(Port*)> callback) {
-  RTC_DCHECK_RUN_ON(thread_);
-  port_complete_callback_list_.AddReceiver(std::move(callback));
-}
-
 void Port::SubscribePortComplete(const void* tag,
                                  absl::AnyInvocable<void(Port*)> callback) {
   RTC_DCHECK_RUN_ON(thread_);
   port_complete_callback_list_.AddReceiver(tag, std::move(callback));
-}
-
-[[deprecated]] void Port::SubscribeCandidateError(
-    std::function<void(Port*, const IceCandidateErrorEvent&)> callback) {
-  RTC_DCHECK_RUN_ON(thread_);
-  candidate_error_callback_list_.AddReceiver(std::move(callback));
 }
 
 void Port::SubscribeCandidateError(
@@ -336,23 +324,11 @@ void Port::SendCandidateError(const IceCandidateErrorEvent& event) {
   candidate_error_callback_list_.Send(this, event);
 }
 
-[[deprecated]] void Port::SubscribeCandidateReadyCallback(
-    absl::AnyInvocable<void(Port*, const Candidate&)> callback) {
-  RTC_DCHECK_RUN_ON(thread_);
-  candidate_ready_callback_list_.AddReceiver(std::move(callback));
-}
-
 void Port::SubscribeCandidateReadyCallback(
     const void* tag,
     absl::AnyInvocable<void(Port*, const Candidate&)> callback) {
   RTC_DCHECK_RUN_ON(thread_);
   candidate_ready_callback_list_.AddReceiver(tag, std::move(callback));
-}
-
-[[deprecated]] void Port::SubscribePortError(
-    absl::AnyInvocable<void(Port*)> callback) {
-  RTC_DCHECK_RUN_ON(thread_);
-  port_error_callback_list_.AddReceiver(std::move(callback));
 }
 
 void Port::SubscribePortError(const void* tag,
@@ -893,12 +869,6 @@ void Port::DestroyIfDead() {
   }
 }
 
-[[deprecated]] void Port::SubscribePortDestroyed(
-    std::function<void(PortInterface*)> callback) {
-  RTC_DCHECK_RUN_ON(thread_);
-  port_destroyed_callback_list_.AddReceiver(std::move(callback));
-}
-
 void Port::SubscribePortDestroyed(
     const void* tag,
     std::function<void(PortInterface*)> callback) {
@@ -1085,16 +1055,6 @@ void Port::NotifyRoleConflict() {
   role_conflict_callback_();
 }
 
-[[deprecated]] void Port::SubscribeUnknownAddress(
-    absl::AnyInvocable<void(PortInterface*,
-                            const SocketAddress&,
-                            ProtocolType,
-                            IceMessage*,
-                            const std::string&,
-                            bool)> callback) {
-  unknown_address_callbacks_.AddReceiver(std::move(callback));
-}
-
 void Port::SubscribeUnknownAddress(const void* tag,
                                    absl::AnyInvocable<void(PortInterface*,
                                                            const SocketAddress&,
@@ -1114,19 +1074,6 @@ void Port::NotifyUnknownAddress(PortInterface* port,
   unknown_address_callbacks_.Send(port, address, proto, msg, rf, port_muxed);
 }
 
-// deprecated
-void Port::SubscribeReadPacket(
-    absl::AnyInvocable<
-        void(PortInterface*, const char*, size_t, const SocketAddress&)>
-        callback) {
-  SubscribeReadPacket(
-      nullptr, [cb = std::move(callback)](PortInterface* port,
-                                          std::span<const uint8_t> data,
-                                          const SocketAddress& addr) mutable {
-        cb(port, AsCharSpan(data).data(), data.size(), addr);
-      });
-}
-
 void Port::SubscribeReadPacket(
     const void* tag,
     absl::AnyInvocable<void(PortInterface*,
@@ -1139,12 +1086,6 @@ void Port::NotifyReadPacket(PortInterface* port,
                             std::span<const uint8_t> data,
                             const SocketAddress& remote_address) {
   read_packet_callbacks_.Send(port, data, remote_address);
-}
-
-[[deprecated]] void Port::SubscribeSentPacket(
-
-    absl::AnyInvocable<void(const SentPacketInfo&)> callback) {
-  sent_packet_callbacks_.AddReceiver(std::move(callback));
 }
 
 void Port::SubscribeSentPacket(
