@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ba3bde_8c994594",
+        "filename": "rtc_base/strings/string_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-04T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7143dcca_94a5f3e5",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "bd28687d922349b13f8edb81441bff4da95965f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fda11ef_ce85e32b",
@@ -65,6 +89,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59cdf9d_910769ad",
+        "filename": "rtc_base/strings/string_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-04T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fda11ef_ce85e32b",
+      "range": {
+        "startLine": 26,
+        "startChar": 49,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "bd28687d922349b13f8edb81441bff4da95965f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d7b77ed_89e2e4e5",
@@ -78,6 +126,30 @@
       "writtenOn": "2026-05-04T07:42:10Z",
       "side": 1,
       "message": "Add a comment to why this is needed.\n\nAlso, perhaps put this inside the class as a friend method, again avoid poisoning the namespace.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "bd28687d922349b13f8edb81441bff4da95965f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ababe926_6851e323",
+        "filename": "rtc_base/strings/string_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-04T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7b77ed_89e2e4e5",
       "range": {
         "startLine": 29,
         "startChar": 12,
