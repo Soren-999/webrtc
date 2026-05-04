@@ -189,14 +189,6 @@ class StunMessage {
   // is determined by the lengths of the transaction ID.
   bool IsLegacy() const;
 
-  [[deprecated]] void SetType(int type) { type_ = static_cast<uint16_t>(type); }
-  [[deprecated]] bool SetTransactionID(absl::string_view transaction_id) {
-    if (!IsValidTransactionId(transaction_id))
-      return false;
-    SetTransactionIdForTesting(transaction_id);
-    return true;
-  }
-
   // Get a list of all of the attribute types in the "comprehension required"
   // range that were not recognized.
   std::vector<uint16_t> GetNonComprehendedAttributes() const;
@@ -554,10 +546,6 @@ class StunByteStringAttribute : public StunAttribute {
   // Returns the attribute value as an uint8_t view.
   // Use this function for values that are not text.
   std::span<uint8_t> array_view() const { return std::span(bytes_, length()); }
-
-  [[deprecated]] std::string GetString() const {
-    return std::string(reinterpret_cast<const char*>(bytes_), length());
-  }
 
   std::optional<std::vector<uint32_t>> GetUInt32Vector() const;
 
