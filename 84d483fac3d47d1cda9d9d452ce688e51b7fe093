@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bed54529_3de96bdb",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T10:04:06Z",
+      "side": 1,
+      "message": "Good question. By design, fingerprint is not covered by the integrity check (it\u0027s added afterwards). If it was accidentally added before, removing it *would* break integrity.\n\nIf removing integrity attributes, one SHOULD also remove the fingerprint - adding fingerprint twice is an usage error, and adding integrity after fingerprint is also an usage error. But I think I\u0027ll add checks for that in a separate CL.",
+      "parentUuid": "4a6d283d_4febc640",
+      "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5d13851b_b148970e",
         "filename": "api/transport/stun_unittest.cc",
         "patchSetId": 7
@@ -107,6 +125,24 @@
           ]
         }
       ],
+      "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a596182c_f7e77c91",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T10:04:06Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "faac5986_62eb59b0",
       "revId": "84d483fac3d47d1cda9d9d452ce688e51b7fe093",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

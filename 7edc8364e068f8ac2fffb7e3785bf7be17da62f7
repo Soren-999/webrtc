@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc2cbe1_f492d49c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-04T10:04:06Z",
+      "side": 1,
+      "message": "Thanks! Added the test, will think more about the fingerprint.",
+      "revId": "7edc8364e068f8ac2fffb7e3785bf7be17da62f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
