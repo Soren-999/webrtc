@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1646085e_65406e77",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-05T13:27:31Z",
+      "side": 1,
+      "message": "It does since we have multiple streams in addTransceiver. Not sure who ever wanted or needed that but it seems someone wrote it into the spec ;-)\n\nI also checked and it seems we prefer the a\u003dmsid variant in case of conflicts.",
+      "parentUuid": "15695f9c_d1914634",
+      "revId": "729b83f14906b1771908c0ecd9c23d4333049bc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14eb2ceb_db343d0a",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-05-05T11:09:10Z",
       "side": 1,
       "message": "I\u0027m a bit worried about the placement of this one, since it will mask the (IMHO more important) munges that come later. Should this be after all the other checks?",
+      "revId": "729b83f14906b1771908c0ecd9c23d4333049bc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc2f090_2e676d45",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-05T13:27:31Z",
+      "side": 1,
+      "message": "More integrated too!",
+      "parentUuid": "14eb2ceb_db343d0a",
       "revId": "729b83f14906b1771908c0ecd9c23d4333049bc0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
