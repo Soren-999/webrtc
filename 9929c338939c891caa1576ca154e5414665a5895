@@ -51,6 +51,24 @@
       "message": "thanks for comments....added questions back!",
       "revId": "9929c338939c891caa1576ca154e5414665a5895",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96709271_1239ad43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-05T15:21:16Z",
+      "side": 1,
+      "message": "We have bots that compile with OpenSSL, but none that try to run with it (I think). If we\u0027re not sure, we should disable the feature for OpenSSL (make it conditional on OPENSSL_IS_BORINGSSL or whatever the macro is). Pretty sure philipp will be able to tell us more!",
+      "parentUuid": "21196393_eda76a33",
+      "revId": "9929c338939c891caa1576ca154e5414665a5895",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
