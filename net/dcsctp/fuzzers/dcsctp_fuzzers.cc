@@ -474,6 +474,12 @@ void FuzzSocket(DcSctpSocketInterface& socket,
         }
         break;
       }
+      case 8: {
+        DcSctpSocketHandoverState handover_state;
+        socket.AddHandoverState(handover_state);
+        socket.RestoreFromState(handover_state);
+        break;
+      }
       default:
         break;
     }
