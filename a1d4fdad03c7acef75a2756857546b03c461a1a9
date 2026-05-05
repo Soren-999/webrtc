@@ -85,6 +85,24 @@
       ],
       "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0accff_3950125f",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T14:38:58Z",
+      "side": 1,
+      "message": "(ignore the AI suggested \"fix\")",
+      "parentUuid": "c5bca157_ec63b4e1",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
