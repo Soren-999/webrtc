@@ -16,6 +16,41 @@
       "message": "Will the code fail to compile if compiling against an earlier BoringSSL version (or an OpenSSL version), or will it just silently fail because of a missing retransmit?",
       "revId": "9929c338939c891caa1576ca154e5414665a5895",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21196393_eda76a33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-05-05T14:38:03Z",
+      "side": 1,
+      "message": "hmm...i think silently fail.\n\n1) do we have any bots that does not use BoringSSL ?\n2) do you think I should disable the feature if BoringSSL is not used ?",
+      "parentUuid": "46cda421_b6b51a85",
+      "revId": "9929c338939c891caa1576ca154e5414665a5895",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec6b4e8_e2249d4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-05-05T14:38:03Z",
+      "side": 1,
+      "message": "thanks for comments....added questions back!",
+      "revId": "9929c338939c891caa1576ca154e5414665a5895",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
