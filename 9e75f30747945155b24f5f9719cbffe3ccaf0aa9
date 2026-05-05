@@ -114,6 +114,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0079e83_4c59faec",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-05T11:48:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "238ba84d_d32d5989",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d16b580_3c2a6fc8",
