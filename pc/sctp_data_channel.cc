@@ -55,7 +55,7 @@ int GenerateUniqueId() {
 
 // Define proxy for DataChannelInterface.
 BEGIN_PROXY_MAP(DataChannel)
-PROXY_PRIMARY_THREAD_DESTRUCTOR()
+PROXY_SECONDARY_THREAD_DESTRUCTOR()
 BYPASS_PROXY_METHOD1(void, RegisterObserver, DataChannelObserver*)
 BYPASS_PROXY_METHOD0(void, UnregisterObserver)
 BYPASS_PROXY_CONSTMETHOD0(std::string, label)
@@ -368,6 +368,8 @@ SctpDataChannel::SctpDataChannel(
 }
 
 SctpDataChannel::~SctpDataChannel() {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  network_safety_->SetNotAlive();
   if (observer_adapter_)
     ObserverAdapter::DeleteOnSignalingThread(std::move(observer_adapter_));
 }
