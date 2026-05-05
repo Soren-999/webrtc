@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd1c46a_da90a7d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-05T14:24:16Z",
+      "side": 1,
+      "message": "I\u0027m unsure if the problem is real or not, but `network_safety_` doesn\u0027t provide enough safety, so replacing it with something that feels safer.\nI\u0027ve checked what SctpDataChannel owns and haven\u0027t spot anything that would be dangerous to delete a bit later in case there was a delayed async send.",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
