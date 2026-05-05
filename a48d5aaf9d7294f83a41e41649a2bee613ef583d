@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e9ca7a_3b697430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T08:43:57Z",
+      "side": 1,
+      "message": "lgtm % addressing the below",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a63398_96c3dd84",
+        "filename": "media/base/codec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T08:43:57Z",
+      "side": 1,
+      "message": "add brief documentation?",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcdc821_f1302f3f",
+        "filename": "pc/codec_configuration.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T08:43:57Z",
+      "side": 1,
+      "message": "is this the same as a default implementation?\n(is there a need to provide an implementation?)",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78080b2f_c7f449cf",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T08:43:57Z",
+      "side": 1,
+      "message": "flat_set?",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a0cab5_26ac826e",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T08:43:57Z",
+      "side": 1,
+      "message": "should this be required to never be nullptr?",
+      "fixSuggestions": [
+        {
+          "fixId": "b9490b1f_eb93c05d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/typed_codec_vendor.cc",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK(media_engine !\u003d nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
