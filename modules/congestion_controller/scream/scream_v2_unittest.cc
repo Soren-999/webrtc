@@ -383,5 +383,216 @@ TEST(ScreamV2Test, AdaptsToDelayLinkCapacity2MbpsLongRunning) {
             TimeDelta::Millis(10 * 2 + 60));
 }
 
+TEST(ScreamV2Test, EntersAlrStateWhenDataInFlightIsLow) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment({.time = &clock});
+  ScreamV2 scream(env);
+
+  // Initialize
+  scream.SetTargetBitrateConstraints(DataRate::Zero(),
+                                     DataRate::KilobitsPerSec(2000),
+                                     DataRate::KilobitsPerSec(300));
+
+  // Feed feedback 1 (High data in flight to establish ref_window_ = 3750 bytes)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_init =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_init);
+
+  // Should not be in ALR initially
+  EXPECT_FALSE(scream.is_application_limited());
+
+  // Feed feedback 2 (Low data in flight)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_1 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_1);
+
+  // Still not in ALR because SCReAM remembers the higher data in flight from
+  // feedback 1.
+  EXPECT_FALSE(scream.is_application_limited());
+
+  // Feed feedback 3 (Low data in flight)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_2 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_2);
+
+  // Should enter ALR now that only low data in flight has been sent for 2 RTTs.
+  EXPECT_TRUE(scream.is_application_limited());
+}
+
+TEST(ScreamV2Test, ExitsAlrHysteresis) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment({.time = &clock});
+  ScreamV2 scream(env);
+
+  // Initialize
+  scream.SetTargetBitrateConstraints(DataRate::Zero(),
+                                     DataRate::KilobitsPerSec(2000),
+                                     DataRate::KilobitsPerSec(300));
+
+  // Feed feedback 1 (High data in flight to establish ref_window_ = 3750 bytes)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_init =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_init);
+
+  // Feed low data to enter ALR
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_1 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_1);
+
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_2 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_2);
+  ASSERT_TRUE(scream.is_application_limited());
+
+  // Feed feedback 4 (High data in flight, starts the hysteresis timer at t =
+  // 400ms)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_1 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_1);
+
+  // Should still be in ALR because elapsed time (400ms - 400ms = 0ms) is less
+  // than 2 * RTT (200ms)
+  EXPECT_TRUE(scream.is_application_limited());
+
+  // Feed feedback 5 (High data in flight, elapsed = 100ms since start time at t
+  // = 500ms)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_2 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_2);
+
+  // Should still be in ALR because elapsed time (100ms) is still less than 2 *
+  // RTT (200ms)
+  EXPECT_TRUE(scream.is_application_limited());
+
+  // Feed feedback 6 (High data in flight, elapsed = 200ms since start time at t
+  // = 600ms)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_3 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_3);
+
+  // Should finally exit ALR now that elapsed time (200ms) is >= 2 * RTT (200ms)
+  EXPECT_FALSE(scream.is_application_limited());
+}
+
+TEST(ScreamV2Test, DisableAlrViaFieldTrial) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment(
+      {.field_trials = "WebRTC-Bwe-ScreamV2/EnableAlr:false/", .time = &clock});
+  ScreamV2 scream(env);
+
+  // Initialize
+  scream.SetTargetBitrateConstraints(DataRate::Zero(),
+                                     DataRate::KilobitsPerSec(2000),
+                                     DataRate::KilobitsPerSec(300));
+
+  // Feed feedback 1 (High data in flight to establish ref_window_ = 3750 bytes)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_init =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_init);
+
+  // Should not be in ALR initially
+  EXPECT_FALSE(scream.is_application_limited());
+
+  // Feed feedback 2 (Low data in flight, moves high data out of active RTT)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_1 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_1);
+
+  // Still not in ALR because history remembers the previous RTT's high data
+  EXPECT_FALSE(scream.is_application_limited());
+
+  // Feed feedback 3 (Low data in flight, should have triggered ALR if enabled)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_2 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_2);
+
+  // Should not be in ALR because ALR state tracking is disabled!
+  EXPECT_FALSE(scream.is_application_limited());
+}
+
+TEST(ScreamV2Test, ExitAlrInstantlyWithZeroHysteresis) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment(
+      {.field_trials = "WebRTC-Bwe-ScreamV2/AlrHysteresisRtts:0/",
+       .time = &clock});
+  ScreamV2 scream(env);
+
+  // Initialize
+  scream.SetTargetBitrateConstraints(DataRate::Zero(),
+                                     DataRate::KilobitsPerSec(2000),
+                                     DataRate::KilobitsPerSec(300));
+
+  // Feed feedback 1 (High data in flight to establish ref_window_ = 3750 bytes)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_init =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_init);
+
+  // Feed low data to enter ALR
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_1 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_1);
+
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback low_data_2 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/1,
+                     /*number_of_packets_in_flight=*/1);
+  scream.OnTransportPacketsFeedback(low_data_2);
+  ASSERT_TRUE(scream.is_application_limited());
+
+  // Feed feedback 4 (High data in flight)
+  clock.AdvanceTime(TimeDelta::Millis(100));
+  TransportPacketsFeedback high_data_1 =
+      CreateFeedback(clock.CurrentTime(), /*rtt=*/TimeDelta::Millis(100),
+                     /*number_of_ect1_packets=*/10,
+                     /*number_of_packets_in_flight=*/10);
+  scream.OnTransportPacketsFeedback(high_data_1);
+
+  // Should exit ALR instantly because hysteresis is set to 0
+  EXPECT_FALSE(scream.is_application_limited());
+}
+
 }  // namespace
 }  // namespace webrtc

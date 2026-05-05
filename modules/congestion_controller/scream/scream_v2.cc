@@ -94,9 +94,15 @@ void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
   max_data_in_flight_this_rtt_ =
       std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
 
-  delay_based_congestion_control_.OnTransportPacketsFeedback(msg);
+  if (params_.enable_alr.Get()) {
+    UpdateApplicationLimitedState(msg.feedback_time);
+  }
 
-  UpdateFeedbackHoldTime(msg);
+  delay_based_congestion_control_.OnTransportPacketsFeedback(
+      msg, is_application_limited_);
+  if (!is_application_limited_) {
+    UpdateFeedbackHoldTime(msg);
+  }
 
   if (!first_feedback_processed_) {
     ref_window_ =
@@ -126,6 +132,35 @@ void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
     last_data_in_flight_update_ = msg.feedback_time;
     max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
     max_data_in_flight_this_rtt_ = DataSize::Zero();
+  }
+}
+
+void ScreamV2::UpdateApplicationLimitedState(Timestamp feedback_time) {
+  bool ref_window_utilized_last_rtt = max_allowed_ref_window() >= ref_window_;
+  if (is_application_limited_) {
+    if (ref_window_utilized_last_rtt) {
+      if (params_.alr_hysteresis_rtts.Get() == 0) {
+        is_application_limited_ = false;
+        high_data_in_flight_start_time_ = Timestamp::MinusInfinity();
+      } else if (high_data_in_flight_start_time_.IsInfinite()) {
+        high_data_in_flight_start_time_ = feedback_time;
+      } else {
+        TimeDelta rtt = std::max(params_.virtual_rtt.Get(),
+                                 delay_based_congestion_control_.rtt());
+        if (feedback_time - high_data_in_flight_start_time_ >=
+            params_.alr_hysteresis_rtts.Get() * rtt) {
+          is_application_limited_ = false;
+          high_data_in_flight_start_time_ = Timestamp::MinusInfinity();
+        }
+      }
+    } else {
+      high_data_in_flight_start_time_ = Timestamp::MinusInfinity();
+    }
+  } else {
+    if (!ref_window_utilized_last_rtt) {
+      is_application_limited_ = true;
+      high_data_in_flight_start_time_ = Timestamp::MinusInfinity();
+    }
   }
 }
 
@@ -218,7 +253,7 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
 
   // Increase ref_window.
   // 4.2.2.2.  Reference Window Increase
-  if ((!is_ce && !is_loss && !is_virtual_ce) ||
+  if ((!is_ce && !is_loss && !is_virtual_ce && !is_application_limited_) ||
       last_reaction_to_congestion_time_ == msg.feedback_time) {
     // Allow increase if no event has occurred, or we are at the same time
     // backing off.

@@ -113,7 +113,16 @@ class ScreamV2 {
                      params_.max_segment_size.Get();
   }
 
+  bool is_application_limited() const { return is_application_limited_; }
+
  private:
+  // Updates the is_application_limited_ variable. Application limited means
+  // that the send rate is less than the network path can currently support.
+  // Here, is_application_limited_ is set if max_allowed_ref_window() <
+  // ref_window_; To ensure a single RTT spike does not trigger a state change,
+  // max_allowed_ref_window() must be >= ref window_ in all feedback messages
+  // for 2*RTT before setting is_application_limited_ to false.
+  void UpdateApplicationLimitedState(Timestamp feedback_time);
   void UpdateL4SAlpha(const TransportPacketsFeedback& msg);
   void UpdateRefWindow(const TransportPacketsFeedback& msg);
   void UpdateFeedbackHoldTime(const TransportPacketsFeedback& msg);
@@ -165,6 +174,12 @@ class ScreamV2 {
 
   DelayBasedCongestionControl delay_based_congestion_control_;
   bool first_feedback_processed_ = false;
+
+  // Tracks if the send rate is less than the network path can currently
+  // support. This is done by checking if max_allowed_ref_window() <
+  // ref_window_.
+  bool is_application_limited_ = false;
+  Timestamp high_data_in_flight_start_time_ = Timestamp::MinusInfinity();
 };
 
 }  // namespace webrtc
