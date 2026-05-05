@@ -34,6 +34,24 @@
       "parentUuid": "c1f1d88c_cc86c9dc",
       "revId": "4146720fa3b9e960f322b4e5d9d31fd9d4b43c81",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54907777_5ba6e06b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-05T09:44:52Z",
+      "side": 1,
+      "message": "I only saw it on a series of stacked CLs (https://webrtc-review.googlesource.com/c/src/+/468822) and *not* when running that particular test in isolation. Will try to stress it a bit more but if the bots are happy ... lets leave it be.",
+      "parentUuid": "4740c1bb_72c7cffb",
+      "revId": "4146720fa3b9e960f322b4e5d9d31fd9d4b43c81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
