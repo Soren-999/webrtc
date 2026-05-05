@@ -16,6 +16,41 @@
       "message": "running my cleanup gemini again.",
       "revId": "d6d513b08c3ade312bb3d153ccb5c24640d644eb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccea92b_34822132",
+        "filename": "GEMINI.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-05T11:11:38Z",
+      "side": 1,
+      "message": "is removing new lines intended here?",
+      "fixSuggestions": [
+        {
+          "fixId": "f50938b7_4bcb3b91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "GEMINI.md",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "@./g3doc/abseil-in-webrtc.md\n@./g3doc/how_to_write_documentation.md\n@./g3doc/implementation_basics.md\n@./g3doc/style-guide.md\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d6d513b08c3ade312bb3d153ccb5c24640d644eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
