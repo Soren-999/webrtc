@@ -51,6 +51,24 @@
       ],
       "revId": "d6d513b08c3ade312bb3d153ccb5c24640d644eb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737a3891_d94726dd",
+        "filename": "GEMINI.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-05T12:21:56Z",
+      "side": 1,
+      "message": "Apparently \"git cl format\" squashes this. Inserted some blank lines.",
+      "parentUuid": "eccea92b_34822132",
+      "revId": "d6d513b08c3ade312bb3d153ccb5c24640d644eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
