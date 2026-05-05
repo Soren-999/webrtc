@@ -16,6 +16,75 @@
       "message": "I\u0027m unsure if the problem is real or not, but `network_safety_` doesn\u0027t provide enough safety, so replacing it with something that feels safer.\nI\u0027ve checked what SctpDataChannel owns and haven\u0027t spot anything that would be dangerous to delete a bit later in case there was a delayed async send.",
       "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e67d541_3a8c457b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T14:38:21Z",
+      "side": 1,
+      "message": "any chance that we can inclue a regression test?",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81bb14c_762977c4",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T14:38:21Z",
+      "side": 1,
+      "message": "This will extend the lifetime of the channel object and make it less predictable when the channel gets destroyed. One question below about a possible alternative.",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bca157_ec63b4e1",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-05T14:38:21Z",
+      "side": 1,
+      "message": "I wonder if this check should have been below the call to `network_safety_-\u003eSetNotAlive();`? Alternatively, if `SctpDataChannel::SetState` should call `network_safety_-\u003eSetNotAlive();` when the state transitions to `kClosed`?",
+      "fixSuggestions": [
+        {
+          "fixId": "d5ef6709_28c7db68",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sctp_data_channel.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Note: The suggestion to move this check below a call to\n  // `network_safety_-\u003eSetNotAlive();` is not applicable as\n  // `network_safety_` is not used in this method.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
