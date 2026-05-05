@@ -267,7 +267,7 @@ if (rtc_include_tests) {
     ]
   }
 
-  rtc_library("corruption_detection_eval_tests") {
+  rtc_cc_test("corruption_detection_eval_unittests") {
     testonly = true
     sources = []
     deps = [
