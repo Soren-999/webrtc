@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ff7ab7_d2178fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2026-05-05T15:44:44Z",
+      "side": 1,
+      "message": "I guess you have to bypass the bots since they are now running on pixel 7 already since you removed the walleye dimension?\n\nI see W 14:55:20.563    2.796s Main  Device 2A291FDH200CRR doesn\u0027t support required ABIs (supported: arm64-v8a, required: armeabi-v7a) on the",
+      "revId": "b46f257c85bdf368a25a1a3ce8a125796c5e6009",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
