@@ -488,7 +488,10 @@ if (is_ios || is_mac) {
 
       public_configs = [ ":common_config_objc" ]
 
-      frameworks = [ "AudioToolbox.framework" ]
+      frameworks = [
+        "AudioToolbox.framework",
+        "Foundation.framework",
+      ]
 
       deps = [ ":base_objc" ]
     }
