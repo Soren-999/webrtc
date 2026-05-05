@@ -22,6 +22,30 @@
       },
       "revId": "3b63a1647a4beb79884a68c0bf54999bbda3836c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf959ed_aa5a43cb",
+        "filename": "sdk/android/src/jni/video_sink.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5098
+      },
+      "writtenOn": "2026-05-05T07:14:32Z",
+      "side": 1,
+      "message": "Thanks for catching! Yes it should be before, updated the code.",
+      "parentUuid": "db6853c5_6c8fbc82",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "3b63a1647a4beb79884a68c0bf54999bbda3836c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
