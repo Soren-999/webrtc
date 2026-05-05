@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc29feca_2b19da26",
+        "filename": "modules/rtp_rtcp/source/sframe_descriptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-05T08:23:09Z",
+      "side": 1,
+      "message": "This should probably be something like `enum class EncryptionLevel { kFrame, kPacket };`",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ceef21b_5798661a",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-05T08:23:09Z",
+      "side": 1,
+      "message": "`absl::string_view`",
+      "range": {
+        "startLine": 200,
+        "startChar": 24,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dceb9358_ecebed5b",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-05T08:23:09Z",
+      "side": 1,
+      "message": "We should not use `AheadOf`, `ForwardDiff`, and such functions. Instead we should use a `SeqNumUnwrapper` to unwrap incoming sequence numbers and then only operate on the unwrapped numbers.\n\nEven indexing into the circular buffer I would prefer if it was done as `buffer[ToIdx(the_unwrapped_seq_num)]`.",
+      "range": {
+        "startLine": 292,
+        "startChar": 13,
+        "endLine": 292,
+        "endChar": 20
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4df56c7_251f3d01",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-05T08:23:09Z",
+      "side": 1,
+      "message": "I understand that you simply replicated the existing behavior of the PacketBuffer, but this particular \"optimization\" just adds complexity without any real benefit. I would know, because I was the one who initially implemented it :D",
+      "range": {
+        "startLine": 64,
+        "startChar": 30,
+        "endLine": 64,
+        "endChar": 76
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
