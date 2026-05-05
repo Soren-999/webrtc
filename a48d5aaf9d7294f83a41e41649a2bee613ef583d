@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bf6d57_5faaa94c",
+        "filename": "media/base/codec.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-05T11:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a63398_96c3dd84",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dcdc821_f1302f3f",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feba993f_4259b54e",
+        "filename": "pc/codec_configuration.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-05T11:54:05Z",
+      "side": 1,
+      "message": "\u003ddefault seems to work fine.",
+      "parentUuid": "5dcdc821_f1302f3f",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78080b2f_c7f449cf",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-05-05T08:43:57Z",
       "side": 1,
       "message": "flat_set?",
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765c6e73_36f73d8a",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-05T11:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78080b2f_c7f449cf",
       "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -100,6 +154,24 @@
           ]
         }
       ],
+      "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7f7623_1afb8a00",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-05T11:54:05Z",
+      "side": 1,
+      "message": "Good question.\n\nThe old constructor called GetCodecs, which unconditionally dereferences the pointer. Adding absl_nonnull and RTC_DCHECK.",
+      "parentUuid": "59a0cab5_26ac826e",
       "revId": "a48d5aaf9d7294f83a41e41649a2bee613ef583d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
