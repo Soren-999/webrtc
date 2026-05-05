@@ -16,6 +16,24 @@
       "message": "hrm... I do get CHECK crashes from PeerConnectionIntegrationTest/PeerConnectionIntegrationTestWithFakeClock.EndToEndConnectionTimeWithTurnTurnPair/0, this might be racy?",
       "revId": "4146720fa3b9e960f322b4e5d9d31fd9d4b43c81",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4740c1bb_72c7cffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-05T09:36:40Z",
+      "side": 1,
+      "message": "I can\u0027t reproduce those CHECK crashes. do you have a stack trace?\n(this clock injection I tried not to make racy, even had to add a mutex as there were races without it, but ofc bugs are possible)",
+      "parentUuid": "c1f1d88c_cc86c9dc",
+      "revId": "4146720fa3b9e960f322b4e5d9d31fd9d4b43c81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
