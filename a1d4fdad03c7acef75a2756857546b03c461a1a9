@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc284491_06117655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-05T15:48:43Z",
+      "side": 1,
+      "message": "added a simple test that crashes at head.",
+      "parentUuid": "8e67d541_3a8c457b",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81bb14c_762977c4",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-05-05T14:38:21Z",
       "side": 1,
       "message": "This will extend the lifetime of the channel object and make it less predictable when the channel gets destroyed. One question below about a possible alternative.",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a188878_bc21b24d",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-05T15:48:43Z",
+      "side": 1,
+      "message": "I share such worry.\nI tried few alternative approaches, but discovered SctpDataChannel already can be destroyed on different threads (not just on signaling as its Proxy does) and already has unclear lifespan, which is not surprising when one uses shared ownership.\n\nSo I took an extra look what this class own and what it does in destructor: \nit uses signaling thread to destroy `observer_adapter_`, so it expects signaling thread would outlive this object. If you worry it is dangerous to expect signaling thread to live such long, I can look into not prolonging  `observer_adapter_` lifetime.\n\nAnything else SctpDataChannel contains looks safe to keep in memory a bit longer and delete on any thread.\ncontroller_ is actively used pointer, but that one is a WeakPtr, so should be invalidated when unusable.",
+      "parentUuid": "c81bb14c_762977c4",
       "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "(ignore the AI suggested \"fix\")",
       "parentUuid": "c5bca157_ec63b4e1",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ace2cf_1052e5f8",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-05T15:48:43Z",
+      "side": 1,
+      "message": "I\u0027ve considered that, and generally invalidating \u0027network_safety_\u0027 when State changes.\nIt feels safe to move below \u0027SetNotAlive\u0027, but it doesn\u0027t look like it solves the issue: it still would be as unclear as it is now if this function is always called before SctpDataChannel destruction - I haven\u0027t found such guarantees.",
+      "parentUuid": "0a0accff_3950125f",
       "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
