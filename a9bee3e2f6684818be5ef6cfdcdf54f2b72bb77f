@@ -34,6 +34,24 @@
       "parentUuid": "44fc47ab_e018da4f",
       "revId": "a9bee3e2f6684818be5ef6cfdcdf54f2b72bb77f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48d9acf_30432d64",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-05-06T06:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bac35ed_07655a59",
+      "revId": "a9bee3e2f6684818be5ef6cfdcdf54f2b72bb77f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
