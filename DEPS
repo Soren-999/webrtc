@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'dc14bea0edc9167378abbaeb0f5216661986a820',
+  'chromium_revision': 'faeef774be4434104c17a87eecf240c3c09ca1d0',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@cbbcd907d5751959cfb93937ce416ffb1b40bd99',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@f475ba9580dbf6414e8e0a140c25a8bcc3711cde',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@63da4605c3cc64aa32fae98e98473e139e4414ac',
+    'https://chromium.googlesource.com/chromium/src/testing@0d2c91c1b76b55b6e1583759de15b8afa79f5262',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@333bdf5d8bbd83ee272bee31cef19ab11fd38b7f',
+    'https://chromium.googlesource.com/chromium/src/third_party@b9f0f6f788df3c8a0b6f0d045afe592025a84380',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -517,13 +517,13 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@5b2da615532e58ccf618180864db34875b809fa8',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@fba5d8a8b46a5a7a3559c04f451a650d81253ca1',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@a87f87d880452edb43738d90ae2948ba1c22581e',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@76841c61eefea3cf3217fa6aed844fb04e15bf63',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@5c6185c7c8e1cef5647ead8962ca4f8c76df9e15',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -627,7 +627,7 @@ deps = {
   'src/third_party/libvpx/source/libvpx':
     'https://chromium.googlesource.com/webm/libvpx.git@640d4ce27ba918783e28a0da46a8a37abe4a65b6',
   'src/third_party/libyuv':
-    'https://chromium.googlesource.com/libyuv/libyuv.git@561a9780e2b55001ecca5796d503b4b5adfeb05d',
+    'https://chromium.googlesource.com/libyuv/libyuv.git@37a848135b2b5df6177a6fd42e1d60eb0fa9539d',
   'src/third_party/lss': {
     'url': 'https://chromium.googlesource.com/linux-syscall-support.git@29164a80da4d41134950d76d55199ea33fbb9613',
     'condition': 'checkout_android or checkout_linux',
@@ -680,7 +680,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@56c219f7c07083d749ad41b1a2a05f15b6e6369b',
+    'https://chromium.googlesource.com/chromium/src/tools@8681e1e0f59b6ef6b1412d470eca4661bc177ce5',
 
   'src/third_party/espresso': {
       'packages': [
