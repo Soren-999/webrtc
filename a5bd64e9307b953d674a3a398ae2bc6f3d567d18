@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "917e4116_1271cfdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "generally global variables are better as raw arrays rather than std::vectors - std::array is a better replacement of raw arrays if want to modernize the code.",
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7794e6f9_7d01c637",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "The resulted number of changes become large.\nIt would be easier to review if there would be less changes interleaved together or less changed lines.\n\nhttps://google.github.io/eng-practices/review/developer/small-cls.html#why",
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9d6be1e1_cb6428b8",
@@ -14,6 +48,168 @@
       "writtenOn": "2026-05-06T08:03:52Z",
       "side": 1,
       "message": "Typical Gemini rabbit hole:\nA different CL started refactoring media_session_unittest.cc. Then I broke that out in a separate CL and asked Gemini to finish refactoring.\nThen Gemini wrote a tool to address \"yoda tests\", and I thought \"let\u0027s make that available to everyone\". More files in the CL.\n\nHope it\u0027s useful.",
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aaecd89_55707ee6",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "prefer `std::span\u003cconst T\u003e` over `const vector\u003cT\u003e\u0026`\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#std_span",
+      "range": {
+        "startLine": 115,
+        "startChar": 28,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c9a955dd_25baa068",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "                            std::span\u003cconst Codec\u003e codecs) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7019ca7_3282f74f",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "prefer not to use auto here",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9a06ef8f_53542c25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "    for (const Codec\u0026 c : codecs) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27785776_3ad17696",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "std::vector has non-trivial constructor and destructor, so generally shouldn\u0027t be used as variable with static storage duration.\nInstead use std::array and mark these constants constexpr if possible.\n\nThough... look like Codec doesn\u0027t have a constexpr constructor and destructor either, so these shouldn\u0027t be constants at all, but instead functions returning the value (then std::vector is fine):\n\n```\nstd::vector\u003cCodec\u003e AudioCodecs1() {\n return {CreateAudioCodec(...), ... };\n```\n\nhttps://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables",
+      "range": {
+        "startLine": 199,
+        "startChar": 6,
+        "endLine": 199,
+        "endChar": 24
+      },
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36decfb5_0f1371e4",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "`field_trials` parameter looks unused.\nand this matcher looks the same as \n`testing::ElementsAreArray` (if `expected` is list of matchers) or `testing::Pointwise` (if `expected` is a list of codecs and you want to provide custom matcher)\n\nhttps://google.github.io/googletest/reference/matchers.html#container-matchers\n\nCan those standard matchers be used instead?",
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472828c1_5348046c",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "while this is better, even better would be to use \u0027SizeIs\u0027 matcher\n\nhttp://go/c-readability-advice#expect-that-vs-other-expect-",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 59
+      },
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99361e33_6959ad01",
+        "filename": "tools_webrtc/swap_gtest_args.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T09:39:00Z",
+      "side": 1,
+      "message": "I\u0027m very familiar with python, if you want a careful review, it would be better to add another reviewer.\n(but If you just want this script in, I\u0027ll be happy to rubberstamp it)",
       "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
