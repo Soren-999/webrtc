@@ -104,6 +104,24 @@
       "parentUuid": "6c6fd1c7_0ffb7da4",
       "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84bdb8a_ddfc04b1",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-06T16:19:43Z",
+      "side": 1,
+      "message": "as expected, thanks Sergio for clarifying!\n\nThat fixed the corruption extension issue. The other issue was uninitialized memory for the boolean in the default transport options constructor.",
+      "parentUuid": "a8d76087_33b93048",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
