@@ -1,0 +1,184 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ed5b12_063d1e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T13:12:57Z",
+      "side": 1,
+      "message": "few more comments, I think I\u0027ve skimmed through half of it already, will continue reading all the changes.",
+      "revId": "f40f89329407db228582c6472a07a82ed6768b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba21b2c0_b86e3efc",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T13:12:57Z",
+      "side": 1,
+      "message": "I\u0027ve just learned a workaround of std::span not having constructor from initializer list: double \u0027{{\u0027:\nso you can remove this (and similar) overloads if you wish\n\n`codec_lookup_helper_1_.SetAudioCodecs({{CreateAudioCodec(96, \"opus\", 48000, 1)}});`",
+      "fixSuggestions": [
+        {
+          "fixId": "3ae54940_5c4c8342",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 1602,
+                "startChar": 0,
+                "endLine": 1605,
+                "endChar": 0
+              },
+              "replacement": "  codec_lookup_helper_1_.SetAudioCodecs({{CreateAudioCodec(96, \"opus\", 48000, 1)}});\n  codec_lookup_helper_2_.SetAudioCodecs({{CreateAudioCodec(0, \"PCMU\", 8000, 1)}});\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 1653,
+                "startChar": 0,
+                "endLine": 1655,
+                "endChar": 0
+              },
+              "replacement": "  codec_lookup_helper_1_.SetVideoCodecs({{CreateVideoCodec(96, \"H264\")}});\n  codec_lookup_helper_2_.SetVideoCodecs({{CreateVideoCodec(97, \"VP8\")}});\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 1674,
+                "startChar": 0,
+                "endLine": 1675,
+                "endChar": 0
+              },
+              "replacement": "      {{CreateVideoCodec(96, \"H264\"), CreateVideoCodec(118, \"flexfec-03\")}});\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 1676,
+                "startChar": 0,
+                "endLine": 1677,
+                "endChar": 0
+              },
+              "replacement": "      {{CreateVideoCodec(97, \"VP8\"), CreateVideoCodec(118, \"flexfec-03\")}});\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 3508,
+                "startChar": 0,
+                "endLine": 3509,
+                "endChar": 0
+              },
+              "replacement": "  codec_lookup_helper_1_.SetVideoCodecs({{vp8_offerer, vp8_offerer_rtx}});\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 3512,
+                "startChar": 0,
+                "endLine": 3513,
+                "endChar": 0
+              },
+              "replacement": "      {{vp9, vp9_rtx, vp8_answerer, vp8_answerer_rtx}});\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 5055,
+                "startChar": 0,
+                "endLine": 5056,
+                "endChar": 0
+              },
+              "replacement": "  codec_lookup_helper_2_.SetVideoCodecs({{h264_pm1}});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f40f89329407db228582c6472a07a82ed6768b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52074813_49bafc3a",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T13:12:57Z",
+      "side": 1,
+      "message": "is full namespace needed here? (this code is already in the webrtc namespace)",
+      "range": {
+        "startLine": 597,
+        "startChar": 4,
+        "endLine": 597,
+        "endChar": 12
+      },
+      "revId": "f40f89329407db228582c6472a07a82ed6768b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252edeb6_605bd4c0",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T13:12:57Z",
+      "side": 1,
+      "message": "by removing \u0027CreateTestFieldTrials\u0027 here you are also dropping feature of overwriting field trials with command line flag in this test.\n\nTo re-add it, consider changing \u0027CreateEnvironment\u0027 to \u0027CreateTestEnvironment\u0027:\n```\nenv_(CreateTesteEnvironment({\n  .field_trials \u003d field_trials_string.empty() ? absl::string_view(\"WebRTC-PayloadTypesInTransport/Disabled/\" : field_trials_string\n}))\n\nalso, it feels brittle to provide default value like that... may be instead provide default value as different function parameter default value:\n\nMediaSessionDescriptionFactoryTest(absl::string_view field_trials_string \u003d \"WebRTC-PayloadTypesInTransport/Disabled/\")\n      : env_(CreateTestEnvironment({.field_trials \u003d field_trials_string}))",
+      "fixSuggestions": [
+        {
+          "fixId": "afbd1d1c_a7875aa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 650,
+                "startChar": 0,
+                "endLine": 655,
+                "endChar": 0
+              },
+              "replacement": "  MediaSessionDescriptionFactoryTest(\n      absl::string_view field_trials_string \u003d\n          \"WebRTC-PayloadTypesInTransport/Disabled/\")\n      : env_(CreateTestEnvironment({.field_trials \u003d field_trials_string})),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f40f89329407db228582c6472a07a82ed6768b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
