@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de054fd_fabb2b2e",
+        "filename": "modules/congestion_controller/scream/scream_v2_parameters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-06T13:26:37Z",
+      "side": 0,
+      "message": "Just checking; is any cleanup required after removing these parameters?",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "ff28ea9a9ff3a809109dd59cfe5dcd57eda884a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
