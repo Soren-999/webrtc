@@ -33,6 +33,24 @@
       "message": "Is this TODO still valid?",
       "revId": "abd6cbff971a35edd2e0a6000f72bfcc0ec71b9b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3325259a_25ef0817",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-05-06T08:41:21Z",
+      "side": 1,
+      "message": "Yup it is but we simply won\u0027t allow linking rust components until that bug is fixed. IF somebody tries to this will fail and the TODO can help remind others of what the issues are.",
+      "parentUuid": "cd567549_c5541274",
+      "revId": "abd6cbff971a35edd2e0a6000f72bfcc0ec71b9b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
