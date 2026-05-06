@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d79bf87_f63a4edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T11:40:41Z",
+      "side": 1,
+      "message": "downstream user (finally!) updated not to rely on webrtc/api/array_view.h to have empty dependencies.\n(win-branded-compile-rel bot that previously failed now pass)",
+      "revId": "8b6dec65d087d3d1ce916be20d4fc7da3829b0b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
