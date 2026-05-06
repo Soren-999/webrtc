@@ -16,6 +16,85 @@
       "message": "See if this looks better....",
       "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf7b82c_9b892021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:04:46Z",
+      "side": 1,
+      "message": "looked through the test file changes.\nMost of the changes look like an improvement.",
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0567c831_d3b516ea",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:04:46Z",
+      "side": 1,
+      "message": "This test becomes harder to read:\npreviosuly expectations were easy to see: there are just OPUS and RED as described in the test name,\nbut now you match against `kAudioCodecs1\u0027 array that is hundreds of lines away.\n\nhttps://testing.googleblog.com/2017/01/testing-on-toilet-keep-cause-and-effect.html",
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b865791_4b18566e",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:04:46Z",
+      "side": 1,
+      "message": "my personally preferred way to write this expectation is to have a helper method that extract just the desired properties.\ne.g. \n```\nstd::vector\u003cstd::string\u003e CodecNames(std::span\u003cconst Codec\u003e codecs) {\n  std::vector\u003cstd::string\u003e names;\n  for (const Codec\u0026 c : codecs) {\n    names.push_back(c.name);\n  }\n  return names;\n}\n...\n\nEXPECT_THAT(CodecNames(acd-\u003ecodecs()), ElementsAre(\"red\", \"opus\"));\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "c223dc01_6f6ac93a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 966,
+                "startChar": 0,
+                "endLine": 970,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(GetCodecNames(acd-\u003ecodecs()), ElementsAre(\"opus\", \"red\"));\n"
+            },
+            {
+              "path": "pc/media_session_unittest.cc",
+              "range": {
+                "startLine": 995,
+                "startChar": 0,
+                "endLine": 999,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(GetCodecNames(acd-\u003ecodecs()), ElementsAre(\"red\", \"opus\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
