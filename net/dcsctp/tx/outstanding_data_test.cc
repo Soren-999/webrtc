@@ -772,5 +772,23 @@ TEST_F(OutstandingDataTest, HandlesSacksWithOutOfBoundsTsns) {
   EXPECT_EQ(buf_.unacked_items(), 2u);  // 13, 15
 }
 
+TEST_F(OutstandingDataTest, HandoverAndRestorePreservesState) {
+  buf_.Insert(kMessageId, gen_.Ordered({1}, "B"), kNow);
+  buf_.Insert(kMessageId, gen_.Ordered({1}, ""), kNow);
+
+  DcSctpSocketHandoverState state;
+  buf_.AddHandoverState(state);
+
+  EXPECT_THAT(state.tx.outstanding_data, testing::SizeIs(2));
+
+  OutstandingData restored_buf(
+      DataChunk::kHeaderSize, unwrapper_.Unwrap(TSN(9)),
+      on_discard_.AsStdFunction());
+  restored_buf.RestoreFromState(state);
+
+  EXPECT_EQ(restored_buf.unacked_items(), 2u);
+  EXPECT_EQ(restored_buf.last_cumulative_tsn_ack().Wrap(), TSN(9));
+}
+
 }  // namespace
 }  // namespace dcsctp
