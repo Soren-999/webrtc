@@ -313,12 +313,18 @@ declare_args() {
   # Allows for rust targets.
   rtc_rust = true
 
+  # Allows using experimental rust components.
+  rtc_use_rust_components = false
+
   # Enables an experimental rust version of base64 for building and testing.
   rtc_rusty_base64 = false
 
   # Enables PSNR calculation for video getStats.
   rtc_video_psnr = true
 }
+
+assert(!rtc_use_rust_components || rtc_rust,
+       "rtc_use_rust_components requires rtc_rust to be true")
 
 declare_args() {
   # Enable the dcsctp backend for DataChannels and related unittests
