@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6be1e1_cb6428b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-06T08:03:52Z",
+      "side": 1,
+      "message": "Typical Gemini rabbit hole:\nA different CL started refactoring media_session_unittest.cc. Then I broke that out in a separate CL and asked Gemini to finish refactoring.\nThen Gemini wrote a tool to address \"yoda tests\", and I thought \"let\u0027s make that available to everyone\". More files in the CL.\n\nHope it\u0027s useful.",
+      "revId": "a5bd64e9307b953d674a3a398ae2bc6f3d567d18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
