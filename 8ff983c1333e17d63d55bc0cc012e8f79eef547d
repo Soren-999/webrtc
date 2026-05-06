@@ -22,6 +22,30 @@
       },
       "revId": "8ff983c1333e17d63d55bc0cc012e8f79eef547d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038b2ba8_7aa4210f",
+        "filename": "pc/sctp_data_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T11:30:27Z",
+      "side": 1,
+      "message": "I do not see such requirement as part of the class or interface api:\nDataChannelInterface documents \u0027Close\u0027 as \n\"Begins _the graceful_ data channel closing procedure\"\n\nrequirement caller call close before deleting the object (and allowing blocking call on network thread in destructor) could be an alternative way to address the linked issue, but I\u0027m not familiar enough with this class and its usage to make such call timely.",
+      "parentUuid": "f13db471_6baef02f",
+      "range": {
+        "startLine": 627,
+        "startChar": 16,
+        "endLine": 627,
+        "endChar": 23
+      },
+      "revId": "8ff983c1333e17d63d55bc0cc012e8f79eef547d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

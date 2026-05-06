@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf4369e_005291cd",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T11:30:27Z",
+      "side": 1,
+      "message": "Yes, I looked into proxy that uses the object directly or on network thread, but destroys on signaling thread. Except when object is half constructed that starts on network threads, jumps to signaling thread, and then jumps back to network thread (and may fail or delay at each step).\nRight away I do not see how consistency of destroying SctpDataChannel on signaling thread can help with Closing it on network thread. May be if I spend few more days looking through the DataChannelController, I\u0027ll understand that.\nI tried to move SctpDataChannel to be destroyed on the network thread (as it is used mostly there), but didn\u0027t manage to address all the corner cases, but still think that might be better long term solution.",
+      "parentUuid": "4f149e37_ca1aadff",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5bca157_ec63b4e1",
