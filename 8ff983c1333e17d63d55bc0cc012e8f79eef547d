@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa34dfe3_c2546364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-06T12:45:05Z",
+      "side": 1,
+      "message": "thanks - this lgtm as is. We can take a closer look at the interaction between the channel and controller in follow-ups",
+      "revId": "8ff983c1333e17d63d55bc0cc012e8f79eef547d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13db471_6baef02f",
