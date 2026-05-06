@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a13ef1_c0ff95e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-06T08:35:31Z",
+      "side": 1,
+      "message": "Just checking...",
+      "revId": "abd6cbff971a35edd2e0a6000f72bfcc0ec71b9b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd567549_c5541274",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-06T08:35:31Z",
+      "side": 1,
+      "message": "Is this TODO still valid?",
+      "revId": "abd6cbff971a35edd2e0a6000f72bfcc0ec71b9b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
