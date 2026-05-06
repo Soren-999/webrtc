@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13db471_6baef02f",
+        "filename": "pc/sctp_data_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-06T11:03:55Z",
+      "side": 1,
+      "message": "while this deletes the channel, it doesn\u0027t call Close(). Should there be a RTC_CHECK in the destructor that the state is kClosed? (which will also require network thread involvement).",
+      "range": {
+        "startLine": 627,
+        "startChar": 16,
+        "endLine": 627,
+        "endChar": 23
+      },
+      "revId": "8ff983c1333e17d63d55bc0cc012e8f79eef547d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

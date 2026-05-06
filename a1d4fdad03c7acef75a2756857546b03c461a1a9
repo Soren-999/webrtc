@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f149e37_ca1aadff",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-06T11:03:55Z",
+      "side": 1,
+      "message": "I think it\u0027s OK to assume that the signaling thread will outlive the object. The datachannel should be closed when the PC is closed (or destroyed if Close wasn\u0027t called). \n\nLooking at the `DataChannelController` code and how it deals with channel lifetime, seems like there\u0027s inconsistency there and it\u0027s a bit strange to have the observer workaround inside of the destructor of the channel class rather than make sure that the controller deterministically releases channels on the signaling thread. But that\u0027s a bigger change.\n\nThis is OK with me as is to address the problem but moving forward, if we can update the controller to be more deterministic, then we can remove the added self reference for the task later.",
+      "parentUuid": "0a188878_bc21b24d",
+      "revId": "a1d4fdad03c7acef75a2756857546b03c461a1a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5bca157_ec63b4e1",
         "filename": "pc/sctp_data_channel.cc",
         "patchSetId": 3
