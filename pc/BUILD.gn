@@ -3347,6 +3347,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:make_ref_counted",
       "../api:media_stream_interface",
       "../api:peer_connection_interface",
+      "../api:rtc_error_matchers",
       "../api:rtc_stats_api",
       "../api:rtp_parameters",
       "../api:rtp_transceiver_direction",
