@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ddfbf9b_0b26209d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "Looked through the script.\nIt sure won\u0027t handle various edge cases, but I\u0027m not worried about that - it suppose to fix majority of swaps, not all of them. remaining likely simpler to address manually rather than polish the script.",
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0567c831_d3b516ea",
@@ -111,6 +128,259 @@
       "side": 1,
       "message": "Or a CodecNamesAre matcher - CodecNamesAre(\"red\", \"opus\")?\nI told Gemini to not do this change - it tests against a whole codec instead of just a name - but it got one in before I saw what it was doing. Will modify.",
       "parentUuid": "7b865791_4b18566e",
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db50ab9b_f43209e8",
+        "filename": "tools_webrtc/swap_gtest_args.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "may be [lL]{0,2}",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3e1a85dc_9fa26e58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/swap_gtest_args.py",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    if re.match(r\u0027^-?[0-9]+[Uu]?[lL]{0,2}$\u0027, arg):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96bbad9_252bedac",
+        "filename": "tools_webrtc/swap_gtest_args.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "\\d",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08a3bb56_7f69ca12",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/swap_gtest_args.py",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    if re.match(r\u0027^-?\\d+[Uu]?L?L?$\u0027, arg):\n"
+            },
+            {
+              "path": "tools_webrtc/swap_gtest_args.py",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "    if re.match(r\u0027^-?\\d+\\.\\d+[fF]?$\u0027, arg):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe938c3b_1ace99ab",
+        "filename": "tools_webrtc/swap_gtest_args.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "\\w",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe382304_c65b3406",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/swap_gtest_args.py",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    if re.match(r\u0027^k[A-Z]\\w*$\u0027, arg):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad34e97_e9d6dc64",
+        "filename": "tools_webrtc/swap_gtest_args.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "what about constants that ends with backslash?\n\n`\"folder\\\\\"`",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 37
+      },
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3fc185_395b7ae4",
+        "filename": "tools_webrtc/swap_gtest_args.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "Seems this script won\u0027t support shift operators correctly,\nbut I guess those are rarely used in arguments to worry",
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1bd483_2d216e89",
+        "filename": "tools_webrtc/swap_gtest_args_unittest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "do you want to include the first recommended way of casting constants?\n`size_t{kFoo}`\n\nhttps://google.github.io/styleguide/cppguide.html#Casting\n“Use brace initialization to convert arithmetic types (e.g., int64_t{x}). This is the safest approach because code will not compile if conversion can result in information loss. The syntax is also concise.”\n\n(or you do not except to see such casts in the older code?)",
+      "fixSuggestions": [
+        {
+          "fixId": "9b8b8737_4d5aed6b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/swap_gtest_args_unittest.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        self.assertTrue(is_constant(\"size_t{kFoo}\"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f4f2bd_bc0ddb50",
+        "filename": "tools_webrtc/swap_gtest_args_unittest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-06T15:44:01Z",
+      "side": 1,
+      "message": "do you want to swap comparisons?\n`EXPECT_GT(kFive, x) -\u003e EXPECT_LT(x, kFive)`",
+      "fixSuggestions": [
+        {
+          "fixId": "fddf079a_5efe6565",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/swap_gtest_args_unittest.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        EXPECT_GT(kFive, x);\n"
+            },
+            {
+              "path": "tools_webrtc/swap_gtest_args_unittest.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        self.assertIn(\"EXPECT_LT(x, kFive)\", updated)\n"
+            }
+          ]
+        }
+      ],
       "revId": "c1cea325137326c0b0409e0b3560d6d70d540cd4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
