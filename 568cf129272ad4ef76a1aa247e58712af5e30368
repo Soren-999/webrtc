@@ -68,6 +68,24 @@
       ],
       "revId": "568cf129272ad4ef76a1aa247e58712af5e30368",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2acb70_6cd19517",
+        "filename": "pc/session_description.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-07T14:36:02Z",
+      "side": 1,
+      "message": "Better indeed!",
+      "parentUuid": "f462629a_e962f294",
+      "revId": "568cf129272ad4ef76a1aa247e58712af5e30368",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
