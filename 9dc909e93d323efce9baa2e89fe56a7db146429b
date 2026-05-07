@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27fb0f8_2a46a75c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9405
+      },
+      "writtenOn": "2026-05-07T00:47:32Z",
+      "side": 1,
+      "message": "Hi, I found this potential issue while reading the code, so I’d like to check in a small fix to prevent possible UB. Please take a look. Thanks.",
+      "revId": "9dc909e93d323efce9baa2e89fe56a7db146429b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
