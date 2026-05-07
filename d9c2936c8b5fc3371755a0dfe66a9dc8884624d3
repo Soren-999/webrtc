@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b054f009_9c57db19",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-07T12:19:45Z",
+      "side": 1,
+      "message": "I do not understand why this a step towards that plan, but I trust you it is.\nWanted a confirmation it is not a step into a different direction.",
+      "parentUuid": "ce728dff_2eaceeef",
+      "revId": "d9c2936c8b5fc3371755a0dfe66a9dc8884624d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1356f07_4931dfe2",
         "filename": "pc/sctp_data_channel.h",
         "patchSetId": 13
