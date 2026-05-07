@@ -889,10 +889,10 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateAudioOffer) {
   EXPECT_EQ(webrtc::MediaType::AUDIO, acd->type());
   EXPECT_THAT(codec_lookup_helper_1_.GetCodecVendor()->audio_sendrecv_codecs(),
               ElementsAreArray(acd->codecs()));
-  EXPECT_EQ(0U, acd->first_ssrc());             // no sender is attached.
+  EXPECT_EQ(0U, acd->first_ssrc());  // no sender is attached.
   EXPECT_EQ(kAutoBandwidth,
-            acd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(acd->rtcp_mux());                 // rtcp-mux defaults on
+            acd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(acd->rtcp_mux());  // rtcp-mux defaults on
   EXPECT_EQ(kMediaProtocolDtlsSavpf, acd->protocol());
 }
 
@@ -972,19 +972,19 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateVideoOffer) {
   EXPECT_EQ(
       codec_lookup_helper_1_.GetCodecVendor()->audio_sendrecv_codecs().codecs(),
       acd->codecs());
-  EXPECT_EQ(0U, acd->first_ssrc());             // no sender is attached
+  EXPECT_EQ(0U, acd->first_ssrc());  // no sender is attached
   EXPECT_EQ(kAutoBandwidth,
-            acd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(acd->rtcp_mux());                 // rtcp-mux defaults on
+            acd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(acd->rtcp_mux());  // rtcp-mux defaults on
   EXPECT_EQ(kMediaProtocolDtlsSavpf, acd->protocol());
   EXPECT_EQ(webrtc::MediaType::VIDEO, vcd->type());
   EXPECT_EQ(
       codec_lookup_helper_1_.GetCodecVendor()->video_sendrecv_codecs().codecs(),
       vcd->codecs());
-  EXPECT_EQ(0U, vcd->first_ssrc());             // no sender is attached
+  EXPECT_EQ(0U, vcd->first_ssrc());  // no sender is attached
   EXPECT_EQ(kAutoBandwidth,
-            vcd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(vcd->rtcp_mux());                 // rtcp-mux defaults on
+            vcd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(vcd->rtcp_mux());  // rtcp-mux defaults on
   EXPECT_EQ(kMediaProtocolDtlsSavpf, vcd->protocol());
 }
 
@@ -2728,10 +2728,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       offer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_offer =
       offer->GetContentDescriptionByName(kVideoMid);
-  ASSERT_EQ(MediaContentDescription::kNo,
-            audio_offer->extmap_allow_mixed_enum());
-  ASSERT_EQ(MediaContentDescription::kNo,
-            video_offer->extmap_allow_mixed_enum());
+  ASSERT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            audio_offer->extmap_allow_mixed_level());
+  ASSERT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            video_offer->extmap_allow_mixed_level());
 
   std::unique_ptr<SessionDescription> answer(
       f2_.CreateAnswerOrError(offer.get(), opts,
@@ -2742,10 +2742,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       answer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_answer =
       answer->GetContentDescriptionByName(kVideoMid);
-  EXPECT_EQ(MediaContentDescription::kNo,
-            audio_answer->extmap_allow_mixed_enum());
-  EXPECT_EQ(MediaContentDescription::kNo,
-            video_answer->extmap_allow_mixed_enum());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            audio_answer->extmap_allow_mixed_level());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            video_answer->extmap_allow_mixed_level());
 }
 
 TEST_F(MediaSessionDescriptionFactoryTest,
@@ -2757,10 +2757,12 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   offer->set_extmap_allow_mixed(false);
   MediaContentDescription* audio_offer =
       offer->GetContentDescriptionByName(kAudioMid);
-  audio_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kMedia);
+  audio_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kMedia);
   MediaContentDescription* video_offer =
       offer->GetContentDescriptionByName(kVideoMid);
-  video_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kMedia);
+  video_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kMedia);
 
   std::unique_ptr<SessionDescription> answer(
       f2_.CreateAnswerOrError(offer.get(), opts,
@@ -2771,10 +2773,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       answer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_answer =
       answer->GetContentDescriptionByName(kVideoMid);
-  EXPECT_EQ(MediaContentDescription::kMedia,
-            audio_answer->extmap_allow_mixed_enum());
-  EXPECT_EQ(MediaContentDescription::kMedia,
-            video_answer->extmap_allow_mixed_enum());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kMedia,
+            audio_answer->extmap_allow_mixed_level());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kMedia,
+            video_answer->extmap_allow_mixed_level());
 }
 
 TEST_F(MediaSessionDescriptionFactoryTest,
@@ -2786,10 +2788,12 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   offer->set_extmap_allow_mixed(false);
   MediaContentDescription* audio_offer =
       offer->GetContentDescriptionByName(kAudioMid);
-  audio_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kNo);
+  audio_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kNone);
   MediaContentDescription* video_offer =
       offer->GetContentDescriptionByName(kVideoMid);
-  video_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kMedia);
+  video_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kMedia);
 
   std::unique_ptr<SessionDescription> answer(
       f2_.CreateAnswerOrError(offer.get(), opts,
@@ -2800,10 +2804,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       answer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_answer =
       answer->GetContentDescriptionByName(kVideoMid);
-  EXPECT_EQ(MediaContentDescription::kNo,
-            audio_answer->extmap_allow_mixed_enum());
-  EXPECT_EQ(MediaContentDescription::kMedia,
-            video_answer->extmap_allow_mixed_enum());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            audio_answer->extmap_allow_mixed_level());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kMedia,
+            video_answer->extmap_allow_mixed_level());
 }
 
 // Create an audio and video offer with:
@@ -2850,8 +2854,8 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateMultiStreamVideoOffer) {
   EXPECT_NE(0U, audio_streams[1].ssrcs[0]);
 
   EXPECT_EQ(kAutoBandwidth,
-            acd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(acd->rtcp_mux());                 // rtcp-mux defaults on
+            acd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(acd->rtcp_mux());  // rtcp-mux defaults on
 
   EXPECT_EQ(webrtc::MediaType::VIDEO, vcd->type());
   EXPECT_EQ(
@@ -2863,8 +2867,8 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateMultiStreamVideoOffer) {
   EXPECT_EQ(video_streams[0].cname, audio_streams[0].cname);
   EXPECT_EQ(kVideoTrack1, video_streams[0].id);
   EXPECT_EQ(kAutoBandwidth,
-            vcd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(vcd->rtcp_mux());                 // rtcp-mux defaults on
+            vcd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(vcd->rtcp_mux());  // rtcp-mux defaults on
 
   // Update the offer. Add a new video track that is not synched to the
   // other tracks and replace audio track 2 with audio track 3.
@@ -3157,8 +3161,8 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateMultiStreamVideoAnswer) {
   EXPECT_NE(0U, audio_streams[1].ssrcs[0]);
 
   EXPECT_EQ(kAutoBandwidth,
-            acd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(acd->rtcp_mux());                 // rtcp-mux defaults on
+            acd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(acd->rtcp_mux());  // rtcp-mux defaults on
 
   EXPECT_EQ(webrtc::MediaType::VIDEO, vcd->type());
   EXPECT_THAT(vcd->codecs(), ElementsAreArray(kVideoCodecsAnswer));
@@ -3168,8 +3172,8 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateMultiStreamVideoAnswer) {
   EXPECT_EQ(video_streams[0].cname, audio_streams[0].cname);
   EXPECT_EQ(kVideoTrack1, video_streams[0].id);
   EXPECT_EQ(kAutoBandwidth,
-            vcd->bandwidth());                  // default bandwidth (auto)
-  EXPECT_TRUE(vcd->rtcp_mux());                 // rtcp-mux defaults on
+            vcd->bandwidth());   // default bandwidth (auto)
+  EXPECT_TRUE(vcd->rtcp_mux());  // rtcp-mux defaults on
 
   // Update the answer. Add a new video track that is not synched to the
   // other tracks and remove 1 audio track.
