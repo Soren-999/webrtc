@@ -116,6 +116,24 @@
       ],
       "revId": "403c46f145f5ee2ebc15e9be28d063554852866d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1355fb9a_5a5e3a0a",
+        "filename": "pc/session_description.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-07T14:29:29Z",
+      "side": 1,
+      "message": "delegated to minion who did a good job in https://webrtc-review.googlesource.com/c/src/+/470580\nand chained it to that. Gooooo minions!",
+      "parentUuid": "44c1aa58_4950ba77",
+      "revId": "403c46f145f5ee2ebc15e9be28d063554852866d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
