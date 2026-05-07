@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9132cb81_ab5ce9c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-07T07:55:35Z",
+      "side": 1,
+      "message": "just a note. Holding off on re-review until comments are addressed.",
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc29feca_2b19da26",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-05-05T08:23:09Z",
       "side": 1,
       "message": "This should probably be something like `enum class EncryptionLevel { kFrame, kPacket };`",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4727956c_0e964439",
+        "filename": "modules/rtp_rtcp/source/sframe_descriptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-07T07:55:35Z",
+      "side": 1,
+      "message": "note - in the packet format, it\u0027s a bitmap - start, end and packetized can all be true or false on a packet, in any combination.",
+      "parentUuid": "bc29feca_2b19da26",
       "range": {
         "startLine": 31,
         "startChar": 7,
