@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2709d24e_fa2d28de",
+        "filename": "rtc_base/rate_tracker.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-05-07T09:16:21Z",
+      "side": 1,
+      "message": "This is called \"milliseconds\", but is a TimeDelta - which is a bit surprising. The C++ version has this variable be a primitive type. Maybe it should be in microseconds, because you convert to it later?",
+      "revId": "71046ca7b28cf99222f37cb08dc490d28fc6dab0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
