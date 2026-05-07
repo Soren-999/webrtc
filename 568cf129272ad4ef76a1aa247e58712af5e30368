@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce787c8_db467ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-07T14:20:08Z",
+      "side": 1,
+      "message": "minion took care of splitting (5m, 3$) and the rebase/merge conflict",
+      "revId": "568cf129272ad4ef76a1aa247e58712af5e30368",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
