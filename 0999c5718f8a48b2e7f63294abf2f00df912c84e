@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ae3ada7_a881c1ab",
+        "filename": "modules/rtp_rtcp/source/sframe_descriptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-07T18:54:12Z",
+      "side": 1,
+      "message": "@philipel@webrtc.org\nThe T-bit would read better as an enum, but start and end are also single-bit flags from the same descriptor byte. Would you keep those as bools? Having two bools and one enum in the same struct feels inconsistent — open to suggestions on how to structure it cleanly.",
+      "parentUuid": "4727956c_0e964439",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ceef21b_5798661a",
         "filename": "modules/video_coding/sframe_packet_buffer.cc",
         "patchSetId": 4
@@ -78,6 +102,30 @@
       "writtenOn": "2026-05-05T08:23:09Z",
       "side": 1,
       "message": "`absl::string_view`",
+      "range": {
+        "startLine": 200,
+        "startChar": 24,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31a57c0_075e234a",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-07T18:54:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4ceef21b_5798661a",
       "range": {
         "startLine": 200,
         "startChar": 24,
@@ -113,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b2ba98f_b7cffa00",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-07T18:54:12Z",
+      "side": 1,
+      "message": "Done. Hopefully correctly",
+      "parentUuid": "dceb9358_ecebed5b",
+      "range": {
+        "startLine": 292,
+        "startChar": 13,
+        "endLine": 292,
+        "endChar": 20
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4df56c7_251f3d01",
         "filename": "modules/video_coding/sframe_packet_buffer.h",
         "patchSetId": 4
@@ -124,6 +196,30 @@
       "writtenOn": "2026-05-05T08:23:09Z",
       "side": 1,
       "message": "I understand that you simply replicated the existing behavior of the PacketBuffer, but this particular \"optimization\" just adds complexity without any real benefit. I would know, because I was the one who initially implemented it :D",
+      "range": {
+        "startLine": 64,
+        "startChar": 30,
+        "endLine": 64,
+        "endChar": 76
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9769612_7ede9470",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-07T18:54:12Z",
+      "side": 1,
+      "message": "Removed the \"optimization\". Would really like to hear why it was introduced in the PacketBuffer, and it won\u0027t really matter here 😊",
+      "parentUuid": "c4df56c7_251f3d01",
       "range": {
         "startLine": 64,
         "startChar": 30,
