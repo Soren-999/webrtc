@@ -16,6 +16,58 @@
       "message": "minion took care of splitting (5m, 3$) and the rebase/merge conflict",
       "revId": "568cf129272ad4ef76a1aa247e58712af5e30368",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9158ae0_172f36a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-07T14:32:29Z",
+      "side": 1,
+      "message": "Looks straightforward, except for the enum documentation.",
+      "revId": "568cf129272ad4ef76a1aa247e58712af5e30368",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f462629a_e962f294",
+        "filename": "pc/session_description.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-07T14:32:29Z",
+      "side": 1,
+      "message": "Is this \"is supported\", \"is signaled from the remote, or \"should be signaled\", or all, depending on context?",
+      "fixSuggestions": [
+        {
+          "fixId": "7f15eb53_5c6fb6e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/session_description.h",
+              "range": {
+                "startLine": 213,
+                "startChar": 0,
+                "endLine": 215,
+                "endChar": 0
+              },
+              "replacement": "  // Used to indicate at which level (session or media) an attribute is\n  // signaled in the SDP.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "568cf129272ad4ef76a1aa247e58712af5e30368",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
