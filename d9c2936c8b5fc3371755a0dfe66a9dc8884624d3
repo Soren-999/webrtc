@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20faca3_32a5e7d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-07T12:12:56Z",
+      "side": 1,
+      "message": "Fixed (hopefully - please reopen if it should be clarified further)",
+      "parentUuid": "099fde6a_8ad89576",
+      "revId": "d9c2936c8b5fc3371755a0dfe66a9dc8884624d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2402d799_a0625be7",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-07T09:55:55Z",
       "side": 1,
       "message": "Here a different direction is proposed:\nupdate all DC users to return true in `IsOkToCallOnTheNetworkThread`, always\ncallback on networking thread, then get rid of the observer adapter.\n\nHow this change interacts with that plan?",
+      "revId": "d9c2936c8b5fc3371755a0dfe66a9dc8884624d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce728dff_2eaceeef",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-07T12:12:56Z",
+      "side": 1,
+      "message": "This is intended to be a small step in the direction of that plan. There are two things that I\u0027d like to accomplish:\n\n1) Delete the ObserverAdapter\n2) Make sure that the channel object is always deleted in the same way.\n\nIt\u0027ll take a few changes across a few repos to do this, so the steps are small. In this CL, moving the flag to the channel construction and away from the proxy construction is the main thing. Renaming the variable also helps with clarifying the intent of the flag.",
+      "parentUuid": "2402d799_a0625be7",
       "revId": "d9c2936c8b5fc3371755a0dfe66a9dc8884624d3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -72,6 +108,30 @@
           ]
         }
       ],
+      "revId": "d9c2936c8b5fc3371755a0dfe66a9dc8884624d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6a1f5c_ba8ad621",
+        "filename": "pc/sctp_data_channel.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-07T12:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1356f07_4931dfe2",
+      "range": {
+        "startLine": 144,
+        "startChar": 37,
+        "endLine": 144,
+        "endChar": 53
+      },
       "revId": "d9c2936c8b5fc3371755a0dfe66a9dc8884624d3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
