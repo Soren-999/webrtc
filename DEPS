@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'a7864a7e22363b13aa28060e91abf7472efd17e3',
+  'chromium_revision': '1fb9ad882af951e7acc1b6b4579fe9339e0f76e0',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@636fd1f3ec6162c9c6a24e7224c1bcd28cf5af75',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@80e90b6bdae3e45407182d625dce59fe4b169832',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@649eeb4bf0feac02626229d8267619b85e350ab5',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@74bfba13e9ea448315fec8600155534f3f27943d',
+    'https://chromium.googlesource.com/chromium/src/third_party@a2a4c50d4ed101b7c01ae233423a01e48d6886dc',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -500,7 +500,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@950495856681c75e929963673dff12351378af60',
+    'https://boringssl.googlesource.com/boringssl.git@6c236959898894b4356e1f8d69d9dfc7d3c432b9',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@327991c7ba15df0b2068098046281d064ba342ed',
   'src/third_party/catapult':
@@ -517,13 +517,13 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@fba5d8a8b46a5a7a3559c04f451a650d81253ca1',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@378aec2431b30cea9c0dacc6c013e62dc9269953',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@a87f87d880452edb43738d90ae2948ba1c22581e',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@1108777e4cacba6f825ff9bdd9c6af0055c90955',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@e3310ca301be51706b52e70a600de975995a405d',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -680,7 +680,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@db696a86251e5100e52706883237e7b2db24dcf2',
+    'https://chromium.googlesource.com/chromium/src/tools@782c1bec1fc563c2d227cb2176645c0ae2cfacbb',
 
   'src/third_party/espresso': {
       'packages': [
@@ -719,7 +719,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'izR6rT0PPBUaGTNKxgweGPVoDOR5OcYTjXXN_6UaqGEC',
+          'version': 'uw7tsHiWYnhaahDbG926M0-p27SLH4q6yy1wSWYDqRcC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -854,7 +854,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': '9VXbfQPsQjUukWahk1SnsGW523ULHJWyW6sT_ht4tTEC',
+              'version': 'HWeJRJpr4l6ndAepXGGxEVZa_9c6ycE9ZWchVX9rEcsC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
@@ -876,7 +876,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + '3681f0ce1446167d01dfe125d6db96ba2ac31c3c',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '4b325d6b13854a9c996f34e6864f2b6bff762bfc',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '90dfbc054ed49f7999e506ccd0d8436a61261395',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
