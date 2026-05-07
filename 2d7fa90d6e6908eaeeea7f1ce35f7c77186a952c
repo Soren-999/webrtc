@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18003ccc_3c7378f9",
+        "filename": "pc/session_description.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-07T14:52:34Z",
+      "side": 1,
+      "message": "Let\u0027s go with sending kSession since this is new - get people off on the right foot. If incoming offer has it at media level, we probably need to include it there too. If it\u0027s clearly declarative, adding it at session too doesn\u0027t hurt.",
+      "parentUuid": "8e3213b6_63251589",
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea7079c8_6e912dbf",
         "filename": "pc/srtp_session.cc",
         "patchSetId": 12
