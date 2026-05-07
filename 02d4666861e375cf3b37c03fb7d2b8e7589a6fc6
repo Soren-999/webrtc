@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45be922e_3785ece9",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-07T17:41:05Z",
+      "side": 1,
+      "message": "impossible since it lives on the a\u003dcrypto line.\nLets keep it around so other people ask \"who is astor\" ;-)\n\nI added a \"document\" note to https://github.com/rtcweb-wg/jsep/issues/1035#issuecomment-4326353378",
+      "parentUuid": "a22d6191_582ef048",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7ac99f_9602b593",

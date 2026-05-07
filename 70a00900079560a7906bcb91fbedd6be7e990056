@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6a24d5_8742d029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-07T17:41:05Z",
+      "side": 1,
+      "message": "still replying to comments and adding them",
+      "revId": "70a00900079560a7906bcb91fbedd6be7e990056",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dddb66fe_be7804d7",
+        "filename": "api/crypto/crypto_options.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-07T17:41:05Z",
+      "side": 1,
+      "message": "Note: this may not be what we can ship",
+      "revId": "70a00900079560a7906bcb91fbedd6be7e990056",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
