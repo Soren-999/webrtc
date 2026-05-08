@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3e47aa_8c59b2e0",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5366,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff9da96_c1e0006b",
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece12e27_84e78993",
@@ -107,6 +125,30 @@
           ]
         }
       ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3149e1_4048d152",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Can\u0027t see a reason. File gets one byte shorter :-)",
+      "parentUuid": "ece12e27_84e78993",
+      "range": {
+        "startLine": 5368,
+        "startChar": 9,
+        "endLine": 5368,
+        "endChar": 15
+      },
       "revId": "4851564967217a2187ad455abced2d722114a526",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -152,6 +194,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9277da9_8fd93b79",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5380,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098862d8_c281513b",
+      "range": {
+        "startLine": 5378,
+        "startChar": 0,
+        "endLine": 5380,
+        "endChar": 17
+      },
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7109c8b8_70e92d74",
@@ -165,6 +231,24 @@
       "writtenOn": "2026-05-08T13:45:41Z",
       "side": 1,
       "message": "ASSERT_NE(offer, nullptr);",
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3e8fb7_e4c80b38",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5389,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "ASSERT_THAT(offer, NotNull()).",
+      "parentUuid": "7109c8b8_70e92d74",
       "revId": "4851564967217a2187ad455abced2d722114a526",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -206,6 +290,30 @@
           ]
         }
       ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95184692_82b9e178",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699ac9c0_96aecae8",
+      "range": {
+        "startLine": 586,
+        "startChar": 6,
+        "endLine": 586,
+        "endChar": 20
+      },
       "revId": "4851564967217a2187ad455abced2d722114a526",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -273,6 +381,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c51deee_68b967ac",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "webrtc::flat_map",
+      "parentUuid": "01d0f9e1_28655249",
+      "range": {
+        "startLine": 603,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 37
+      },
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de8be3c8_880eaac1",
         "filename": "pc/test/integration_test_helpers.cc",
         "patchSetId": 2
@@ -314,6 +446,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "378681c9_be4a0485",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "de8be3c8_880eaac1",
+      "range": {
+        "startLine": 607,
+        "startChar": 9,
+        "endLine": 607,
+        "endChar": 31
+      },
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3fc20581_3afa48e5",
         "filename": "pc/test/integration_test_helpers.cc",
         "patchSetId": 2
@@ -349,6 +505,30 @@
           ]
         }
       ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c774550_5a6d9aed",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Done. Helpers shouldn\u0027t crash on configs that might be legal.",
+      "parentUuid": "3fc20581_3afa48e5",
+      "range": {
+        "startLine": 615,
+        "startChar": 43,
+        "endLine": 615,
+        "endChar": 61
+      },
       "revId": "4851564967217a2187ad455abced2d722114a526",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -400,6 +580,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "936f225a_ff34363c",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91697d64_4c0a2257",
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6f73162d_99132ae3",
         "filename": "pc/test/integration_test_helpers.h",
         "patchSetId": 2
@@ -435,6 +633,30 @@
           ]
         }
       ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209e39fa_ea8313eb",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T14:32:07Z",
+      "side": 1,
+      "message": "It was needed to avoid a symbol clash at some point. I think the function with the same name got encapsulated in an anon namespace, so we\u0027re safe now. Changed.",
+      "parentUuid": "6f73162d_99132ae3",
+      "range": {
+        "startLine": 177,
+        "startChar": 36,
+        "endLine": 177,
+        "endChar": 43
+      },
       "revId": "4851564967217a2187ad455abced2d722114a526",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
