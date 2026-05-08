@@ -121,6 +121,10 @@ RTCErrorOr<CodecList> CodecList::Create(const std::vector<Codec>& codecs) {
 bool CodecList::PushIfNotPresent(const Codec& codec) {
   for (const Codec& present_codec : codecs_) {
     if (present_codec.id == codec.id) {
+      if (!(present_codec == codec)) {
+        RTC_LOG(LS_ERROR) << "PushIfNotPresent: PT collision for " << codec.id
+                          << " between " << present_codec << " and " << codec;
+      }
       RTC_DCHECK(present_codec == codec);
       return false;
     }

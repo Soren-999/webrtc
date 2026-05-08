@@ -129,6 +129,8 @@ bool ReferencedCodecsMatch(const std::vector<Codec>& codecs1,
   return codec1 != nullptr && codec2 != nullptr && codec1->Matches(*codec2);
 }
 
+}  // namespace
+
 bool MatchesWithReferenceAttributesAndComparator(
     const Codec& codec_to_match,
     const Codec& potential_match,
@@ -211,6 +213,8 @@ bool MatchesWithReferenceAttributesAndComparator(
   }
   return true;  // Not a codec with a PT-valued reference.
 }
+
+namespace {
 
 CodecParameterMap InsertDefaultParams(const std::string& name,
                                       const CodecParameterMap& params) {

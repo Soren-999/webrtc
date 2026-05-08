@@ -30,6 +30,7 @@
 #include "pc/codec_configuration.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/containers/flat_set.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 
