@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d832d88_cce4e1b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T12:22:56Z",
+      "side": 1,
+      "message": "Trying to break up the huge redesign (that didn\u0027t seem to converge) into pieces that \"have to be done anyway\".",
+      "revId": "e061c0a71187825307f9ff4ecb5a409d0ba8ce21",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
