@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1131744c_35e5bbac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:51:43Z",
+      "side": 1,
+      "message": "https://issues.webrtc.org/issues/42221679#comment10 was made 6 years ago",
+      "revId": "de3eac66aaa350588372df1aedc4c7d07ff3046c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
