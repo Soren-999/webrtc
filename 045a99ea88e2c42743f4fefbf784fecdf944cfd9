@@ -1,0 +1,307 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db84216_6d41e6b7",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "this looks like duplicate code from above. Since there\u0027s a lot going on in the function I think it could help to factor out some of the details instead of repeating",
+      "fixSuggestions": [
+        {
+          "fixId": "dc4fa595_7b943569",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    if (pick_from_top_of_range) {\n      if (TryAddCodecWithId(mid, codec, pick_from_top_of_range, recorder)) {\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "    if (TryAddCodecWithId(mid, codec, pick_from_top_of_range, recorder)) {\n      return codec.id;\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Tries to add the codec to the pickers if the codec has an ID and\n  // there\u0027s no conflict. Returns true if the codec was added.\n  bool TryAddCodecWithId(absl::string_view mid, const Codec\u0026 codec,\n                         bool pick_from_top_of_range,\n                         PayloadTypeRecorder\u0026 recorder) {\n    if (codec.id.IsSet() \u0026\u0026 !IsPayloadTypeConflict(mid, codec.id, codec.name,\n                                                   pick_from_top_of_range)) {\n      pt_picker_.AddMapping(codec.id, codec);\n      recorder.AddMapping(codec.id, codec);\n      return true;\n    }\n    return false;\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5345b938_34707c08",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "RTC_CHECK that mid is never empty?",
+      "fixSuggestions": [
+        {
+          "fixId": "7ba01642_0c74e628",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/checks.h\"\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    RTC_CHECK(!mid.empty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab723ed_d5047229",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "should we crash if mid is ever empty?\n\nalternatively catch it where public methods accept it as parameter",
+      "fixSuggestions": [
+        {
+          "fixId": "d79049fc_a5c1d5bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/rtc_builtin_admins.h\"\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK(!mid.empty()) \u003c\u003c \"MID should not be empty.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f3d87b_88d9bbdb",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "flat_map?",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798ea30f_993a7277",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "lots of loops do we need them? Would something like this work?\n\n```\nstruct Range { int first; int last; };\n\nconst Range lower{kFirstDynamicPayloadTypeLowerRange, kLastDynamicPayloadTypeLowerRange};\nconst Range upper{kFirstDynamicPayloadTypeUpperRange, kLastDynamicPayloadTypeUpperRange};\n\n// Determine the search order dynamically\nconst auto search_order \u003d prefer_lower_range \n    ? std::array{lower, upper} \n    : std::array{upper, lower};\n\nfor (const auto\u0026 [first, last] : search_order) {\n  for (auto i \u003d first; i \u003c\u003d last; ++i) {\n    if (!seen_pt.contains(PayloadType(i))) {\n      return PayloadType(i);\n    }\n  }\n}\n```",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58174939_040e9bd1",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "is there a missing break? (or alternatively a missing CHECK that result hasn\u0027t been set?)",
+      "fixSuggestions": [
+        {
+          "fixId": "d434c8ea_a816998c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      break;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c0e1af_028d8f14",
+        "filename": "media/base/codec_comparators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "since we\u0027re modifying this code anyway, it would be nice to fix the arrow anti pattern. Break it up into smaller functions e.g. like so:\n\n```\nnamespace {\n\nvoid InsertVp9Defaults(CodecParameterMap\u0026 params) {\n  if (auto default_profile \u003d ParseSdpForVP9Profile({})) {\n    params.try_emplace(kVP9FmtpProfileId, VP9ProfileToString(*default_profile));\n  }\n}\n\nvoid InsertAv1Defaults(CodecParameterMap\u0026 params) {\n  if (auto default_profile \u003d ParseSdpForAV1Profile({})) {\n    // .data() used if AV1ProfileToString returns a std::string_view\n    params.try_emplace(kAv1FmtpProfile, AV1ProfileToString(*default_profile).data());\n  }\n  params.try_emplace(kAv1FmtpTier, AV1GetTierOrDefault({}));\n  params.try_emplace(kAv1FmtpLevelIdx, AV1GetLevelIdxOrDefault({}));\n}\n\nvoid InsertH264Defaults(CodecParameterMap\u0026 params) {\n  params.try_emplace(kH264FmtpPacketizationMode, H264GetPacketizationModeOrDefault({}));\n}\n\n#ifdef RTC_ENABLE_H265\nvoid InsertH265Defaults(CodecParameterMap\u0026 params) {\n  if (auto default_params \u003d ParseSdpForH265ProfileTierLevel({})) {\n    params.try_emplace(kH265FmtpProfileId, H265ProfileToString(default_params-\u003eprofile));\n    params.try_emplace(kH265FmtpLevelId, H265LevelToString(default_params-\u003elevel));\n    params.try_emplace(kH265FmtpTierFlag, H265TierToString(default_params-\u003etier));\n  }\n  params.try_emplace(kH265FmtpTxMode, GetH265TxModeOrDefault({}));\n}\n#endif\n\n}  // namespace\n\nCodecParameterMap InsertDefaultParams(const std::string\u0026 name,\n                                      CodecParameterMap params) {\n  if (absl::EqualsIgnoreCase(name, kVp9CodecName)) {\n    InsertVp9Defaults(params);\n  } else if (absl::EqualsIgnoreCase(name, kAv1CodecName)) {\n    InsertAv1Defaults(params);\n  } else if (absl::EqualsIgnoreCase(name, kH264CodecName)) {\n    InsertH264Defaults(params);\n  }\n#ifdef RTC_ENABLE_H265\n  else if (absl::EqualsIgnoreCase(name, kH265CodecName)) {\n    InsertH265Defaults(params);\n  }\n#endif\n\n  return params;\n}\n```",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e069353_d2c6bcd2",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "intentionally allowing nullptr?",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fdffa4_e8a11b94",
+        "filename": "pc/sdp_payload_type_suggester.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T15:27:39Z",
+      "side": 1,
+      "message": "explicit types rather than auto (also below)",
+      "fixSuggestions": [
+        {
+          "fixId": "f6d453e5_dc633308",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "    RTCErrorOr\u003cCodec\u003e existing \u003d local_recorder.LookupCodec(codec.id);\n"
+            },
+            {
+              "path": "pc/sdp_payload_type_suggester.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  RTCErrorOr\u003cPayloadType\u003e local_result \u003d local_recorder.LookupPayloadType(codec);\n"
+            },
+            {
+              "path": "pc/sdp_payload_type_suggester.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  RTCErrorOr\u003cint\u003e result \u003d bundle_recorder.header_extensions().LookupId(\n      extension.uri, extension.encrypt);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
