@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b187445_87c5c5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-08T11:30:22Z",
+      "side": 1,
+      "message": "Lets still do this but after the fuzzer confirmed the real fix works.\n\nLayers of defense!",
+      "revId": "85ca88d99976c0c8f9980f11985d18b762324642",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
