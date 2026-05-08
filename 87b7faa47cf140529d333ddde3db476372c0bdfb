@@ -16,6 +16,23 @@
       "message": "Please?",
       "revId": "87b7faa47cf140529d333ddde3db476372c0bdfb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e89a5c_e8e268c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T12:57:19Z",
+      "side": 1,
+      "message": "do you expect this api type to evolve (fields reordered, some fields removed, others are added or renamed, etc?)\nI suspect it could, so it shouldn\u0027t be a struct but a class with boilerplate accessors.\n\nremoving constructors and destructor is a step away from that direction.\n\nhttps://google.github.io/styleguide/cppguide.html#Structs_vs._Classes\n“If ... struct has wide visibility and expected to evolve, then a class is more appropriate.”",
+      "revId": "87b7faa47cf140529d333ddde3db476372c0bdfb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
