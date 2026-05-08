@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418fc1de_750f72dc",
+        "filename": "call/call.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T10:44:03Z",
+      "side": 1,
+      "message": "can you just remove `RTC_DCHECK_RUN_ON(\u0026sequence_checker_)` instead?\n\nThese checks should be disabled in destructors anyway as it is natural c++ assumption there are no other calls into the object that is being destroyed.",
+      "fixSuggestions": [
+        {
+          "fixId": "a12b63d8_0ee374af",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/call.cc",
+              "range": {
+                "startLine": 560,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "950ff4a1e9b1c52f76bc22fb3f0d7cf445dfcde0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7522a8cb_cd5ce302",
+        "filename": "call/call.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T10:44:03Z",
+      "side": 1,
+      "message": "consider moving this and next line into `DeliveRtcpPacket` just above.",
+      "revId": "950ff4a1e9b1c52f76bc22fb3f0d7cf445dfcde0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e9ccf0_ae9839c9",
+        "filename": "call/call.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T10:44:03Z",
+      "side": 1,
+      "message": "remove this comment as you are resolving this todo",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c59c1f90_7db66620",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/call.cc",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 442,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e616dc039e4dde889c5e2c1064d6cf1aaf7a57a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
