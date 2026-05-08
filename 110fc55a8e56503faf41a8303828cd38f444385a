@@ -51,6 +51,24 @@
       "parentUuid": "ffb3cf17_3c96c185",
       "revId": "110fc55a8e56503faf41a8303828cd38f444385a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ba2686_250a4e7a",
+        "filename": "pc/channel_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-05-08T18:10:53Z",
+      "side": 1,
+      "message": "I agree, adding DCHECKs to the constructors is the right long-term fix. However, changing RtpExtension right now is a bit risky because some code might temporarily use id \u003d 0 during parsing or initialization. I\u0027d prefer to keep this CL focused just on fixing the fuzzer crash, and we can handle the DCHECKs in a separate follow-up CL. Does that work for you?",
+      "parentUuid": "762a859f_d7604819",
+      "revId": "110fc55a8e56503faf41a8303828cd38f444385a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
