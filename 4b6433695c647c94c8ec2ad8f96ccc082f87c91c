@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146be124_fa155f25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T14:18:33Z",
+      "side": 1,
+      "message": "checked manually - can easily reproduced the linked issues when running the fuzzer in chromium codebase, but not in WebRTC codebase.\n\nThis change allows it not to hang.",
+      "revId": "4b6433695c647c94c8ec2ad8f96ccc082f87c91c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
