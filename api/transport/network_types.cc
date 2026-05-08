@@ -32,10 +32,6 @@ NetworkRouteChange::NetworkRouteChange() = default;
 NetworkRouteChange::NetworkRouteChange(const NetworkRouteChange&) = default;
 NetworkRouteChange::~NetworkRouteChange() = default;
 
-PacketResult::PacketResult() = default;
-PacketResult::PacketResult(const PacketResult& other) = default;
-PacketResult::~PacketResult() = default;
-
 bool PacketResult::ReceiveTimeOrder::operator()(const PacketResult& lhs,
                                                 const PacketResult& rhs) {
   if (lhs.receive_time != rhs.receive_time)

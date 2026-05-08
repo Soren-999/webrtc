@@ -166,10 +166,6 @@ struct RTC_EXPORT PacketResult {
     bool is_retransmission = false;
   };
 
-  PacketResult();
-  PacketResult(const PacketResult&);
-  ~PacketResult();
-
   inline bool IsReceived() const { return !receive_time.IsPlusInfinity(); }
 
   SentPacket sent_packet;

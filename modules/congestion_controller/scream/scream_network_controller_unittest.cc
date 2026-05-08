@@ -583,10 +583,9 @@ TEST(ScreamControllerTest, IgnoreFeedbackWithoutReceivedPackets) {
 
   TransportPacketsFeedback msg;
   msg.feedback_time = clock.CurrentTime();
-  PacketResult result;
-  result.sent_packet.send_time = clock.CurrentTime();
-  result.sent_packet.sequence_number = 1;
-  result.sent_packet.size = DataSize::Bytes(1000);
+  PacketResult result = {.sent_packet = {.send_time = clock.CurrentTime(),
+                                         .size = DataSize::Bytes(1000),
+                                         .sequence_number = 1}};
   ASSERT_FALSE(result.IsReceived());
   msg.packet_feedbacks.push_back(result);
 
