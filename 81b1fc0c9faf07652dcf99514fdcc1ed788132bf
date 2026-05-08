@@ -57,6 +57,30 @@
       ],
       "revId": "81b1fc0c9faf07652dcf99514fdcc1ed788132bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc2aa12_ec2ea840",
+        "filename": "video/frame_decode_timing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-05-08T10:53:35Z",
+      "side": 1,
+      "message": "Yes, it should be removed. IIRC, the reason I didn\u0027t do it previously was a mismatch between the production code and tests caused by another feature launch. Simply removing the field trial caused test failures. It might be easier to handle the removal in a follow-up CL.",
+      "parentUuid": "ca98c3ca_4b952158",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 51
+      },
+      "revId": "81b1fc0c9faf07652dcf99514fdcc1ed788132bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
