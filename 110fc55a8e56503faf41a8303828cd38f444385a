@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f309a5_23e4eb1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T12:44:04Z",
+      "side": 1,
+      "message": "Wonder if we can be even more rigorous here....",
+      "revId": "110fc55a8e56503faf41a8303828cd38f444385a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb3cf17_3c96c185",
+        "filename": "pc/channel_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T12:44:04Z",
+      "side": 1,
+      "message": "I see that RtpExtension is a struct with an id that has the default value of zero. Shouldn\u0027t the setters for this field (like this constructor) DCHECK that the value is between kMinId and kMaxId, to get erroneous usage flagged as early as possible?\n\n(Code search claims that it is only written in 10 places, and only 1 of them is outside of webrtc)",
+      "revId": "110fc55a8e56503faf41a8303828cd38f444385a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
