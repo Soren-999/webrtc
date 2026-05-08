@@ -777,6 +777,10 @@ bool ParseExtmap(absl::string_view line,
   if (!GetValueFromString(line, sub_fields[0], &value, error)) {
     return false;
   }
+  if (value < 1 || value > 255) {
+    return ParseFailed(
+        line, "Invalid RTP extension ID. Must be between 1 and 255.", error);
+  }
 
   bool encrypted = false;
   if (uri == RtpExtension::kEncryptHeaderExtensionsUri) {

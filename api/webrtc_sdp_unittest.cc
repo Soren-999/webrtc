@@ -2614,6 +2614,30 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithoutExtmapAllowMixed) {
       jdesc_, SdpDeserialize(sdp_without_extmap_allow_mixed)));
 }
 
+TEST_F(WebRtcSdpTest, ParseFailsOnInvalidExtmapIdZero) {
+  std::string sdp_with_invalid_extmap = kSdpString;
+  // Inject an invalid extmap with ID 0
+  InjectAfter("a=mid:audio_content_name\r\n",
+              "a=extmap:0 urn:ietf:params:rtp-hdrext:sdes:mid\r\n",
+              &sdp_with_invalid_extmap);
+  SdpParseError error;
+  EXPECT_THAT(SdpDeserialize(sdp_with_invalid_extmap, &error), IsNull());
+  EXPECT_NE(std::string::npos,
+            error.description.find("Invalid RTP extension ID"));
+}
+
+TEST_F(WebRtcSdpTest, ParseFailsOnInvalidExtmapIdTooLarge) {
+  std::string sdp_with_invalid_extmap = kSdpString;
+  // Inject an invalid extmap with ID 256
+  InjectAfter("a=mid:audio_content_name\r\n",
+              "a=extmap:256 urn:ietf:params:rtp-hdrext:sdes:mid\r\n",
+              &sdp_with_invalid_extmap);
+  SdpParseError error;
+  EXPECT_THAT(SdpDeserialize(sdp_with_invalid_extmap, &error), IsNull());
+  EXPECT_NE(std::string::npos,
+            error.description.find("Invalid RTP extension ID"));
+}
+
 TEST_F(WebRtcSdpTest, DeserializeMediaContentDescriptionWithExtmapAllowMixed) {
   MediaContentDescription* video_desc =
       jdesc_->description()->GetContentDescriptionByName(kVideoContentName);
