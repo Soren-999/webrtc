@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2b9563_59aaf721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T19:57:53Z",
+      "side": 1,
+      "message": "Approving - but wait for the internal tests bot to finish....",
+      "revId": "22b54dedef8d50770e9f1fe68784e3107dd40c6b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

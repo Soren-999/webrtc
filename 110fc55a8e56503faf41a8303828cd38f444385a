@@ -69,6 +69,24 @@
       "parentUuid": "762a859f_d7604819",
       "revId": "110fc55a8e56503faf41a8303828cd38f444385a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1352398_3c1e49b7",
+        "filename": "pc/channel_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-08T19:57:53Z",
+      "side": 1,
+      "message": "The way things are set up now, the normal case is that id \u003d 0 when the object is uninitialized, normal initialization is through the constructors that take an ID, and only a few places set the id directly - so few that we might even make the ID const and make those few places use the copy constructor instead if we do have to have a default constructor.\n\nThis seems like a valid quick fix, but the errors will occur far away from the problem that caused them. Still, seems simple. Approving.",
+      "parentUuid": "d6ba2686_250a4e7a",
+      "revId": "110fc55a8e56503faf41a8303828cd38f444385a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
