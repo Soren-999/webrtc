@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59986868_4812790d",
+        "filename": "call/call.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T10:56:19Z",
+      "side": 1,
+      "message": "Done. Check+Detach removed but I left the comment in place since as is the destructor runs on a different thread.",
+      "parentUuid": "418fc1de_750f72dc",
+      "revId": "950ff4a1e9b1c52f76bc22fb3f0d7cf445dfcde0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7522a8cb_cd5ce302",
         "filename": "call/call.cc",
         "patchSetId": 5
@@ -49,6 +67,24 @@
       "writtenOn": "2026-05-08T10:44:03Z",
       "side": 1,
       "message": "consider moving this and next line into `DeliveRtcpPacket` just above.",
+      "revId": "950ff4a1e9b1c52f76bc22fb3f0d7cf445dfcde0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225eda84_683d728e",
+        "filename": "call/call.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T10:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7522a8cb_cd5ce302",
       "revId": "950ff4a1e9b1c52f76bc22fb3f0d7cf445dfcde0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

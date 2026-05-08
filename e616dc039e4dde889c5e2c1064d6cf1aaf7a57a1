@@ -40,6 +40,30 @@
       ],
       "revId": "e616dc039e4dde889c5e2c1064d6cf1aaf7a57a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645afd24_1d91de80",
+        "filename": "call/call.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-08T10:56:19Z",
+      "side": 1,
+      "message": "Moved down a couple of lines to apply to `send_stats_`.",
+      "parentUuid": "f6e9ccf0_ae9839c9",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 12
+      },
+      "revId": "e616dc039e4dde889c5e2c1064d6cf1aaf7a57a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
