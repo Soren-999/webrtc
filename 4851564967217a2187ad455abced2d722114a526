@@ -16,6 +16,427 @@
       "message": "Found this test from a year ago, chased down the bug references, and found that the issue it\u0027s testing for shouldn\u0027t be happening any more.\n\nThis CL just adds some tests, I think it was left around to be submitted when the bug was fixed, and then I forgot about it once the bug was fixed.",
       "revId": "4851564967217a2187ad455abced2d722114a526",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b53b2cb_72f3e3c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "first pass with readability comments.",
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff9da96_c1e0006b",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5366,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "can you please expand auto this and next two lines.",
+      "fixSuggestions": [
+        {
+          "fixId": "8da61c63_c51fa2dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5366,
+                "startChar": 0,
+                "endLine": 5368,
+                "endChar": 0
+              },
+              "replacement": "    VideoContentDescription* video \u003d\n        GetFirstVideoContentDescription(sdp-\u003edescription());\n    std::vector\u003cCodec\u003e codecs \u003d video-\u003ecodecs();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece12e27_84e78993",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5368,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "what r-value references rather than regular reference?",
+      "range": {
+        "startLine": 5368,
+        "startChar": 9,
+        "endLine": 5368,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "76c9c983_49a01e06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5368,
+                "startChar": 0,
+                "endLine": 5369,
+                "endChar": 0
+              },
+              "replacement": "    for (auto\u0026 codec : codecs) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098862d8_c281513b",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5380,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "prefer shorter version when waiting for boolean condition",
+      "range": {
+        "startLine": 5378,
+        "startChar": 0,
+        "endLine": 5380,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f124d00_4974ac88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5378,
+                "startChar": 0,
+                "endLine": 5381,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(WaitUntil([\u0026] { return SignalingStateStable(); }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7109c8b8_70e92d74",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5389,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "ASSERT_NE(offer, nullptr);",
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699ac9c0_96aecae8",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "http://go/totw/238\n“In modern C++ there is almost never a need to use std::make_pair or std::make_tuple, and we should avoid them.”\n\n\nuse `insert({a, b})` or `emplace(a,b)`",
+      "range": {
+        "startLine": 586,
+        "startChar": 6,
+        "endLine": 586,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ffdccd5_c3fa18d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 586,
+                "startChar": 0,
+                "endLine": 587,
+                "endChar": 0
+              },
+              "replacement": "      {codec_parameters.payload_type, codec_parameters});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d0f9e1_28655249",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "prefer absl::flat_hash_map as a default option for associative container",
+      "range": {
+        "startLine": 603,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7531fe71_e94a7b4d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/container/flat_hash_map.h\"\n"
+            },
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 574,
+                "startChar": 0,
+                "endLine": 575,
+                "endChar": 0
+              },
+              "replacement": "    absl::flat_hash_map\u003cint, RtpCodecParameters\u003e\u0026 payload_to_codec_parameters) {\n"
+            },
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 603,
+                "startChar": 0,
+                "endLine": 604,
+                "endChar": 0
+              },
+              "replacement": "    absl::flat_hash_map\u003cint, RtpCodecParameters\u003e payload_to_codec_parameters;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8be3c8_880eaac1",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Compare pointer types to nullptr”",
+      "range": {
+        "startLine": 607,
+        "startChar": 9,
+        "endLine": 607,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5233879_c8354dd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 607,
+                "startChar": 0,
+                "endLine": 608,
+                "endChar": 0
+              },
+              "replacement": "      if (content_description \u003d\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc20581_3afa48e5",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "one line above there is check it is not nullptr.\nmay be there is no need to be overprotective in the test helper, let it crash if this happen.",
+      "range": {
+        "startLine": 615,
+        "startChar": 43,
+        "endLine": 615,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b417c5e6_9cae0898",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 615,
+                "startChar": 0,
+                "endLine": 616,
+                "endChar": 0
+              },
+              "replacement": "      if (content_description-\u003erejected ||\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91697d64_4c0a2257",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "please expand autos here and below",
+      "fixSuggestions": [
+        {
+          "fixId": "8509f770_e7ef08fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 619,
+                "startChar": 0,
+                "endLine": 620,
+                "endChar": 0
+              },
+              "replacement": "      const MediaType type \u003d media_description-\u003etype();\n"
+            },
+            {
+              "path": "pc/test/integration_test_helpers.cc",
+              "range": {
+                "startLine": 621,
+                "startChar": 0,
+                "endLine": 623,
+                "endChar": 0
+              },
+              "replacement": "        for (const RtpCodec\u0026 c : media_description-\u003ecodecs()) {\n          RTCError error \u003d FindDuplicateCodecParameters(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f73162d_99132ae3",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-08T13:45:41Z",
+      "side": 1,
+      "message": "This helper is in the test-only header, so \u0027ForTest\u0027 is probably redundant.",
+      "range": {
+        "startLine": 177,
+        "startChar": 36,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ea783497_3fb7ad4f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.h",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 179,
+                "endChar": 0
+              },
+              "replacement": "RTCError ValidateBundledPayloadTypes(const SessionDescription\u0026 description);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4851564967217a2187ad455abced2d722114a526",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
