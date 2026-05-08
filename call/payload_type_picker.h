@@ -11,6 +11,8 @@
 #ifndef CALL_PAYLOAD_TYPE_PICKER_H_
 #define CALL_PAYLOAD_TYPE_PICKER_H_
 
+#include <optional>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -39,8 +41,13 @@ class PayloadTypePicker final {
   // Suggest a payload type for the codec.
   // If the excluder maps it to something different, don't suggest it.
   RTCErrorOr<PayloadType> SuggestMapping(Codec codec,
-                                         const PayloadTypeRecorder* excluder);
+                                         const PayloadTypeRecorder* excluder,
+                                         bool pick_from_top_of_range = false);
   RTCError AddMapping(PayloadType payload_type, Codec codec);
+  std::optional<Codec> LookupCodec(PayloadType payload_type) const;
+  bool IsSeen(PayloadType payload_type) const {
+    return seen_payload_types_.count(payload_type.value()) > 0;
+  }
 
  private:
   class MapEntry final {
@@ -59,11 +66,11 @@ class PayloadTypePicker final {
     }
   };
   std::vector<MapEntry> entries_;
-  flat_set<PayloadType> seen_payload_types_;
+  std::set<int> seen_payload_types_;
   template <typename Sink>
   friend void AbslStringify(Sink& sink, const PayloadTypePicker& picker) {
     sink.Append("Reserved:");
-    for (PayloadType pt : picker.seen_payload_types_) {
+    for (int pt : picker.seen_payload_types_) {
       absl::Format(&sink, " %v", pt);
     }
     sink.Append("\nEntries:");

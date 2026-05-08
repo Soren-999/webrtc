@@ -14,6 +14,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/jsep.h"
 #include "api/payload_type.h"
@@ -33,16 +34,31 @@ namespace webrtc {
 // Implementation of the SdpPayloadTypeSuggester
 RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
     absl::string_view mid,
-    const Codec& codec) {
+    const Codec& codec,
+    bool pick_from_top_of_range) {
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   PayloadTypeRecorder& local_recorder = LookupRecorder(mid, /* local= */ true);
-  {  // Local scope to limit lifetime of local_result.
-    RTCErrorOr<PayloadType> local_result =
-        local_recorder.LookupPayloadType(codec);
-    if (local_result.ok()) {
-      return local_result;
+
+  if (pick_from_top_of_range && codec.id.IsSet()) {
+    auto existing = local_recorder.LookupCodec(codec.id);
+    if (existing.ok()) {
+      if (existing.value().Matches(codec)) {
+        return codec.id;
+      }
+    } else if (codec.id >= 0 && codec.id <= 127 &&
+               !payload_type_picker_.IsSeen(codec.id)) {
+      local_recorder.AddMapping(codec.id, codec);
+      return codec.id;
     }
   }
+
+  auto local_result = local_recorder.LookupPayloadType(codec);
+  if (local_result.ok()) {
+    RTC_LOG(LS_INFO) << "SuggestPayloadType: Found local mapping for " << codec
+                     << " to PT " << local_result.value();
+    return local_result;
+  }
+
   PayloadTypeRecorder& remote_recorder =
       LookupRecorder(mid, /* local= */ false);
   RTCErrorOr<PayloadType> remote_result =
@@ -64,7 +80,13 @@ RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
     RTC_LOG(LS_INFO) << "SuggestPayloadType: FAILED to find remote mapping for "
                      << codec;
   }
-  return payload_type_picker_.SuggestMapping(codec, &local_recorder);
+  auto suggested_pt = payload_type_picker_.SuggestMapping(
+      codec, &local_recorder, pick_from_top_of_range);
+  if (suggested_pt.ok()) {
+    RTC_LOG(LS_INFO) << "SuggestPayloadType: SuggestMapping returned "
+                     << suggested_pt.value() << " for codec " << codec;
+  }
+  return suggested_pt;
 }
 
 RTCError SdpPayloadTypeSuggester::AddLocalMapping(absl::string_view mid,
