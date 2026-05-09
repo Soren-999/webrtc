@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '517c5eb895e634605af4f4aa39760961e0e993c6',
+  'chromium_revision': 'd839a949318fcec4a7a812b6a4d9520e024e0d3b',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -86,7 +86,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@e507204d21e313b30c751de3e60353c39fa51e04',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@d6bf9a7d26ebd2fede1317d7625a314cfb2a5a12',
+    'https://chromium.googlesource.com/chromium/src/third_party@fe713f5dec0345f34b92928ab7c28df170f0243b',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -523,7 +523,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@7c1692cb052b0d3bb5695e8e894ec81c84dfeca5',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@1a7767e512fc2dd87a7e8565e1095fc517975b8a',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
