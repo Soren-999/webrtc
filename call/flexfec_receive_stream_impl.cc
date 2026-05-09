@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "api/environment/environment.h"
 #include "api/sequence_checker.h"
@@ -143,25 +144,8 @@ FlexfecReceiveStreamImpl::~FlexfecReceiveStreamImpl() {
   RTC_DLOG(LS_INFO) << "~FlexfecReceiveStreamImpl: ssrc: " << remote_ssrc_;
 }
 
-void FlexfecReceiveStreamImpl::RegisterWithTransport(
-    RtpStreamReceiverControllerInterface* receiver_controller) {
-  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
-  RTC_DCHECK(!rtp_stream_receiver_);
-
-  if (!receiver_)
-    return;
-
-  // TODO(nisse): OnRtpPacket in this class delegates all real work to
-  // `receiver_`. So maybe we don't need to implement RtpPacketSinkInterface
-  // here at all, we'd then delete the OnRtpPacket method and instead register
-  // `receiver_` as the RtpPacketSinkInterface for this stream.
-  rtp_stream_receiver_ =
-      receiver_controller->CreateReceiver(remote_ssrc(), this);
-}
-
-void FlexfecReceiveStreamImpl::UnregisterFromTransport() {
-  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
-  rtp_stream_receiver_.reset();
+std::vector<SsrcAndSink> FlexfecReceiveStreamImpl::GetTransportSinks() const {
+  return {{remote_ssrc(), const_cast<FlexfecReceiveStreamImpl*>(this)}};
 }
 
 void FlexfecReceiveStreamImpl::OnRtpPacket(const RtpPacketReceived& packet) {

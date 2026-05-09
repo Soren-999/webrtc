@@ -155,6 +155,18 @@ TaskQueueBase* GetCurrentTaskQueueOrThread() {
   return current;
 }
 
+// Runs the task synchronously if we are currently on `task_queue`, otherwise
+// posts it asynchronously and returns immediately.
+void RunOrPostTask(TaskQueueBase* task_queue,
+                   scoped_refptr<PendingTaskSafetyFlag> safety,
+                   absl::AnyInvocable<void() &&> task) {
+  if (task_queue->IsCurrent()) {
+    std::move(task)();
+  } else {
+    task_queue->PostTask(SafeTask(std::move(safety), std::move(task)));
+  }
+}
+
 }  // namespace
 
 namespace internal {
@@ -257,6 +269,8 @@ class Call final : public webrtc::Call,
   std::optional<int> FeedbackAccordingToRfc8888Count() override;
   std::optional<int> FeedbackAccordingToTransportCcCount() override;
 
+  void DisconnectFromNetworkThread() override;
+
   TaskQueueBase* network_thread() const override;
   TaskQueueBase* worker_thread() const override;
 
@@ -351,7 +365,11 @@ class Call final : public webrtc::Call,
 
   void DeliverRtpPacket_w(MediaType media_type,
                           RtpPacketReceived packet,
+                          RtpPacketSinkInterface* sink,
                           OnUndemuxablePacketHandler undemuxable_packet_handler)
+      RTC_RUN_ON(worker_thread_);
+
+  bool IsValidSink(RtpPacketSinkInterface* sink, MediaType media_type) const
       RTC_RUN_ON(worker_thread_);
 
   AudioReceiveStreamImpl* FindAudioStreamForSyncGroup(
@@ -361,6 +379,18 @@ class Call final : public webrtc::Call,
   void NotifyBweOfReceivedPacket(const RtpPacketReceived& packet,
                                  MediaType media_type)
       RTC_RUN_ON(worker_thread_);
+
+  void RegisterTransportSinks(const std::vector<SsrcAndSink>& sinks,
+                              MediaType media_type) RTC_RUN_ON(worker_thread_);
+  void RegisterReceiver(uint32_t ssrc,
+                        RtpPacketSinkInterface* sink,
+                        RtpStreamReceiverController& receiver_controller)
+      RTC_RUN_ON(network_thread_);
+
+  template <typename StreamImpl>
+  void UnregisterTransportSinksAndDeleteStream(
+      const std::vector<SsrcAndSink>& sinks,
+      StreamImpl* receive_stream) RTC_RUN_ON(worker_thread_);
 
   bool RegisterReceiveStream(uint32_t ssrc, ReceiveStreamInterface* stream);
   bool UnregisterReceiveStream(uint32_t ssrc);
@@ -399,12 +429,20 @@ class Call final : public webrtc::Call,
       RTC_GUARDED_BY(worker_thread_);
   std::set<VideoReceiveStream2*> video_receive_streams_
       RTC_GUARDED_BY(worker_thread_);
+  flat_set<FlexfecReceiveStreamImpl*> flexfec_receive_streams_
+      RTC_GUARDED_BY(worker_thread_);
+  flat_map<void*, absl::AnyInvocable<void() &&>> pending_deletion_tasks_
+      RTC_GUARDED_BY(worker_thread_);
+  flat_set<RtpPacketSinkInterface*> registered_sinks_
+      RTC_GUARDED_BY(worker_thread_);
   // TODO(bugs.webrtc.org/7135, bugs.webrtc.org/9719): Should eventually be
   // injected at creation, with a single object in the bundled case.
   RtpStreamReceiverController audio_receiver_controller_
-      RTC_GUARDED_BY(worker_thread_);
+      RTC_GUARDED_BY(network_thread_);
   RtpStreamReceiverController video_receiver_controller_
-      RTC_GUARDED_BY(worker_thread_);
+      RTC_GUARDED_BY(network_thread_);
+  flat_map<RtpPacketSinkInterface*, std::unique_ptr<RtpStreamReceiverInterface>>
+      rtp_stream_receivers_ RTC_GUARDED_BY(network_thread_);
 
   // This extra map is used for receive processing which is
   // independent of media type.
@@ -455,6 +493,8 @@ class Call final : public webrtc::Call,
 
   const std::unique_ptr<SendDelayStats> video_send_delay_stats_;
   const Timestamp start_of_call_;
+
+  scoped_refptr<PendingTaskSafetyFlag> network_safety_;
 
   // Note that `task_safety_` needs to be at a greater scope than the task queue
   // owned by `transport_send_` since calls might arrive on the network thread
@@ -704,6 +744,9 @@ Call::Call(CallConfig config,
           ReceiveTimeCalculator::CreateFromFieldTrial(env_.field_trials())),
       video_send_delay_stats_(new SendDelayStats(&env_.clock())),
       start_of_call_(env_.clock().CurrentTime()),
+      network_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true,
+                                                           network_thread_)),
       transport_send_ptr_(transport_send.get()),
       transport_send_(std::move(transport_send)) {
   RTC_DCHECK(network_thread_);
@@ -749,8 +792,11 @@ Call::~Call() {
   RTC_CHECK(video_send_streams_.empty());
   RTC_CHECK(audio_receive_streams_.empty());
   RTC_CHECK(video_receive_streams_.empty());
-  RTC_CHECK(audio_receiver_controller_.IsEmpty());
-  RTC_CHECK(video_receiver_controller_.IsEmpty());
+  RTC_CHECK(rtp_stream_receivers_.empty());
+
+  for (auto& kv : pending_deletion_tasks_) {
+    std::move(kv.second)();
+  }
 
   receive_side_cc_periodic_task_.Stop();
   elastic_bandwidth_allocation_task_.Stop();
@@ -836,6 +882,64 @@ void Call::DestroyAudioSendStream(webrtc::AudioSendStream* send_stream) {
   delete send_stream;
 }
 
+void Call::RegisterTransportSinks(const std::vector<SsrcAndSink>& sinks,
+                                  MediaType media_type) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  for (const SsrcAndSink& sink_info : sinks) {
+    auto result = registered_sinks_.insert(sink_info.sink);
+    RTC_DCHECK(result.second) << "Sink already registered: " << sink_info.sink;
+  }
+
+  RunOrPostTask(network_thread_, network_safety_, [sinks, media_type, this] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    RtpStreamReceiverController& receiver_controller =
+        media_type == MediaType::AUDIO ? audio_receiver_controller_
+                                       : video_receiver_controller_;
+    for (const SsrcAndSink& sink_info : sinks) {
+      RegisterReceiver(sink_info.ssrc, sink_info.sink, receiver_controller);
+    }
+  });
+}
+
+void Call::RegisterReceiver(uint32_t ssrc,
+                            RtpPacketSinkInterface* sink,
+                            RtpStreamReceiverController& receiver_controller) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  auto receiver = receiver_controller.CreateReceiver(ssrc, sink);
+  auto result = rtp_stream_receivers_.insert({sink, std::move(receiver)});
+  RTC_DCHECK(result.second) << "Receiver already registered for sink: " << sink;
+}
+
+template <typename StreamImpl>
+void Call::UnregisterTransportSinksAndDeleteStream(
+    const std::vector<SsrcAndSink>& sinks,
+    StreamImpl* receive_stream) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+
+  for (const SsrcAndSink& sink_info : sinks) {
+    registered_sinks_.erase(sink_info.sink);
+  }
+
+  void* key = static_cast<void*>(receive_stream);
+  pending_deletion_tasks_.insert(
+      {key, [receive_stream] { delete receive_stream; }});
+
+  RunOrPostTask(network_thread_, network_safety_, [this, sinks, key]() mutable {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    for (const SsrcAndSink& sink_info : sinks) {
+      rtp_stream_receivers_.erase(sink_info.sink);
+    }
+    worker_thread_->PostTask(SafeTask(task_safety_.flag(), [this, key] {
+      RTC_DCHECK_RUN_ON(worker_thread_);
+      auto it = pending_deletion_tasks_.find(key);
+      if (it != pending_deletion_tasks_.end()) {
+        std::move(it->second)();
+        pending_deletion_tasks_.erase(it);
+      }
+    }));
+  });
+}
+
 webrtc::AudioReceiveStreamInterface* Call::CreateAudioReceiveStream(
     const webrtc::AudioReceiveStreamInterface::Config& config) {
   TRACE_EVENT0("webrtc", "Call::CreateAudioReceiveStream");
@@ -848,11 +952,7 @@ webrtc::AudioReceiveStreamInterface* Call::CreateAudioReceiveStream(
       env_, transport_send_->packet_router(), config_.neteq_factory, config,
       config_.audio_state);
   audio_receive_streams_.insert(receive_stream);
-
-  // TODO(bugs.webrtc.org/11993): Make the registration on the network thread
-  // (asynchronously). The registration and `audio_receiver_controller_` need
-  // to live on the network thread.
-  receive_stream->RegisterWithTransport(&audio_receiver_controller_);
+  RegisterTransportSinks(receive_stream->GetTransportSinks(), MediaType::AUDIO);
 
   ConfigureSync(config.sync_group);
 
@@ -868,11 +968,6 @@ void Call::DestroyAudioReceiveStream(
   webrtc::AudioReceiveStreamImpl* audio_receive_stream =
       static_cast<webrtc::AudioReceiveStreamImpl*>(receive_stream);
 
-  // TODO(bugs.webrtc.org/11993): Access the map, rtp config, call ConfigureSync
-  // and UpdateAggregateNetworkState on the network thread. The call to
-  // `UnregisterFromTransport` should also happen on the network thread.
-  audio_receive_stream->UnregisterFromTransport();
-
   uint32_t ssrc = audio_receive_stream->remote_ssrc();
   receive_side_cc_.RemoveStream(ssrc);
 
@@ -884,10 +979,12 @@ void Call::DestroyAudioReceiveStream(
   ConfigureSync(audio_receive_stream->sync_group());
 
   UpdateAggregateNetworkState();
-  // TODO(bugs.webrtc.org/11993): Consider if deleting `audio_receive_stream`
-  // on the network thread would be better or if we'd need to tear down the
-  // state in two phases.
-  delete audio_receive_stream;
+
+  // TODO(bugs.webrtc.org/11993): Access the map, rtp config, call ConfigureSync
+  // and UpdateAggregateNetworkState on the network thread. The call to
+  // `UnregisterFromTransport` should also happen on the network thread.
+  UnregisterTransportSinksAndDeleteStream(
+      audio_receive_stream->GetTransportSinks(), audio_receive_stream);
 }
 
 // This method can be used for Call tests with external fec controller factory.
@@ -1019,9 +1116,7 @@ webrtc::VideoReceiveStreamInterface* Call::CreateVideoReceiveStream(
       std::move(configuration), call_stats_.get(),
       std::make_unique<VCMTiming>(&env_.clock(), env_.field_trials()),
       &nack_periodic_processor_, decode_sync_.get());
-  // TODO(bugs.webrtc.org/11993): Set this up asynchronously on the network
-  // thread.
-  receive_stream->RegisterWithTransport(&video_receiver_controller_);
+  RegisterTransportSinks(receive_stream->GetTransportSinks(), MediaType::VIDEO);
   video_receive_streams_.insert(receive_stream);
 
   ConfigureSync(receive_stream->sync_group());
@@ -1038,15 +1133,15 @@ void Call::DestroyVideoReceiveStream(
   RTC_DCHECK(receive_stream != nullptr);
   VideoReceiveStream2* receive_stream_impl =
       static_cast<VideoReceiveStream2*>(receive_stream);
-  // TODO(bugs.webrtc.org/11993): Unregister on the network thread.
-  receive_stream_impl->UnregisterFromTransport();
   video_receive_streams_.erase(receive_stream_impl);
   ConfigureSync(receive_stream_impl->sync_group());
 
   receive_side_cc_.RemoveStream(receive_stream_impl->remote_ssrc());
 
   UpdateAggregateNetworkState();
-  delete receive_stream_impl;
+
+  UnregisterTransportSinksAndDeleteStream(
+      receive_stream_impl->GetTransportSinks(), receive_stream_impl);
 }
 
 FlexfecReceiveStream* Call::CreateFlexfecReceiveStream(
@@ -1064,9 +1159,8 @@ FlexfecReceiveStream* Call::CreateFlexfecReceiveStream(
       env_, std::move(config), &video_receiver_controller_,
       transport_send_->packet_router(), call_stats_->AsRtcpRttStats());
 
-  // TODO(bugs.webrtc.org/11993): Set this up asynchronously on the network
-  // thread.
-  receive_stream->RegisterWithTransport(&video_receiver_controller_);
+  RegisterTransportSinks(receive_stream->GetTransportSinks(), MediaType::VIDEO);
+  flexfec_receive_streams_.insert(receive_stream);
   // TODO(brandtr): Store config in RtcEventLog here.
 
   return receive_stream;
@@ -1078,15 +1172,15 @@ void Call::DestroyFlexfecReceiveStream(FlexfecReceiveStream* receive_stream) {
 
   FlexfecReceiveStreamImpl* receive_stream_impl =
       static_cast<FlexfecReceiveStreamImpl*>(receive_stream);
-  // TODO(bugs.webrtc.org/11993): Unregister on the network thread.
-  receive_stream_impl->UnregisterFromTransport();
+  flexfec_receive_streams_.erase(receive_stream_impl);
 
   auto ssrc = receive_stream_impl->remote_ssrc();
   // Remove all SSRCs pointing to the FlexfecReceiveStreamImpl to be
   // destroyed.
   receive_side_cc_.RemoveStream(ssrc);
 
-  delete receive_stream_impl;
+  UnregisterTransportSinksAndDeleteStream(
+      receive_stream_impl->GetTransportSinks(), receive_stream_impl);
 }
 
 void Call::AddAdaptationResource(scoped_refptr<Resource> resource) {
@@ -1145,6 +1239,14 @@ std::optional<int> Call::FeedbackAccordingToRfc8888Count() {
 
 std::optional<int> Call::FeedbackAccordingToTransportCcCount() {
   return transport_send_->ReceivedTransportCcFeedbackCount();
+}
+
+void Call::DisconnectFromNetworkThread() {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  RTC_LOG(LS_INFO)
+      << "Disconnect From Network Thread: network_safety_ flag set NotAlive.";
+  network_safety_->SetNotAlive();
+  rtp_stream_receivers_.clear();
 }
 
 TaskQueueBase* Call::network_thread() const {
@@ -1344,9 +1446,11 @@ void Call::DeliverRtcpPacket(CopyOnWriteBuffer packet) {
   if (!worker_thread_->IsCurrent()) {
     worker_thread_->PostTask(SafeTask(
         task_safety_.flag(), [this, packet = std::move(packet)]() mutable {
+          RTC_DCHECK_RUN_ON(worker_thread_);
           DeliverRtcpPacket_w(std::move(packet));
         }));
   } else {
+    RTC_DCHECK_RUN_ON(worker_thread_);
     DeliverRtcpPacket_w(std::move(packet));
   }
 }
@@ -1397,6 +1501,14 @@ void Call::DeliverRtpPacket(
     packet.set_arrival_time(Timestamp::Micros(packet_time_us));
   }
 
+  RtpPacketSinkInterface* sink = nullptr;
+  if (media_type == MediaType::AUDIO || media_type == MediaType::VIDEO) {
+    RtpStreamReceiverController& receiver_controller =
+        media_type == MediaType::AUDIO ? audio_receiver_controller_
+                                       : video_receiver_controller_;
+    sink = receiver_controller.ResolveSink(packet);
+  }
+
   int length = static_cast<int>(packet.size());
   if (media_type == MediaType::AUDIO) {
     receive_stats_.AddReceivedAudioBytes(length, packet.arrival_time());
@@ -1407,22 +1519,24 @@ void Call::DeliverRtpPacket(
 
   if (worker_thread_->IsCurrent()) {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    DeliverRtpPacket_w(media_type, std::move(packet),
+    DeliverRtpPacket_w(media_type, std::move(packet), sink,
                        std::move(undemuxable_packet_handler));
   } else {
-    worker_thread_->PostTask(SafeTask(
-        task_safety_.flag(),
-        [this, media_type, packet = std::move(packet),
-         handler = std::move(undemuxable_packet_handler)]() mutable {
-          RTC_DCHECK_RUN_ON(worker_thread_);
-          DeliverRtpPacket_w(media_type, std::move(packet), std::move(handler));
-        }));
+    worker_thread_->PostTask(
+        SafeTask(task_safety_.flag(),
+                 [this, media_type, packet = std::move(packet), sink,
+                  handler = std::move(undemuxable_packet_handler)]() mutable {
+                   RTC_DCHECK_RUN_ON(worker_thread_);
+                   DeliverRtpPacket_w(media_type, std::move(packet), sink,
+                                      std::move(handler));
+                 }));
   }
 }
 
 void Call::DeliverRtpPacket_w(
     MediaType media_type,
     RtpPacketReceived packet,
+    RtpPacketSinkInterface* sink,
     OnUndemuxablePacketHandler undemuxable_packet_handler) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   RTC_DCHECK(packet.arrival_time().IsFinite());
@@ -1441,25 +1555,76 @@ void Call::DeliverRtpPacket_w(
   RTC_HISTOGRAM_COUNTS_100000("WebRTC.TimeFromNetworkToDeliverRtpPacketUs",
                               nw_to_deliver_delay.us());
 
-  RtpStreamReceiverController& receiver_controller =
-      media_type == MediaType::AUDIO ? audio_receiver_controller_
-                                     : video_receiver_controller_;
+  bool delivered = false;
+  if (IsValidSink(sink, media_type)) {
+    sink->OnRtpPacket(packet);
+    delivered = true;
+  }
 
-  if (!receiver_controller.OnRtpPacket(packet)) {
-    // Demuxing failed.  Allow the caller to create a
+  if (!delivered) {
+    // Demuxing failed or stream not found. Allow the caller to create a
     // receive stream in order to handle unsignalled SSRCs and try again.
     // Note that we dont want to call NotifyBweOfReceivedPacket twice per
     // packet.
-    if (!undemuxable_packet_handler(packet)) {
+    UndemuxablePacketResult result = undemuxable_packet_handler(packet);
+    if (!result.should_retry) {
       env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
       return;
     }
-    if (!receiver_controller.OnRtpPacket(packet)) {
-      env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
-      RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
-      return;
+
+    RtpPacketSinkInterface* rtx_sink = nullptr;
+    if (result.rtx_ssrc.has_value() && result.ssrc.has_value()) {
+      for (VideoReceiveStream2* stream : video_receive_streams_) {
+        if (stream->remote_ssrc() == *result.ssrc) {
+          stream->UpdateRtxSsrc(*result.rtx_ssrc);
+          for (const SsrcAndSink& sink_info : stream->GetTransportSinks()) {
+            if (sink_info.ssrc == stream->rtx_ssrc()) {
+              rtx_sink = sink_info.sink;
+              break;
+            }
+          }
+          break;
+        }
+      }
     }
+
+    // Posted back to network thread to re-resolve the routing rule now that a
+    // stream was created. Limit of exactly 1 retry to avoid infinite cycles.
+    RunOrPostTask(
+        network_thread_, network_safety_,
+        [this, media_type, packet = std::move(packet),
+         rtx_ssrc = result.rtx_ssrc, rtx_sink]() mutable {
+          RTC_DCHECK_RUN_ON(network_thread_);
+          RtpStreamReceiverController& receiver_controller =
+              media_type == MediaType::AUDIO ? audio_receiver_controller_
+                                             : video_receiver_controller_;
+          if (rtx_ssrc.has_value() && rtx_sink) {
+            rtp_stream_receivers_.erase(rtx_sink);
+            RegisterReceiver(*rtx_ssrc, rtx_sink, receiver_controller);
+          }
+
+          RtpPacketSinkInterface* retry_sink =
+              receiver_controller.ResolveSink(packet);
+
+          RunOrPostTask(
+              worker_thread_, task_safety_.flag(),
+              [this, media_type, packet = std::move(packet),
+               retry_sink]() mutable {
+                RTC_DCHECK_RUN_ON(worker_thread_);
+                DeliverRtpPacket_w(
+                    media_type, std::move(packet), retry_sink,
+                    [](const RtpPacketReceived&) {
+                      return UndemuxablePacketResult{.should_retry = false};
+                    });
+              });
+        });
   }
+}
+
+bool Call::IsValidSink(RtpPacketSinkInterface* sink,
+                       MediaType media_type) const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  return sink != nullptr && registered_sinks_.contains(sink);
 }
 
 void Call::NotifyBweOfReceivedPacket(const RtpPacketReceived& packet,
