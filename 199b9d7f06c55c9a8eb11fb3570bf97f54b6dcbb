@@ -16,6 +16,155 @@
       "message": "Evan didn\u0027t get to this before he shut down his laptop - making fixes to my own comments and adding new reviewers.",
       "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a55c176_f49b92c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "I have too many thoughts when reading these advices.\nI think my primary thought is:\nSome of these advices are webrtc-specific, while other are more general.\nI wonder if it would be beneficial to distinguish them.\nMay be put more effort into webrtc-specific advices/rules,\nand have more generic advices on a separate page with links to gtest documentation, google testing blog, abseil tips and other common sources.",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e2041d_99b0ab35",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "may be \"Each ... target .. must be\"\n\nCurrently it could be read as if there should be one rtc_test_suite in all of webrtc that contains all of the rtc_cc_test targets",
+      "range": {
+        "startLine": 20,
+        "startChar": 61,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818d9aa9_5a0ddf5b",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "when one should use rtc_test instead of rtc_cc_test?",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9d6135_85a0565c",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "Some of these best practices are published in https://testing.googleblog.com/\n(or internally on go/tott )\nMight be good to link to them from here, I can search for related links.",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ea2f09_1b8cf7aa",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "`SIMLUATED_WAIT` macro is already deleted from the codebase, so no need to mention it.",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16a60c98_51a2a3fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "`ScopedFakeClock`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893b176a_1165628a",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "I think we have more frameworks (CallTest/ CallPerfTest is another I can think of, but not recommend to use, I\u0027ve seen a bunch of audio-specific and video-specific frameworks)\n\nPCLF (PeerConnectionLevelFramework) is the one that probably is probably the most recommended for full integration tests, but might be harder to use.\n\nOverall I think it would a separate task to investigate what test frameworks we have, what each of them is capable of and then recommend one or another.",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ad518c_9fdc5089",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T15:37:51Z",
+      "side": 1,
+      "message": "These two looks completely unrelated to one each other.\nFrameGenerator is one of many generic test helpers with narrow functionality.\n\nMocks is a more generic set of types, and I think there is a generic advice \u0027for each interface there should be one mock class located near it, do not mock classes you do not own\u0027\n\nI can think of this related article here:\nhttps://testing.googleblog.com/2013/07/testing-on-toilet-know-your-test-doubles.html",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
