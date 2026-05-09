@@ -146,17 +146,8 @@ AudioReceiveStreamImpl::~AudioReceiveStreamImpl() {
   channel_receive_->ResetReceiverCongestionControlObjects();
 }
 
-void AudioReceiveStreamImpl::RegisterWithTransport(
-    RtpStreamReceiverControllerInterface* receiver_controller) {
-  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
-  RTC_DCHECK(!rtp_stream_receiver_);
-  rtp_stream_receiver_ = receiver_controller->CreateReceiver(
-      remote_ssrc(), channel_receive_.get());
-}
-
-void AudioReceiveStreamImpl::UnregisterFromTransport() {
-  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
-  rtp_stream_receiver_.reset();
+std::vector<SsrcAndSink> AudioReceiveStreamImpl::GetTransportSinks() const {
+  return {{remote_ssrc(), channel_receive_.get()}};
 }
 
 void AudioReceiveStreamImpl::ReconfigureForTesting(
