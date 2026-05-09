@@ -337,7 +337,9 @@ void CallClient::OnPacketReceived(EmulatedIpPacket packet) {
                                           /*undemuxable_packet_handler=*/
                                           [](const RtpPacketReceived& packet) {
                                             RTC_CHECK_NOTREACHED();
-                                            return false;
+                                            return PacketReceiver::
+                                                UndemuxablePacketResult{
+                                                    .should_retry = false};
                                           });
     });
   } else {

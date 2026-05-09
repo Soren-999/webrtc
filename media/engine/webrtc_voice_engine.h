@@ -414,9 +414,10 @@ class WebRtcVoiceReceiveChannel final
   void SetupRecording();
 
   // Expected to be invoked once per packet that belongs to this channel that
-  // can not be demuxed. Returns true if a default receive stream has been
-  // created.
-  bool MaybeCreateDefaultReceiveStream(const RtpPacketReceived& packet);
+  // can not be demuxed. Returns instructions to Call if a default receive
+  // stream has been created.
+  PacketReceiver::UndemuxablePacketResult MaybeCreateDefaultReceiveStream(
+      const RtpPacketReceived& packet);
   // Check if 'ssrc' is an unsignaled stream, and if so mark it as not being
   // unsignaled anymore (i.e. it is now removed, or signaled), and return true.
   bool MaybeDeregisterUnsignaledRecvStream(uint32_t ssrc);
