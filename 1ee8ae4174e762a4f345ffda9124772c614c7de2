@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dceae41_c80ada65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T19:45:51Z",
+      "side": 1,
+      "message": "now it is no longer \u0027Move\u0027, but \u0027Copy\u0027 - Adapter still keeps the safety flag (with a different name and moved inside class),\nbut it is passed through the channel rather than through CreateProxy function.",
+      "revId": "1ee8ae4174e762a4f345ffda9124772c614c7de2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3604b64e_264e0e36",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-09T19:45:51Z",
+      "side": 1,
+      "message": "It seems the comment describes brittle relationship between \u0027channel_\u0027 and the Proxy - it notes that \u0027channel_\u0027 might not outlive the Proxy...\nBut, as I understand, one of the goal of this effort is to make it not brittle.",
+      "revId": "1ee8ae4174e762a4f345ffda9124772c614c7de2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
