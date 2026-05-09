@@ -87,12 +87,13 @@ class FlexfecReceiveStreamTest : public ::testing::Test {
     receive_stream_ = std::make_unique<FlexfecReceiveStreamImpl>(
         CreateEnvironment(&log_), config_, &recovered_packet_receiver_,
         /* packet_router= */ nullptr, &rtt_stats_);
-    receive_stream_->RegisterWithTransport(&rtp_stream_receiver_controller_);
+    for (const SsrcAndSink& sink_info : receive_stream_->GetTransportSinks()) {
+      rtp_receivers_.push_back(rtp_stream_receiver_controller_.CreateReceiver(
+          sink_info.ssrc, sink_info.sink));
+    }
   }
 
-  ~FlexfecReceiveStreamTest() override {
-    receive_stream_->UnregisterFromTransport();
-  }
+  ~FlexfecReceiveStreamTest() override { rtp_receivers_.clear(); }
 
   test::RunLoop main_thread_;
   MockTransport rtcp_send_transport_;
@@ -101,6 +102,7 @@ class FlexfecReceiveStreamTest : public ::testing::Test {
   MockRecoveredPacketReceiver recovered_packet_receiver_;
   MockRtcpRttStats rtt_stats_;
   RtpStreamReceiverController rtp_stream_receiver_controller_;
+  std::vector<std::unique_ptr<RtpStreamReceiverInterface>> rtp_receivers_;
   std::unique_ptr<FlexfecReceiveStreamImpl> receive_stream_;
 };
 
@@ -147,8 +149,7 @@ TEST_F(FlexfecReceiveStreamTest, RecoversPacket) {
 
   receive_stream_->OnRtpPacket(ParsePacket(kFlexfecPacket));
 
-  // Tear-down
-  receive_stream_->UnregisterFromTransport();
+  rtp_receivers_.clear();
 }
 
 TEST_F(FlexfecReceiveStreamTest, LogsReceivedPacketToEventLog) {
