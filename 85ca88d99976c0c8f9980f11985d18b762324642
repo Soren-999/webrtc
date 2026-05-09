@@ -16,6 +16,23 @@
       "message": "Lets still do this but after the fuzzer confirmed the real fix works.\n\nLayers of defense!",
       "revId": "85ca88d99976c0c8f9980f11985d18b762324642",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badcdb91_a5646600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-09T06:25:22Z",
+      "side": 1,
+      "message": "actually the spec allows for use of numbers somewhere in the 4000 range for offers - these are used to signal \"I know what this URI means, but I\u0027m not assigning a number to it, assign one if you feel like using it\".\n\nWe don\u0027t support that functionality....",
+      "revId": "85ca88d99976c0c8f9980f11985d18b762324642",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
