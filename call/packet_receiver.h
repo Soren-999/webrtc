@@ -22,10 +22,17 @@ class PacketReceiver {
   // Demux RTCP packets. Must be called on the worker thread.
   virtual void DeliverRtcpPacket(CopyOnWriteBuffer packet) = 0;
 
+  struct UndemuxablePacketResult {
+    bool should_retry = false;
+    std::optional<uint32_t> ssrc;
+    std::optional<uint32_t> rtx_ssrc;
+  };
+
   // Invoked once when a packet is received that can not be demuxed.
-  // If the method returns true, a new attempt is made to demux the packet.
-  using OnUndemuxablePacketHandler =
-      absl::AnyInvocable<bool(const RtpPacketReceived& parsed_packet)>;
+  // If the result's should_retry is true, a new attempt is made to demux the
+  // packet.
+  using OnUndemuxablePacketHandler = absl::AnyInvocable<UndemuxablePacketResult(
+      const RtpPacketReceived& parsed_packet)>;
 
   // Can be called on the network thread or the worker thread.
   // If `media_type` is not Audio or Video, packets may be used for BWE
