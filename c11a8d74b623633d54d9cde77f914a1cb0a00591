@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318ab0e8_0cd0f2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Gemini-driven stab at addressing comments. Seems to make sense.",
+      "revId": "c11a8d74b623633d54d9cde77f914a1cb0a00591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e78c649_b92a0109",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Not quite sure this belongs in .h, though...",
+      "revId": "c11a8d74b623633d54d9cde77f914a1cb0a00591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

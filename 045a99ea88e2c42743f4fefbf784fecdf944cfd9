@@ -56,6 +56,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ea08ee_87f145e0",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6db84216_6d41e6b7",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5345b938_34707c08",
@@ -97,6 +115,24 @@
           ]
         }
       ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c7f152_7073f572",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Caught it further up the chain.",
+      "parentUuid": "5345b938_34707c08",
       "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -146,6 +182,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23bdaac9_de70cca9",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab723ed_d5047229",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8f3d87b_88d9bbdb",
@@ -163,6 +217,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beeda1dc_d18a00eb",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f3d87b_88d9bbdb",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798ea30f_993a7277",
@@ -176,6 +248,24 @@
       "writtenOn": "2026-05-08T15:27:39Z",
       "side": 1,
       "message": "lots of loops do we need them? Would something like this work?\n\n```\nstruct Range { int first; int last; };\n\nconst Range lower{kFirstDynamicPayloadTypeLowerRange, kLastDynamicPayloadTypeLowerRange};\nconst Range upper{kFirstDynamicPayloadTypeUpperRange, kLastDynamicPayloadTypeUpperRange};\n\n// Determine the search order dynamically\nconst auto search_order \u003d prefer_lower_range \n    ? std::array{lower, upper} \n    : std::array{upper, lower};\n\nfor (const auto\u0026 [first, last] : search_order) {\n  for (auto i \u003d first; i \u003c\u003d last; ++i) {\n    if (!seen_pt.contains(PayloadType(i))) {\n      return PayloadType(i);\n    }\n  }\n}\n```",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a9ee8f_fc26732b",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Looks much nicer this way!",
+      "parentUuid": "798ea30f_993a7277",
       "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -215,6 +305,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb9d636_e0bb442a",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "entries_ is a linear list, current code returns the last entry.\n(Which probably means that we should have been doing it in reverse, or using emplace rather than emplace_back above. Later CL.)",
+      "parentUuid": "58174939_040e9bd1",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c0e1af_028d8f14",
@@ -232,6 +340,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db1d6d9_62103284",
+        "filename": "media/base/codec_comparators.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Actually there\u0027s not a byte of change in this. It just moves the function - or rather: It moves MatchesWithReferenceAttributesAndComparator out of the anonymous namespace so that it\u0027s accessible. So this is no change - relegating to a later CL.\n\n(A few years back I tried to create a static \"codec object\" that would have all these codec-dependent functions that are scattered throughout the code as methods. It went nowhere - too complex / radical. But whenever I see an opportunity to break out codec-dependent functions like this, I think that I should have insisted harder.)",
+      "parentUuid": "87c0e1af_028d8f14",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e069353_d2c6bcd2",
@@ -245,6 +371,24 @@
       "writtenOn": "2026-05-08T15:27:39Z",
       "side": 1,
       "message": "intentionally allowing nullptr?",
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2995d2_5ca4b389",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "This was actually added in order to make some test pass, but I have forgotten which one. I think the result will be that if we get a broken remote SDP installed, we will leave the brokenness in place when doing a subsequent offer.\n\nBut that makes little sense and there\u0027s no check that breaks it, so simply skipping the rtx codec in this case makes more sense.",
+      "parentUuid": "9e069353_d2c6bcd2",
       "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -300,6 +444,24 @@
           ]
         }
       ],
+      "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607bc8cf_96ca86cf",
+        "filename": "pc/sdp_payload_type_suggester.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-10T20:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fdffa4_e8a11b94",
       "revId": "045a99ea88e2c42743f4fefbf784fecdf944cfd9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
