@@ -393,5 +393,59 @@ TEST(CodecVendorMergeTest, MergeWithBrokenReferenceRedErrors) {
   EXPECT_THAT(error.type(), Eq(RTCErrorType::INTERNAL_ERROR));
 }
 
+// When WebRTC-PayloadTypesInTransport is enabled, TypedCodecVendor's
+// CodecsFromConfigurations emits the RTX codec with PayloadType::NotSet() and
+// no `apt=` parameter — both because the primary codec's PT also hasn't been
+// allocated yet (the whole point of that field trial is to defer PT
+// assignment to negotiation time). MergeCodecs's RTX branch then calls
+// GetAssociatedCodecForRtx, which reads `apt`, finds it missing, and silently
+// `continue`s past — the RTX codec never makes it into the offer.
+//
+// This test reproduces that shape with a single VP8 + RTX reference list and
+// asserts the desired behaviour: RTX survives the merge, with `apt` filled
+// in to point at VP8's freshly-assigned PT. Currently fails because RTX is
+// dropped; disabled so CI stays green. Run with
+// `--gtest_also_run_disabled_tests` to reproduce.
+//
+// The fix likely belongs in MergeCodecs itself: when an RTX codec in
+// `reference_codecs` has no apt, fall back to pairing with the immediately-
+// preceding non-resiliency codec (CodecsFromConfigurations always pushes RTX
+// directly after its primary). Any fix here also unblocks audio RTX for the
+// same trial, which goes through the same code path.
+TEST(CodecVendorMergeTest, DISABLED_RtxSurvivesMergeWhenAptUnsetWithUnsetPt) {
+  CodecList reference_codecs;
+  const std::string mid = "mid";
+  CodecList merged_codecs;
+  FakePayloadTypeSuggester pt_suggester;
+  // Mirrors what TypedCodecVendor produces under
+  // WebRTC-PayloadTypesInTransport: primary then RTX, both with PT=NotSet,
+  // RTX has no apt parameter.
+  Codec vp8 = CreateVideoCodec(PayloadType::NotSet(), "VP8");
+  Codec rtx = CreateVideoCodec(PayloadType::NotSet(), kRtxCodecName);
+  reference_codecs.push_back(vp8);
+  reference_codecs.push_back(rtx);
+
+  RTCError error =
+      MergeCodecsForTesting(reference_codecs, mid, merged_codecs, pt_suggester);
+  ASSERT_TRUE(error.ok());
+
+  // Find VP8's assigned PT and the RTX codec in the merged output.
+  std::optional<int> vp8_pt;
+  std::optional<Codec> merged_rtx;
+  for (const Codec& c : merged_codecs) {
+    if (c.GetResiliencyType() == Codec::ResiliencyType::kRtx) {
+      merged_rtx = c;
+    } else if (absl::EqualsIgnoreCase(c.name, "VP8")) {
+      vp8_pt = c.id.value();
+    }
+  }
+  ASSERT_TRUE(vp8_pt);
+  ASSERT_TRUE(merged_rtx)
+      << "RTX codec was dropped during merge because its apt was unset";
+  int apt = -1;
+  EXPECT_TRUE(merged_rtx->GetParam(kCodecParamAssociatedPayloadType, &apt));
+  EXPECT_EQ(apt, *vp8_pt);
+}
+
 }  // namespace
 }  // namespace webrtc
