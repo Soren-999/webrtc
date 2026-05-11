@@ -71,6 +71,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31d7ca7d_978559da",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4709,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T15:11:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b5030349_086e1ff7",
+      "range": {
+        "startLine": 4708,
+        "startChar": 0,
+        "endLine": 4709,
+        "endChar": 15
+      },
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f11f8189_d8e2e9de",
         "filename": "pc/peer_connection_integrationtest.cc",
         "patchSetId": 5
@@ -110,6 +134,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6933c31f_76ae53fa",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5379,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T15:11:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f11f8189_d8e2e9de",
+      "range": {
+        "startLine": 5379,
+        "startChar": 9,
+        "endLine": 5379,
+        "endChar": 20
+      },
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d0421c_47a914e4",
@@ -141,6 +189,24 @@
           ]
         }
       ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6a873c_7f8164c1",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5395,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T15:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d0421c_47a914e4",
       "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -180,6 +246,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b74331_0fa48bde",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5436,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T15:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ca81f1_42eb3193",
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ab1028_4c0227e0",
@@ -211,6 +295,24 @@
           ]
         }
       ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee1b4e7_36e19aac",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5440,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T15:11:25Z",
+      "side": 1,
+      "message": "Unfortunately the preferred variant (SetLocalDescriptionObserverInterface) requires redesigning the whole waiting structure around it. Another CL, I think.",
+      "parentUuid": "93ab1028_4c0227e0",
       "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -252,6 +354,30 @@
           ]
         }
       ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196dc023_985a70d1",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5442,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T15:11:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c74bd5a9_eb19326a",
+      "range": {
+        "startLine": 5441,
+        "startChar": 0,
+        "endLine": 5442,
+        "endChar": 27
+      },
       "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
