@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d93729_833b86fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T11:24:02Z",
+      "side": 1,
+      "message": "There are a few sideswipe changes in the CL, but basically it fixes the issue that caused the rollback.",
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
