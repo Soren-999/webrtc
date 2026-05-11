@@ -18,6 +18,118 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc67a9f2_e6c3f015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-11T14:38:43Z",
+      "side": 1,
+      "message": "lgtm % minor and optional things",
+      "revId": "c11a8d74b623633d54d9cde77f914a1cb0a00591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63494083_489a3ea4",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-11T14:38:43Z",
+      "side": 1,
+      "message": "nit: prefer to use the full type rather than auto when the type isn\u0027t clear from the context. (same below but I\u0027m ok with auto for iterators)",
+      "fixSuggestions": [
+        {
+          "fixId": "15fc6879_45666ac2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "      RTCErrorOr\u003cPayloadType\u003e result \u003d\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    RTCErrorOr\u003cPayloadType\u003e current_pt \u003d recorder.LookupPayloadType(codec);\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "      return RTCErrorOr\u003cPayloadType\u003e(it-\u003esecond);\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    RTCErrorOr\u003cPayloadType\u003e result \u003d\n        MaybeAddMapping(mid, codec, recorder, pick_from_top_of_range);\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "    RTCErrorOr\u003cPayloadType\u003e suggested_pt \u003d\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    if (suggested_pt.ok()) {\n      recorder.AddMapping(suggested_pt.value(), codec);\n"
+            },
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "    return suggested_pt;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c11a8d74b623633d54d9cde77f914a1cb0a00591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e78c649_b92a0109",
@@ -31,6 +143,41 @@
       "writtenOn": "2026-05-10T20:17:04Z",
       "side": 1,
       "message": "Not quite sure this belongs in .h, though...",
+      "revId": "c11a8d74b623633d54d9cde77f914a1cb0a00591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b36ae0_5d385ae1",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-11T14:38:43Z",
+      "side": 1,
+      "message": "const Range lower \u003d { ...",
+      "fixSuggestions": [
+        {
+          "fixId": "97971600_d2db1b2f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  const Range lower \u003d {kFirstDynamicPayloadTypeLowerRange,\n                       kLastDynamicPayloadTypeLowerRange};\n  const Range upper \u003d {kFirstDynamicPayloadTypeUpperRange,\n                       kLastDynamicPayloadTypeUpperRange};\n"
+            }
+          ]
+        }
+      ],
       "revId": "c11a8d74b623633d54d9cde77f914a1cb0a00591",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
