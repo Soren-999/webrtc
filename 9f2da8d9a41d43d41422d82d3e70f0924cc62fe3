@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a380ef4f_a8b8f52c",
+        "filename": "audio/audio_receive_stream_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T10:22:52Z",
+      "side": 1,
+      "message": "you may omit parameter list as all 0 parameters are wildcards.\nhttp://go/totw/150",
+      "range": {
+        "startLine": 150,
+        "startChar": 35,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9fa770a0_b20adb5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_receive_stream_unittest.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_CALL(*channel_receive_, remote_ssrc)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f2da8d9a41d43d41422d82d3e70f0924cc62fe3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e17f8c9_653c5820",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T10:22:52Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/88\n\n“Use assignment syntax when ... performing struct initialization, ...”",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5d090e8_017f8655",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_receive.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  RtpRtcpInterface::Configuration configuration \u003d {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f2da8d9a41d43d41422d82d3e70f0924cc62fe3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
