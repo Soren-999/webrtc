@@ -86,11 +86,12 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
   static std::unique_ptr<ModuleRtpRtcpImpl2> CreateReceiveModule(
       const Environment& env,
       const RtpRtcpInterface::Configuration& configuration,
-      absl::AnyInvocable<uint32_t() const> recv_ssrc_callback) {
+      absl::AnyInvocable<uint32_t() const> recv_ssrc_callback,
+      std::optional<uint32_t> remote_ssrc = std::nullopt) {
     RTC_DCHECK(configuration.receiver_only);
     RTC_DCHECK(recv_ssrc_callback);
     return absl::WrapUnique(new ModuleRtpRtcpImpl2(
-        env, configuration, std::move(recv_ssrc_callback)));
+        env, configuration, std::move(recv_ssrc_callback), remote_ssrc));
   }
   ~ModuleRtpRtcpImpl2() override;
 
@@ -309,7 +310,8 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
   // Private constructor, to enforce sender/receiver separation.
   ModuleRtpRtcpImpl2(const Environment& env,
                      const RtpRtcpInterface::Configuration& configuration,
-                     absl::AnyInvocable<uint32_t() const> recv_ssrc_callback);
+                     absl::AnyInvocable<uint32_t() const> recv_ssrc_callback,
+                     std::optional<uint32_t> remote_ssrc = std::nullopt);
 
   void set_rtt_ms(int64_t rtt_ms);
   int64_t rtt_ms() const;
@@ -354,6 +356,8 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
   RTC_NO_UNIQUE_ADDRESS SequenceChecker rtcp_module_checker_;
   // TODO: issues.webrtc.org/48665180 - figure out why these are different.
 
+  RTC_NO_UNIQUE_ADDRESS ScopedTaskSafety task_safety_;
+
   // The function for getting the right SSRC for sending RTCP reports
   // Must outlive rtcp_sender_, so placed before it.
   absl::AnyInvocable<uint32_t() const> recv_ssrc_callback_
@@ -376,8 +380,6 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
   // The processed RTT from RtcpRttStats.
   mutable Mutex mutex_rtt_;
   int64_t rtt_ms_ RTC_GUARDED_BY(mutex_rtt_);
-
-  RTC_NO_UNIQUE_ADDRESS ScopedTaskSafety task_safety_;
 };
 
 }  // namespace webrtc

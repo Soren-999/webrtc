@@ -120,7 +120,8 @@ FlexfecReceiveStreamImpl::FlexfecReceiveStreamImpl(
            .receiver_only = true,
            .receive_statistics = rtp_receive_statistics_.get(),
            .outgoing_transport = config.rtcp_send_transport,
-           .rtt_stats = rtt_stats},
+           .rtt_stats = rtt_stats,
+           .rtcp_mode = config.rtcp_mode},
           [packet_router] {
             // Use the same logic as for the video receiver.
             if (packet_router != nullptr) {
@@ -129,14 +130,12 @@ FlexfecReceiveStreamImpl::FlexfecReceiveStreamImpl(
             } else {
               return kFallbackRtcpSsrcForVideo;
             }
-          })) {
+          },
+          config.remote_ssrc)) {
   RTC_LOG(LS_INFO) << "FlexfecReceiveStreamImpl: " << config.ToString();
   RTC_DCHECK_GE(payload_type_, -1);
 
   packet_sequence_checker_.Detach();
-
-  // RTCP reporting.
-  rtp_rtcp_->SetRTCPStatus(config.rtcp_mode);
 }
 
 FlexfecReceiveStreamImpl::~FlexfecReceiveStreamImpl() {
