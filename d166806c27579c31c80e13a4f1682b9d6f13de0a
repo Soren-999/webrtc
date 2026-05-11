@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a3fa70_eb19541d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T13:59:14Z",
+      "side": 1,
+      "message": "Not sure I understand ... the buffer is now a std::vector, which is growable. I find the logic hard to read about whether you actually use it as a ring buffer - if you can\u0027t insert a packet before retrieving the previous one, starting from zero on every S packet would actually work just as fine. But Philip is better at dealing with buffers...",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49287c3b_be80164d",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T13:59:14Z",
+      "side": 1,
+      "message": "Is there any particular joy in making this a lambda rather than a private helper function?\nI find helper functions easier to read....",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4772a9b9_8b216fe8",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T13:59:14Z",
+      "side": 1,
+      "message": "What happens if InsertPacket(S) is called after InsertPacket() has returned kAssembled, but before TakeAssembledFrame() has been called? If InsertPacket(SE) is called?\n\nIf this is an error, make sure you have a dedicated InsertResult value; if it is not an error, figure out how to deal with it.",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
