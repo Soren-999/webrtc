@@ -82,6 +82,7 @@ ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(
     absl::AnyInvocable<uint32_t(void) const> recv_ssrc_callback)
     : env_(env),
       worker_queue_(TaskQueueBase::Current()),
+      task_safety_(),
       recv_ssrc_callback_(std::move(recv_ssrc_callback)),
       rtp_sender_(configuration.receiver_only
                       ? nullptr
@@ -109,6 +110,7 @@ ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(
                    ? TimeDelta::Millis(configuration.rtcp_report_interval_ms)
                    : (configuration.audio ? TimeDelta::Seconds(5)
                                           : TimeDelta::Seconds(1)),
+           .rtcp_mode = configuration.rtcp_mode,
            .receive_statistics = configuration.receive_statistics,
            .rtcp_packet_type_counter_observer =
                configuration.rtcp_packet_type_counter_observer}),

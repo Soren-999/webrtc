@@ -97,6 +97,7 @@ class RtpRtcpInterface : public RtcpFeedbackSenderInterface {
     StreamDataCountersCallback* rtp_stats_callback = nullptr;
 
     int rtcp_report_interval_ms = 0;
+    RtcpMode rtcp_mode = RtcpMode::kCompound;
 
     // Update network2 instead of pacer_exit field of video timing extension.
     bool populate_network2_timestamp = false;
