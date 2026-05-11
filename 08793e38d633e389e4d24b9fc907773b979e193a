@@ -54,6 +54,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26c3e8f7_fd7447a8",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-11T15:15:45Z",
+      "side": 1,
+      "message": "done. (first I figured that I wouldn\u0027t since it\u0027s receive specific but then again there are send-specific parameters in the config struct already).",
+      "parentUuid": "6a19ff0c_1fc1362a",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 38
+      },
+      "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5cac298d_7565d22d",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
         "patchSetId": 6
@@ -71,6 +95,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c9abbe75_2221feb8",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-11T15:15:45Z",
+      "side": 1,
+      "message": "while I was moving it up in the initialization order I figured it wouldn\u0027t hurt to see it here too, but no reason - removed.",
+      "parentUuid": "5cac298d_7565d22d",
+      "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c71c5fbf_de68dfd2",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_interface.h",
         "patchSetId": 6
@@ -82,6 +124,24 @@
       "writtenOn": "2026-05-11T14:31:22Z",
       "side": 1,
       "message": "any strong reason to use \u0027Compound\u0027 instead of more modern [and simpler] \u0027kReducedSize\u0027 mode?",
+      "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32db0335_05ecab4d",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-11T15:15:45Z",
+      "side": 1,
+      "message": "Changed. The initial reason was that I picked a reasonable default that was assumed by some tests. Changed to kReducedSize now.",
+      "parentUuid": "c71c5fbf_de68dfd2",
       "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
