@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca0ff8c_6d2cb564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T13:23:11Z",
+      "side": 1,
+      "message": "Thanks! Looks as if eliminating SendTask is something we may want to do, but \"not in this CL\"....",
+      "revId": "d40c1697fc3a0f1b229b6480045eb8922ce44d07",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

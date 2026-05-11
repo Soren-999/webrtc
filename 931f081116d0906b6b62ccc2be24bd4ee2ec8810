@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e3dce7_bb0092c8",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T13:23:11Z",
+      "side": 1,
+      "message": "Gemini defending its decision:\n\n✦ The change from SendTask to ExecuteTask in your CL is a refactoring of how blocking tasks are handled within\n  the PeerConnectionIntegrationTest suite. \n\n  The primary reasons for this change are:\n\n   1. Compatibility with Simulated Time: SendTask (from rtc_base/task_queue_for_test.h) uses rtc::Event::Wait to\n      block the calling thread until a task completes. This is problematic in tests using simulated time because\n      the simulated task queue won\u0027t progress while the physical thread is blocked. ExecuteTask is a virtual\n      method that allows the PeerConnectionIntegrationTestWithSimulatedTime fixture to provide a specialized\n      implementation that advances the simulated clock (time_controller_-\u003eAdvanceTime(TimeDelta::Zero())) instead\n      of blocking, ensuring the task actually runs.\n\n   2. Thread-Safe Waiting: In real-time tests (PeerConnectionIntegrationBaseTest), ExecuteTask uses a\n      test::RunLoop rather than a raw rtc::Event. This is generally safer as it allows the waiting thread to\n      process its own message loop (if it has one) while waiting, which can prevent deadlocks that raw blocking\n      might cause.\n\n   3. Modern C++ Primitives: ExecuteTask uses absl::AnyInvocable\u003cvoid()\u003e, which is the modern WebRTC standard for\n      move-only callables. The global SendTask utility uses FunctionView, which is non-owning and intended for\n      different use cases.\n\n   4. Decoupling from Global Helpers: By making ExecuteTask a virtual method of the test fixture, the test logic\n      becomes more self-contained and less dependent on global utility functions that may have undesirable side\n      effects (like physical thread blocking).\n\n  In summary, ExecuteTask acts as a \"smart\" version of SendTask that knows the correct way to wait for a task to\n  complete based on the specific threading and time model of the test fixture.\n\n\nI think it has a point, but still ... not for this CL. Reverting.",
+      "parentUuid": "d1641237_b957e66a",
+      "range": {
+        "startLine": 1607,
+        "startChar": 2,
+        "endLine": 1607,
+        "endChar": 13
+      },
+      "revId": "931f081116d0906b6b62ccc2be24bd4ee2ec8810",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9637842_e268b2d0",
@@ -72,6 +96,30 @@
       "writtenOn": "2026-05-11T11:58:48Z",
       "side": 1,
       "message": "ditto, this was \u0027SendTask\u0027",
+      "range": {
+        "startLine": 1618,
+        "startChar": 2,
+        "endLine": 1618,
+        "endChar": 13
+      },
+      "revId": "931f081116d0906b6b62ccc2be24bd4ee2ec8810",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed7bb02_9172f975",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T13:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9637842_e268b2d0",
       "range": {
         "startLine": 1618,
         "startChar": 2,
