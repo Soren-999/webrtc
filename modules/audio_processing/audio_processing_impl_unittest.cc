@@ -24,11 +24,13 @@
 #include "api/audio/audio_processing.h"
 #include "api/audio/builtin_audio_processing_builder.h"
 #include "api/audio/echo_control.h"
+#include "api/audio/neural_residual_echo_estimator.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
+#include "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_test_helper.h"
 #include "modules/audio_processing/test/echo_canceller_test_tools.h"
 #include "modules/audio_processing/test/echo_control_mock.h"
 #include "modules/audio_processing/test/test_utils.h"
@@ -638,6 +640,52 @@ TEST(AudioProcessingImplTest, RenderPreProcessorBeforeEchoDetector) {
   // produced by the render pre-processor.
   EXPECT_EQ(kExpectedPreprocessedAudioLevel,
             test_echo_detector->last_render_audio_first_sample());
+}
+
+TEST(AudioProcessingImplTest, NeuralResidualEchoEstimatorInjection) {
+  std::unique_ptr<NeuralResidualEchoEstimator> estimator =
+      CreateNeuralResidualEchoEstimatorForTest();
+  ASSERT_TRUE(estimator != nullptr);
+  scoped_refptr<AudioProcessing> apm =
+      BuiltinAudioProcessingBuilder()
+          .SetNeuralResidualEchoEstimator(std::move(estimator))
+          .Build(CreateEnvironment());
+  ASSERT_TRUE(apm != nullptr);
+  AudioProcessing::Config apm_config;
+  apm_config.echo_canceller.enabled = true;
+  apm->ApplyConfig(apm_config);
+  constexpr int kSampleRateHz = 16000;
+  constexpr size_t kNumChannels = 1;
+  const ProcessingConfig processing_config = {{
+      {kSampleRateHz, kNumChannels},
+      {kSampleRateHz, kNumChannels},
+      {kSampleRateHz, kNumChannels},
+      {kSampleRateHz, kNumChannels},
+  }};
+  apm->Initialize(processing_config);
+  std::array<float, kSampleRateHz / 100> render_buffer;
+  std::array<float, kSampleRateHz / 100> capture_buffer;
+  float* render_channel_pointers[] = {render_buffer.data()};
+  float* capture_channel_pointers[] = {capture_buffer.data()};
+  StreamConfig stream_config(kSampleRateHz, kNumChannels);
+  Random random_generator(2341U);
+  constexpr size_t kDelaySamples = kSampleRateHz * 100 / 1000;  // 100 ms
+  DelayBuffer<float> delay_buffer(kDelaySamples);
+
+  constexpr int kFramesToProcess = 250;
+  for (int i = 0; i < kFramesToProcess; ++i) {
+    RandomizeSampleVector(&random_generator, render_buffer);
+    delay_buffer.Delay(render_buffer, capture_buffer);
+    for (float& sample : capture_buffer) {
+      sample *= 0.1f;
+    }
+    ASSERT_EQ(apm->ProcessReverseStream(render_channel_pointers, stream_config,
+                                        stream_config, render_channel_pointers),
+              AudioProcessing::Error::kNoError);
+    ASSERT_EQ(apm->ProcessStream(capture_channel_pointers, stream_config,
+                                 stream_config, capture_channel_pointers),
+              AudioProcessing::Error::kNoError);
+  }
 }
 
 class StartupInputVolumeParameterizedTest
