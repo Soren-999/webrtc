@@ -16,6 +16,244 @@
       "message": "There are a few sideswipe changes in the CL, but basically it fixes the issue that caused the rollback.",
       "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5030349_086e1ff7",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4709,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:47:42Z",
+      "side": 1,
+      "message": "another way to write this is\nif (!munged) {\n  GTEST_SKIP() \u003c\u003c \"message\";\n}\n\nthis way when running the test would be marked as \u0027skipped\u0027 rather than \u0027passed\u0027 better revealing its outcome",
+      "range": {
+        "startLine": 4708,
+        "startChar": 0,
+        "endLine": 4709,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce7e2397_ac82401c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 4709,
+                "startChar": 0,
+                "endLine": 4719,
+                "endChar": 0
+              },
+              "replacement": "  if (!munged) {\n    GTEST_SKIP() \u003c\u003c \"SDP munging did not replace codec, skipping.\";\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(WaitUntil([\u0026] { return SignalingStateStable(); }, IsTrue()),\n              IsRtcOk());\n  caller()-\u003eSetGeneratedSdpMunger(nullptr);\n  std::unique_ptr\u003cSessionDescriptionInterface\u003e offer \u003d\n      caller()-\u003eCreateOfferAndWait();\n  ASSERT_NE(nullptr, offer);\n  // The offer should be acceptable.\n  EXPECT_TRUE(\n      caller()-\u003eSetLocalDescriptionAndSendSdpMessage(std::move(offer)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11f8189_d8e2e9de",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5379,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:47:42Z",
+      "side": 1,
+      "message": "prefer absl::c_any_of",
+      "range": {
+        "startLine": 5379,
+        "startChar": 9,
+        "endLine": 5379,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94fd8ca2_0fc6f2b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5379,
+                "startChar": 0,
+                "endLine": 5381,
+                "endChar": 0
+              },
+              "replacement": "    if (!absl::c_any_of(codecs,\n                        [](const Codec\u0026 codec) { return codec.name \u003d\u003d \"AV1\"; })) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d0421c_47a914e4",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5395,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:47:42Z",
+      "side": 1,
+      "message": "GTEST_SKIP",
+      "fixSuggestions": [
+        {
+          "fixId": "e8820172_c199c76b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5395,
+                "startChar": 0,
+                "endLine": 5397,
+                "endChar": 0
+              },
+              "replacement": "    GTEST_SKIP() \u003c\u003c \"Test skipped, munging failed\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ca81f1_42eb3193",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5436,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:47:42Z",
+      "side": 1,
+      "message": "for new [copy-pasted rather than cut-pasted] code prefer follow newer practices:\nASSERT_THAT(offer, NotNull());",
+      "fixSuggestions": [
+        {
+          "fixId": "764328a2_166f3fee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5436,
+                "startChar": 0,
+                "endLine": 5437,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer, NotNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ab1028_4c0227e0",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5440,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:47:42Z",
+      "side": 1,
+      "message": "This variant of SetLocalDescription is marked for deletion, prefer another variant",
+      "fixSuggestions": [
+        {
+          "fixId": "55fa6bea_68625d26",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5440,
+                "startChar": 0,
+                "endLine": 5441,
+                "endChar": 0
+              },
+              "replacement": "    caller()-\u003epc()-\u003eSetLocalDescription(std::move(offer), observer);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74bd5a9_eb19326a",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5442,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:47:42Z",
+      "side": 1,
+      "message": "Similarly here prefer shorter version of the WaitUntil",
+      "range": {
+        "startLine": 5441,
+        "startChar": 0,
+        "endLine": 5442,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "916a7188_dcc3e1e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5441,
+                "startChar": 0,
+                "endLine": 5443,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_TRUE(WaitUntil([\u0026] { return observer-\u003ecalled(); }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
