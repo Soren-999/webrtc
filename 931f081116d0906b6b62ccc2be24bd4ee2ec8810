@@ -83,6 +83,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ffaf99_f0b64e71",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T13:31:39Z",
+      "side": 1,
+      "message": "Maybe SendTask is better to replace with ExecuteTask. Reading through gemeini reasons though I disagree at least with half of its points, \nbut the main one is the one you are using: \"not for this CL\"",
+      "parentUuid": "35e3dce7_bb0092c8",
+      "range": {
+        "startLine": 1607,
+        "startChar": 2,
+        "endLine": 1607,
+        "endChar": 13
+      },
+      "revId": "931f081116d0906b6b62ccc2be24bd4ee2ec8810",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9637842_e268b2d0",
