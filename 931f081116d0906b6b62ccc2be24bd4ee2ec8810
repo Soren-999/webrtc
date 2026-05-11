@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8437f9b_0ad270f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T11:19:18Z",
+      "side": 1,
+      "message": "This is a pure code move. integration_test_helpers.h started out as a hacked-out .h file from peerconnection_integrationtests, eventually grew a .cc file, and has been irritating me for a few years now. It was fast work to let Gemini move all the code, but please don\u0027t ask me to refactor it at the same time - that can come later; changing to a normal division between .h and .cc should make that easier, but \"not in this CL\".\n\nDoes this move make sense to you?",
+      "revId": "931f081116d0906b6b62ccc2be24bd4ee2ec8810",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
