@@ -712,11 +712,24 @@ class ChannelTest : public ::testing::Test {
     EXPECT_THAT(error.message(), HasSubstr("Duplicate extension ID"));
   }
 
-  void TestInvalidRtpHeaderExtensionIds() {
+  void TestRtpHeaderExtensionIdOutOfRangeHigh() {
     typename T::Content local;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     local.set_rtp_header_extensions({
         RtpExtension(RtpExtension::kTransportSequenceNumberUri, 256),
+    });
+
+    CreateChannels(0, 0);
+    RTCError error = channel1_->SetLocalContent(&local, SdpType::kOffer);
+    EXPECT_FALSE(error.ok());
+    EXPECT_THAT(error.message(), HasSubstr("Bad extension ID"));
+  }
+
+  void TestRtpHeaderExtensionIdOutOfRangeLow() {
+    typename T::Content local;
+    CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
+    local.set_rtp_header_extensions({
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 0),
     });
 
     CreateChannels(0, 0);
@@ -782,11 +795,13 @@ class ChannelTest : public ::testing::Test {
     CreateChannels(0, 0);
     typename T::Content content;
     CreateContent(0, kPcmuCodec, kH264Codec, &content);
-    auto offer_enum = offer ? (T::Content::kSession) : (T::Content::kNo);
-    auto answer_enum = answer ? (T::Content::kSession) : (T::Content::kNo);
-    content.set_extmap_allow_mixed_enum(offer_enum);
+    auto offer_enum = offer ? (T::Content::AttributeLevel::kSession)
+                            : (T::Content::AttributeLevel::kNone);
+    auto answer_enum = answer ? (T::Content::AttributeLevel::kSession)
+                              : (T::Content::AttributeLevel::kNone);
+    content.set_extmap_allow_mixed_level(offer_enum);
     EXPECT_TRUE(channel1_->SetLocalContent(&content, SdpType::kOffer).ok());
-    content.set_extmap_allow_mixed_enum(answer_enum);
+    content.set_extmap_allow_mixed_level(answer_enum);
     EXPECT_TRUE(channel1_->SetRemoteContent(&content, SdpType::kAnswer).ok());
     EXPECT_EQ(answer, media_send_channel1_impl()->ExtmapAllowMixed());
   }
@@ -797,11 +812,13 @@ class ChannelTest : public ::testing::Test {
     CreateChannels(0, 0);
     typename T::Content content;
     CreateContent(0, kPcmuCodec, kH264Codec, &content);
-    auto offer_enum = offer ? (T::Content::kSession) : (T::Content::kNo);
-    auto answer_enum = answer ? (T::Content::kSession) : (T::Content::kNo);
-    content.set_extmap_allow_mixed_enum(offer_enum);
+    auto offer_enum = offer ? (T::Content::AttributeLevel::kSession)
+                            : (T::Content::AttributeLevel::kNone);
+    auto answer_enum = answer ? (T::Content::AttributeLevel::kSession)
+                              : (T::Content::AttributeLevel::kNone);
+    content.set_extmap_allow_mixed_level(offer_enum);
     EXPECT_TRUE(channel1_->SetRemoteContent(&content, SdpType::kOffer).ok());
-    content.set_extmap_allow_mixed_enum(answer_enum);
+    content.set_extmap_allow_mixed_level(answer_enum);
     EXPECT_TRUE(channel1_->SetLocalContent(&content, SdpType::kAnswer).ok());
     EXPECT_EQ(answer, channel1_->media_send_channel()->ExtmapAllowMixed());
   }
@@ -1925,12 +1942,25 @@ TEST_F(VoiceChannelSingleThreadTest, DuplicateRtpHeaderExtensionIds) {
 }
 
 #if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
-TEST_F(VoiceChannelSingleThreadTest, InvalidRtpHeaderExtensionIdsDeathTest) {
+TEST_F(VoiceChannelSingleThreadTest,
+       RtpHeaderExtensionIdOutOfRangeHighDeathTest) {
 #if RTC_DCHECK_IS_ON
   // Note - EXPECT_DEBUG_DEATH does not work as expected here.
-  EXPECT_DEATH(Base::TestInvalidRtpHeaderExtensionIds(), "not in valid range");
+  EXPECT_DEATH(Base::TestRtpHeaderExtensionIdOutOfRangeHigh(),
+               "not in valid range");
 #else
-  Base::TestInvalidRtpHeaderExtensionIds();
+  Base::TestRtpHeaderExtensionIdOutOfRangeHigh();
+#endif
+}
+
+TEST_F(VoiceChannelSingleThreadTest,
+       RtpHeaderExtensionIdOutOfRangeLowDeathTest) {
+#if RTC_DCHECK_IS_ON
+  // Note - EXPECT_DEBUG_DEATH does not work as expected here.
+  EXPECT_DEATH(Base::TestRtpHeaderExtensionIdOutOfRangeLow(),
+               "not in valid range");
+#else
+  Base::TestRtpHeaderExtensionIdOutOfRangeLow();
 #endif
 }
 #endif
@@ -2229,12 +2259,25 @@ TEST_F(VideoChannelSingleThreadTest, DuplicateRtpHeaderExtensionIds) {
 }
 
 #if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
-TEST_F(VideoChannelSingleThreadTest, InvalidRtpHeaderExtensionIdsDeathTest) {
+TEST_F(VideoChannelSingleThreadTest,
+       RtpHeaderExtensionIdOutOfRangeHighDeathTest) {
 #if RTC_DCHECK_IS_ON
   // Note - EXPECT_DEBUG_DEATH does not work as expected here.
-  EXPECT_DEATH(Base::TestInvalidRtpHeaderExtensionIds(), "not in valid range");
+  EXPECT_DEATH(Base::TestRtpHeaderExtensionIdOutOfRangeHigh(),
+               "not in valid range");
 #else
-  Base::TestInvalidRtpHeaderExtensionIds();
+  Base::TestRtpHeaderExtensionIdOutOfRangeHigh();
+#endif
+}
+
+TEST_F(VideoChannelSingleThreadTest,
+       RtpHeaderExtensionIdOutOfRangeLowDeathTest) {
+#if RTC_DCHECK_IS_ON
+  // Note - EXPECT_DEBUG_DEATH does not work as expected here.
+  EXPECT_DEATH(Base::TestRtpHeaderExtensionIdOutOfRangeLow(),
+               "not in valid range");
+#else
+  Base::TestRtpHeaderExtensionIdOutOfRangeLow();
 #endif
 }
 #endif
