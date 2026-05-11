@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fd1220_e883e24f",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T11:58:48Z",
+      "side": 0,
+      "message": "May be keep functions with empty implementation in the header file.",
+      "revId": "ba7594a1aade078f05f3b0b68203ff3e8b9b4884",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
