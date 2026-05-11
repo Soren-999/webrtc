@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1931c750_a9793c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-11T14:29:23Z",
+      "side": 1,
+      "message": "I like the ability to test sink resolution separately from everything else. Go for it.",
+      "revId": "86f03350a5e7ba4cf62aa28fbfb09da60e300fbf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
