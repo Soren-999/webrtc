@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a19ff0c_1fc1362a",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T14:31:22Z",
+      "side": 1,
+      "message": "May be put it into \u0027Configuration\u0027 too.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13380c7d_283855c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    absl::AnyInvocable\u003cuint32_t(void) const\u003e recv_ssrc_callback)\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "  if (configuration.remote_ssrc.has_value()) {\n    SetRemoteSSRC(*configuration.remote_ssrc);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cac298d_7565d22d",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T14:31:22Z",
+      "side": 1,
+      "message": "why explicitly call default constructor?",
+      "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71c5fbf_de68dfd2",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T14:31:22Z",
+      "side": 1,
+      "message": "any strong reason to use \u0027Compound\u0027 instead of more modern [and simpler] \u0027kReducedSize\u0027 mode?",
+      "revId": "08793e38d633e389e4d24b9fc907773b979e193a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
