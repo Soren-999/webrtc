@@ -123,6 +123,7 @@ AudioReceiveStreamImpl::AudioReceiveStreamImpl(
   RTC_DCHECK(config.rtcp_send_transport);
   RTC_DCHECK(audio_state_);
   RTC_DCHECK(channel_receive_);
+  RTC_DCHECK_EQ(remote_ssrc(), channel_receive_->remote_ssrc());
 
   RTC_DCHECK(packet_router);
   // Configure bandwidth estimation.
@@ -186,6 +187,7 @@ void AudioReceiveStreamImpl::ReconfigureForTesting(
 
 void AudioReceiveStreamImpl::Start() {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_DCHECK_EQ(remote_ssrc(), channel_receive_->remote_ssrc());
   if (playing_) {
     return;
   }
@@ -197,6 +199,7 @@ void AudioReceiveStreamImpl::Start() {
 
 void AudioReceiveStreamImpl::Stop() {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_DCHECK_EQ(remote_ssrc(), channel_receive_->remote_ssrc());
   if (!playing_) {
     return;
   }
@@ -265,6 +268,7 @@ void AudioReceiveStreamImpl::SetFrameDecryptor(
 AudioReceiveStreamInterface::Stats AudioReceiveStreamImpl::GetStats(
     bool get_and_clear_legacy_stats) const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_DCHECK_EQ(remote_ssrc(), channel_receive_->remote_ssrc());
   AudioReceiveStreamInterface::Stats stats;
   stats.remote_ssrc = remote_ssrc();
 
@@ -457,6 +461,10 @@ void AudioReceiveStreamImpl::SetSyncGroup(absl::string_view sync_group) {
 const std::string& AudioReceiveStreamImpl::sync_group() const {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
   return config_.sync_group;
+}
+
+uint32_t AudioReceiveStreamImpl::remote_ssrc() const {
+  return channel_receive_->remote_ssrc();
 }
 
 internal::AudioState* AudioReceiveStreamImpl::audio_state() const {
