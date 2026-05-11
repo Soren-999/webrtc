@@ -15,6 +15,7 @@
 // do NOT add it here, but instead add it to the file
 // slow_peer_connection_integrationtest.cc
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -4676,7 +4677,8 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   ASSERT_TRUE(CreatePeerConnectionWrappers());
   ConnectFakeSignaling();
   caller()->AddVideoTrack();
-  auto munger = [](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+  bool munged = false;
+  auto munger = [&munged](std::unique_ptr<SessionDescriptionInterface>& sdp) {
     auto video = GetFirstVideoContentDescription(sdp->description());
     auto codecs = video->codecs();
     std::optional<Codec> replacement_codec;
@@ -4692,6 +4694,7 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
           RTC_LOG(LS_INFO) << "Remapping VP9 codec " << codec << " to AV1";
           codec.name = replacement_codec->name;
           codec.params = replacement_codec->params;
+          munged = true;
           break;
         }
       }
@@ -4702,14 +4705,18 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   };
   caller()->SetGeneratedSdpMunger(munger);
   caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-  caller()->SetGeneratedSdpMunger(nullptr);
-  std::unique_ptr<SessionDescriptionInterface> offer =
-      caller()->CreateOfferAndWait();
-  ASSERT_NE(nullptr, offer);
-  // The offer should be acceptable.
-  EXPECT_TRUE(caller()->SetLocalDescriptionAndSendSdpMessage(std::move(offer)));
+  // Skip rest of test if munge didn't work.
+  if (munged) {
+    ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+                IsRtcOk());
+    caller()->SetGeneratedSdpMunger(nullptr);
+    std::unique_ptr<SessionDescriptionInterface> offer =
+        caller()->CreateOfferAndWait();
+    ASSERT_NE(nullptr, offer);
+    // The offer should be acceptable.
+    EXPECT_TRUE(
+        caller()->SetLocalDescriptionAndSendSdpMessage(std::move(offer)));
+  }
 }
 
 TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
@@ -5355,6 +5362,86 @@ TEST_P(PeerConnectionIntegrationTest,
 }
 
 #endif  // WEBRTC_HAVE_SCTP
+
+TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
+       MungeOfferCodecAndReOfferCausesNoDuplicateId) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+  caller()->AddVideoTrack();
+  caller()->AddAudioTrack();
+  bool munged = false;
+  auto munger = [&munged](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+    VideoContentDescription* video =
+        GetFirstVideoContentDescription(sdp->description());
+    std::vector<Codec> codecs = video->codecs();
+    // Check that AV1 is present. If not, the munged SDP won't be accepted
+    // by SetLocalDescription.
+    if (std::any_of(codecs.begin(), codecs.end(),
+                    [](const Codec& codec) { return codec.name == "AV1"; })) {
+      return;
+    }
+    for (auto& codec : codecs) {
+      if (codec.name == "VP9") {
+        RTC_LOG(LS_ERROR) << "Remapping VP9 codec " << codec << " to AV1";
+        codec.name = "AV1";
+        munged = true;
+      }
+    }
+    video->set_codecs(codecs);
+  };
+  caller()->SetGeneratedSdpMunger(munger);
+  caller()->CreateAndSetAndSignalOffer();
+  if (!munged) {
+    return;
+  }
+  ASSERT_TRUE(WaitUntil([&] { return SignalingStateStable(); }));
+  EXPECT_TRUE(ValidateBundledPayloadTypes(
+                  *caller()->pc()->local_description()->description())
+                  .ok());
+  EXPECT_TRUE(ValidateBundledPayloadTypes(
+                  *caller()->pc()->remote_description()->description())
+                  .ok());
+  caller()->SetGeneratedSdpMunger(nullptr);
+  auto offer = caller()->CreateOfferAndWait();
+  ASSERT_THAT(offer, NotNull());
+  // The offer should be acceptable.
+  EXPECT_TRUE(ValidateBundledPayloadTypes(*offer->description()).ok());
+  EXPECT_TRUE(caller()->SetLocalDescriptionAndSendSdpMessage(std::move(offer)));
+}
+
+TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
+       MungeOfferCodecWithNonsenseFailsAtSetLocalDescription) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+  caller()->AddVideoTrack();
+  caller()->AddAudioTrack();
+  bool munged = false;
+  auto munger = [&munged](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+    VideoContentDescription* video =
+        GetFirstVideoContentDescription(sdp->description());
+    std::vector<Codec> codecs = video->codecs();
+    for (auto& codec : codecs) {
+      if (codec.name == "VP9") {
+        RTC_LOG(LS_ERROR) << "Remapping VP9 codec " << codec << " to NONSENSE";
+        codec.name = "NONSENSE";
+        munged = true;
+      }
+    }
+    video->set_codecs(codecs);
+  };
+  caller()->SetGeneratedSdpMunger(munger);
+  std::unique_ptr<SessionDescriptionInterface> offer =
+      caller()->CreateOfferAndWait();
+  ASSERT_NE(nullptr, offer);
+  // If the munger failed to find a VP9 codec to munge, don't test.
+  if (munged) {
+    auto observer = make_ref_counted<MockSetSessionDescriptionObserver>();
+    caller()->pc()->SetLocalDescription(observer.get(), offer.release());
+    EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue()),
+                IsRtcOk());
+    EXPECT_FALSE(observer->result());
+  }
+}
 
 }  // namespace
 
