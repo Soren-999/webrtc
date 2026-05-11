@@ -319,6 +319,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b6310fed_b2a2d3c1",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5440,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-11T15:44:47Z",
+      "side": 1,
+      "message": "Oh, it felt like the only differences is owned vs raw (but still owned pointers), but looks there are more nuances :(",
+      "parentUuid": "aee1b4e7_36e19aac",
+      "revId": "3e03abf470db24fa43e5b3da870adbaa827a83f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c74bd5a9_eb19326a",
         "filename": "pc/peer_connection_integrationtest.cc",
         "patchSetId": 5
