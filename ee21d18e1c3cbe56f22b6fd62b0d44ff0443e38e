@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7941e2_f4ea7269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T08:23:50Z",
+      "side": 1,
+      "message": "Getting rid of one irritating class....",
+      "revId": "ee21d18e1c3cbe56f22b6fd62b0d44ff0443e38e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
