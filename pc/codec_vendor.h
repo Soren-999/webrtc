@@ -112,6 +112,8 @@ class CodecVendor {
   const TypedCodecVendor audio_send_codecs_;
   const TypedCodecVendor audio_recv_codecs_;
 
+  const bool payload_types_in_transport_;
+
   // TODO: bugs.webrtc.org/412904801 - Make const. In order to be able to do
   // that, `ModifyVideoCodecs` needs to be removed. In the meantime, codec
   // information must be read and modified on the same task queue.
@@ -139,7 +141,8 @@ RTCError MergeCodecsForTesting(const CodecList& reference_codecs,
                                absl::string_view mid,
                                CodecList& offered_codecs,
                                PayloadTypeSuggester& pt_suggester,
-                               bool pick_from_top_of_range = false);
+                               bool pick_from_top_of_range = false,
+                               bool payload_types_in_transport = false);
 
 }  //  namespace webrtc
 
