@@ -145,6 +145,24 @@
       "parentUuid": "9e3ade91_f2810249",
       "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9486874c_8da98320",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-12T13:52:30Z",
+      "side": 1,
+      "message": "With the signal-then-fetch approach, on insert we\u0027d scan backward/forward from the insertion point to find the S→E run and know a frame is ready. But when the separate fetch call happens later, we no longer have that insertion point — so fetch would need to scan the entire buffer from scratch to locate the complete frame. That means in such case we would need to do twice the same work, right?",
+      "parentUuid": "91960e60_47cd8da0",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
