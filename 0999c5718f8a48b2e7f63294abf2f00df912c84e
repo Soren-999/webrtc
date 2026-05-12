@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbd2dc5b_108c49d3",
+        "filename": "modules/rtp_rtcp/source/sframe_descriptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-12T08:14:59Z",
+      "side": 1,
+      "message": "I don\u0027t see why two bools and an enum in a struct is somehow not clean?\n\nThis is nitty, but the name `packetized` doesn\u0027t really tell me much, and given how often code is read I would like it to be more descriptive. An enum that plainly tells you what it\u0027s meant to expressed is IMO much cleaner.",
+      "parentUuid": "7ae3ada7_a881c1ab",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "0999c5718f8a48b2e7f63294abf2f00df912c84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ceef21b_5798661a",
         "filename": "modules/video_coding/sframe_packet_buffer.cc",
         "patchSetId": 4
