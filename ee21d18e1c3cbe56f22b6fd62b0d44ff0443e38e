@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4d58fe_5091f6cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-12T11:26:31Z",
+      "side": 1,
+      "message": "looks like formatting is needed",
+      "revId": "ee21d18e1c3cbe56f22b6fd62b0d44ff0443e38e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1b7941e2_f4ea7269",
@@ -14,6 +31,103 @@
       "writtenOn": "2026-05-12T08:23:50Z",
       "side": 1,
       "message": "Getting rid of one irritating class....",
+      "revId": "ee21d18e1c3cbe56f22b6fd62b0d44ff0443e38e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3dcdad_52f4f37b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-12T11:26:31Z",
+      "side": 1,
+      "message": "lgtm % minor things",
+      "revId": "ee21d18e1c3cbe56f22b6fd62b0d44ff0443e38e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11952b3a_ccaf06b0",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-12T11:26:31Z",
+      "side": 1,
+      "message": "nit: keep the full type (same below where auto is used)",
+      "fixSuggestions": [
+        {
+          "fixId": "e83ec904_4d339b51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 692,
+                "startChar": 0,
+                "endLine": 693,
+                "endChar": 0
+              },
+              "replacement": "            const Codec* referenced_codec \u003d\n"
+            },
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 707,
+                "startChar": 0,
+                "endLine": 708,
+                "endChar": 0
+              },
+              "replacement": "          RTCErrorOr\u003cPayloadType\u003e suggestion \u003d pt_suggester.SuggestPayloadType(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ee21d18e1c3cbe56f22b6fd62b0d44ff0443e38e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9dfb4b_bda251c5",
+        "filename": "pc/sdp_payload_type_suggester.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-12T11:26:31Z",
+      "side": 1,
+      "message": "full type",
+      "fixSuggestions": [
+        {
+          "fixId": "04aa88a6_2b02dd5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  RTCErrorOr\u003cPayloadType\u003e suggested_result \u003d payload_type_picker_.SuggestMapping(\n"
+            }
+          ]
+        }
+      ],
       "revId": "ee21d18e1c3cbe56f22b6fd62b0d44ff0443e38e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
