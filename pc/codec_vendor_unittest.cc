@@ -133,9 +133,10 @@ TEST(CodecVendorTest, TestSetAudioCodecs) {
   media_engine.SetAudioRecvCodecs(no_codecs.codecs());
   {
     CodecVendor codec_vendor(&media_engine, false, trials);
-    EXPECT_EQ(no_codecs, codec_vendor.audio_send_codecs());
-    EXPECT_EQ(no_codecs, codec_vendor.audio_recv_codecs());
-    EXPECT_EQ(no_codecs, codec_vendor.audio_sendrecv_codecs());
+    EXPECT_EQ(no_codecs.codecs(), codec_vendor.audio_send_codecs().codecs());
+    EXPECT_EQ(no_codecs.codecs(), codec_vendor.audio_recv_codecs().codecs());
+    EXPECT_EQ(no_codecs.codecs(),
+              codec_vendor.audio_sendrecv_codecs().codecs());
   }
 }
 
