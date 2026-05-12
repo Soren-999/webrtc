@@ -39,9 +39,10 @@ MATCHER(HasConsistentVideoDelayTimings, "") {
   bool p4 = arg.min_playout_delay >= TimeDelta::Zero();
   bool p5 = arg.max_playout_delay >= TimeDelta::Zero();
   bool p6 = arg.stats_target_delay >= TimeDelta::Zero();
-  bool p7 = arg.current_delay >= TimeDelta::Zero();
-  *result_listener << "\np: " << p1 << p2 << p3 << p4 << p5 << p6 << p7;
-  bool p = p1 && p2 && p3 && p4 && p5 && p6 && p7;
+  bool p7 = arg.target_delay >= TimeDelta::Zero();
+  bool p8 = arg.current_delay >= TimeDelta::Zero();
+  *result_listener << "\np: " << p1 << p2 << p3 << p4 << p5 << p6 << p7 << p8;
+  bool p = p1 && p2 && p3 && p4 && p5 && p6 && p7 && p8;
 
   // Delays should be internally consistent.
   bool m1 = arg.minimum_delay <= arg.stats_target_delay;
@@ -158,7 +159,8 @@ TEST(VCMTimingTest, UpdateCurrentDelayCapsWhenOffByMicroseconds) {
   Timestamp render_time =
       decode_time + TimeDelta::Millis(10) + TimeDelta::Micros(37);
   timing.UpdateCurrentDelay(render_time, decode_time);
-  EXPECT_EQ(timing.GetTimings().current_delay, timing.TargetVideoDelay());
+  EXPECT_EQ(timing.GetTimings().current_delay,
+            timing.GetTimings().target_delay);
 
   // TODO(crbug.com/webrtc/15197): Fix this.
   // EXPECT_THAT(timing.GetTimings(), HasConsistentVideoDelayTimings());
@@ -201,6 +203,8 @@ TEST(VCMTimingTest, InitialVideoDelayTimings) {
             VCMTiming::VideoDelayTimings::kDefaultRenderDelay);
   EXPECT_EQ(timings.min_playout_delay, TimeDelta::Zero());
   EXPECT_EQ(timings.stats_target_delay, TimeDelta::Zero());
+  EXPECT_EQ(timings.target_delay,
+            VCMTiming::VideoDelayTimings::kDefaultRenderDelay);
   EXPECT_EQ(timings.current_delay, TimeDelta::Zero());
   EXPECT_THAT(timings, HasConsistentVideoDelayTimings());
 }
@@ -240,6 +244,7 @@ TEST(VCMTimingTest, GetTimings) {
   EXPECT_EQ(timings.min_playout_delay, min_playout_delay);
   EXPECT_EQ(timings.max_playout_delay, max_playout_delay);
   EXPECT_EQ(timings.stats_target_delay, minimum_delay);
+  EXPECT_EQ(timings.target_delay, minimum_delay + kDecodeTime + render_delay);
   EXPECT_EQ(timings.current_delay, minimum_delay);
   EXPECT_THAT(timings, HasConsistentVideoDelayTimings());
 }
@@ -276,6 +281,8 @@ TEST(VCMTimingTest, Reset) {
   EXPECT_EQ(timings.min_playout_delay, TimeDelta::Zero());
   EXPECT_EQ(timings.max_playout_delay, max_playout_delay);
   EXPECT_EQ(timings.stats_target_delay, TimeDelta::Zero());
+  EXPECT_EQ(timings.target_delay,
+            VCMTiming::VideoDelayTimings::kDefaultRenderDelay);
   EXPECT_EQ(timings.current_delay, TimeDelta::Zero());
   EXPECT_THAT(timings, HasConsistentVideoDelayTimings());
 }
@@ -372,7 +379,7 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLate) {
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
+  EXPECT_EQ(timing.GetTimings().target_delay, kMinimumDelay + kRenderDelay);
 
   const TimeDelta kFrameDelay = TimeDelta::Millis(4);
   // Current delay should be increased to get closer to target delay.
@@ -392,7 +399,7 @@ TEST(VCMTimingTest, CapsCurrentDelayIncreaseToTarget) {
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
+  EXPECT_EQ(timing.GetTimings().target_delay, kMinimumDelay + kRenderDelay);
 
   const TimeDelta kFrameDelay = TimeDelta::Millis(588);
   // Current delay should be increased but not exceed target delay.
@@ -412,7 +419,7 @@ TEST(VCMTimingTest, KeepsCurrentDelayWhenFrameIsEarly) {
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay + kRenderDelay);
+  EXPECT_EQ(timing.GetTimings().target_delay, kMinimumDelay + kRenderDelay);
 
   // Frame is early.
   // Delay should remain unchanged.
@@ -433,7 +440,7 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
-  EXPECT_EQ(timing.TargetVideoDelay(),
+  EXPECT_EQ(timing.GetTimings().target_delay,
             kMinimumDelay + kDecodeTime + kRenderDelay);
 
   const TimeDelta kFrameDelay = TimeDelta::Millis(4);
@@ -455,11 +462,12 @@ TEST(VCMTimingTest, DecreasesCurrentDelayToTarget) {
   // Current delay should be increased to target for late frame.
   timing.UpdateCurrentDelay(clock.CurrentTime(),
                             clock.CurrentTime() + TimeDelta::Millis(588));
-  EXPECT_EQ(timing.GetTimings().current_delay, timing.TargetVideoDelay());
+  EXPECT_EQ(timing.GetTimings().current_delay,
+            timing.GetTimings().target_delay);
 
   // Reduce minimum delay.
   timing.SetMinimumDelay(kMinimumDelay / 2);
-  EXPECT_EQ(timing.TargetVideoDelay(), kMinimumDelay / 2 + kRenderDelay);
+  EXPECT_EQ(timing.GetTimings().target_delay, kMinimumDelay / 2 + kRenderDelay);
 
   // Current delay should be decreased to new target for frame on-time.
   timing.UpdateCurrentDelay(clock.CurrentTime() + kRenderDelay,
@@ -479,7 +487,7 @@ TEST(VCMTimingTest, MinPlayoutDelayUpdatesTargetDelay) {
       kMinimumDelay + kRenderDelay + TimeDelta::Millis(50);
   timing.set_min_playout_delay(kMinPlayout);
 
-  EXPECT_EQ(timing.TargetVideoDelay(), kMinPlayout);
+  EXPECT_EQ(timing.GetTimings().target_delay, kMinPlayout);
 }
 
 }  // namespace

@@ -792,7 +792,7 @@ std::optional<Syncable::Info> VideoReceiveStream2::GetInfo() const {
   if (!info)
     return std::nullopt;
 
-  info->current_delay = timing_->TargetVideoDelay();
+  info->current_delay = timing_->GetTimings().target_delay;
   return info;
 }
 
