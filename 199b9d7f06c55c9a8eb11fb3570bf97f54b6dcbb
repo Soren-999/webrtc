@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c818a62_d856342b",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-05-12T09:29:53Z",
+      "side": 1,
+      "message": "Nit: I think we can remove the \"Small Tests infrastructure\" since at some point, after Jeremy completes the project, this will be the default.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83e2041d_99b0ab35",
         "filename": "g3doc/testing.md",
         "patchSetId": 4
@@ -71,6 +94,24 @@
       "writtenOn": "2026-05-09T15:37:51Z",
       "side": 1,
       "message": "when one should use rtc_test instead of rtc_cc_test?",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f992241_29fb95c4",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-05-12T09:29:53Z",
+      "side": 1,
+      "message": "If we want to push towards small tests, I think rtc_test should be avoided unless you have a really good reason to not use rtc_cc_test.\n\nI wonder if we should assume the migration is completed (it is not going to take long before that is the case), and avoid to suggest rtc_test.",
+      "parentUuid": "818d9aa9_5a0ddf5b",
       "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
