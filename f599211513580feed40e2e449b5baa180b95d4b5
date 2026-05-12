@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373e6b99_498e163c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T13:28:22Z",
+      "side": 1,
+      "message": "Thought I sent this yesterday, sorry for the delay.",
+      "revId": "f599211513580feed40e2e449b5baa180b95d4b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529a5181_3c110636",
+        "filename": "video/video_receive_stream2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T13:28:22Z",
+      "side": 1,
+      "message": "They are also modified by DetermineMaxWaitForFrame etc, so the comment doesn\u0027t look quite right. (If they had only been set in the constructor, I\u0027d have recommended that they be const).",
+      "fixSuggestions": [
+        {
+          "fixId": "635e84eb_ae4b2bdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_receive_stream2.h",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "  // Maximum wait times for keyframes and frames. Configurable through field\n  // trials and may be adjusted dynamically.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f599211513580feed40e2e449b5baa180b95d4b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
