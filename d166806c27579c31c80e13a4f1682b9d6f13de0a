@@ -163,6 +163,24 @@
       "parentUuid": "91960e60_47cd8da0",
       "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c81042_e5d3d2de",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-12T14:05:39Z",
+      "side": 1,
+      "message": "The \"process and return\" is a pattern I have used a lot on the receive side. I find it cleaner because you can avoid the issue of propagating information through classes that is completely irrelevant to it.\n\nIMO, \"process and return\" makes it easier to keep classes well defined/contained.",
+      "parentUuid": "9486874c_8da98320",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
