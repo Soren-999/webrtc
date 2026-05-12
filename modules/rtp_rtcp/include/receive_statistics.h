@@ -17,9 +17,9 @@
 #include <optional>
 #include <vector>
 
-#include "call/rtp_packet_sink_interface.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
+#include "modules/rtp_rtcp/source/rtp_packet_received.h"
 
 namespace webrtc {
 
@@ -51,10 +51,11 @@ class StreamStatistician {
   virtual uint32_t BitrateReceived() const = 0;
 };
 
-class ReceiveStatistics : public ReceiveStatisticsProvider,
-                          public RtpPacketSinkInterface {
+class ReceiveStatistics : public ReceiveStatisticsProvider {
  public:
   ~ReceiveStatistics() override = default;
+
+  virtual void OnRtpPacket(const RtpPacketReceived& packet) = 0;
 
   // Returns a thread-safe instance of ReceiveStatistics.
   // https://chromium.googlesource.com/chromium/src/+/lkgr/docs/threading_and_tasks.md#threading-lexicon
