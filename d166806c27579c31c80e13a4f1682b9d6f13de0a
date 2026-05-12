@@ -127,6 +127,24 @@
       "parentUuid": "51ae5ba4_7b831bf3",
       "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91960e60_47cd8da0",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T13:44:20Z",
+      "side": 1,
+      "message": "We had that (insert frame returning the assembled frame) in a previous version, I said I didn\u0027t like it because it presupposed a caller structure where the object doing the insertions was the same object as the one fetching the assembled frame for further processing. Since one is \"upstream\" and the other is \"downstream\", the merge seemed strange to me.\n\nOne architectural choice that would seem cleaner to me would be to just signal that there are packets ready for fetching - not remove them from the buffer, not have the single \"frame waiting to be fetched\" member - and assemble them when fetched instead. Then, any ordering between arriving frames and fetching frames is only limited by the need not to overrun the ring buffer.\n\nBut either approach would work.",
+      "parentUuid": "9e3ade91_f2810249",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
