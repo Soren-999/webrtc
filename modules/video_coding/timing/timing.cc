@@ -57,6 +57,7 @@ void VCMTiming::VideoDelayTimings::Reset() {
   render_delay = kDefaultRenderDelay;
   min_playout_delay = TimeDelta::Zero();
   stats_target_delay = TimeDelta::Zero();
+  target_delay = TimeDelta::Zero();
   current_delay = TimeDelta::Zero();
 }
 
@@ -175,15 +176,11 @@ Timestamp VCMTiming::RenderTime(uint32_t rtp_timestamp, Timestamp now) const {
                                   timings_.max_playout_delay);
 }
 
-TimeDelta VCMTiming::TargetVideoDelay() const {
-  MutexLock lock(&mutex_);
-  return timings_.TargetDelay();
-}
-
 VCMTiming::VideoDelayTimings VCMTiming::GetTimings() const {
   MutexLock lock(&mutex_);
   VideoDelayTimings timings = timings_;
   timings.stats_target_delay = timings_.StatsTargetDelay();
+  timings.target_delay = timings_.TargetDelay();
   return timings;
 }
 

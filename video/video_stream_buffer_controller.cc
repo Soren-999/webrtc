@@ -225,7 +225,7 @@ void VideoStreamBufferController::OnFrameReady(
 
   // Gracefully handle bad RTP timestamps and render time issues.
   if (FrameHasBadRenderTiming(render_time, now) ||
-      TargetVideoDelayIsTooLarge(timing_->TargetVideoDelay())) {
+      TargetVideoDelayIsTooLarge(timing_->GetTimings().target_delay)) {
     RTC_LOG(LS_WARNING) << "Resetting jitter estimator and timing module due "
                            "to bad render timing for rtp_timestamp="
                         << first_frame.RtpTimestamp();

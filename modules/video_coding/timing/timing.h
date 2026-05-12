@@ -58,8 +58,10 @@ class VCMTiming {
     // Maximum total delay used when determining render time for a frame.
     // Obtained from `playout-delay` RTP header extension.
     TimeDelta max_playout_delay = TimeDelta::Seconds(10);
-    // Target total delay. Obtained from all the elements above.
+    // Target total delay used for stats. Obtained from all the elements above.
     TimeDelta stats_target_delay = TimeDelta::Zero();
+    // Target total delay. Obtained from all the elements above.
+    TimeDelta target_delay = TimeDelta::Zero();
     // Current total delay. Obtained by smoothening the `target_delay`.
     TimeDelta current_delay = TimeDelta::Zero();
   };
@@ -101,10 +103,6 @@ class VCMTiming {
   // Returns the receiver system time when the frame with `rtp_timestamp`
   // should be rendered, assuming that the system time currently is `now`.
   Timestamp RenderTime(uint32_t rtp_timestamp, Timestamp now) const;
-
-  // Returns the current target delay which is minimum delay + decode time +
-  // render delay.
-  TimeDelta TargetVideoDelay() const;
 
   // Returns current timing information.
   VideoDelayTimings GetTimings() const;
