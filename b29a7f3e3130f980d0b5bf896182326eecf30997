@@ -33,6 +33,286 @@
       "message": "didn\u0027t reply to this in first mail.",
       "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23089ef_db6a99f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "Looks like a nice page to collect testing recommendations!",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c874a4_887c3dc2",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "suffix",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ede501b2_ab522148",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "\"\\_bin\" suffix to the target - `autoninja -C out/Default pc:proxy_unittest_bin`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc64138f_b28aac7e",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "May be link https://abseil.io/tips/141",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7446e1_c4ce88f8",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "non-public http://go/c-readability-advice#expect-that-vs-other-expect- looks relevant",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4d0558_0f842475",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "I would like to add another advice that some of the examples here do not follow:\n\nalias symbols in \u0027::testing\u0027 namespace\n\n(there is private advice on specifically on that: http://go/c-readability-advice#using-the-testing-namespace-with-expect-that\nbut public https://google.github.io/googletest/gmock_cook_book.html briefly repeats the same advice at the very beginning)",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a82d32d_6e071e98",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAre;\n\n"
+            },
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "### Use `using` declarations for `::testing` matchers\n\nWhen using matchers from the `::testing` namespace, prefer to add `using`\ndeclarations so that the expectations read more like English sentences.\n\n```cpp {.bad}\nEXPECT_THAT(my_vector, ::testing::Contains(::testing::Key(\"some_key\")));\n```\n\n```cpp {.good}\nusing ::testing::Contains;\nusing ::testing::Key;\n\nEXPECT_THAT(my_vector, Contains(Key(\"some_key\")));\n```\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00921ebd_c4ba6441",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "http://go/noyoda (but it is not public)",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76555e70_55a14ff0",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "This looks relevant:\n\nhttps://google.github.io/googletest/primer.html#assertions\n\n“Usually EXPECT_* are preferred, as they allow more than one failure to be reported in a test. However, you should use ASSERT_* if it doesn’t make sense to continue when the assertion in question fails.”",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d2fc93_2865bbae",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "This is a webrtc-specfic topic, so probably should be in the `Use WebRTC Testing Utilities` section below.",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba944c8_74298ea2",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "http://go/totw/206 is exaclty about that, too bad it is not public",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f191d98a_b8ab6554",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "May be link https://google.github.io/googletest/gmock_cook_book.html#NewMatchers for more details.",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc2ecbc_73e5396e",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "The subject as is is unclear to me. (if a class needs an Environment, sure test have to create it\u0027\n\nReading the body of the advice I guess the main point is to create Environmemnt with  \u0027CreateTestEnvironment\u0027 function (instead of \u0027CreateEnvironment\u0027 for prod usage)\n\nSo may be the title should be something like.\n\u0027In tests create an `Environment` with `CreateTestEnvironment`",
+      "fixSuggestions": [
+        {
+          "fixId": "08cc050f_f829039a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/testing.md",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "### In tests, create an `Environment` with `CreateTestEnvironment`\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd1363a_2a309813",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-12T10:37:32Z",
+      "side": 1,
+      "message": "May be link https://google.github.io/googletest/gmock_cook_book.html for detailed documentation",
+      "revId": "b29a7f3e3130f980d0b5bf896182326eecf30997",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
