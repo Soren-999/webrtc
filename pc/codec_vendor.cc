@@ -169,20 +169,21 @@ const RTCErrorOr<std::vector<const Codec*>> GetAssociatedCodecsForRed(
 // Adds all codecs from `reference_codecs` to `offered_codecs` that don't
 // already exist in `offered_codecs` and ensure the payload types don't
 // collide.
-RTCError MergeCodecs(const CodecList& reference_codecs,
-                     absl::string_view mid,
-                     CodecList& offered_codecs,
-                     PayloadTypeSuggester& pt_suggester,
-                     bool pick_from_top_of_range = false) {
+RTCError MergeCodecsLegacy(const CodecList& reference_codecs,
+                           absl::string_view mid,
+                           CodecList& offered_codecs,
+                           PayloadTypeSuggester& pt_suggester,
+                           bool pick_from_top_of_range = false) {
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   // Add all new codecs that are not RTX/RED codecs.
-  // The two-pass splitting of the loops means preferring payload types
-  // of actual codecs with respect to collisions.
   for (const Codec& reference_codec : reference_codecs) {
     if (reference_codec.GetResiliencyType() != Codec::ResiliencyType::kRtx &&
         reference_codec.GetResiliencyType() != Codec::ResiliencyType::kRed &&
         !FindMatchingCodec(reference_codecs, offered_codecs, reference_codec)) {
       Codec codec = reference_codec;
+      // In Legacy path, we expect IDs to be set by the engines.
+      // But we still call SuggestPayloadType to handle connection-wide
+      // collisions.
       RTCErrorOr<PayloadType> suggestion =
           pt_suggester.SuggestPayloadType(mid, codec, pick_from_top_of_range);
       if (!suggestion.ok()) {
@@ -203,8 +204,6 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
       if (!associated_codec) {
         continue;
       }
-      // Find a codec in the offered list that matches the reference codec.
-      // Its payload type may be different than the reference codec.
       std::optional<Codec> matching_codec = FindMatchingCodec(
           reference_codecs, offered_codecs, *associated_codec);
       if (!matching_codec) {
@@ -233,8 +232,6 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
         return associated_codecs.MoveError();
       }
       if (associated_codecs.value().empty()) {
-        // No parameter. Just blindly add the codec.
-        // This is known to be used with video, but not with audio.
         if (red_codec.type == Codec::Type::kAudio) {
           RTC_LOG(LS_WARNING)
               << "RED audio codec with no associated codecs found: "
@@ -260,12 +257,8 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
         std::optional<Codec> matching_codec = FindMatchingCodec(
             reference_codecs, offered_codecs, *associated_codec);
         if (!matching_codec) {
-          // This should always succeed, because the associated codecs
-          // were looked up in reference_codecs, and all reference
-          // codecs were added in the first loop of the function.
           RTC_LOG(LS_WARNING) << "Couldn't find matching "
                               << associated_codec->name << " codec.";
-          // TODO: https://issues.webrtc.org/455503439 - consider CHECK
           RTC_DCHECK_NOTREACHED();
           return RTCError(RTCErrorType::INTERNAL_ERROR,
                           "RED payload type lookup failed");
@@ -287,7 +280,67 @@ RTCError MergeCodecs(const CodecList& reference_codecs,
   }
 
   offered_codecs.CheckConsistency();
+  return RTCError::OK();
+}
 
+RTCError MergeFromSupportedCodecs(const CodecList& reference_codecs,
+                                  absl::string_view mid,
+                                  CodecList& offered_codecs,
+                                  PayloadTypeSuggester& pt_suggester,
+                                  bool pick_from_top_of_range = false) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  // Assume input codecs from CodecVendor are ALWAYS NotSet.
+  // Assume collisions never happen between our own codecs.
+  for (const Codec& reference_codec : reference_codecs) {
+    RTC_DCHECK(!reference_codec.id.IsSet());
+    if (!FindMatchingCodec(reference_codecs, offered_codecs, reference_codec)) {
+      Codec codec = reference_codec;
+
+      // If it's RTX, we need to find its associated codec and update
+      // parameters.
+      if (codec.GetResiliencyType() == Codec::ResiliencyType::kRtx) {
+        const Codec* associated_codec =
+            GetAssociatedCodecForRtx(reference_codecs, codec);
+        if (associated_codec) {
+          std::optional<Codec> matching_codec = FindMatchingCodec(
+              reference_codecs, offered_codecs, *associated_codec);
+          if (matching_codec) {
+            codec.params[kCodecParamAssociatedPayloadType] =
+                absl::StrCat(matching_codec->id);
+          }
+        }
+      } else if (codec.GetResiliencyType() == Codec::ResiliencyType::kRed) {
+        // Redundancy codecs (RED) may need parameters updated as well.
+        RTCErrorOr<std::vector<const Codec*>> associated_codecs =
+            GetAssociatedCodecsForRed(reference_codecs, codec);
+        if (associated_codecs.ok() && !associated_codecs.value().empty()) {
+          StringBuilder sb;
+          for (const Codec* associated_codec : associated_codecs.value()) {
+            std::optional<Codec> matching_codec = FindMatchingCodec(
+                reference_codecs, offered_codecs, *associated_codec);
+            if (matching_codec) {
+              if (sb.size() > 0)
+                sb << "/";
+              sb << matching_codec->id;
+            }
+          }
+          if (sb.size() > 0) {
+            codec.params[kCodecParamNotInNameValueFormat] = sb.Release();
+          }
+        }
+      }
+
+      RTCErrorOr<PayloadType> suggestion =
+          pt_suggester.SuggestPayloadType(mid, codec, pick_from_top_of_range);
+      if (!suggestion.ok()) {
+        return suggestion.MoveError();
+      }
+      codec.id = suggestion.value();
+      offered_codecs.PushIfNotPresent(codec);
+    }
+  }
+
+  offered_codecs.CheckConsistency();
   return RTCError::OK();
 }
 
@@ -549,21 +602,47 @@ RTCError NegotiateCodecs(const CodecList& local_codecs,
 }
 
 // Update the ID fields of the codec vector.
-// If any codec has an ID with value "kIdNotSet", use the payload type suggester
-// to assign and record a payload type for it.
 // If there is a RED codec without its fmtp parameter, give it the ID of the
 // first OPUS codec in the codec list.
-RTCError AssignCodecIdsAndLinkRed(PayloadTypeSuggester* pt_suggester,
-                                  const std::string& mid,
-                                  std::vector<Codec>& codecs,
-                                  bool pick_from_top_of_range = false) {
+RTCError AssignCodecIdsAndLinkRedLegacy(PayloadTypeSuggester* pt_suggester,
+                                        const std::string& mid,
+                                        std::vector<Codec>& codecs) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  int codec_payload_type = Codec::kIdNotSet;
+  for (Codec& codec : codecs) {
+    RTC_DCHECK(codec.id.IsSet());
+    if (pt_suggester) {
+      pt_suggester->AddLocalMapping(mid, codec.id, codec);
+    }
+    // record first Opus codec id
+    if (absl::EqualsIgnoreCase(codec.name, kOpusCodecName) &&
+        codec_payload_type == Codec::kIdNotSet) {
+      codec_payload_type = codec.id.value();
+    }
+  }
+  if (codec_payload_type != Codec::kIdNotSet) {
+    for (Codec& codec : codecs) {
+      if (codec.type == Codec::Type::kAudio &&
+          absl::EqualsIgnoreCase(codec.name, kRedCodecName)) {
+        if (codec.params.empty()) {
+          StringBuilder param;
+          param << codec_payload_type << "/" << codec_payload_type;
+          codec.SetParam(kCodecParamNotInNameValueFormat, param.str());
+        }
+      }
+    }
+  }
+  return RTCError::OK();
+}
+
+RTCError AssignCodecIdsAndLinkRedRedesign(PayloadTypeSuggester* pt_suggester,
+                                          const std::string& mid,
+                                          std::vector<Codec>& codecs,
+                                          bool pick_from_top_of_range = false) {
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   int codec_payload_type = Codec::kIdNotSet;
   for (Codec& codec : codecs) {
     if (codec.id == PayloadType::NotSet()) {
-      // Add payload types to codecs, if needed
-      // This should only happen if WebRTC-PayloadTypesInTransport field trial
-      // is enabled.
       RTC_CHECK(pt_suggester);
       auto result =
           pt_suggester->SuggestPayloadType(mid, codec, pick_from_top_of_range);
@@ -602,9 +681,14 @@ RTCError MergeCodecsForTesting(const CodecList& reference_codecs,
                                absl::string_view mid,
                                CodecList& offered_codecs,
                                PayloadTypeSuggester& pt_suggester,
-                               bool pick_from_top_of_range) {
-  return MergeCodecs(reference_codecs, mid, offered_codecs, pt_suggester,
-                     pick_from_top_of_range);
+                               bool pick_from_top_of_range,
+                               bool payload_types_in_transport) {
+  if (payload_types_in_transport) {
+    return MergeFromSupportedCodecs(reference_codecs, mid, offered_codecs,
+                                    pt_suggester, pick_from_top_of_range);
+  }
+  return MergeCodecsLegacy(reference_codecs, mid, offered_codecs, pt_suggester,
+                           pick_from_top_of_range);
 }
 
 RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
@@ -614,136 +698,226 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     PayloadTypeSuggester& pt_suggester) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
-  CodecList codecs;
+
   std::string mid = media_description_options.mid;
-  // If current content exists and is not being recycled, use its codecs.
-  if (current_content && current_content->mid() == mid &&
-      IsMediaContentOfType(current_content, media_description_options.type)) {
-    RTCErrorOr<CodecList> checked_codec_list =
-        CodecList::Create(current_content->media_description()->codecs());
-    if (!checked_codec_list.ok()) {
-      return checked_codec_list.MoveError();
-    }
-    // Use MergeCodecs in order to handle PT clashes.
-    MergeCodecs(checked_codec_list.value(), mid, codecs, pt_suggester,
-                /*pick_from_top_of_range=*/true);
-  }
-  // Add our codecs that are not in the current description.
-  if (media_description_options.type == MediaType::AUDIO) {
-    MergeCodecs(audio_recv_codecs(), mid, codecs, pt_suggester,
-                /*pick_from_top_of_range=*/true);
-    MergeCodecs(audio_send_codecs(), mid, codecs, pt_suggester,
-                /*pick_from_top_of_range=*/true);
-  } else {
-    MergeCodecs(video_recv_codecs(), mid, codecs, pt_suggester,
-                /*pick_from_top_of_range=*/true);
-    MergeCodecs(video_send_codecs(), mid, codecs, pt_suggester,
-                /*pick_from_top_of_range=*/true);
-  }
-  CodecList filtered_codecs;
-  CodecList supported_codecs =
-      media_description_options.type == MediaType::AUDIO
-          ? GetAudioCodecsForOffer(media_description_options.direction)
-          : GetVideoCodecsForOffer(media_description_options.direction);
+  CodecList codecs;
 
-  if (media_description_options.codecs_to_include.empty()) {
-    if (!media_description_options.codec_preferences.empty()) {
-      // Add the codecs from the current transceiver's codec preferences.
-      // They override any existing codecs from previous negotiations.
-      filtered_codecs =
-          MatchCodecPreference(media_description_options.codec_preferences,
-                               codecs, supported_codecs);
-    } else {
-      // Add the codecs from current content if it exists and is not rejected
-      // nor recycled.
-      if (current_content && !current_content->rejected &&
-          current_content->mid() == media_description_options.mid) {
-        if (!IsMediaContentOfType(current_content,
-                                  media_description_options.type)) {
-          // Can happen if the remote side re-uses a MID while recycling.
-          return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
-                           << "Media type for content with mid='"
-                           << current_content->mid()
-                           << "' does not match previous type.");
-        }
-        const MediaContentDescription* mcd =
-            current_content->media_description();
-        for (const Codec& codec : mcd->codecs()) {
-          if (FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
-            filtered_codecs.push_back(codec);
-            pt_suggester.AddLocalMapping(mid, codec.id, codec);
-          }
-        }
+  if (payload_types_in_transport_) {
+    // REDESIGN path: Assume codecs from TypedCodecVendor are NotSet.
+    // Assume collisions never happen between our own codecs.
+    if (current_content && current_content->mid() == mid &&
+        IsMediaContentOfType(current_content, media_description_options.type)) {
+      RTCErrorOr<CodecList> checked_codec_list =
+          CodecList::Create(current_content->media_description()->codecs());
+      if (!checked_codec_list.ok()) {
+        return checked_codec_list.MoveError();
       }
-      // Add other supported codecs.
-      for (const Codec& codec : supported_codecs) {
-        std::optional<Codec> found_codec =
-            FindMatchingCodec(supported_codecs, codecs, codec);
-        if (found_codec &&
-            !FindMatchingCodec(supported_codecs, filtered_codecs, codec)) {
-          // Use the `found_codec` from `codecs` because it has the
-          // correctly mapped payload type.
-          if (media_description_options.type == MediaType::VIDEO &&
-              found_codec->GetResiliencyType() == Codec::ResiliencyType::kRtx) {
-            // For RTX we might need to adjust the apt parameter if we got a
-            // remote offer without RTX for a codec for which we support RTX.
-            // This is only done for video since we do not yet have rtx for
-            // audio.
-            auto referenced_codec =
-                GetAssociatedCodecForRtx(supported_codecs, codec);
-            RTC_DCHECK(referenced_codec);
+      codecs = checked_codec_list.MoveValue();
+      for (const auto& codec : codecs) {
+        pt_suggester.AddLocalMapping(mid, codec.id, codec);
+      }
+    }
+    if (media_description_options.type == MediaType::AUDIO) {
+      MergeFromSupportedCodecs(audio_recv_codecs(), mid, codecs, pt_suggester,
+                               /*pick_from_top_of_range=*/true);
+      MergeFromSupportedCodecs(audio_send_codecs(), mid, codecs, pt_suggester,
+                               /*pick_from_top_of_range=*/true);
+    } else {
+      MergeFromSupportedCodecs(video_recv_codecs(), mid, codecs, pt_suggester,
+                               /*pick_from_top_of_range=*/true);
+      MergeFromSupportedCodecs(video_send_codecs(), mid, codecs, pt_suggester,
+                               /*pick_from_top_of_range=*/true);
+    }
+    CodecList filtered_codecs;
+    CodecList supported_codecs =
+        media_description_options.type == MediaType::AUDIO
+            ? GetAudioCodecsForOffer(media_description_options.direction)
+            : GetVideoCodecsForOffer(media_description_options.direction);
 
-            // Find the codec we should be referencing and point to it.
-            std::optional<Codec> changed_referenced_codec = FindMatchingCodec(
-                supported_codecs, filtered_codecs, *referenced_codec);
-            if (changed_referenced_codec) {
-              found_codec->SetParam(kCodecParamAssociatedPayloadType,
-                                    changed_referenced_codec->id);
+    if (media_description_options.codecs_to_include.empty()) {
+      if (!media_description_options.codec_preferences.empty()) {
+        filtered_codecs =
+            MatchCodecPreference(media_description_options.codec_preferences,
+                                 codecs, supported_codecs);
+      } else {
+        if (current_content && !current_content->rejected &&
+            current_content->mid() == mid) {
+          if (!IsMediaContentOfType(current_content,
+                                    media_description_options.type)) {
+            return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
+                             << "Media type for content with mid='"
+                             << current_content->mid()
+                             << "' does not match previous type.");
+          }
+          const MediaContentDescription* mcd =
+              current_content->media_description();
+          for (const Codec& codec : mcd->codecs()) {
+            if (FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
+              filtered_codecs.push_back(codec);
+              pt_suggester.AddLocalMapping(mid, codec.id, codec);
             }
           }
-          // Ensure pt_suggester is aware of this codec for this MID.
-          // This should just return the PT already in found_codec->id,
-          // unless there is a collision in filtered_codecs.
-          auto suggestion = pt_suggester.SuggestPayloadType(
-              mid, *found_codec, /*pick_from_top_of_range=*/true);
-          if (!suggestion.ok()) {
-            return suggestion.MoveError();
+        }
+        for (const Codec& codec : supported_codecs) {
+          std::optional<Codec> found_codec =
+              FindMatchingCodec(supported_codecs, codecs, codec);
+          if (found_codec &&
+              !FindMatchingCodec(supported_codecs, filtered_codecs, codec)) {
+            if (media_description_options.type == MediaType::VIDEO &&
+                found_codec->GetResiliencyType() ==
+                    Codec::ResiliencyType::kRtx) {
+              auto referenced_codec =
+                  GetAssociatedCodecForRtx(supported_codecs, codec);
+              RTC_DCHECK(referenced_codec);
+              std::optional<Codec> changed_referenced_codec = FindMatchingCodec(
+                  supported_codecs, filtered_codecs, *referenced_codec);
+              if (changed_referenced_codec) {
+                found_codec->SetParam(kCodecParamAssociatedPayloadType,
+                                      changed_referenced_codec->id);
+              }
+            }
+            auto suggestion = pt_suggester.SuggestPayloadType(
+                mid, *found_codec, /*pick_from_top_of_range=*/true);
+            if (!suggestion.ok()) {
+              return suggestion.MoveError();
+            }
+            found_codec->id = suggestion.value();
+            filtered_codecs.PushIfNotPresent(*found_codec);
           }
-          found_codec->id = suggestion.value();
-          filtered_codecs.PushIfNotPresent(*found_codec);
         }
       }
-    }
-
-    if (media_description_options.type == MediaType::AUDIO &&
-        !session_options.vad_enabled) {
-      // If application doesn't want CN codecs in offer.
-      StripCNCodecs(filtered_codecs);
-    } else if (media_description_options.type == MediaType::VIDEO &&
-               session_options.raw_packetization_for_video) {
-      for (Codec& codec : filtered_codecs) {
-        if (codec.IsMediaCodec()) {
-          codec.packetization = kPacketizationParamRaw;
+      if (media_description_options.type == MediaType::AUDIO &&
+          !session_options.vad_enabled) {
+        StripCNCodecs(filtered_codecs);
+      } else if (media_description_options.type == MediaType::VIDEO &&
+                 session_options.raw_packetization_for_video) {
+        for (Codec& codec : filtered_codecs) {
+          if (codec.IsMediaCodec()) {
+            codec.packetization = kPacketizationParamRaw;
+          }
         }
       }
+      NegotiateVideoCodecLevelsForOffer(media_description_options,
+                                        supported_codecs, filtered_codecs);
+    } else {
+      RTCErrorOr<CodecList> codecs_from_arg =
+          CodecList::Create(media_description_options.codecs_to_include);
+      if (!codecs_from_arg.ok()) {
+        return codecs_from_arg.MoveError();
+      }
+      filtered_codecs = codecs_from_arg.MoveValue();
     }
-    NegotiateVideoCodecLevelsForOffer(media_description_options,
-                                      supported_codecs, filtered_codecs);
+    AssignCodecIdsAndLinkRedRedesign(&pt_suggester, mid,
+                                     filtered_codecs.writable_codecs(),
+                                     /*pick_from_top_of_range=*/true);
+    return filtered_codecs.codecs();
   } else {
-    // media_description_options.codecs_to_include contains codecs
-    // TODO: issues.webrtc.org/360058654 - figure out if this can be deleted.
-    RTCErrorOr<CodecList> codecs_from_arg =
-        CodecList::Create(media_description_options.codecs_to_include);
-    if (!codecs_from_arg.ok()) {
-      return codecs_from_arg.MoveError();
+    // LEGACY path: Assume codecs have PTs.
+    if (current_content && current_content->mid() == mid &&
+        IsMediaContentOfType(current_content, media_description_options.type)) {
+      RTCErrorOr<CodecList> checked_codec_list =
+          CodecList::Create(current_content->media_description()->codecs());
+      if (!checked_codec_list.ok()) {
+        return checked_codec_list.MoveError();
+      }
+      MergeCodecsLegacy(checked_codec_list.value(), mid, codecs, pt_suggester,
+                        /*pick_from_top_of_range=*/true);
     }
-    filtered_codecs = codecs_from_arg.MoveValue();
-  }
-  AssignCodecIdsAndLinkRed(&pt_suggester, mid,
-                           filtered_codecs.writable_codecs(),
-                           /*pick_from_top_of_range=*/true);
+    if (media_description_options.type == MediaType::AUDIO) {
+      MergeCodecsLegacy(audio_recv_codecs(), mid, codecs, pt_suggester,
+                        /*pick_from_top_of_range=*/true);
+      MergeCodecsLegacy(audio_send_codecs(), mid, codecs, pt_suggester,
+                        /*pick_from_top_of_range=*/true);
+    } else {
+      MergeCodecsLegacy(video_recv_codecs(), mid, codecs, pt_suggester,
+                        /*pick_from_top_of_range=*/true);
+      MergeCodecsLegacy(video_send_codecs(), mid, codecs, pt_suggester,
+                        /*pick_from_top_of_range=*/true);
+    }
+    CodecList filtered_codecs;
+    CodecList supported_codecs =
+        media_description_options.type == MediaType::AUDIO
+            ? GetAudioCodecsForOffer(media_description_options.direction)
+            : GetVideoCodecsForOffer(media_description_options.direction);
 
-  return filtered_codecs.codecs();
+    if (media_description_options.codecs_to_include.empty()) {
+      if (!media_description_options.codec_preferences.empty()) {
+        filtered_codecs =
+            MatchCodecPreference(media_description_options.codec_preferences,
+                                 codecs, supported_codecs);
+      } else {
+        if (current_content && !current_content->rejected &&
+            current_content->mid() == mid) {
+          if (!IsMediaContentOfType(current_content,
+                                    media_description_options.type)) {
+            return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
+                             << "Media type for content with mid='"
+                             << current_content->mid()
+                             << "' does not match previous type.");
+          }
+          const MediaContentDescription* mcd =
+              current_content->media_description();
+          for (const Codec& codec : mcd->codecs()) {
+            if (FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
+              filtered_codecs.push_back(codec);
+              pt_suggester.AddLocalMapping(mid, codec.id, codec);
+            }
+          }
+        }
+        for (const Codec& codec : supported_codecs) {
+          std::optional<Codec> found_codec =
+              FindMatchingCodec(supported_codecs, codecs, codec);
+          if (found_codec &&
+              !FindMatchingCodec(supported_codecs, filtered_codecs, codec)) {
+            if (media_description_options.type == MediaType::VIDEO &&
+                found_codec->GetResiliencyType() ==
+                    Codec::ResiliencyType::kRtx) {
+              auto referenced_codec =
+                  GetAssociatedCodecForRtx(supported_codecs, codec);
+              RTC_DCHECK(referenced_codec);
+              std::optional<Codec> changed_referenced_codec = FindMatchingCodec(
+                  supported_codecs, filtered_codecs, *referenced_codec);
+              if (changed_referenced_codec) {
+                found_codec->SetParam(kCodecParamAssociatedPayloadType,
+                                      changed_referenced_codec->id);
+              }
+            }
+            auto suggestion = pt_suggester.SuggestPayloadType(
+                mid, *found_codec, /*pick_from_top_of_range=*/true);
+            if (!suggestion.ok()) {
+              return suggestion.MoveError();
+            }
+            found_codec->id = suggestion.value();
+            filtered_codecs.PushIfNotPresent(*found_codec);
+          }
+        }
+      }
+
+      if (media_description_options.type == MediaType::AUDIO &&
+          !session_options.vad_enabled) {
+        StripCNCodecs(filtered_codecs);
+      } else if (media_description_options.type == MediaType::VIDEO &&
+                 session_options.raw_packetization_for_video) {
+        for (Codec& codec : filtered_codecs) {
+          if (codec.IsMediaCodec()) {
+            codec.packetization = kPacketizationParamRaw;
+          }
+        }
+      }
+      NegotiateVideoCodecLevelsForOffer(media_description_options,
+                                        supported_codecs, filtered_codecs);
+    } else {
+      RTCErrorOr<CodecList> codecs_from_arg =
+          CodecList::Create(media_description_options.codecs_to_include);
+      if (!codecs_from_arg.ok()) {
+        return codecs_from_arg.MoveError();
+      }
+      filtered_codecs = codecs_from_arg.MoveValue();
+    }
+    AssignCodecIdsAndLinkRedLegacy(&pt_suggester, mid,
+                                   filtered_codecs.writable_codecs());
+    return filtered_codecs.codecs();
+  }
 }
 
 RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
@@ -756,94 +930,174 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
     PayloadTypeSuggester& pt_suggester) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+
   CodecList codecs;
   std::string mid = media_description_options.mid;
-  if (current_content && current_content->mid() == mid &&
-      IsMediaContentOfType(current_content, media_description_options.type)) {
-    RTCErrorOr<CodecList> checked_codec_list =
-        CodecList::Create(current_content->media_description()->codecs());
-    if (!checked_codec_list.ok()) {
-      return checked_codec_list.MoveError();
+
+  if (payload_types_in_transport_) {
+    // REDESIGN path: Assume local codecs from TypedCodecVendor are NotSet.
+    if (current_content && current_content->mid() == mid &&
+        IsMediaContentOfType(current_content, media_description_options.type)) {
+      RTCErrorOr<CodecList> checked_codec_list =
+          CodecList::Create(current_content->media_description()->codecs());
+      if (!checked_codec_list.ok()) {
+        return checked_codec_list.MoveError();
+      }
+      codecs = checked_codec_list.MoveValue();
+      for (const auto& codec : codecs) {
+        pt_suggester.AddLocalMapping(mid, codec.id, codec);
+      }
     }
-    MergeCodecs(checked_codec_list.value(), mid, codecs, pt_suggester);
-  }
-  // Add all our supported codecs
-  if (media_description_options.type == MediaType::AUDIO) {
-    MergeCodecs(audio_send_codecs(), mid, codecs, pt_suggester);
-    MergeCodecs(audio_recv_codecs(), mid, codecs, pt_suggester);
-  } else {
-    MergeCodecs(video_send_codecs(), mid, codecs, pt_suggester);
-    MergeCodecs(video_recv_codecs(), mid, codecs, pt_suggester);
-  }
-  CodecList filtered_codecs;
-  CodecList negotiated_codecs;
-  if (media_description_options.codecs_to_include.empty()) {
-    const CodecList& supported_codecs =
-        media_description_options.type == MediaType::AUDIO
-            ? GetAudioCodecsForAnswer(offer_rtd, answer_rtd)
-            : GetVideoCodecsForAnswer(offer_rtd, answer_rtd);
-    if (!media_description_options.codec_preferences.empty()) {
-      filtered_codecs =
-          MatchCodecPreference(media_description_options.codec_preferences,
-                               codecs, supported_codecs);
+    if (media_description_options.type == MediaType::AUDIO) {
+      MergeFromSupportedCodecs(audio_send_codecs(), mid, codecs, pt_suggester);
+      MergeFromSupportedCodecs(audio_recv_codecs(), mid, codecs, pt_suggester);
     } else {
-      // Add the codecs from current content if it exists and is not rejected
-      // nor recycled.
-      if (current_content && !current_content->rejected &&
-          current_content->mid() == media_description_options.mid) {
-        if (!IsMediaContentOfType(current_content,
-                                  media_description_options.type)) {
-          // Can happen if the remote side re-uses a MID while recycling.
-          return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
-                           << "Media type for content with mid='"
-                           << current_content->mid()
-                           << "' does not match previous type.");
+      MergeFromSupportedCodecs(video_send_codecs(), mid, codecs, pt_suggester);
+      MergeFromSupportedCodecs(video_recv_codecs(), mid, codecs, pt_suggester);
+    }
+    CodecList filtered_codecs;
+    CodecList negotiated_codecs;
+    if (media_description_options.codecs_to_include.empty()) {
+      const CodecList& supported_codecs =
+          media_description_options.type == MediaType::AUDIO
+              ? GetAudioCodecsForAnswer(offer_rtd, answer_rtd)
+              : GetVideoCodecsForAnswer(offer_rtd, answer_rtd);
+      if (!media_description_options.codec_preferences.empty()) {
+        filtered_codecs =
+            MatchCodecPreference(media_description_options.codec_preferences,
+                                 codecs, supported_codecs);
+      } else {
+        if (current_content && !current_content->rejected &&
+            current_content->mid() == mid) {
+          if (!IsMediaContentOfType(current_content,
+                                    media_description_options.type)) {
+            return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
+                             << "Media type for content with mid='"
+                             << current_content->mid()
+                             << "' does not match previous type.");
+          }
+          const MediaContentDescription* mcd =
+              current_content->media_description();
+          for (const Codec& codec : mcd->codecs()) {
+            if (FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
+              filtered_codecs.push_back(codec);
+            }
+          }
         }
-        const MediaContentDescription* mcd =
-            current_content->media_description();
-        for (const Codec& codec : mcd->codecs()) {
-          if (std::optional<Codec> found_codec =
-                  FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
-            filtered_codecs.push_back(*found_codec);
+        MergeFromSupportedCodecs(supported_codecs, mid, filtered_codecs,
+                                 pt_suggester);
+      }
+
+      if (media_description_options.type == MediaType::AUDIO &&
+          !session_options.vad_enabled) {
+        StripCNCodecs(filtered_codecs);
+      } else if (media_description_options.type == MediaType::VIDEO &&
+                 session_options.raw_packetization_for_video) {
+        for (Codec& codec : filtered_codecs) {
+          if (codec.IsMediaCodec()) {
+            codec.packetization = kPacketizationParamRaw;
           }
         }
       }
-      // Merge other_codecs into filtered_codecs, resolving PT conflicts.
-      MergeCodecs(supported_codecs, mid, filtered_codecs, pt_suggester);
+      auto checked_codecs_from_offer = CodecList::Create(codecs_from_offer);
+      if (!checked_codecs_from_offer.ok()) {
+        return checked_codecs_from_offer.MoveError();
+      }
+      NegotiateCodecs(filtered_codecs, checked_codecs_from_offer.value(),
+                      negotiated_codecs,
+                      media_description_options.codec_preferences.empty());
+    } else {
+      RTCErrorOr<CodecList> codecs_from_arg =
+          CodecList::Create(media_description_options.codecs_to_include);
+      if (!codecs_from_arg.ok()) {
+        return codecs_from_arg.MoveError();
+      }
+      negotiated_codecs = codecs_from_arg.MoveValue();
     }
+    AssignCodecIdsAndLinkRedRedesign(&pt_suggester, mid,
+                                     negotiated_codecs.writable_codecs());
+    return negotiated_codecs.codecs();
+  } else {
+    // LEGACY path: Assume codecs have PTs.
+    if (current_content && current_content->mid() == mid &&
+        IsMediaContentOfType(current_content, media_description_options.type)) {
+      RTCErrorOr<CodecList> checked_codec_list =
+          CodecList::Create(current_content->media_description()->codecs());
+      if (!checked_codec_list.ok()) {
+        return checked_codec_list.MoveError();
+      }
+      MergeCodecsLegacy(checked_codec_list.value(), mid, codecs, pt_suggester);
+    }
+    if (media_description_options.type == MediaType::AUDIO) {
+      MergeCodecsLegacy(audio_send_codecs(), mid, codecs, pt_suggester);
+      MergeCodecsLegacy(audio_recv_codecs(), mid, codecs, pt_suggester);
+    } else {
+      MergeCodecsLegacy(video_send_codecs(), mid, codecs, pt_suggester);
+      MergeCodecsLegacy(video_recv_codecs(), mid, codecs, pt_suggester);
+    }
+    CodecList filtered_codecs;
+    CodecList negotiated_codecs;
+    if (media_description_options.codecs_to_include.empty()) {
+      const CodecList& supported_codecs =
+          media_description_options.type == MediaType::AUDIO
+              ? GetAudioCodecsForAnswer(offer_rtd, answer_rtd)
+              : GetVideoCodecsForAnswer(offer_rtd, answer_rtd);
+      if (!media_description_options.codec_preferences.empty()) {
+        filtered_codecs =
+            MatchCodecPreference(media_description_options.codec_preferences,
+                                 codecs, supported_codecs);
+      } else {
+        if (current_content && !current_content->rejected &&
+            current_content->mid() == mid) {
+          if (!IsMediaContentOfType(current_content,
+                                    media_description_options.type)) {
+            return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
+                             << "Media type for content with mid='"
+                             << current_content->mid()
+                             << "' does not match previous type.");
+          }
+          const MediaContentDescription* mcd =
+              current_content->media_description();
+          for (const Codec& codec : mcd->codecs()) {
+            if (std::optional<Codec> found_codec =
+                    FindMatchingCodec(mcd->codecs(), codecs.codecs(), codec)) {
+              filtered_codecs.push_back(*found_codec);
+            }
+          }
+        }
+        MergeCodecsLegacy(supported_codecs, mid, filtered_codecs, pt_suggester);
+      }
 
-    if (media_description_options.type == MediaType::AUDIO &&
-        !session_options.vad_enabled) {
-      // If application doesn't want CN codecs in offer.
-      StripCNCodecs(filtered_codecs);
-    } else if (media_description_options.type == MediaType::VIDEO &&
-               session_options.raw_packetization_for_video) {
-      for (Codec& codec : filtered_codecs) {
-        if (codec.IsMediaCodec()) {
-          codec.packetization = kPacketizationParamRaw;
+      if (media_description_options.type == MediaType::AUDIO &&
+          !session_options.vad_enabled) {
+        StripCNCodecs(filtered_codecs);
+      } else if (media_description_options.type == MediaType::VIDEO &&
+                 session_options.raw_packetization_for_video) {
+        for (Codec& codec : filtered_codecs) {
+          if (codec.IsMediaCodec()) {
+            codec.packetization = kPacketizationParamRaw;
+          }
         }
       }
+      auto checked_codecs_from_offer = CodecList::Create(codecs_from_offer);
+      if (!checked_codecs_from_offer.ok()) {
+        return checked_codecs_from_offer.MoveError();
+      }
+      NegotiateCodecs(filtered_codecs, checked_codecs_from_offer.value(),
+                      negotiated_codecs,
+                      media_description_options.codec_preferences.empty());
+    } else {
+      RTCErrorOr<CodecList> codecs_from_arg =
+          CodecList::Create(media_description_options.codecs_to_include);
+      if (!codecs_from_arg.ok()) {
+        return codecs_from_arg.MoveError();
+      }
+      negotiated_codecs = codecs_from_arg.MoveValue();
     }
-    // An offer is external data, so needs to be checked before use.
-    auto checked_codecs_from_offer = CodecList::Create(codecs_from_offer);
-    if (!checked_codecs_from_offer.ok()) {
-      return checked_codecs_from_offer.MoveError();
-    }
-    NegotiateCodecs(filtered_codecs, checked_codecs_from_offer.value(),
-                    negotiated_codecs,
-                    media_description_options.codec_preferences.empty());
-  } else {
-    // media_description_options.codecs_to_include contains codecs
-    RTCErrorOr<CodecList> codecs_from_arg =
-        CodecList::Create(media_description_options.codecs_to_include);
-    if (!codecs_from_arg.ok()) {
-      return codecs_from_arg.MoveError();
-    }
-    negotiated_codecs = codecs_from_arg.MoveValue();
+    AssignCodecIdsAndLinkRedLegacy(&pt_suggester, mid,
+                                   negotiated_codecs.writable_codecs());
+    return negotiated_codecs.codecs();
   }
-  AssignCodecIdsAndLinkRed(&pt_suggester, media_description_options.mid,
-                           negotiated_codecs.writable_codecs());
-  return negotiated_codecs.codecs();
 }
 
 TypedCodecVendor InitTypedCodecVendor(const MediaEngineInterface* media_engine,
@@ -869,6 +1123,8 @@ CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
                                               /*is_sender=*/false,
                                               rtx_enabled,
                                               trials)),
+      payload_types_in_transport_(
+          trials.IsEnabled("WebRTC-PayloadTypesInTransport")),
       video_send_codecs_(InitTypedCodecVendor(media_engine,
                                               MediaType::VIDEO,
                                               /*is_sender=*/true,
