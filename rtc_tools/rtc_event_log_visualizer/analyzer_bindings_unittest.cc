@@ -111,3 +111,34 @@ TEST_F(RtcEventLogAnalyzerBindingsTest, OutputbufferTooSmall) {
   // No output since the buffer is too small.
   ASSERT_EQ(output_size, 0u);
 }
+
+TEST_F(RtcEventLogAnalyzerBindingsTest, SimulatedScreamRatiosChart) {
+  uint32_t kMaxOutputSize = 1'000'000;
+  std::vector<char> output(kMaxOutputSize);
+
+  // Call analyzer.
+  char selection[] = "simulated_scream_ratios";
+  size_t selection_size = strlen(selection);
+  uint32_t output_size = output.size();
+  analyze_rtc_event_log(event_log_contents_.data(), event_log_contents_.size(),
+                        selection, selection_size, output.data(), &output_size);
+  ASSERT_GT(output_size, 0u);
+
+  // Parse output as charts.
+  webrtc::analytics::ChartCollection collection;
+  bool success = collection.ParseFromString(
+      absl::string_view(output.data(), static_cast<int>(output_size)));
+  ASSERT_TRUE(success);
+  ASSERT_EQ(collection.charts().size(), 1);
+  EXPECT_EQ(collection.charts(0).title(), "Simulated Scream Ratios");
+  EXPECT_EQ(collection.charts(0).id(), "simulated_scream_ratios");
+
+  bool found_loss_event_rate = false;
+  for (const auto& data_set : collection.charts(0).data_sets()) {
+    if (data_set.label() == "LossEventRate") {
+      found_loss_event_rate = true;
+      break;
+    }
+  }
+  EXPECT_TRUE(found_loss_event_rate);
+}
