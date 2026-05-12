@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f719fbf6_1b1c22db",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de679779_46937b34",
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4538332b_c8aee77c",
@@ -182,6 +200,24 @@
       "side": 1,
       "message": "Kept question in a doc comment.",
       "parentUuid": "03ed7a4a_60fd16e1",
+      "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427e48d6_f95e2749",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca491265_266d4949",
       "revId": "afcd0947c54f2e8d8d3f2fffe71f5ced59e91680",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

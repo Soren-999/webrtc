@@ -81,6 +81,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecb3066_501d60af",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e2041d_99b0ab35",
+      "range": {
+        "startLine": 20,
+        "startChar": 61,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "818d9aa9_5a0ddf5b",
@@ -116,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b52372_38106799",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "Added advice that all new test suites should be rtc_test_suite containing rtc_cc_test targets.",
+      "parentUuid": "818d9aa9_5a0ddf5b",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9d6135_85a0565c",
@@ -129,6 +171,24 @@
       "writtenOn": "2026-05-09T15:37:51Z",
       "side": 1,
       "message": "Some of these best practices are published in https://testing.googleblog.com/\n(or internally on go/tott )\nMight be good to link to them from here, I can search for related links.",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd40bba_38782aa0",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9d6135_85a0565c",
       "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -176,6 +236,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f5273e63_4e789daf",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ea2f09_1b8cf7aa",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "893b176a_1165628a",
         "filename": "g3doc/testing.md",
         "patchSetId": 4
@@ -204,6 +288,24 @@
       "writtenOn": "2026-05-09T15:37:51Z",
       "side": 1,
       "message": "These two looks completely unrelated to one each other.\nFrameGenerator is one of many generic test helpers with narrow functionality.\n\nMocks is a more generic set of types, and I think there is a generic advice \u0027for each interface there should be one mock class located near it, do not mock classes you do not own\u0027\n\nI can think of this related article here:\nhttps://testing.googleblog.com/2013/07/testing-on-toilet-know-your-test-doubles.html",
+      "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c0a846_8ea7d306",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-12T09:41:42Z",
+      "side": 1,
+      "message": "The article actually doesn\u0027t say that, but it\u0027s a nice terminology source, so referenced it in another way. Made mocking a separate section.",
+      "parentUuid": "53ad518c_9fdc5089",
       "revId": "199b9d7f06c55c9a8eb11fb3570bf97f54b6dcbb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
