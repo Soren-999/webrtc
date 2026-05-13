@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '15ef0750482972d738ff7b8d278950ff3d02ee29',
+  'chromium_revision': '4b08e38b69ee72a5fcfe82cbe731d7e3350dd86c',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -71,9 +71,9 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@f2d803213d76333b61c935bb7d589d342834520f',
+    'https://chromium.googlesource.com/chromium/src/build@1c523b677f89c4e93f3b724cc4123b65b1861f98',
   'src/buildtools':
-    'https://chromium.googlesource.com/chromium/src/buildtools@c389d23aa69eb752f185e40215649bcf9d2e6527',
+    'https://chromium.googlesource.com/chromium/src/buildtools@e02cdb14865af8d4faa9f4c7782e05a28f139c17',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
   'src/examples/androidtests/third_party/gradle': {
     'url': 'https://chromium.googlesource.com/external/github.com/gradle/gradle.git@f2d1fb54a951d8b11d25748e4711bec8d128d7e3',
@@ -86,7 +86,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@4f9c197cb09282b7101463eba685d38957fb3ca2',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@a030eb2fbb9cacc59399eb89532a197be6be80ed',
+    'https://chromium.googlesource.com/chromium/src/third_party@6c307c1a54926d29cdf6e938a598e134cd59e71a',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -680,7 +680,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@fe8f07d8190e39def788af905116ced756e87b01',
+    'https://chromium.googlesource.com/chromium/src/tools@63646474730a9d4a5e3aa025393584a4c11dd237',
 
   'src/third_party/espresso': {
       'packages': [
