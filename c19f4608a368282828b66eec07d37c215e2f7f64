@@ -190,6 +190,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3fe054_47c02b28",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-13T12:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74658c0_a2273255",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9586d0b6_8f5bd327",
@@ -372,6 +390,24 @@
       "side": 1,
       "message": "Agree, unique_ptr will be more suitable",
       "parentUuid": "55233f58_99d8fed8",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1441ffd3_89cc3660",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-13T12:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af57fddf_312cfdbb",
       "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

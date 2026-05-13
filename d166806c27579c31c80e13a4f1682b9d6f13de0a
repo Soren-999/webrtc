@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23479480_d2098ce1",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-13T12:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780e5350_1dd779a6",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 12
+      },
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49287c3b_be80164d",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-05-11T13:59:14Z",
       "side": 1,
       "message": "Is there any particular joy in making this a lambda rather than a private helper function?\nI find helper functions easier to read....",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c71079_7f94d23d",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-13T12:47:19Z",
+      "side": 1,
+      "message": "Refactored to DropFrame function",
+      "parentUuid": "49287c3b_be80164d",
       "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
