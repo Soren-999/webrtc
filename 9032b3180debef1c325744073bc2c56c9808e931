@@ -69,6 +69,24 @@
       "parentUuid": "f51938b8_07d784c6",
       "revId": "9032b3180debef1c325744073bc2c56c9808e931",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48638330_701917da",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T10:20:53Z",
+      "side": 1,
+      "message": "Yes, engine sharing is a source of bugs. Fixing the configuration upon creation seems to me to be a better architecture.",
+      "parentUuid": "8742ed85_a134cea3",
+      "revId": "9032b3180debef1c325744073bc2c56c9808e931",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
