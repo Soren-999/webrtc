@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29782a8b_158281fa",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T09:25:45Z",
+      "side": 0,
+      "message": "so what we\u0027re losing with this change is the clamping to min 20?",
+      "revId": "43569192066562257b79ab90bdd0279fefe6d701",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

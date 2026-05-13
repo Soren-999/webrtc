@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316e9cf3_a84b1da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T09:25:45Z",
+      "side": 1,
+      "message": "Mostly it seems like a pure simplification. But I\u0027m worried about the removal of the clamp to min 20 - either we need to add it back, or it\u0027s not needed. It\u0027s the kind of thing that people could easily miss writing a test for.",
+      "revId": "9032b3180debef1c325744073bc2c56c9808e931",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51938b8_07d784c6",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T09:25:45Z",
+      "side": 1,
+      "message": "The change here seems to be that we\u0027re taking the numbers straight from the audio config instead of using the copies stored in the engine. Are they always the same?",
+      "fixSuggestions": [
+        {
+          "fixId": "d794bcd5_d5cdb3ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2453,
+                "startChar": 0,
+                "endLine": 2456,
+                "endChar": 0
+              },
+              "replacement": "      audio_config_.audio_jitter_buffer_min_delay_ms,\n      unsignaled_frame_decryptor_, crypto_options_, unsignaled_frame_transformer_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9032b3180debef1c325744073bc2c56c9808e931",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
