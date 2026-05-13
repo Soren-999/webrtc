@@ -80,6 +80,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b73d316_22fd652a",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T19:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b83a54_9892eed8",
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db6843bf_cf28f7f9",
@@ -145,6 +163,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ac0e01_28614b36",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T19:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db6843bf_cf28f7f9",
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c70784e_8ce4d1d0",
@@ -180,6 +216,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ffb445_e9cfd80a",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T19:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c70784e_8ce4d1d0",
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686e46c9_4bdb319f",
@@ -193,6 +247,30 @@
       "writtenOn": "2026-05-13T10:44:19Z",
       "side": 1,
       "message": "Could you add a comment explaining why the RTX codec is associated with the `last_codec_that_can_have_rtx`? What guarantees the order or relationship?",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 0
+      },
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98e242a_bbd27c3f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T19:33:58Z",
+      "side": 1,
+      "message": "Added text to explain. (Also simplified the code a bit - there were more parts to delete!)",
+      "parentUuid": "686e46c9_4bdb319f",
       "range": {
         "startLine": 770,
         "startChar": 0,
