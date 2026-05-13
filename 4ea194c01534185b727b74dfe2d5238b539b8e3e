@@ -16,6 +16,191 @@
       "message": "This is a thorough rewrite of the \"new strategy\" path for PT allocation. It seems to have less chance of hurting the \"old strategy\" and to make it easier to write a readable / manageable code for the \"new strategy\".\n\nTests pass, but there are more tests to be made.",
       "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d346e631_877882b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T10:44:19Z",
+      "side": 1,
+      "message": "first pass",
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b83a54_9892eed8",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T10:44:19Z",
+      "side": 1,
+      "message": "instead of the `std::string` GetParam, should we rather be using the `int` one?",
+      "fixSuggestions": [
+        {
+          "fixId": "03b906c8_7c6c6b30",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "    int apt;\n"
+            },
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "           apt \u003d\u003d primary_codec.id.value();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6843bf_cf28f7f9",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T10:44:19Z",
+      "side": 1,
+      "message": "same here and generally where we\u0027re working with payload types in the Codec?\n(not use absl::StrCat() or any other int to string conversion routine. SetParam and GetParam overloads exist that use `int` for the value). Same throughout this file.",
+      "fixSuggestions": [
+        {
+          "fixId": "30557f68_f0ce6280",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 202,
+                "endChar": 0
+              },
+              "replacement": "                 primary_codec.id.value());\n"
+            },
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "      red_rtx.SetParam(kCodecParamAssociatedPayloadType, red.id.value());\n"
+            },
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 409,
+                "startChar": 0,
+                "endLine": 411,
+                "endChar": 0
+              },
+              "replacement": "      rtx_codec.SetParam(kCodecParamAssociatedPayloadType,\n                         matching_codec-\u003eid.value());\n"
+            },
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 714,
+                "startChar": 0,
+                "endLine": 715,
+                "endChar": 0
+              },
+              "replacement": "                          pt_mapping_table.at(*apt_value).value());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c70784e_8ce4d1d0",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T10:44:19Z",
+      "side": 1,
+      "message": "nit: const CodecConfiguration\u0026",
+      "fixSuggestions": [
+        {
+          "fixId": "4a1576f4_3f9ac940",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "  for (const CodecConfiguration\u0026 config : configurations) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686e46c9_4bdb319f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T10:44:19Z",
+      "side": 1,
+      "message": "Could you add a comment explaining why the RTX codec is associated with the `last_codec_that_can_have_rtx`? What guarantees the order or relationship?",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 0
+      },
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
