@@ -8,16 +8,13 @@
  * be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef VIDEO_CORRUPTION_DETECTION_EVALUATION_AV1_QP_PARSER_H_
-#define VIDEO_CORRUPTION_DETECTION_EVALUATION_AV1_QP_PARSER_H_
+#ifndef MODULES_VIDEO_CODING_UTILITY_AV1_QP_PARSER_H_
+#define MODULES_VIDEO_CODING_UTILITY_AV1_QP_PARSER_H_
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <span>
-
-#include "third_party/libgav1/src/src/buffer_pool.h"
-#include "third_party/libgav1/src/src/decoder_state.h"
-#include "third_party/libgav1/src/src/obu_parser.h"
 
 namespace webrtc {
 
@@ -32,27 +29,27 @@ namespace webrtc {
 // one temporal unit. But these must be placed in one temporal unit as described
 // in AV1 documentation 7.5.
 //
-// To get the QP value for a specific spatial layer use:
-//  `operating_point` = #total_num_spatial_layer - wanted_spatial_layer.
-// E.g. if the QP for the highest spatial layer is sought use `operating_point`
-// = 0.
+// Note that the parser is stateful - each decoded frame of the bitstream
+// must be passed to the parser, starting with a keyframe, in order for the
+// state to be valid.
 class Av1QpParser {
  public:
-  Av1QpParser()
-      : buffer_pool_(/*on_frame_buffer_size_changed=*/nullptr,
-                     /*get_frame_buffer=*/nullptr,
-                     /*release_frame_buffer=*/nullptr,
-                     /*callback_private_data=*/nullptr) {}
+  virtual ~Av1QpParser() = default;
 
-  std::optional<uint32_t> Parse(std::span<const uint8_t> frame_data,
-                                int operating_point = 0);
+  static std::unique_ptr<Av1QpParser> Create();
 
- private:
-  libgav1::BufferPool buffer_pool_;
-  libgav1::DecoderState decoder_state_;
-  std::optional<libgav1::ObuSequenceHeader> sequence_header_ = std::nullopt;
+  // Parse the bitstream and return the average frame QP for the highest
+  // available spatial layer of the frame.
+  virtual std::optional<uint32_t> Parse(
+      std::span<const uint8_t> frame_data) = 0;
+
+  // Parse the bitstream and return the average frame QP for the given operating
+  // point. The mapping to spatial layers is:
+  //  `operating_point` = #total_num_spatial_layer - wanted_spatial_layer.
+  virtual std::optional<uint32_t> Parse(std::span<const uint8_t> frame_data,
+                                        int operating_point) = 0;
 };
 
 }  // namespace webrtc
 
-#endif  // VIDEO_CORRUPTION_DETECTION_EVALUATION_AV1_QP_PARSER_H_
+#endif  // MODULES_VIDEO_CODING_UTILITY_AV1_QP_PARSER_H_
