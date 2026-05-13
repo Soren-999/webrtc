@@ -33,6 +33,24 @@
       "message": "nit: @return true if capturing is currently active\n\n(see below for style)",
       "revId": "ef2183dc4e6aa788050b2d62bfc80703305aa694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110cefef_0f4297c9",
+        "filename": "sdk/android/api/org/webrtc/VideoCapturer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-13T11:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede79f80_91de07e6",
+      "revId": "ef2183dc4e6aa788050b2d62bfc80703305aa694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
