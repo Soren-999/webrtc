@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75978222_3c911576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-13T10:50:11Z",
+      "side": 1,
+      "message": "Looks good and is almost there, the important bot (android-arm-rel) passes so I expect the others to do the same. \n\nJust a tiny style fix required. To update:\n1/ make the change locally\n2/ commit (no need to squash)\n3/ `git cl upload`\n4/ check the \"resolved\" box and hit reply.",
+      "revId": "ef2183dc4e6aa788050b2d62bfc80703305aa694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede79f80_91de07e6",
+        "filename": "sdk/android/api/org/webrtc/VideoCapturer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-13T10:50:11Z",
+      "side": 1,
+      "message": "nit: @return true if capturing is currently active\n\n(see below for style)",
+      "revId": "ef2183dc4e6aa788050b2d62bfc80703305aa694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
