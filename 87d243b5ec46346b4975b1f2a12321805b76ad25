@@ -33,6 +33,23 @@
       "message": "Kári can you please take a look?",
       "revId": "87d243b5ec46346b4975b1f2a12321805b76ad25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47adaa51_6dabc224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-05-13T13:20:55Z",
+      "side": 1,
+      "message": "Adding more appropriate reviewers",
+      "revId": "87d243b5ec46346b4975b1f2a12321805b76ad25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
