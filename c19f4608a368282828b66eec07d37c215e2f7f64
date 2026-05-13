@@ -245,6 +245,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85f39f91_9cac9638",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-13T14:09:15Z",
+      "side": 1,
+      "message": "Considered throttling, but I\u0027m not sure if it\u0027s needed here. This log fires\nfrom DropFrame(), which only triggers on metadata validation failures\n(T-bit, PT, or timestamp mismatch across packets in an assembled S-\u003eE\nrun). A few points:\n\n- It fires once per frame, not once per packet, so it\u0027s bounded by\n  frame rate (~30/sec for video at most).\n\n- SFrame decryption happens downstream — a bad key won\u0027t cause\n  validation failures here. The buffer only checks structural\n  consistency of the SFrame descriptor metadata.\n\n- The realistic triggers are network corruption, SRTP/SFrame transition\n  glitches (transient, a few frames), or muxing bugs. In all cases\n  we probably would want to see each drop with its seq number and frame range to\n  diagnose the problem. Throttling could hide useful debugging info.\n\nIf you think it still can be too verbose, i can gate it behind every N occurence. I was not able to find RTC_LOG_EVERY_N, but i could add some internal counter in class which would help limiting logs frequency",
+      "parentUuid": "9586d0b6_8f5bd327",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2641165_800fd1c5",
         "filename": "modules/video_coding/sframe_packet_buffer.h",
         "patchSetId": 2
