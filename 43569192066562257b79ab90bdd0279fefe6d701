@@ -16,6 +16,24 @@
       "message": "so what we\u0027re losing with this change is the clamping to min 20?",
       "revId": "43569192066562257b79ab90bdd0279fefe6d701",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee87fa9_32d66c6e",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T09:47:17Z",
+      "side": 0,
+      "message": "good catch - this wasn\u0027t being done at the other location. Applied now.",
+      "parentUuid": "29782a8b_158281fa",
+      "revId": "43569192066562257b79ab90bdd0279fefe6d701",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -51,6 +51,24 @@
       ],
       "revId": "9032b3180debef1c325744073bc2c56c9808e931",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8742ed85_a134cea3",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-13T09:47:17Z",
+      "side": 1,
+      "message": "They were \"supposed to\", via SetOptions, but in practice might not have been (see inconcistencies below). I don\u0027t think that it is a deliberate design decision however, hence the quotes, since it could end up polluting state across peerconnection instances for _some_ (but not all) receive parameters.\n\nThe first inconsistency is that the clamping wasn\u0027t applied to audio_config_. I\u0027ve fixed that now.\n\nThe other is that `engine()` is shared across all PCs and previously a call to SetOptions for one, could affect streams for another. By consistently using `audio_config_` and WebRtcVoiceReceiveChannel properties, the per-PC state is better isolated.",
+      "parentUuid": "f51938b8_07d784c6",
+      "revId": "9032b3180debef1c325744073bc2c56c9808e931",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
