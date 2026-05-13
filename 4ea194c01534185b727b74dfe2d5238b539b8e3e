@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81edac48_acd82194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T10:16:20Z",
+      "side": 1,
+      "message": "This is a thorough rewrite of the \"new strategy\" path for PT allocation. It seems to have less chance of hurting the \"old strategy\" and to make it easier to write a readable / manageable code for the \"new strategy\".\n\nTests pass, but there are more tests to be made.",
+      "revId": "4ea194c01534185b727b74dfe2d5238b539b8e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
