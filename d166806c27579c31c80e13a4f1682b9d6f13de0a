@@ -181,6 +181,24 @@
       "parentUuid": "9486874c_8da98320",
       "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045480b1_15c8c685",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-13T10:46:17Z",
+      "side": 1,
+      "message": "If the buffer is an internal feature of one class, this makes a lot of sense.\n\nKacper, your call - since Philip thinks this is a good idea, we can go with that.",
+      "parentUuid": "f7c81042_e5d3d2de",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
