@@ -199,6 +199,24 @@
       "parentUuid": "f7c81042_e5d3d2de",
       "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83335a0_b4b5bd80",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-13T11:29:08Z",
+      "side": 1,
+      "message": "I was thinking yesterday evening about other options which we could take to stick to TakeAssembledFrame approach. What we could do instead of keeping single packet in state, simply use queue to store packets, and let callee call to grab packet from this queue. However, this would also make solution more complex than it should be. If you will be ok, i think i would prefer to stick to current \u0027process-and-return\u0027 approach as it seems the simplest and most reliable.",
+      "parentUuid": "045480b1_15c8c685",
+      "revId": "d166806c27579c31c80e13a4f1682b9d6f13de0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
