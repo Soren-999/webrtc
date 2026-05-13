@@ -364,6 +364,10 @@ class Call final : public webrtc::Call,
                           OnUndemuxablePacketHandler undemuxable_packet_handler)
       RTC_RUN_ON(worker_thread_);
 
+  void DeliverToRetrySink(RtpPacketReceived packet,
+                          RtpPacketSinkInterface* retry_sink)
+      RTC_RUN_ON(worker_thread_);
+
   AudioReceiveStreamImpl* FindAudioStreamForSyncGroup(
       absl::string_view sync_group) RTC_RUN_ON(worker_thread_);
   void ConfigureSync(absl::string_view sync_group) RTC_RUN_ON(worker_thread_);
@@ -1505,17 +1509,10 @@ void Call::DeliverRtpPacket_w(
   }
 
   if (network_thread_->IsCurrent()) {
-    RtpStreamReceiverController& receiver_controller =
-        media_type == MediaType::AUDIO ? audio_receiver_controller_
-                                       : video_receiver_controller_;
-    RtpPacketSinkInterface* retry_sink =
-        receiver_controller.ResolveSink(packet);
-    if (IsValidSink(retry_sink)) {
-      retry_sink->OnRtpPacket(packet);
-      return;
-    }
-    env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
-    RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
+    RtpStreamReceiverController& controller = media_type == MediaType::AUDIO
+                                                  ? audio_receiver_controller_
+                                                  : video_receiver_controller_;
+    DeliverToRetrySink(std::move(packet), controller.ResolveSink(packet));
   } else {
     network_thread_->PostTask(SafeTask(
         network_safety_,
@@ -1529,16 +1526,21 @@ void Call::DeliverRtpPacket_w(
               task_safety_.flag(),
               [this, packet = std::move(packet), retry_sink]() mutable {
                 RTC_DCHECK_RUN_ON(worker_thread_);
-                if (IsValidSink(retry_sink)) {
-                  retry_sink->OnRtpPacket(packet);
-                  return;
-                }
-                env_.event_log().Log(
-                    std::make_unique<RtcEventRtpPacketIncoming>(packet));
-                RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
+                DeliverToRetrySink(std::move(packet), retry_sink);
               }));
         }));
   }
+}
+
+void Call::DeliverToRetrySink(RtpPacketReceived packet,
+                              RtpPacketSinkInterface* retry_sink) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  if (IsValidSink(retry_sink)) {
+    retry_sink->OnRtpPacket(packet);
+    return;
+  }
+  env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
+  RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
 }
 
 void Call::NotifyBweOfReceivedPacket(const RtpPacketReceived& packet,
