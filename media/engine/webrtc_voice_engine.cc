@@ -2615,7 +2615,8 @@ void WebRtcVoiceReceiveChannel::OnPacketReceived(RtpPacketReceived packet) {
           &WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream, this));
 }
 
-bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
+PacketReceiver::UndemuxablePacketResult
+WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
     const RtpPacketReceived& packet) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   // Create an unsignaled receive stream for this previously not received
@@ -2630,7 +2631,7 @@ bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
   RTC_LOG(LS_INFO) << "Creating unsignaled receive stream for SSRC=" << ssrc;
   if (!AddRecvStream(sp)) {
     RTC_LOG(LS_WARNING) << "Could not create unsignaled receive stream.";
-    return false;
+    return {.should_retry = false};
   }
   unsignaled_recv_ssrcs_.push_back(ssrc);
   RTC_HISTOGRAM_COUNTS_LINEAR("WebRTC.Audio.NumOfUnsignaledStreams",
@@ -2665,7 +2666,7 @@ bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
         new ProxySink(default_sink_.get()));
     SetRawAudioSink(ssrc, std::move(proxy_sink));
   }
-  return true;
+  return {.should_retry = true};
 }
 
 bool WebRtcVoiceReceiveChannel::GetStats(VoiceMediaReceiveInfo* info,
