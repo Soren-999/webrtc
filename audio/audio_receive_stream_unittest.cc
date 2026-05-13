@@ -117,6 +117,13 @@ const NetworkStatistics kNetworkStats = {.currentBufferSize = 123,
                                          .totalInterruptionDurationMs = -1};
 const AudioDecodingCallStats kAudioDecodeStats = MakeAudioDecodeStatsForTest();
 
+class DummySinkValidator : public RtpSinkValidator {
+ public:
+  void OnSinkAdded(RtpPacketSinkInterface* sink) override {}
+  void OnSinkRemoved(RtpPacketSinkInterface* sink) override {}
+  bool IsValidSink(RtpPacketSinkInterface* sink) const override { return true; }
+};
+
 struct ConfigHelper {
   explicit ConfigHelper(bool use_null_audio_processing)
       : ConfigHelper(make_ref_counted<MockAudioMixer>(),
@@ -124,7 +131,12 @@ struct ConfigHelper {
 
   ConfigHelper(scoped_refptr<MockAudioMixer> audio_mixer,
                bool use_null_audio_processing)
-      : audio_mixer_(audio_mixer) {
+      : audio_mixer_(audio_mixer),
+        rtp_stream_receiver_controller_(loop_.task_queue(),
+                                        safety_,
+                                        loop_.task_queue(),
+                                        safety_,
+                                        &dummy_validator_) {
     AudioState::Config config;
     config.audio_mixer = audio_mixer_;
     config.audio_processing =
@@ -134,7 +146,6 @@ struct ConfigHelper {
     config.audio_device_module =
         make_ref_counted<testing::NiceMock<MockAudioDeviceModule>>();
     audio_state_ = AudioState::Create(config);
-
     channel_receive_ = new ::testing::StrictMock<MockChannelReceive>();
     EXPECT_CALL(*channel_receive_, SetNACKStatus(true, 15)).Times(1);
     EXPECT_CALL(*channel_receive_, SetRtcpMode(_)).Times(1);
@@ -200,6 +211,10 @@ struct ConfigHelper {
   scoped_refptr<MockAudioMixer> audio_mixer_;
   AudioReceiveStreamInterface::Config stream_config_;
   ::testing::StrictMock<MockChannelReceive>* channel_receive_ = nullptr;
+  test::RunLoop loop_;
+  scoped_refptr<PendingTaskSafetyFlag> safety_ =
+      PendingTaskSafetyFlag::CreateDetached();
+  DummySinkValidator dummy_validator_;
   RtpStreamReceiverController rtp_stream_receiver_controller_;
   MockTransport rtcp_send_transport_;
 };
