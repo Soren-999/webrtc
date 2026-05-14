@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ce3a12_23b635cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-14T07:32:53Z",
+      "side": 1,
+      "message": "looks good. One question about red_rtx and one about the possibly skipped tests",
+      "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd73828_bdecf411",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-14T07:32:53Z",
+      "side": 1,
+      "message": "what about the case where `rtx_res` is not ok?\nshould an error be reported - if safe to ignore, should we dcheck that a specific error code is set on `rtx_res`?",
+      "fixSuggestions": [
+        {
+          "fixId": "4f4db42b_6f9b28e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "      if (!rtx_res.ok()) {\n        return rtx_res.MoveError();\n"
+            },
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      red_rtx.id \u003d rtx_res.value();\n      offered_codecs.push_back(red_rtx);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d99139a_056d0c9e",
+        "filename": "pc/codec_vendor_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-14T07:32:53Z",
+      "side": 1,
+      "message": "question - this shows up as uncovered - are the tests being run with WebRTC-PayloadTypesInTransport enabled?",
+      "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
