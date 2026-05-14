@@ -35,17 +35,19 @@ namespace webrtc {
 void ProhibitLibsrtpInitialization();
 
 // Class that wraps a libSRTP session.
+// A session is one-directional: `sending` selects whether this instance
+// is used to protect outbound packets (`Protect*`) or unprotect inbound
+// packets (`Unprotect*`).
 class SrtpSession {
  public:
-  SrtpSession();
-  explicit SrtpSession(const FieldTrialsView& field_trials);
+  SrtpSession(const FieldTrialsView& field_trials, bool sending);
   ~SrtpSession();
 
   SrtpSession(const SrtpSession&) = delete;
   SrtpSession& operator=(const SrtpSession&) = delete;
 
   // Enable or disable cryptex. May update existing session.
-  bool UseCryptex(bool enabled, bool require, bool sending_session);
+  bool UseCryptex(bool enabled, bool require);
 
   // Configures the session for sending data using the specified
   // crypto suite and key. Receiving must be done by a separate session.
@@ -128,7 +130,8 @@ class SrtpSession {
   bool use_cryptex_ RTC_GUARDED_BY(thread_checker_) = false;
   bool require_cryptex_ RTC_GUARDED_BY(thread_checker_) = false;
 
-  const bool dump_plain_rtp_ = false;
+  const bool sending_;
+  const bool dump_plain_rtp_;
 };
 
 }  //  namespace webrtc
