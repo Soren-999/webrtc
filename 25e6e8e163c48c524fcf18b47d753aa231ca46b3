@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7663631f_2f915c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-14T08:57:55Z",
+      "side": 1,
+      "message": "Thanks!\n\nNow leaving for the long weekend...",
+      "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd73828_bdecf411",
@@ -63,6 +80,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5f9276_03f45edb",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-14T08:57:55Z",
+      "side": 1,
+      "message": "The most probable reason for failure here is exhausting the PT number space. Logging an error is good, but I think it\u0027s correct to skip the RTX codec in this case - establishing the call without RTX for RED is preferable to not establishing the call.\nIt\u0027s also compatible with how this was done earlier in some other \"run out of numbers\" cases - I haven\u0027t seen that happen in practice, though.\n\nFor now: RTC_DCHECK(error code is RESOURCE_EXHAUSTED) and log.",
+      "parentUuid": "ffd73828_bdecf411",
+      "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d99139a_056d0c9e",
@@ -76,6 +111,24 @@
       "writtenOn": "2026-05-14T07:32:53Z",
       "side": 1,
       "message": "question - this shows up as uncovered - are the tests being run with WebRTC-PayloadTypesInTransport enabled?",
+      "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa483f7_34e1b9df",
+        "filename": "pc/codec_vendor_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-14T08:57:55Z",
+      "side": 1,
+      "message": "This is \"forward proofing\" - during iteration on this functionality (there are still differences), I run with the field trial enabled, but so far all the tests that run with the field trial enabled in the CQ are in pc/codec_vendor_redesign_unittest.cc.\n\nRequired to state with peace of mind that MergeCodecsForTesting is never called when the field trial is enabled. (When the field trial is finally removed, these tests go away, of course.)",
+      "parentUuid": "5d99139a_056d0c9e",
       "revId": "25e6e8e163c48c524fcf18b47d753aa231ca46b3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
