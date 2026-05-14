@@ -40,7 +40,9 @@ std::vector<int> kEncryptedHeaderExtensionIds;
 
 class SrtpSessionTest : public ::testing::Test {
  public:
-  SrtpSessionTest() : s1_(field_trials_), s2_(field_trials_) {
+  SrtpSessionTest()
+      : s1_(field_trials_, /*sending=*/true),
+        s2_(field_trials_, /*sending=*/false) {
     metrics::Reset();
   }
 
@@ -91,40 +93,40 @@ class SrtpSessionTest : public ::testing::Test {
 
 // Test that we can set up the session and keys properly.
 TEST_F(SrtpSessionTest, TestGoodSetup) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
 }
 
 // Test that we can't change the keys once set.
 TEST_F(SrtpSessionTest, TestBadSetup) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_FALSE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey2,
                           kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
-  EXPECT_FALSE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey2,
-                           kEncryptedHeaderExtensionIds));
-  EXPECT_FALSE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey2,
-                              kEncryptedHeaderExtensionIds));
+  EXPECT_FALSE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey2,
+                          kEncryptedHeaderExtensionIds));
 }
 
 // Test that we fail keys of the wrong length.
 TEST_F(SrtpSessionTest, TestKeysTooShort) {
-  EXPECT_FALSE(s1_.SetSend(kSrtpAes128CmSha1_80,
-                           ZeroOnFreeBuffer<uint8_t>(kTestKey1.data(), 1),
-                           kEncryptedHeaderExtensionIds));
-  EXPECT_FALSE(s2_.SetReceive(kSrtpAes128CmSha1_80,
-                              ZeroOnFreeBuffer<uint8_t>(kTestKey1.data(), 1),
-                              kEncryptedHeaderExtensionIds));
+  EXPECT_FALSE(s1_.SetKey(kSrtpAes128CmSha1_80,
+                          ZeroOnFreeBuffer<uint8_t>(kTestKey1.data(), 1),
+                          kEncryptedHeaderExtensionIds));
+  EXPECT_FALSE(s2_.SetKey(kSrtpAes128CmSha1_80,
+                          ZeroOnFreeBuffer<uint8_t>(kTestKey1.data(), 1),
+                          kEncryptedHeaderExtensionIds));
 }
 
 // Test that we can encrypt and decrypt RTP/RTCP using AES_CM_128_HMAC_SHA1_80.
 TEST_F(SrtpSessionTest, TestProtect_AES_CM_128_HMAC_SHA1_80) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   TestProtectRtp(kSrtpAes128CmSha1_80);
   TestProtectRtcp(kSrtpAes128CmSha1_80);
   TestUnprotectRtp(kSrtpAes128CmSha1_80);
@@ -133,10 +135,10 @@ TEST_F(SrtpSessionTest, TestProtect_AES_CM_128_HMAC_SHA1_80) {
 
 // Test that we can encrypt and decrypt RTP/RTCP using AES_CM_128_HMAC_SHA1_32.
 TEST_F(SrtpSessionTest, TestProtect_AES_CM_128_HMAC_SHA1_32) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_32, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_32, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_32, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_32, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   TestProtectRtp(kSrtpAes128CmSha1_32);
   TestProtectRtcp(kSrtpAes128CmSha1_32);
   TestUnprotectRtp(kSrtpAes128CmSha1_32);
@@ -144,8 +146,8 @@ TEST_F(SrtpSessionTest, TestProtect_AES_CM_128_HMAC_SHA1_32) {
 }
 
 TEST_F(SrtpSessionTest, TestGetSendStreamPacketIndex) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_32, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_32, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   int64_t index;
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_, &index));
   // `index` will be shifted by 16.
@@ -155,10 +157,10 @@ TEST_F(SrtpSessionTest, TestGetSendStreamPacketIndex) {
 
 // Test that we fail to unprotect if someone tampers with the RTP/RTCP paylaods.
 TEST_F(SrtpSessionTest, TestTamperReject) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   TestProtectRtp(kSrtpAes128CmSha1_80);
   rtp_packet_.MutableData<uint8_t>()[0] = 0x12;
   EXPECT_FALSE(s2_.UnprotectRtp(rtp_packet_));
@@ -176,10 +178,10 @@ TEST_F(SrtpSessionTest, TestTamperReject) {
 
 // Test that we fail to unprotect if the payloads are not authenticated.
 TEST_F(SrtpSessionTest, TestUnencryptReject) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   EXPECT_FALSE(s2_.UnprotectRtp(rtp_packet_));
   EXPECT_METRIC_THAT(
       metrics::Samples("WebRTC.PeerConnection.SrtpUnprotectError"),
@@ -192,8 +194,8 @@ TEST_F(SrtpSessionTest, TestUnencryptReject) {
 
 // Test that we fail when using buffers that are too small.
 TEST_F(SrtpSessionTest, TestBuffersTooSmall) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   // This buffer does not have extra capacity which we treat as an error.
   CopyOnWriteBuffer rtp_packet(rtp_packet_.data(), rtp_packet_.size(),
                                rtp_packet_.size());
@@ -210,10 +212,10 @@ TEST_F(SrtpSessionTest, TestReplay) {
   static const uint16_t seqnum_small = 10;
   static const uint16_t replay_window = 1024;
 
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
 
   // Initial sequence number.
   SetBE16(
@@ -277,10 +279,10 @@ TEST_F(SrtpSessionTest, TestReplay) {
 }
 
 TEST_F(SrtpSessionTest, RemoveSsrc) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   // Encrypt and decrypt the packet once.
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
   EXPECT_TRUE(s2_.UnprotectRtp(rtp_packet_));
@@ -311,10 +313,10 @@ TEST_F(SrtpSessionTest, ProtectUnprotectWrapAroundRocMismatch) {
   // failures when it wraps around with packet loss. Pick your starting
   // sequence number in the lower half of the range for robustness reasons,
   // see packet_sequencer.cc for the code doing so.
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   // Buffers include enough room for the 10 byte SRTP auth tag so we can
   // encrypt in place.
   unsigned char kFrame1[] = {
@@ -366,10 +368,10 @@ TEST_F(SrtpSessionTest, ProtectUnprotectWrapAroundRocMismatch) {
 }
 
 TEST_F(SrtpSessionTest, ProtectGetPacketIndex) {
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
-                          kEncryptedHeaderExtensionIds));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kTestKey1,
-                             kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kTestKey1,
+                         kEncryptedHeaderExtensionIds));
   // Buffers include enough room for the 10 byte SRTP auth tag so we can
   // encrypt in place.
   unsigned char kFrame1[] = {
@@ -427,16 +429,16 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRfc9335_A_1_1) {
       0xf8, 0xde, 0x27, 0xe9, 0xc2, 0x7e, 0xe3, 0xe0, 0xb4, 0x65, 0x1d, 0x9f,
       0xbc, 0x42, 0x18, 0xa7, 0x02, 0x44, 0x52, 0x2f, 0x34, 0xa5};
 
-  EXPECT_TRUE(s1_.UseCryptex(true, true, true));
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.UseCryptex(true, true));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kEncrypted));
   EXPECT_TRUE(s1_.ProtectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kEncrypted)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kEncrypted, packet.size()));
 
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
   EXPECT_TRUE(s2_.UnprotectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kPacket)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kPacket, packet.size()));
@@ -455,16 +457,16 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRfc9335_A_1_2) {
       0x96, 0xc5, 0xca, 0x77, 0x33, 0x9d, 0x42, 0x04, 0xce, 0x0d, 0x77, 0x39,
       0x6c, 0xab, 0x69, 0x58, 0x5f, 0xbc, 0xe3, 0x81, 0x94, 0xa5};
 
-  EXPECT_TRUE(s1_.UseCryptex(true, true, true));
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.UseCryptex(true, true));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kEncrypted));
   EXPECT_TRUE(s1_.ProtectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kEncrypted)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kEncrypted, packet.size()));
 
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   EXPECT_TRUE(s2_.UnprotectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kPacket)));
@@ -486,16 +488,16 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRfc9335_A_1_3) {
       0xde, 0x3a, 0x9a, 0x74, 0x73, 0x4d, 0x67, 0x45, 0x67, 0x13, 0x38,
       0xc3, 0xac, 0xf1, 0x1d, 0xa2, 0xdf, 0x84, 0x23, 0xbe, 0xe0};
 
-  EXPECT_TRUE(s1_.UseCryptex(true, true, true));
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.UseCryptex(true, true));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kEncrypted));
   EXPECT_TRUE(s1_.ProtectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kEncrypted)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kEncrypted, packet.size()));
 
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   EXPECT_TRUE(s2_.UnprotectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kPacket)));
@@ -517,16 +519,16 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRfc9335_A_1_4) {
       0x3d, 0x7f, 0x34, 0x12, 0x59, 0x14, 0xe9, 0xf4, 0xd0, 0xae, 0x92,
       0x3c, 0x6f, 0x47, 0x9b, 0x95, 0xa0, 0xf7, 0xb5, 0x31, 0x33};
 
-  EXPECT_TRUE(s1_.UseCryptex(true, true, true));
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.UseCryptex(true, true));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kEncrypted));
   EXPECT_TRUE(s1_.ProtectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kEncrypted)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kEncrypted, packet.size()));
 
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   EXPECT_TRUE(s2_.UnprotectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kPacket)));
@@ -548,16 +550,16 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRfc9335_A_1_5) {
       0xe7, 0x4c, 0xb4, 0xcf, 0x8e, 0x43, 0xfb, 0x92, 0xe3, 0x78,
       0x1c, 0x2c, 0x0c, 0xea, 0xb6, 0xb3, 0xa4, 0x99, 0xa1, 0x4c};
 
-  EXPECT_TRUE(s1_.UseCryptex(true, true, true));
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.UseCryptex(true, true));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kEncrypted));
   EXPECT_TRUE(s1_.ProtectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kEncrypted)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kEncrypted, packet.size()));
 
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   EXPECT_TRUE(s2_.UnprotectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kPacket)));
@@ -579,16 +581,16 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRfc9335_A_1_6) {
       0x87, 0xb6, 0x03, 0xe8, 0xb5, 0x9d, 0x77, 0x1f, 0xd3, 0x8e,
       0x88, 0xb1, 0x70, 0xe0, 0xcd, 0x31, 0xe1, 0x25, 0xea, 0xbe};
 
-  EXPECT_TRUE(s1_.UseCryptex(true, true, true));
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.UseCryptex(true, true));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kEncrypted));
   EXPECT_TRUE(s1_.ProtectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kEncrypted)));
   EXPECT_EQ(0, std::memcmp(packet.data(), kEncrypted, packet.size()));
 
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   EXPECT_TRUE(s2_.UnprotectRtp(packet));
   EXPECT_THAT(packet, SizeIs(sizeof(kPacket)));
@@ -604,14 +606,14 @@ TEST_F(SrtpSessionTestCryptex, TestCryptexRequire) {
       0xab, 0xab, 0xab, 0xab, 0xab, 0xab, 0xab, 0xab, 0xab, 0xab, 0xab, 0xab};
 
   // Sender is not enabling or requiring cryptex.
-  EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s1_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
 
   CopyOnWriteBuffer packet(kPacket, sizeof(kPacket), sizeof(kPacket) + 10);
   EXPECT_TRUE(s1_.ProtectRtp(packet));
 
   // Sender is enabling and requiring cryptex.
-  EXPECT_TRUE(s2_.UseCryptex(true, true, false));
-  EXPECT_TRUE(s2_.SetReceive(kSrtpAes128CmSha1_80, kCryptexKey, {}));
+  EXPECT_TRUE(s2_.UseCryptex(true, true));
+  EXPECT_TRUE(s2_.SetKey(kSrtpAes128CmSha1_80, kCryptexKey, {}));
   EXPECT_FALSE(s2_.UnprotectRtp(packet));
 }
 
