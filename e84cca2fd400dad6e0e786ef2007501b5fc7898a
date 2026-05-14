@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daaa9e8_e9772ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-14T08:59:00Z",
+      "side": 1,
+      "message": "Seems like no functional change, and better readability. Go for it!",
+      "revId": "e84cca2fd400dad6e0e786ef2007501b5fc7898a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
