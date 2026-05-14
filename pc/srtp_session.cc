@@ -149,10 +149,9 @@ void LibSrtpInitializer::DecrementLibsrtpUsageCountAndMaybeDeinit() {
 // in srtp.h.
 constexpr int kSrtpErrorCodeBoundary = 29;
 
-SrtpSession::SrtpSession() {}
-
-SrtpSession::SrtpSession(const FieldTrialsView& field_trials)
-    : dump_plain_rtp_(field_trials.IsEnabled("WebRTC-Debugging-RtpDump")) {}
+SrtpSession::SrtpSession(const FieldTrialsView& field_trials, bool sending)
+    : sending_(sending),
+      dump_plain_rtp_(field_trials.IsEnabled("WebRTC-Debugging-RtpDump")) {}
 
 SrtpSession::~SrtpSession() {
   if (session_) {
@@ -164,11 +163,11 @@ SrtpSession::~SrtpSession() {
   }
 }
 
-bool SrtpSession::UseCryptex(bool enable, bool require, bool sending_session) {
+bool SrtpSession::UseCryptex(bool enable, bool require) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   if (session_) {
     srtp_ssrc_t ssrc;
-    ssrc.type = sending_session ? ssrc_any_outbound : ssrc_any_inbound;
+    ssrc.type = sending_ ? ssrc_any_outbound : ssrc_any_inbound;
     int err = srtp_set_stream_use_cryptex(session_, &ssrc, enable);
     // Should not fail given the usage in libWebRTC.
     RTC_DCHECK(err == srtp_err_status_ok);
@@ -181,32 +180,43 @@ bool SrtpSession::UseCryptex(bool enable, bool require, bool sending_session) {
   return true;
 }
 
-bool SrtpSession::SetSend(int crypto_suite,
-                          const ZeroOnFreeBuffer<uint8_t>& key,
-                          const std::vector<int>& extension_ids) {
-  return SetKey(ssrc_any_outbound, crypto_suite, key, extension_ids);
+bool SrtpSession::SetKey(int crypto_suite,
+                         const ZeroOnFreeBuffer<uint8_t>& key,
+                         const std::vector<int>& extension_ids) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  if (session_) {
+    RTC_LOG(LS_ERROR) << "Failed to create SRTP session: "
+                         "SRTP session already created";
+    return false;
+  }
+
+  // This is the first time we need to actually interact with libsrtp, so
+  // initialize it if needed.
+  if (LibSrtpInitializer::Get().IncrementLibsrtpUsageCountAndMaybeInit(
+          &SrtpSession::HandleEventThunk)) {
+    inited_ = true;
+  } else {
+    return false;
+  }
+
+  return DoSetKey(crypto_suite, key, extension_ids);
 }
 
-bool SrtpSession::UpdateSend(int crypto_suite,
-                             const ZeroOnFreeBuffer<uint8_t>& key,
-                             const std::vector<int>& extension_ids) {
-  return UpdateKey(ssrc_any_outbound, crypto_suite, key, extension_ids);
-}
+bool SrtpSession::UpdateKey(int crypto_suite,
+                            const ZeroOnFreeBuffer<uint8_t>& key,
+                            const std::vector<int>& extension_ids) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  if (!session_) {
+    RTC_LOG(LS_ERROR) << "Failed to update non-existing SRTP session";
+    return false;
+  }
 
-bool SrtpSession::SetReceive(int crypto_suite,
-                             const ZeroOnFreeBuffer<uint8_t>& key,
-                             const std::vector<int>& extension_ids) {
-  return SetKey(ssrc_any_inbound, crypto_suite, key, extension_ids);
-}
-
-bool SrtpSession::UpdateReceive(int crypto_suite,
-                                const ZeroOnFreeBuffer<uint8_t>& key,
-                                const std::vector<int>& extension_ids) {
-  return UpdateKey(ssrc_any_inbound, crypto_suite, key, extension_ids);
+  return DoSetKey(crypto_suite, key, extension_ids);
 }
 
 bool SrtpSession::ProtectRtp(CopyOnWriteBuffer& buffer) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_DCHECK(sending_);
   if (!session_) {
     RTC_LOG(LS_WARNING) << "Failed to protect SRTP packet: no SRTP Session";
     return false;
@@ -250,6 +260,7 @@ bool SrtpSession::ProtectRtp(CopyOnWriteBuffer& buffer, int64_t* index) {
 
 bool SrtpSession::ProtectRtcp(CopyOnWriteBuffer& buffer) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_DCHECK(sending_);
   if (!session_) {
     RTC_LOG(LS_WARNING) << "Failed to protect SRTCP packet: no SRTP Session";
     return false;
@@ -284,6 +295,7 @@ bool SrtpSession::ProtectRtcp(CopyOnWriteBuffer& buffer) {
 
 bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_DCHECK(!sending_);
   if (!session_) {
     RTC_LOG(LS_WARNING) << "Failed to unprotect SRTP packet: no SRTP Session";
     return false;
@@ -329,6 +341,7 @@ bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
 
 bool SrtpSession::UnprotectRtcp(CopyOnWriteBuffer& buffer) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_DCHECK(!sending_);
   if (!session_) {
     RTC_LOG(LS_WARNING) << "Failed to unprotect SRTCP packet: no SRTP Session";
     return false;
@@ -379,8 +392,7 @@ bool SrtpSession::GetSendStreamPacketIndex(CopyOnWriteBuffer& buffer,
   return true;
 }
 
-bool SrtpSession::DoSetKey(int type,
-                           int crypto_suite,
+bool SrtpSession::DoSetKey(int crypto_suite,
                            const ZeroOnFreeBuffer<uint8_t>& key,
                            const std::vector<int>& extension_ids) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
@@ -404,7 +416,7 @@ bool SrtpSession::DoSetKey(int type,
     return false;
   }
 
-  policy.ssrc.type = static_cast<srtp_ssrc_type_t>(type);
+  policy.ssrc.type = sending_ ? ssrc_any_outbound : ssrc_any_inbound;
   policy.ssrc.value = 0;
   policy.key = const_cast<uint8_t*>(key.data());
   // TODO(astor) parse window size from WSH session-param
@@ -443,42 +455,6 @@ bool SrtpSession::DoSetKey(int type,
   rtp_auth_tag_len_ = policy.rtp.auth_tag_len;
   rtcp_auth_tag_len_ = policy.rtcp.auth_tag_len;
   return true;
-}
-
-bool SrtpSession::SetKey(int type,
-                         int crypto_suite,
-                         const ZeroOnFreeBuffer<uint8_t>& key,
-                         const std::vector<int>& extension_ids) {
-  RTC_DCHECK_RUN_ON(&thread_checker_);
-  if (session_) {
-    RTC_LOG(LS_ERROR) << "Failed to create SRTP session: "
-                         "SRTP session already created";
-    return false;
-  }
-
-  // This is the first time we need to actually interact with libsrtp, so
-  // initialize it if needed.
-  if (LibSrtpInitializer::Get().IncrementLibsrtpUsageCountAndMaybeInit(
-          &SrtpSession::HandleEventThunk)) {
-    inited_ = true;
-  } else {
-    return false;
-  }
-
-  return DoSetKey(type, crypto_suite, key, extension_ids);
-}
-
-bool SrtpSession::UpdateKey(int type,
-                            int crypto_suite,
-                            const ZeroOnFreeBuffer<uint8_t>& key,
-                            const std::vector<int>& extension_ids) {
-  RTC_DCHECK_RUN_ON(&thread_checker_);
-  if (!session_) {
-    RTC_LOG(LS_ERROR) << "Failed to update non-existing SRTP session";
-    return false;
-  }
-
-  return DoSetKey(type, crypto_suite, key, extension_ids);
 }
 
 void ProhibitLibsrtpInitialization() {

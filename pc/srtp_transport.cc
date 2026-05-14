@@ -11,6 +11,7 @@
 #include "pc/srtp_transport.h"
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -152,16 +153,14 @@ bool SrtpTransport::UseCryptex(bool enable, bool require) {
   enable_cryptex_ = enable;
   require_cryptex_ = require;
   if (send_session_) {
-    if (!send_session_->UseCryptex(enable_cryptex_, require_cryptex_,
-                                   /*send=*/true)) {
+    if (!send_session_->UseCryptex(enable_cryptex_, require_cryptex_)) {
       RTC_LOG(LS_ERROR) << "Updating send session cryptex failed";
       return false;
     }
   }
   if (recv_session_) {
     // TODO: bugs.webrtc.org/455813732 - never disable receiving cryptex.
-    if (!recv_session_->UseCryptex(enable_cryptex_, require_cryptex_,
-                                   /*send=*/false)) {
+    if (!recv_session_->UseCryptex(enable_cryptex_, require_cryptex_)) {
       RTC_LOG(LS_ERROR) << "Updating recv session cryptex failed";
       return false;
     }
@@ -177,39 +176,36 @@ bool SrtpTransport::SetRtpParams(int send_crypto_suite,
                                  const ZeroOnFreeBuffer<uint8_t>& recv_key,
                                  const std::vector<int>& recv_extension_ids) {
   // If parameters are being set for the first time, we should create new SRTP
-  // sessions and call "SetSend/SetReceive". Otherwise we should call
-  // "UpdateSend"/"UpdateReceive" on the existing sessions, which will
-  // internally call "srtp_update".
+  // sessions and call "SetKey". Otherwise we should call "UpdateKey" on the
+  // existing sessions, which will internally call "srtp_update".
   bool new_sessions = false;
   if (!send_session_) {
     RTC_DCHECK(!recv_session_);
     CreateSrtpSessions();
     new_sessions = true;
   }
-  if (!send_session_->UseCryptex(enable_cryptex_, require_cryptex_,
-                                 /*send=*/true)) {
+  if (!send_session_->UseCryptex(enable_cryptex_, require_cryptex_)) {
     RTC_LOG(LS_ERROR) << "Updating send session cryptex failed";
     return false;
   }
   bool ret = new_sessions
-                 ? send_session_->SetSend(send_crypto_suite, send_key,
-                                          send_extension_ids)
-                 : send_session_->UpdateSend(send_crypto_suite, send_key,
-                                             send_extension_ids);
+                 ? send_session_->SetKey(send_crypto_suite, send_key,
+                                         send_extension_ids)
+                 : send_session_->UpdateKey(send_crypto_suite, send_key,
+                                            send_extension_ids);
   if (!ret) {
     ResetParams();
     return false;
   }
 
-  if (!recv_session_->UseCryptex(enable_cryptex_, require_cryptex_,
-                                 /*send=*/false)) {
+  if (!recv_session_->UseCryptex(enable_cryptex_, require_cryptex_)) {
     RTC_LOG(LS_ERROR) << "Updating recv session cryptex failed";
     return false;
   }
-  ret = new_sessions ? recv_session_->SetReceive(recv_crypto_suite, recv_key,
-                                                 recv_extension_ids)
-                     : recv_session_->UpdateReceive(recv_crypto_suite, recv_key,
-                                                    recv_extension_ids);
+  ret = new_sessions ? recv_session_->SetKey(recv_crypto_suite, recv_key,
+                                             recv_extension_ids)
+                     : recv_session_->UpdateKey(recv_crypto_suite, recv_key,
+                                                recv_extension_ids);
   if (!ret) {
     ResetParams();
     return false;
@@ -237,23 +233,23 @@ bool SrtpTransport::SetRtcpParams(int send_crypto_suite,
     return false;
   }
 
-  send_rtcp_session_.reset(new SrtpSession(field_trials_));
-  if (!send_rtcp_session_->UseCryptex(enable_cryptex_, require_cryptex_,
-                                      /*send=*/true)) {
+  send_rtcp_session_ =
+      std::make_unique<SrtpSession>(field_trials_, /*sending=*/true);
+  if (!send_rtcp_session_->UseCryptex(enable_cryptex_, require_cryptex_)) {
     return false;
   }
-  if (!send_rtcp_session_->SetSend(send_crypto_suite, send_key,
-                                   send_extension_ids)) {
+  if (!send_rtcp_session_->SetKey(send_crypto_suite, send_key,
+                                  send_extension_ids)) {
     return false;
   }
 
-  recv_rtcp_session_.reset(new SrtpSession(field_trials_));
-  if (!recv_rtcp_session_->UseCryptex(enable_cryptex_, require_cryptex_,
-                                      /*send=*/false)) {
+  recv_rtcp_session_ =
+      std::make_unique<SrtpSession>(field_trials_, /*sending=*/false);
+  if (!recv_rtcp_session_->UseCryptex(enable_cryptex_, require_cryptex_)) {
     return false;
   }
-  if (!recv_rtcp_session_->SetReceive(recv_crypto_suite, recv_key,
-                                      recv_extension_ids)) {
+  if (!recv_rtcp_session_->SetKey(recv_crypto_suite, recv_key,
+                                  recv_extension_ids)) {
     return false;
   }
 
@@ -283,8 +279,10 @@ void SrtpTransport::ResetParams() {
 }
 
 void SrtpTransport::CreateSrtpSessions() {
-  send_session_.reset(new SrtpSession(field_trials_));
-  recv_session_.reset(new SrtpSession(field_trials_));
+  send_session_ =
+      std::make_unique<SrtpSession>(field_trials_, /*sending=*/true);
+  recv_session_ =
+      std::make_unique<SrtpSession>(field_trials_, /*sending=*/false);
 }
 
 bool SrtpTransport::ProtectRtp(CopyOnWriteBuffer& buffer) {
