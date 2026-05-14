@@ -35,35 +35,28 @@ namespace webrtc {
 void ProhibitLibsrtpInitialization();
 
 // Class that wraps a libSRTP session.
+// A session is one-directional: `sending` selects whether this instance
+// is used to protect outbound packets (`Protect*`) or unprotect inbound
+// packets (`Unprotect*`).
 class SrtpSession {
  public:
-  SrtpSession();
-  explicit SrtpSession(const FieldTrialsView& field_trials);
+  SrtpSession(const FieldTrialsView& field_trials, bool sending);
   ~SrtpSession();
 
   SrtpSession(const SrtpSession&) = delete;
   SrtpSession& operator=(const SrtpSession&) = delete;
 
   // Enable or disable cryptex. May update existing session.
-  bool UseCryptex(bool enabled, bool require, bool sending_session);
+  bool UseCryptex(bool enabled, bool require);
 
-  // Configures the session for sending data using the specified
-  // crypto suite and key. Receiving must be done by a separate session.
-  bool SetSend(int crypto_suite,
-               const ZeroOnFreeBuffer<uint8_t>& key,
-               const std::vector<int>& extension_ids);
-  bool UpdateSend(int crypto_suite,
-                  const ZeroOnFreeBuffer<uint8_t>& key,
-                  const std::vector<int>& extension_ids);
-
-  // Configures the session for receiving data using the specified
-  // crypto suite and key. Sending must be done by a separate session.
-  bool SetReceive(int crypto_suite,
-                  const ZeroOnFreeBuffer<uint8_t>& key,
-                  const std::vector<int>& extension_ids);
-  bool UpdateReceive(int crypto_suite,
-                     const ZeroOnFreeBuffer<uint8_t>& key,
-                     const std::vector<int>& extension_ids);
+  // Configures the session for the direction selected by `sending` at
+  // construction time.
+  bool SetKey(int crypto_suite,
+              const ZeroOnFreeBuffer<uint8_t>& key,
+              const std::vector<int>& extension_ids);
+  bool UpdateKey(int crypto_suite,
+                 const ZeroOnFreeBuffer<uint8_t>& key,
+                 const std::vector<int>& extension_ids);
 
   // Encrypts/signs an individual RTP/RTCP packet, in-place.
   // If an HMAC is used, this will increase the packet size.
@@ -87,18 +80,9 @@ class SrtpSession {
   bool RemoveSsrcFromSession(uint32_t ssrc);
 
  private:
-  bool DoSetKey(int type,
-                int crypto_suite,
+  bool DoSetKey(int crypto_suite,
                 const ZeroOnFreeBuffer<uint8_t>& key,
                 const std::vector<int>& extension_ids);
-  bool SetKey(int type,
-              int crypto_suite,
-              const ZeroOnFreeBuffer<uint8_t>& key,
-              const std::vector<int>& extension_ids);
-  bool UpdateKey(int type,
-                 int crypto_suite,
-                 const ZeroOnFreeBuffer<uint8_t>& key,
-                 const std::vector<int>& extension_ids);
   // Returns send stream current packet index from srtp db.
   bool GetSendStreamPacketIndex(CopyOnWriteBuffer& buffer, int64_t* index);
 
@@ -128,7 +112,8 @@ class SrtpSession {
   bool use_cryptex_ RTC_GUARDED_BY(thread_checker_) = false;
   bool require_cryptex_ RTC_GUARDED_BY(thread_checker_) = false;
 
-  const bool dump_plain_rtp_ = false;
+  const bool sending_;
+  const bool dump_plain_rtp_;
 };
 
 }  //  namespace webrtc
