@@ -2740,15 +2740,13 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
       DetermineSdpMungingType(desc.get(), last_created_desc);
 
   if (!disable_sdp_munging_checks_) {
-    bool reject_error = false;
-    if (HasUfragSdpMunging(desc.get(), last_created_desc)) {
+    bool reject_error = !IsSdpMungingAllowed(sdp_munging_type, pc_->trials());
+    if (!reject_error && HasUfragSdpMunging(desc.get(), last_created_desc)) {
       has_sdp_munged_ufrag_ = true;
       if (pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
         RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
         reject_error = true;
       }
-    } else {
-      reject_error = !IsSdpMungingAllowed(sdp_munging_type, pc_->trials());
     }
     SdpMungingOutcome outcome = reject_error ? SdpMungingOutcome::kRejected
                                              : SdpMungingOutcome::kAccepted;
