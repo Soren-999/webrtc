@@ -16,6 +16,7 @@
 #include <spa/utils/hook.h>
 
 #include <cstdint>
+#include <string>
 
 #include "api/scoped_refptr.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
@@ -58,7 +59,7 @@ class VideoCaptureModulePipeWire : public VideoCaptureImpl {
       RTC_GUARDED_BY(api_checker_);
   bool initialized_ RTC_GUARDED_BY(api_checker_);
   bool started_ RTC_GUARDED_BY(api_lock_);
-  int node_id_ RTC_GUARDED_BY(capture_checker_);
+  std::string object_serial_ RTC_GUARDED_BY(capture_checker_);
   VideoCaptureCapability configured_capability_
       RTC_GUARDED_BY(capture_checker_);
 

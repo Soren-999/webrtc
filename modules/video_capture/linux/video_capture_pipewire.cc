@@ -118,7 +118,7 @@ int32_t VideoCaptureModulePipeWire::Init(const char* deviceUniqueId) {
   if (node == session_->nodes_.end())
     return -1;
 
-  node_id_ = (*node)->id();
+  object_serial_ = (*node)->object_serial();
 
   const int len = strlen(deviceUniqueId);
   _deviceUniqueId = new (std::nothrow) char[len + 1];
@@ -202,11 +202,21 @@ int32_t VideoCaptureModulePipeWire::StartCapture(
   RTC_CHECK_RUNS_SERIALIZED(&capture_checker_);
   PipeWireThreadLoopLock thread_loop_lock(session_->pw_main_loop_);
 
-  RTC_LOG(LS_VERBOSE) << "Creating new PipeWire stream for node " << node_id_;
+  RTC_LOG(LS_VERBOSE) << "Creating new PipeWire stream for node "
+                      << object_serial_;
 
-  pw_properties* reuse_props =
-      pw_properties_new_string("pipewire.client.reuse=1");
-  stream_ = pw_stream_new(session_->pw_core_, "camera-stream", reuse_props);
+  const struct spa_dict_item stream_props_items[] = {
+      {PW_KEY_MEDIA_TYPE, "Video"},
+      {PW_KEY_MEDIA_CATEGORY, "Capture"},
+      {PW_KEY_MEDIA_ROLE, "Camera"},
+      {PW_KEY_TARGET_OBJECT, object_serial_.c_str()},
+      {"pipewire.client.reuse", "1"},
+  };
+  const struct spa_dict stream_props_dict =
+      SPA_DICT_INIT_ARRAY(stream_props_items);
+  pw_properties* stream_properties = pw_properties_new_dict(&stream_props_dict);
+  stream_ =
+      pw_stream_new(session_->pw_core_, "camera-stream", stream_properties);
 
   if (!stream_) {
     RTC_LOG(LS_ERROR) << "Failed to create camera stream!";
@@ -234,7 +244,7 @@ int32_t VideoCaptureModulePipeWire::StartCapture(
       BuildFormat(&builder, video_type, width, height, frame_rate));
 
   int res = pw_stream_connect(
-      stream_, PW_DIRECTION_INPUT, node_id_,
+      stream_, PW_DIRECTION_INPUT, PW_ID_ANY,
       static_cast<enum pw_stream_flags>(PW_STREAM_FLAG_AUTOCONNECT |
                                         PW_STREAM_FLAG_DONT_RECONNECT),
       params.data(), params.size());
