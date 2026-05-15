@@ -60,7 +60,8 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
       PacketRouter* packet_router,
       NetEqFactory* neteq_factory,
       const webrtc::AudioReceiveStreamInterface::Config& config,
-      const scoped_refptr<webrtc::AudioState>& audio_state);
+      const scoped_refptr<webrtc::AudioState>& audio_state,
+      TaskQueueBase* network_thread);
   // For unit tests, which need to supply a mock channel receive.
   AudioReceiveStreamImpl(
       const Environment& env,
