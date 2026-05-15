@@ -618,6 +618,14 @@ TEST(SplTest, SignalProcessingTest) {
   EXPECT_EQ(0, bScale);
 }
 
+TEST(SplTest, GetScalingSquareWithInt16Min) {
+  constexpr size_t kLen = 8;
+  int16_t buf[kLen];
+  std::fill(std::begin(buf), std::end(buf), WEBRTC_SPL_WORD16_MIN);
+
+  EXPECT_EQ(4, WebRtcSpl_GetScalingSquare(buf, kLen, kLen));
+}
+
 TEST(SplTest, FFTTest) {
   int16_t B[] = {1, 2, 33, 100, 2, 3, 34, 101, 3, 4, 35, 102, 4, 5, 36, 103};
 
