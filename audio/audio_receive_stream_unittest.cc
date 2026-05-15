@@ -160,6 +160,7 @@ struct ConfigHelper {
         .Times(1);
     EXPECT_CALL(*channel_receive_, ResetReceiverCongestionControlObjects())
         .Times(1);
+    EXPECT_CALL(*channel_receive_, DisconnectFromNetworkThread()).Times(1);
     EXPECT_CALL(*channel_receive_, SetReceiveCodecs(_))
         .WillRepeatedly([](const std::map<int, SdpAudioFormat>& codecs) {
           EXPECT_THAT(codecs, ::testing::IsEmpty());
