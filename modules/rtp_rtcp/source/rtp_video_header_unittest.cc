@@ -358,5 +358,42 @@ TEST(RTPVideoHeaderTest, RTPVideoHeaderCodecSpecifics_FromMetadata) {
   }
 }
 
+TEST(RTPVideoHeaderTest, GenericDescriptorInfo_IsDdRecoveryPoint_True) {
+  RTPVideoHeader::GenericDescriptorInfo generic;
+  generic.decode_target_indications = {DecodeTargetIndication::kSwitch,
+                                       DecodeTargetIndication::kSwitch};
+  generic.chain_diffs = {0, 0};
+  EXPECT_TRUE(generic.IsDdRecoveryPoint());
+}
+
+TEST(RTPVideoHeaderTest, GenericDescriptorInfo_IsDdRecoveryPoint_EmptyDtis) {
+  RTPVideoHeader::GenericDescriptorInfo generic;
+  generic.chain_diffs = {0, 0};
+  EXPECT_FALSE(generic.IsDdRecoveryPoint());
+}
+
+TEST(RTPVideoHeaderTest,
+     GenericDescriptorInfo_IsDdRecoveryPoint_EmptyChainDiffs) {
+  RTPVideoHeader::GenericDescriptorInfo generic;
+  generic.decode_target_indications = {DecodeTargetIndication::kSwitch};
+  EXPECT_FALSE(generic.IsDdRecoveryPoint());
+}
+
+TEST(RTPVideoHeaderTest, GenericDescriptorInfo_IsDdRecoveryPoint_RequiredDti) {
+  RTPVideoHeader::GenericDescriptorInfo generic;
+  generic.decode_target_indications = {DecodeTargetIndication::kSwitch,
+                                       DecodeTargetIndication::kRequired};
+  generic.chain_diffs = {0, 0};
+  EXPECT_FALSE(generic.IsDdRecoveryPoint());
+}
+
+TEST(RTPVideoHeaderTest,
+     GenericDescriptorInfo_IsDdRecoveryPoint_NonZeroChainDiff) {
+  RTPVideoHeader::GenericDescriptorInfo generic;
+  generic.decode_target_indications = {DecodeTargetIndication::kSwitch};
+  generic.chain_diffs = {1};
+  EXPECT_FALSE(generic.IsDdRecoveryPoint());
+}
+
 }  // namespace
 }  // namespace webrtc
