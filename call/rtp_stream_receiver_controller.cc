@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "absl/base/nullability.h"
+#include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -42,6 +43,7 @@ RtpStreamReceiverController::Receiver::Receiver(
         }
       };
   if (controller_->network_thread_->IsCurrent()) {
+    RTC_DCHECK(controller_->network_safety_->alive());
     add_sink();
   } else {
     controller_->network_thread_->PostTask(
@@ -51,15 +53,36 @@ RtpStreamReceiverController::Receiver::Receiver(
 
 RtpStreamReceiverController::Receiver::~Receiver() {
   controller_->sink_validator_->OnSinkRemoved(sink_);
-  auto remove_sink = [controller = controller_, sink = sink_] {
-    controller->RemoveSink(sink);
+  // In multi-threaded environments, Receiver::Receiver() posts add_sink() via
+  // SafeTask. Since network_safety_ is inactive after disconnect, add_sink()
+  // gets dropped and recreated sinks never enter the demuxer. In
+  // single-threaded tests, Receiver::Receiver() executes add_sink()
+  // synchronously, bypassing the safety flag check. That's why we need to be
+  // aware of that configuration in the destructor and not check the safety flag
+  // in such cases.
+  bool single_threaded =
+      (controller_->network_thread_ == controller_->worker_thread_);
+  auto remove_sink = [controller = controller_, sink = sink_,
+                      flag = controller_->network_safety_,
+                      on_removed = std::move(on_removed_),
+                      single_threaded]() mutable {
+    if (flag->alive() || single_threaded) {
+      controller->RemoveSink(sink);
+    }
+    if (on_removed) {
+      std::move(on_removed)();
+    }
   };
   if (controller_->network_thread_->IsCurrent()) {
     remove_sink();
   } else {
-    controller_->network_thread_->PostTask(
-        SafeTask(controller_->network_safety_, std::move(remove_sink)));
+    controller_->network_thread_->PostTask(std::move(remove_sink));
   }
+}
+
+void RtpStreamReceiverController::Receiver::SetOnRemoved(
+    absl::AnyInvocable<void() &&> on_removed) {
+  on_removed_ = std::move(on_removed);
 }
 
 RtpStreamReceiverController::RtpStreamReceiverController(

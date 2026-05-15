@@ -31,6 +31,7 @@
 #include "api/rtp_headers.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/transport/rtp/rtp_source.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -60,7 +61,8 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
       PacketRouter* packet_router,
       NetEqFactory* neteq_factory,
       const webrtc::AudioReceiveStreamInterface::Config& config,
-      const scoped_refptr<webrtc::AudioState>& audio_state);
+      const scoped_refptr<webrtc::AudioState>& audio_state,
+      TaskQueueBase* network_thread);
   // For unit tests, which need to supply a mock channel receive.
   AudioReceiveStreamImpl(
       const Environment& env,
@@ -146,6 +148,7 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
   internal::AudioState* audio_state() const;
 
   const Environment env_;
+  TaskQueueBase* const worker_thread_;
   RTC_NO_UNIQUE_ADDRESS SequenceChecker worker_thread_checker_;
   // TODO(bugs.webrtc.org/11993): This checker conceptually represents
   // operations that belong to the network thread. The Call class is currently
@@ -158,7 +161,7 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
       SequenceChecker::kDetached};
   webrtc::AudioReceiveStreamInterface::Config config_;
   const scoped_refptr<webrtc::AudioState> audio_state_;
-  const std::unique_ptr<voe::ChannelReceiveInterface> channel_receive_;
+  std::unique_ptr<voe::ChannelReceiveInterface> channel_receive_;
 
   bool playing_ RTC_GUARDED_BY(worker_thread_checker_) = false;
 
