@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <memory>
 
+#include "absl/functional/any_invocable.h"
 #include "call/rtp_packet_sink_interface.h"
 
 namespace webrtc {
@@ -27,6 +28,9 @@ namespace webrtc {
 class RtpStreamReceiverInterface {
  public:
   virtual ~RtpStreamReceiverInterface() {}
+  // Configures a callback to be executed asynchronously on the network thread
+  // after the receiver's sink has been unregistered from the demuxer.
+  virtual void SetOnRemoved(absl::AnyInvocable<void() &&> on_removed) = 0;
 };
 
 // This class acts as a factory for RtpStreamReceiver objects.
