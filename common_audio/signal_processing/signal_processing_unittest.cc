@@ -618,6 +618,25 @@ TEST(SplTest, SignalProcessingTest) {
   EXPECT_EQ(0, bScale);
 }
 
+TEST(SplTest, EnergyAndScalingSquareWithInt16Min) {
+  // Regression test: feeding INT16_MIN used to make WebRtcSpl_GetScalingSquare
+  // miscompute the scale (because -(int16_t)-32768 overflows int16_t when
+  // assigned back), causing WebRtcSpl_Energy's int32 accumulator to overflow.
+  constexpr size_t kLen = 8;
+  int16_t buf[kLen];
+  std::fill(std::begin(buf), std::end(buf), WEBRTC_SPL_WORD16_MIN);
+
+  // 8 samples => nbits = 4. smax = 32768 => smax^2 = 2^30, NormW32 = 0.
+  // Expected scaling = nbits - 0 = 4.
+  EXPECT_EQ(4, WebRtcSpl_GetScalingSquare(buf, kLen, kLen));
+
+  int scale = -1;
+  int32_t energy = WebRtcSpl_Energy(buf, kLen, &scale);
+  // Each squared sample is 2^30; >> 4 = 2^26; sum of 8 = 2^29.
+  EXPECT_EQ(static_cast<int32_t>(1) << 29, energy);
+  EXPECT_EQ(4, scale);
+}
+
 TEST(SplTest, FFTTest) {
   int16_t B[] = {1, 2, 33, 100, 2, 3, 34, 101, 3, 4, 35, 102, 4, 5, 36, 103};
 
