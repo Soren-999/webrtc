@@ -140,10 +140,10 @@ class TransformableIncomingAudioFrame
 ChannelReceiveFrameTransformerDelegate::ChannelReceiveFrameTransformerDelegate(
     ReceiveFrameCallback receive_frame_callback,
     scoped_refptr<FrameTransformerInterface> frame_transformer,
-    TaskQueueBase* channel_receive_thread)
+    TaskQueueBase* network_thread)
     : receive_frame_callback_(receive_frame_callback),
       frame_transformer_(std::move(frame_transformer)),
-      channel_receive_thread_(channel_receive_thread) {}
+      network_thread_(network_thread) {}
 
 void ChannelReceiveFrameTransformerDelegate::Init() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
@@ -164,7 +164,7 @@ void ChannelReceiveFrameTransformerDelegate::Transform(
     uint32_t ssrc,
     const std::string& codec_mime_type,
     Timestamp receive_time) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  RTC_DCHECK_RUN_ON(network_thread_);
   if (short_circuit_) {
     receive_frame_callback_(packet, header, receive_time);
   } else {
@@ -177,7 +177,7 @@ void ChannelReceiveFrameTransformerDelegate::Transform(
 void ChannelReceiveFrameTransformerDelegate::OnTransformedFrame(
     std::unique_ptr<TransformableFrameInterface> frame) {
   scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
-  channel_receive_thread_->PostTask(
+  network_thread_->PostTask(
       [delegate = std::move(delegate), frame = std::move(frame)]() mutable {
         delegate->ReceiveFrame(std::move(frame));
       });
@@ -185,15 +185,15 @@ void ChannelReceiveFrameTransformerDelegate::OnTransformedFrame(
 
 void ChannelReceiveFrameTransformerDelegate::StartShortCircuiting() {
   scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
-  channel_receive_thread_->PostTask([delegate = std::move(delegate)]() mutable {
-    RTC_DCHECK_RUN_ON(&delegate->sequence_checker_);
+  network_thread_->PostTask([delegate = std::move(delegate)]() mutable {
+    RTC_DCHECK_RUN_ON(delegate->network_thread_);
     delegate->short_circuit_ = true;
   });
 }
 
 void ChannelReceiveFrameTransformerDelegate::ReceiveFrame(
     std::unique_ptr<TransformableFrameInterface> frame) const {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  RTC_DCHECK_RUN_ON(network_thread_);
   if (!receive_frame_callback_)
     return;
 

@@ -30,7 +30,7 @@ namespace webrtc {
 
 // Delegates calls to FrameTransformerInterface to transform frames, and to
 // ChannelReceive to receive the transformed frames using the
-// `receive_frame_callback_` on the `channel_receive_thread_`.
+// `receive_frame_callback_` on the `network_thread_`.
 class ChannelReceiveFrameTransformerDelegate : public TransformedFrameCallback {
  public:
   using ReceiveFrameCallback =
@@ -40,14 +40,14 @@ class ChannelReceiveFrameTransformerDelegate : public TransformedFrameCallback {
   ChannelReceiveFrameTransformerDelegate(
       ReceiveFrameCallback receive_frame_callback,
       scoped_refptr<FrameTransformerInterface> frame_transformer,
-      TaskQueueBase* channel_receive_thread);
+      TaskQueueBase* network_thread);
 
   // Registers `this` as callback for `frame_transformer_`, to get the
   // transformed frames.
   void Init();
 
   // Unregisters and releases the `frame_transformer_` reference, and resets
-  // `receive_frame_callback_` on `channel_receive_thread_`. Called from
+  // `receive_frame_callback_` on `network_thread_`. Called from
   // ChannelReceive destructor to prevent running the callback on a dangling
   // channel.
   void Reset();
@@ -67,7 +67,7 @@ class ChannelReceiveFrameTransformerDelegate : public TransformedFrameCallback {
   void StartShortCircuiting() override;
 
   // Delegates the call to ChannelReceive::OnReceivedPayloadData on the
-  // `channel_receive_thread_`, by calling `receive_frame_callback_`.
+  // `network_thread_`, by calling `receive_frame_callback_`.
   void ReceiveFrame(std::unique_ptr<TransformableFrameInterface> frame) const;
 
   scoped_refptr<FrameTransformerInterface> FrameTransformer();
@@ -77,12 +77,10 @@ class ChannelReceiveFrameTransformerDelegate : public TransformedFrameCallback {
 
  private:
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_;
-  ReceiveFrameCallback receive_frame_callback_
-      RTC_GUARDED_BY(sequence_checker_);
-  scoped_refptr<FrameTransformerInterface> frame_transformer_
-      RTC_GUARDED_BY(sequence_checker_);
-  TaskQueueBase* const channel_receive_thread_;
-  bool short_circuit_ RTC_GUARDED_BY(sequence_checker_) = false;
+  ReceiveFrameCallback receive_frame_callback_;
+  scoped_refptr<FrameTransformerInterface> frame_transformer_;
+  TaskQueueBase* const network_thread_;
+  bool short_circuit_ RTC_GUARDED_BY(network_thread_) = false;
 };
 
 std::unique_ptr<TransformableAudioFrameInterface> CloneReceiverAudioFrame(
