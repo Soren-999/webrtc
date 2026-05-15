@@ -16,6 +16,23 @@
       "message": "The bug was approved for M144 LTS. PTAL.",
       "revId": "dd5e327379e18c8621889db5946a8ca38fb7b71d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf869c6c_848df6dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4710712
+      },
+      "writtenOn": "2026-05-15T08:56:31Z",
+      "side": 1,
+      "message": "LTS Sheriff: LGTM.",
+      "revId": "dd5e327379e18c8621889db5946a8ca38fb7b71d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
