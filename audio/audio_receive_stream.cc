@@ -80,7 +80,8 @@ std::unique_ptr<voe::ChannelReceiveInterface> CreateChannelReceive(
     const Environment& env,
     AudioState* audio_state,
     NetEqFactory* neteq_factory,
-    const AudioReceiveStreamInterface::Config& config) {
+    const AudioReceiveStreamInterface::Config& config,
+    TaskQueueBase* network_thread) {
   RTC_DCHECK(audio_state);
   internal::AudioState* internal_audio_state =
       static_cast<internal::AudioState*>(audio_state);
@@ -90,7 +91,8 @@ std::unique_ptr<voe::ChannelReceiveInterface> CreateChannelReceive(
       config.jitter_buffer_max_packets, config.jitter_buffer_fast_accelerate,
       config.jitter_buffer_min_delay_ms, config.enable_non_sender_rtt,
       config.decoder_factory, std::move(config.frame_decryptor),
-      config.crypto_options, std::move(config.frame_transformer));
+      config.crypto_options, std::move(config.frame_transformer),
+      network_thread);
 }
 }  // namespace
 
@@ -99,14 +101,17 @@ AudioReceiveStreamImpl::AudioReceiveStreamImpl(
     PacketRouter* packet_router,
     NetEqFactory* neteq_factory,
     const AudioReceiveStreamInterface::Config& config,
-    const scoped_refptr<AudioState>& audio_state)
-    : AudioReceiveStreamImpl(
-          env,
-          packet_router,
-          config,
-          audio_state,
-          CreateChannelReceive(env, audio_state.get(), neteq_factory, config)) {
-}
+    const scoped_refptr<AudioState>& audio_state,
+    TaskQueueBase* network_thread)
+    : AudioReceiveStreamImpl(env,
+                             packet_router,
+                             config,
+                             audio_state,
+                             CreateChannelReceive(env,
+                                                  audio_state.get(),
+                                                  neteq_factory,
+                                                  config,
+                                                  network_thread)) {}
 
 AudioReceiveStreamImpl::AudioReceiveStreamImpl(
     const Environment& env,

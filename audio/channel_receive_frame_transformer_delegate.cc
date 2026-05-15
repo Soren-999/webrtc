@@ -22,6 +22,7 @@
 #include "api/rtp_headers.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -140,10 +141,12 @@ class TransformableIncomingAudioFrame
 ChannelReceiveFrameTransformerDelegate::ChannelReceiveFrameTransformerDelegate(
     ReceiveFrameCallback receive_frame_callback,
     scoped_refptr<FrameTransformerInterface> frame_transformer,
-    TaskQueueBase* channel_receive_thread)
+    TaskQueueBase* network_thread)
     : receive_frame_callback_(receive_frame_callback),
       frame_transformer_(std::move(frame_transformer)),
-      channel_receive_thread_(channel_receive_thread) {}
+      network_thread_(network_thread),
+      network_safety_(PendingTaskSafetyFlag::CreateAttachedToTaskQueue(
+          true, network_thread)) {}
 
 void ChannelReceiveFrameTransformerDelegate::Init() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
@@ -155,7 +158,16 @@ void ChannelReceiveFrameTransformerDelegate::Reset() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   frame_transformer_->UnregisterTransformedFrameCallback();
   frame_transformer_ = nullptr;
+  network_thread_->PostTask(
+      [delegate = scoped_refptr<ChannelReceiveFrameTransformerDelegate>(this)]() {
+        delegate->DisconnectFromNetworkThread();
+      });
+}
+
+void ChannelReceiveFrameTransformerDelegate::DisconnectFromNetworkThread() {
+  RTC_DCHECK_RUN_ON(network_thread_);
   receive_frame_callback_ = ReceiveFrameCallback();
+  network_safety_->SetNotAlive();
 }
 
 void ChannelReceiveFrameTransformerDelegate::Transform(
@@ -164,7 +176,7 @@ void ChannelReceiveFrameTransformerDelegate::Transform(
     uint32_t ssrc,
     const std::string& codec_mime_type,
     Timestamp receive_time) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  RTC_DCHECK_RUN_ON(network_thread_);
   if (short_circuit_) {
     receive_frame_callback_(packet, header, receive_time);
   } else {
@@ -176,24 +188,24 @@ void ChannelReceiveFrameTransformerDelegate::Transform(
 
 void ChannelReceiveFrameTransformerDelegate::OnTransformedFrame(
     std::unique_ptr<TransformableFrameInterface> frame) {
-  scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
-  channel_receive_thread_->PostTask(
-      [delegate = std::move(delegate), frame = std::move(frame)]() mutable {
-        delegate->ReceiveFrame(std::move(frame));
-      });
+  network_thread_->PostTask(
+      SafeTask(network_safety_, [this, frame = std::move(frame)]() mutable {
+        RTC_DCHECK_RUN_ON(network_thread_);
+        ReceiveFrame(std::move(frame));
+      }));
 }
 
 void ChannelReceiveFrameTransformerDelegate::StartShortCircuiting() {
   scoped_refptr<ChannelReceiveFrameTransformerDelegate> delegate(this);
-  channel_receive_thread_->PostTask([delegate = std::move(delegate)]() mutable {
-    RTC_DCHECK_RUN_ON(&delegate->sequence_checker_);
+  network_thread_->PostTask([delegate = std::move(delegate)]() mutable {
+    RTC_DCHECK_RUN_ON(delegate->network_thread_);
     delegate->short_circuit_ = true;
   });
 }
 
 void ChannelReceiveFrameTransformerDelegate::ReceiveFrame(
     std::unique_ptr<TransformableFrameInterface> frame) const {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  RTC_DCHECK_RUN_ON(network_thread_);
   if (!receive_frame_callback_)
     return;
 

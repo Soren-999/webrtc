@@ -155,7 +155,8 @@ class ChannelReceive : public ChannelReceiveInterface,
                  scoped_refptr<AudioDecoderFactory> decoder_factory,
                  scoped_refptr<FrameDecryptorInterface> frame_decryptor,
                  const CryptoOptions& crypto_options,
-                 scoped_refptr<FrameTransformerInterface> frame_transformer);
+                 scoped_refptr<FrameTransformerInterface> frame_transformer,
+                 TaskQueueBase* network_thread);
   ~ChannelReceive() override;
 
   void SetSink(AudioSinkInterface* sink) override;
@@ -242,16 +243,15 @@ class ChannelReceive : public ChannelReceiveInterface,
   void ReceivePacket(const uint8_t* packet,
                      size_t packet_length,
                      const RTPHeader& header,
-                     Timestamp receive_time) RTC_RUN_ON(worker_thread_checker_);
-  void UpdatePlayoutTimestamp(bool rtcp, Timestamp now)
-      RTC_RUN_ON(worker_thread_checker_);
+                     Timestamp receive_time)
+      RTC_RUN_ON(packet_sequence_checker_);
+  void UpdatePlayoutTimestamp(bool rtcp, Timestamp now);
 
   int GetRtpTimestampRateHz() const;
 
   void OnReceivedPayloadData(std::span<const uint8_t> payload,
                              const RTPHeader& header,
-                             Timestamp receive_time)
-      RTC_RUN_ON(worker_thread_checker_);
+                             Timestamp receive_time);
 
   void InitFrameTransformerDelegate(
       scoped_refptr<FrameTransformerInterface> frame_transformer)
@@ -262,10 +262,13 @@ class ChannelReceive : public ChannelReceiveInterface,
   // parts with single-threaded semantics, and thereby reduce the need for
   // locks.
   RTC_NO_UNIQUE_ADDRESS SequenceChecker worker_thread_checker_;
+  RTC_NO_UNIQUE_ADDRESS SequenceChecker packet_sequence_checker_;
 
   const Environment env_;
   TaskQueueBase* const worker_thread_;
   ScopedTaskSafety worker_safety_;
+  TaskQueueBase* const network_thread_;
+  scoped_refptr<PendingTaskSafetyFlag> network_safety_;
 
   // Methods accessed from audio and video threads are checked for sequential-
   // only access. We don't necessarily own and control these threads, so thread
@@ -273,10 +276,11 @@ class ChannelReceive : public ChannelReceiveInterface,
   // audio thread to another, but access is still sequential.
   RaceChecker audio_thread_race_checker_;
 
-  bool playing_ RTC_GUARDED_BY(worker_thread_checker_) = false;
+  bool playing_ RTC_GUARDED_BY(packet_sequence_checker_) = false;
 
   // Indexed by payload type.
-  std::map<uint8_t, int> payload_type_frequencies_;
+  std::map<uint8_t, int> payload_type_frequencies_
+      RTC_GUARDED_BY(packet_sequence_checker_);
 
   const std::unique_ptr<ReceiveStatistics> rtp_receive_statistics_;
   const std::unique_ptr<ModuleRtpRtcpImpl2> rtp_rtcp_;
@@ -284,9 +288,9 @@ class ChannelReceive : public ChannelReceiveInterface,
   SourceTracker source_tracker_ RTC_GUARDED_BY(&worker_thread_checker_);
 
   std::optional<uint32_t> last_received_rtp_timestamp_
-      RTC_GUARDED_BY(&worker_thread_checker_);
+      RTC_GUARDED_BY(ts_stats_lock_);
   std::optional<Timestamp> last_received_rtp_system_time_
-      RTC_GUARDED_BY(&worker_thread_checker_);
+      RTC_GUARDED_BY(ts_stats_lock_);
 
   mutable Mutex neteq_mutex_;
   const std::unique_ptr<NetEq> neteq_ RTC_GUARDED_BY(neteq_mutex_);
@@ -307,12 +311,11 @@ class ChannelReceive : public ChannelReceiveInterface,
   std::optional<uint32_t> jitter_buffer_playout_timestamp_;
 
   std::optional<Syncable::PlayoutInfo> playout_timestamp_
-      RTC_GUARDED_BY(worker_thread_checker_);
-  uint32_t playout_delay_ms_ RTC_GUARDED_BY(worker_thread_checker_);
-  std::optional<NtpTime> playout_timestamp_ntp_
-      RTC_GUARDED_BY(worker_thread_checker_);
+      RTC_GUARDED_BY(ts_stats_lock_);
+  uint32_t playout_delay_ms_ RTC_GUARDED_BY(ts_stats_lock_);
+  std::optional<NtpTime> playout_timestamp_ntp_ RTC_GUARDED_BY(ts_stats_lock_);
   std::optional<Timestamp> playout_timestamp_ntp_time_
-      RTC_GUARDED_BY(worker_thread_checker_);
+      RTC_GUARDED_BY(ts_stats_lock_);
 
   mutable Mutex ts_stats_lock_;
 
@@ -332,11 +335,10 @@ class ChannelReceive : public ChannelReceiveInterface,
 
   // E2EE Audio Frame Decryption
   scoped_refptr<FrameDecryptorInterface> frame_decryptor_
-      RTC_GUARDED_BY(worker_thread_checker_);
+      RTC_GUARDED_BY(packet_sequence_checker_);
   const CryptoOptions crypto_options_;
 
-  AbsoluteCaptureTimeInterpolator absolute_capture_time_interpolator_
-      RTC_GUARDED_BY(worker_thread_checker_);
+  AbsoluteCaptureTimeInterpolator absolute_capture_time_interpolator_;
 
   CaptureClockOffsetUpdater capture_clock_offset_updater_
       RTC_GUARDED_BY(ts_stats_lock_);
@@ -356,15 +358,17 @@ class ChannelReceive : public ChannelReceiveInterface,
   RtcpPacketTypeCounter rtcp_packet_type_counter_
       RTC_GUARDED_BY(worker_thread_checker_);
 
-  std::map<int, SdpAudioFormat> payload_type_map_;
+  std::map<int, SdpAudioFormat> payload_type_map_
+      RTC_GUARDED_BY(packet_sequence_checker_);
 
   std::unique_ptr<NackTracker> nack_tracker_
-      RTC_GUARDED_BY(worker_thread_checker_);
+      RTC_GUARDED_BY(packet_sequence_checker_);
 };
 
 void ChannelReceive::OnReceivedPayloadData(std::span<const uint8_t> payload,
                                            const RTPHeader& header,
                                            Timestamp receive_time) {
+  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
   if (!playing_) {
     // Avoid inserting into NetEQ when we are not playing. Count the
     // packet as discarded.
@@ -379,8 +383,18 @@ void ChannelReceive::OnReceivedPayloadData(std::span<const uint8_t> payload,
     // information.
     RtpPacketInfos::vector_type packet_vector = {
         RtpPacketInfo(header, receive_time)};
-    source_tracker_.OnFrameDelivered(RtpPacketInfos(packet_vector),
-                                     env_.clock().CurrentTime());
+    if (worker_thread_->IsCurrent()) {
+      RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+      source_tracker_.OnFrameDelivered(RtpPacketInfos(packet_vector),
+                                       env_.clock().CurrentTime());
+    } else {
+      worker_thread_->PostTask(SafeTask(
+          worker_safety_.flag(), [this, infos = RtpPacketInfos(packet_vector),
+                                  now = env_.clock().CurrentTime()]() {
+            RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+            source_tracker_.OnFrameDelivered(infos, now);
+          }));
+    }
     return;
   }
 
@@ -410,13 +424,12 @@ void ChannelReceive::InitFrameTransformerDelegate(
       receive_audio_callback = [this](std::span<const uint8_t> packet,
                                       const RTPHeader& header,
                                       Timestamp receive_time) {
-        RTC_DCHECK_RUN_ON(&worker_thread_checker_);
         OnReceivedPayloadData(packet, header, receive_time);
       };
   frame_transformer_delegate_ =
       make_ref_counted<ChannelReceiveFrameTransformerDelegate>(
           std::move(receive_audio_callback), std::move(frame_transformer),
-          worker_thread_);
+          network_thread_);
   frame_transformer_delegate_->Init();
 }
 
@@ -544,14 +557,19 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
         target_delay = neteq_->TargetDelayMs();
         jitter_buffer_delay = neteq_->FilteredCurrentDelayMs();
       }
+      int playout_delay_ms = 0;
+      {
+        MutexLock lock(&ts_stats_lock_);
+        playout_delay_ms = playout_delay_ms_;
+      }
       RTC_HISTOGRAM_COUNTS_1000("WebRTC.Audio.TargetJitterBufferDelayMs",
                                 target_delay);
       RTC_HISTOGRAM_COUNTS_1000("WebRTC.Audio.ReceiverDelayEstimateMs",
-                                jitter_buffer_delay + playout_delay_ms_);
+                                jitter_buffer_delay + playout_delay_ms);
       RTC_HISTOGRAM_COUNTS_1000("WebRTC.Audio.ReceiverJitterBufferDelayMs",
                                 jitter_buffer_delay);
       RTC_HISTOGRAM_COUNTS_1000("WebRTC.Audio.ReceiverDeviceDelayMs",
-                                playout_delay_ms_);
+                                playout_delay_ms);
     }));
   }
 
@@ -585,9 +603,14 @@ ChannelReceive::ChannelReceive(
     scoped_refptr<AudioDecoderFactory> decoder_factory,
     scoped_refptr<FrameDecryptorInterface> frame_decryptor,
     const CryptoOptions& crypto_options,
-    scoped_refptr<FrameTransformerInterface> frame_transformer)
+    scoped_refptr<FrameTransformerInterface> frame_transformer,
+    TaskQueueBase* network_thread)
     : env_(env),
       worker_thread_(TaskQueueBase::Current()),
+      network_thread_(network_thread),
+      network_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true,
+                                                           network_thread)),
       rtp_receive_statistics_(ReceiveStatistics::Create(&env_.clock())),
       rtp_rtcp_(CreateRtpRtcpModule(
           env,
@@ -621,6 +644,7 @@ ChannelReceive::ChannelReceive(
       crypto_options_(crypto_options),
       absolute_capture_time_interpolator_(&env_.clock()) {
   RTC_DCHECK(audio_device_module);
+  packet_sequence_checker_.Detach();
 
   rtp_receive_statistics_->EnableRetransmitDetection(remote_ssrc_, true);
 
@@ -636,6 +660,8 @@ ChannelReceive::~ChannelReceive() {
     frame_transformer_delegate_->Reset();
 
   StopPlayout();
+  network_thread_->PostTask(
+      [flag = network_safety_]() { flag->SetNotAlive(); });
 }
 
 void ChannelReceive::SetSink(AudioSinkInterface* sink) {
@@ -646,17 +672,36 @@ void ChannelReceive::SetSink(AudioSinkInterface* sink) {
 
 void ChannelReceive::StartPlayout() {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  playing_ = true;
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+    playing_ = true;
+  } else {
+    network_thread_->PostTask(SafeTask(network_safety_, [this]() {
+      RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+      playing_ = true;
+    }));
+  }
 }
 
 void ChannelReceive::StopPlayout() {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  playing_ = false;
   output_audio_level_.ResetLevelFullRange();
   MutexLock lock(&neteq_mutex_);
   neteq_->FlushBuffers();
-  if (nack_tracker_) {
-    nack_tracker_->Reset();
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+    playing_ = false;
+    if (nack_tracker_) {
+      nack_tracker_->Reset();
+    }
+  } else {
+    network_thread_->PostTask(SafeTask(network_safety_, [this]() {
+      RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+      playing_ = false;
+      if (nack_tracker_) {
+        nack_tracker_->Reset();
+      }
+    }));
   }
 }
 
@@ -679,22 +724,33 @@ std::optional<std::pair<int, SdpAudioFormat>> ChannelReceive::GetReceiveCodec()
 void ChannelReceive::SetReceiveCodecs(
     const std::map<int, SdpAudioFormat>& codecs) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  for (const auto& kv : codecs) {
-    RTC_DCHECK_GE(kv.second.clockrate_hz, 1000);
-    payload_type_frequencies_[kv.first] = kv.second.clockrate_hz;
+  auto update = [this, codecs]() {
+    RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+    for (const auto& kv : codecs) {
+      RTC_DCHECK_GE(kv.second.clockrate_hz, 1000);
+      payload_type_frequencies_[kv.first] = kv.second.clockrate_hz;
+    }
+    payload_type_map_ = codecs;
+  };
+  if (network_thread_->IsCurrent()) {
+    update();
+  } else {
+    network_thread_->PostTask(SafeTask(network_safety_, std::move(update)));
   }
-  payload_type_map_ = codecs;
   MutexLock lock(&neteq_mutex_);
   neteq_->SetCodecs(codecs);
 }
 
 void ChannelReceive::OnRtpPacket(const RtpPacketReceived& packet) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
   env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
   Timestamp now = env_.clock().CurrentTime();
 
-  last_received_rtp_timestamp_ = packet.Timestamp();
-  last_received_rtp_system_time_ = now;
+  {
+    MutexLock lock(&ts_stats_lock_);
+    last_received_rtp_timestamp_ = packet.Timestamp();
+    last_received_rtp_system_time_ = now;
+  }
 
   // Store playout timestamp for the received RTP packet
   UpdatePlayoutTimestamp(false, now);
@@ -713,7 +769,11 @@ void ChannelReceive::OnRtpPacket(const RtpPacketReceived& packet) {
     std::vector<uint16_t> nack_list =
         nack_tracker_->GetNackList(rtp_rtcp_->LastRtt());
     if (!nack_list.empty()) {
-      rtp_rtcp_->SendNACK(nack_list.data(), nack_list.size());
+      worker_thread_->PostTask(SafeTask(
+          worker_safety_.flag(), [this, nack_list = std::move(nack_list)]() {
+            RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+            rtp_rtcp_->SendNACK(nack_list.data(), nack_list.size());
+          }));
     }
   }
 
@@ -928,15 +988,22 @@ ChannelReceiveStatistics ChannelReceive::GetRTCPStatistics() const {
 
 void ChannelReceive::SetNACKStatus(bool enable, int max_packets) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  // None of these functions can fail.
-  if (enable) {
-    rtp_receive_statistics_->SetMaxReorderingThreshold(remote_ssrc_,
-                                                       max_packets);
-    nack_tracker_ = std::make_unique<NackTracker>(max_packets);
+  auto update = [this, enable, max_packets]() {
+    RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+    if (enable) {
+      rtp_receive_statistics_->SetMaxReorderingThreshold(remote_ssrc_,
+                                                         max_packets);
+      nack_tracker_ = std::make_unique<NackTracker>(max_packets);
+    } else {
+      rtp_receive_statistics_->SetMaxReorderingThreshold(
+          remote_ssrc_, kDefaultMaxReorderingThreshold);
+      nack_tracker_.reset();
+    }
+  };
+  if (network_thread_->IsCurrent()) {
+    update();
   } else {
-    rtp_receive_statistics_->SetMaxReorderingThreshold(
-        remote_ssrc_, kDefaultMaxReorderingThreshold);
-    nack_tracker_.reset();
+    network_thread_->PostTask(SafeTask(network_safety_, std::move(update)));
   }
 }
 
@@ -983,7 +1050,17 @@ void ChannelReceive::SetDepacketizerToDecoderFrameTransformer(
 void ChannelReceive::SetFrameDecryptor(
     scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  frame_decryptor_ = std::move(frame_decryptor);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+    frame_decryptor_ = std::move(frame_decryptor);
+  } else {
+    network_thread_->PostTask(SafeTask(
+        network_safety_,
+        [this, frame_decryptor = std::move(frame_decryptor)]() mutable {
+          RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+          frame_decryptor_ = std::move(frame_decryptor);
+        }));
+  }
 }
 
 NetworkStatistics ChannelReceive::GetNetworkStatistics(
@@ -1065,9 +1142,13 @@ AudioDecodingCallStats ChannelReceive::GetDecodingCallStatistics() const {
 
 uint32_t ChannelReceive::GetDelayEstimate() const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  // Return the current jitter buffer delay + playout delay.
-  MutexLock lock(&neteq_mutex_);
-  return neteq_->FilteredCurrentDelayMs() + playout_delay_ms_;
+  int jitter_buffer_delay = 0;
+  {
+    MutexLock lock(&neteq_mutex_);
+    jitter_buffer_delay = neteq_->FilteredCurrentDelayMs();
+  }
+  MutexLock lock(&ts_stats_lock_);
+  return jitter_buffer_delay + playout_delay_ms_;
 }
 
 bool ChannelReceive::SetMinimumPlayoutDelay(TimeDelta delay) {
@@ -1087,20 +1168,20 @@ bool ChannelReceive::SetMinimumPlayoutDelay(TimeDelta delay) {
 
 std::optional<Syncable::PlayoutInfo> ChannelReceive::GetPlayoutRtpTimestamp()
     const {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  MutexLock lock(&ts_stats_lock_);
   return playout_timestamp_;
 }
 
 void ChannelReceive::SetEstimatedPlayoutNtpTimestamp(NtpTime ntp_time,
                                                      Timestamp time) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  MutexLock lock(&ts_stats_lock_);
   playout_timestamp_ntp_ = ntp_time;
   playout_timestamp_ntp_time_ = time;
 }
 
 std::optional<int64_t> ChannelReceive::GetCurrentEstimatedPlayoutNtpTimestampMs(
     int64_t now_ms) const {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  MutexLock lock(&ts_stats_lock_);
   if (!playout_timestamp_ntp_ || !playout_timestamp_ntp_time_)
     return std::nullopt;
 
@@ -1143,22 +1224,26 @@ std::optional<Syncable::Info> ChannelReceive::GetSyncInfo() const {
   info.capture_time_ntp = last_sr->last_remote_ntp_timestamp;
   info.capture_time_rtp = last_sr->last_remote_rtp_timestamp;
 
-  if (!last_received_rtp_timestamp_ || !last_received_rtp_system_time_) {
-    return std::nullopt;
+  uint32_t playout_delay_ms = 0;
+  {
+    MutexLock lock(&ts_stats_lock_);
+    if (!last_received_rtp_timestamp_ || !last_received_rtp_system_time_) {
+      return std::nullopt;
+    }
+    info.latest_received_capture_rtp_timestamp = *last_received_rtp_timestamp_;
+    info.latest_receive_time = *last_received_rtp_system_time_;
+    playout_delay_ms = playout_delay_ms_;
   }
-  info.latest_received_capture_rtp_timestamp = *last_received_rtp_timestamp_;
-  info.latest_receive_time = *last_received_rtp_system_time_;
 
   MutexLock lock(&neteq_mutex_);
   int jitter_buffer_delay = neteq_->FilteredCurrentDelayMs();
   info.current_delay =
-      TimeDelta::Millis(jitter_buffer_delay + playout_delay_ms_);
+      TimeDelta::Millis(jitter_buffer_delay + playout_delay_ms);
 
   return info;
 }
 
 void ChannelReceive::UpdatePlayoutTimestamp(bool rtcp, Timestamp now) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
 
   {
     MutexLock lock(&neteq_mutex_);
@@ -1185,6 +1270,7 @@ void ChannelReceive::UpdatePlayoutTimestamp(bool rtcp, Timestamp now) {
   // Remove the playout delay.
   playout_timestamp -= (delay_ms * (GetRtpTimestampRateHz() / 1000));
 
+  MutexLock lock(&ts_stats_lock_);
   if (!rtcp && (!playout_timestamp_.has_value() ||
                 playout_timestamp_->rtp_timestamp != playout_timestamp)) {
     playout_timestamp_ = {{.time = now, .rtp_timestamp = playout_timestamp}};
@@ -1229,12 +1315,14 @@ std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(
     scoped_refptr<AudioDecoderFactory> decoder_factory,
     scoped_refptr<FrameDecryptorInterface> frame_decryptor,
     const CryptoOptions& crypto_options,
-    scoped_refptr<FrameTransformerInterface> frame_transformer) {
+    scoped_refptr<FrameTransformerInterface> frame_transformer,
+    TaskQueueBase* network_thread) {
   return std::make_unique<ChannelReceive>(
       env, neteq_factory, audio_device_module, rtcp_send_transport, remote_ssrc,
       jitter_buffer_max_packets, jitter_buffer_fast_playout,
       jitter_buffer_min_delay_ms, enable_non_sender_rtt, decoder_factory,
-      std::move(frame_decryptor), crypto_options, std::move(frame_transformer));
+      std::move(frame_decryptor), crypto_options, std::move(frame_transformer),
+      network_thread);
 }
 
 }  // namespace voe
