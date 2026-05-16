@@ -260,6 +260,7 @@ class Call final : public webrtc::Call,
   std::optional<int> FeedbackAccordingToTransportCcCount() override;
 
   void DisconnectFromNetworkThread() override;
+  void DestroyAudioReceiveStreamNetworkState(uint32_t ssrc) override;
 
   TaskQueueBase* network_thread() const override;
   TaskQueueBase* worker_thread() const override;
@@ -863,7 +864,7 @@ webrtc::AudioReceiveStreamInterface* Call::CreateAudioReceiveStream(
 
   AudioReceiveStreamImpl* receive_stream = new AudioReceiveStreamImpl(
       env_, transport_send_->packet_router(), config_.neteq_factory, config,
-      config_.audio_state);
+      config_.audio_state, network_thread_);
   audio_receive_streams_.insert(receive_stream);
 
   // TODO(bugs.webrtc.org/11993): Make the registration on the network thread
@@ -1171,6 +1172,11 @@ void Call::DisconnectFromNetworkThread() {
   network_safety_->SetNotAlive();
 }
 
+void Call::DestroyAudioReceiveStreamNetworkState(uint32_t ssrc) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  audio_receiver_controller_.DestroyReceiverNetworkState(ssrc);
+}
+
 void Call::OnSinkAdded(RtpPacketSinkInterface* sink) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   registered_sinks_.insert(sink);
@@ -1452,6 +1458,21 @@ void Call::DeliverRtpPacket(
     sink = receiver_controller.ResolveSink(packet);
   }
 
+  if (media_type == MediaType::AUDIO && sink != nullptr) {
+    sink->OnRtpPacket(packet);
+    if (worker_thread_->IsCurrent()) {
+      RTC_DCHECK_RUN_ON(worker_thread_);
+      NotifyBweOfReceivedPacket(packet, media_type);
+    } else {
+      worker_thread_->PostTask(SafeTask(
+          task_safety_.flag(), [this, packet = std::move(packet)]() mutable {
+            RTC_DCHECK_RUN_ON(worker_thread_);
+            NotifyBweOfReceivedPacket(packet, MediaType::AUDIO);
+          }));
+    }
+    return;
+  }
+
   if (worker_thread_->IsCurrent()) {
     RTC_DCHECK_RUN_ON(worker_thread_);
     DeliverRtpPacket_w(media_type, std::move(packet), sink,
@@ -1504,7 +1525,17 @@ void Call::DeliverRtpPacket_w(
     RtpStreamReceiverController& controller = media_type == MediaType::AUDIO
                                                   ? audio_receiver_controller_
                                                   : video_receiver_controller_;
-    DeliverToRetrySink(std::move(packet), controller.ResolveSink(packet));
+    if (media_type == MediaType::AUDIO) {
+      if (RtpPacketSinkInterface* retry_sink = controller.ResolveSink(packet)) {
+        retry_sink->OnRtpPacket(packet);
+      } else {
+        env_.event_log().Log(
+            std::make_unique<RtcEventRtpPacketIncoming>(packet));
+        RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
+      }
+    } else {
+      DeliverToRetrySink(std::move(packet), controller.ResolveSink(packet));
+    }
   } else {
     network_thread_->PostTask(SafeTask(
         network_safety_,
@@ -1514,12 +1545,22 @@ void Call::DeliverRtpPacket_w(
               media_type == MediaType::AUDIO ? audio_receiver_controller_
                                              : video_receiver_controller_;
           RtpPacketSinkInterface* retry_sink = controller.ResolveSink(packet);
-          worker_thread_->PostTask(SafeTask(
-              task_safety_.flag(),
-              [this, packet = std::move(packet), retry_sink]() mutable {
-                RTC_DCHECK_RUN_ON(worker_thread_);
-                DeliverToRetrySink(std::move(packet), retry_sink);
-              }));
+          if (media_type == MediaType::AUDIO) {
+            if (retry_sink) {
+              retry_sink->OnRtpPacket(packet);
+            } else {
+              env_.event_log().Log(
+                  std::make_unique<RtcEventRtpPacketIncoming>(packet));
+              RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
+            }
+          } else {
+            worker_thread_->PostTask(SafeTask(
+                task_safety_.flag(),
+                [this, packet = std::move(packet), retry_sink]() mutable {
+                  RTC_DCHECK_RUN_ON(worker_thread_);
+                  DeliverToRetrySink(std::move(packet), retry_sink);
+                }));
+          }
         }));
   }
 }

@@ -339,6 +339,7 @@ class WebRtcVoiceReceiveChannel final
           : network_thread_safety_->SetNotAlive();
     MediaChannelUtil::SetInterface(iface);
   }
+  void ClearReceiveSinks_n(std::vector<uint32_t> ssrcs) override;
   bool SetReceiverParameters(const AudioReceiverParameters& params) override;
   RtpParameters GetRtpReceiverParameters(uint32_t ssrc) const override;
   RtpParameters GetDefaultRtpReceiveParameters() const override;

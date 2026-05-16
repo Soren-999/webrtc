@@ -252,7 +252,7 @@ bool BaseChannel::ConnectToRtpTransport_n(RtpTransportInternal* rtp_transport) {
   return true;
 }
 
-void BaseChannel::DisconnectFromRtpTransport_n() {
+void BaseChannel::DisconnectFromRtpTransport_n(bool permanent_teardown) {
   RTC_DCHECK(rtp_transport_);
   RTC_DCHECK(media_send_channel());
   rtp_transport_->UnregisterRtpDemuxerSink(this);
@@ -261,6 +261,10 @@ void BaseChannel::DisconnectFromRtpTransport_n() {
   rtp_transport_->UnsubscribeSentPacket(this);
   rtp_transport_ = nullptr;
   media_send_channel()->SetInterface(nullptr);
+  if (permanent_teardown) {
+    std::vector<uint32_t> ssrcs(ssrcs_.begin(), ssrcs_.end());
+    media_receive_channel()->ClearReceiveSinks_n(ssrcs);
+  }
   media_receive_channel()->SetInterface(nullptr);
 }
 
@@ -272,7 +276,7 @@ bool BaseChannel::SetRtpTransport(RtpTransportInternal* rtp_transport) {
   }
 
   if (rtp_transport_) {
-    DisconnectFromRtpTransport_n();
+    DisconnectFromRtpTransport_n(rtp_transport == nullptr);
   }
 
   RTC_DCHECK(!rtp_transport_);
@@ -536,7 +540,8 @@ RTCError BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
 
 bool BaseChannel::RegisterRtpDemuxerSink_w(
     bool clear_payload_types,
-    std::optional<flat_set<uint32_t>> ssrcs) {
+    std::optional<flat_set<uint32_t>> ssrcs,
+    std::vector<uint32_t> removed_ssrcs) {
   media_receive_channel()->OnDemuxerCriteriaUpdatePending();
   absl::Cleanup cleanup = [this] {
     media_receive_channel()->OnDemuxerCriteriaUpdateComplete();
@@ -548,6 +553,10 @@ bool BaseChannel::RegisterRtpDemuxerSink_w(
       // criteria. This can happen while setting the remote description.
       // See chromium:1295469 for an example.
       return false;
+    }
+
+    if (!removed_ssrcs.empty()) {
+      media_receive_channel()->ClearReceiveSinks_n(removed_ssrcs);
     }
 
     bool needs_re_registration = false;
@@ -969,6 +978,7 @@ RTCError BaseChannel::UpdateRemoteStreams_w(
   const bool old_has_unsignaled_ssrcs = HasStreamWithNoSsrcs(remote_streams_);
 
   // Check for streams that have been removed.
+  std::vector<uint32_t> removed_ssrcs;
   for (const StreamParams& old_stream : remote_streams_) {
     // If we no longer have an unsignaled stream, we would like to remove
     // the unsignaled stream params that are cached.
@@ -978,6 +988,32 @@ RTCError BaseChannel::UpdateRemoteStreams_w(
                        << ".";
     } else if (old_stream.has_ssrcs() &&
                !GetStreamBySsrc(streams, old_stream.first_ssrc())) {
+      removed_ssrcs.push_back(old_stream.first_ssrc());
+    }
+  }
+
+  // Check for new streams.
+  flat_set<uint32_t> ssrcs;
+  for (const StreamParams& new_stream : streams) {
+    // Update the receiving SSRCs.
+    ssrcs.insert(new_stream.ssrcs.begin(), new_stream.ssrcs.end());
+  }
+
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
+
+  // Re-register the sink to update after changing the demuxer criteria.
+  if (!RegisterRtpDemuxerSink_w(clear_payload_types, std::move(ssrcs),
+                                std::move(removed_ssrcs))) {
+    return RTCError::InvalidParameter()
+           << "Failed to set up audio demuxing for mid='" << mid() << "'.";
+  }
+
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
+
+  // Now remove the old streams on the worker thread.
+  for (const StreamParams& old_stream : remote_streams_) {
+    if (old_stream.has_ssrcs() &&
+        !GetStreamBySsrc(streams, old_stream.first_ssrc())) {
       if (media_receive_channel()->RemoveRecvStream(old_stream.first_ssrc())) {
         RTC_LOG(LS_INFO) << "Remove remote ssrc: " << old_stream.first_ssrc()
                          << " from " << ToString() << ".";
@@ -990,12 +1026,8 @@ RTCError BaseChannel::UpdateRemoteStreams_w(
     }
   }
 
-  // Check for new streams.
-  flat_set<uint32_t> ssrcs;
+  // Now add the new streams on the worker thread.
   for (const StreamParams& new_stream : streams) {
-    // We allow a StreamParams with an empty list of SSRCs, in which case the
-    // MediaChannel will cache the parameters and use them for any unsignaled
-    // stream received later.
     if ((!new_stream.has_ssrcs() && !old_has_unsignaled_ssrcs) ||
         !GetStreamBySsrc(remote_streams_, new_stream.first_ssrc())) {
       if (media_receive_channel()->AddRecvStream(new_stream)) {
@@ -1013,19 +1045,7 @@ RTCError BaseChannel::UpdateRemoteStreams_w(
                << " to " << ToString();
       }
     }
-    // Update the receiving SSRCs.
-    ssrcs.insert(new_stream.ssrcs.begin(), new_stream.ssrcs.end());
   }
-
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
-
-  // Re-register the sink to update after changing the demuxer criteria.
-  if (!RegisterRtpDemuxerSink_w(clear_payload_types, std::move(ssrcs))) {
-    return RTCError::InvalidParameter()
-           << "Failed to set up audio demuxing for mid='" << mid() << "'.";
-  }
-
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
   remote_streams_ = streams;
 

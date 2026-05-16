@@ -149,6 +149,7 @@ class Call {
   virtual std::optional<int> FeedbackAccordingToTransportCcCount() = 0;
 
   virtual void DisconnectFromNetworkThread() = 0;
+  virtual void DestroyAudioReceiveStreamNetworkState(uint32_t ssrc) = 0;
 
   virtual TaskQueueBase* network_thread() const = 0;
   virtual TaskQueueBase* worker_thread() const = 0;
