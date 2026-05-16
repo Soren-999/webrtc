@@ -14,6 +14,7 @@
 #include <memory>
 
 #include "absl/base/nullability.h"
+#include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -71,6 +72,7 @@ class RtpStreamReceiverController : public RtpStreamReceiverControllerInterface,
   void OnRecoveredPacket(const RtpPacketReceived& packet) override;
 
   void DisconnectFromNetworkThread();
+  void DestroyReceiverNetworkState(uint32_t ssrc);
 
   bool IsEmpty() const;
 
@@ -83,9 +85,12 @@ class RtpStreamReceiverController : public RtpStreamReceiverControllerInterface,
 
     ~Receiver() override;
 
+    void SetOnRemoved(absl::AnyInvocable<void() &&> on_removed) override;
+
    private:
     RtpStreamReceiverController* const controller_;
     RtpPacketSinkInterface* const sink_;
+    absl::AnyInvocable<void() &&> on_removed_;
   };
 
   bool AddSink(uint32_t ssrc, RtpPacketSinkInterface* sink);

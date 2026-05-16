@@ -289,6 +289,10 @@ class MediaReceiveChannelInterface {
   virtual absl::AnyInvocable<void() &&> GetResetUnsignaledRecvStreamTask() = 0;
   // Sets the abstract interface class for sending RTP/RTCP data.
   virtual void SetInterface(MediaChannelNetworkInterface* iface) = 0;
+  virtual void SetInterface(MediaChannelNetworkInterface* iface,
+                            std::vector<uint32_t> ssrcs) {
+    SetInterface(iface);
+  }
   // Called on the network when an RTP packet is received.
   virtual void OnPacketReceived(RtpPacketReceived packet) = 0;
   // Gets the current unsignaled receive stream's SSRC, if there is one.

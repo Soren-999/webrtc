@@ -277,7 +277,8 @@ class BaseChannel : public ChannelInterface,
  private:
   bool ConnectToRtpTransport_n(RtpTransportInternal* rtp_transport)
       RTC_RUN_ON(network_thread());
-  void DisconnectFromRtpTransport_n() RTC_RUN_ON(network_thread());
+  void DisconnectFromRtpTransport_n(bool permanent_teardown)
+      RTC_RUN_ON(network_thread());
   void SignalSentPacket_n(const SentPacketInfo& sent_packet);
   // Only called on the network thread.
   RtpDemuxerCriteria demuxer_criteria() const RTC_RUN_ON(network_thread());

@@ -252,7 +252,7 @@ bool BaseChannel::ConnectToRtpTransport_n(RtpTransportInternal* rtp_transport) {
   return true;
 }
 
-void BaseChannel::DisconnectFromRtpTransport_n() {
+void BaseChannel::DisconnectFromRtpTransport_n(bool permanent_teardown) {
   RTC_DCHECK(rtp_transport_);
   RTC_DCHECK(media_send_channel());
   rtp_transport_->UnregisterRtpDemuxerSink(this);
@@ -261,7 +261,11 @@ void BaseChannel::DisconnectFromRtpTransport_n() {
   rtp_transport_->UnsubscribeSentPacket(this);
   rtp_transport_ = nullptr;
   media_send_channel()->SetInterface(nullptr);
-  media_receive_channel()->SetInterface(nullptr);
+  std::vector<uint32_t> ssrcs;
+  if (permanent_teardown) {
+    ssrcs.assign(ssrcs_.begin(), ssrcs_.end());
+  }
+  media_receive_channel()->SetInterface(nullptr, ssrcs);
 }
 
 bool BaseChannel::SetRtpTransport(RtpTransportInternal* rtp_transport) {
@@ -272,7 +276,7 @@ bool BaseChannel::SetRtpTransport(RtpTransportInternal* rtp_transport) {
   }
 
   if (rtp_transport_) {
-    DisconnectFromRtpTransport_n();
+    DisconnectFromRtpTransport_n(rtp_transport == nullptr);
   }
 
   RTC_DCHECK(!rtp_transport_);

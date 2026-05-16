@@ -2182,6 +2182,18 @@ WebRtcVoiceReceiveChannel::~WebRtcVoiceReceiveChannel() {
   }
 }
 
+void WebRtcVoiceReceiveChannel::SetInterface(
+    MediaChannelNetworkInterface* iface,
+    std::vector<uint32_t> ssrcs) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  if (!iface) {
+    for (uint32_t ssrc : ssrcs) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+    }
+  }
+  SetInterface(iface);
+}
+
 bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
     const AudioReceiverParameters& params) {
   TRACE_EVENT0("webrtc", "WebRtcVoiceMediaChannel::SetReceiverParameters");

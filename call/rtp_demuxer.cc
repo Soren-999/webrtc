@@ -319,6 +319,11 @@ flat_set<uint32_t> RtpDemuxer::GetSsrcsForSink(
   return ssrcs;
 }
 
+RtpPacketSinkInterface* RtpDemuxer::GetSinkBySsrc(uint32_t ssrc) const {
+  auto it = sink_by_ssrc_.find(ssrc);
+  return it != sink_by_ssrc_.end() ? it->second : nullptr;
+}
+
 bool RtpDemuxer::OnRtpPacket(const RtpPacketReceived& packet) {
   RtpPacketSinkInterface* sink = ResolveSink(packet);
   if (sink != nullptr) {
