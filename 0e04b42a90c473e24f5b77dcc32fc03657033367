@@ -16,6 +16,123 @@
       "message": "wondering if we still need the other \"scalpel\" that behaves different if has_sdp_munged_ufrag_ is true. A year, time flies!",
       "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f8b619_3da78a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-17T21:11:48Z",
+      "side": 1,
+      "message": "I think this bug reflects the two-track history of the munge protection. If we can get more of the logic into the munge handler, that would improve the code.\n\nWhile we\u0027re at it .... unit test?",
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77dd5da_e10bac5d",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-17T21:11:48Z",
+      "side": 1,
+      "message": "while we\u0027re messing around with this, can we call this variable reject_with_error?",
+      "fixSuggestions": [
+        {
+          "fixId": "9042e069_1ba16b94",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 2743,
+                "startChar": 0,
+                "endLine": 2745,
+                "endChar": 0
+              },
+              "replacement": "    bool reject_with_error \u003d\n        !IsSdpMungingAllowed(sdp_munging_type, pc_-\u003etrials());\n    if (!reject_with_error \u0026\u0026\n        HasUfragSdpMunging(desc.get(), last_created_desc)) {\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 2748,
+                "startChar": 0,
+                "endLine": 2749,
+                "endChar": 0
+              },
+              "replacement": "        reject_with_error \u003d true;\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 2751,
+                "startChar": 0,
+                "endLine": 2753,
+                "endChar": 0
+              },
+              "replacement": "    SdpMungingOutcome outcome \u003d reject_with_error\n                                    ? SdpMungingOutcome::kRejected\n                                    : SdpMungingOutcome::kAccepted;\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 2756,
+                "startChar": 0,
+                "endLine": 2757,
+                "endChar": 0
+              },
+              "replacement": "    if (reject_with_error) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de0009e_6c04baa1",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2744,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-17T21:11:48Z",
+      "side": 1,
+      "message": "Add comment explaining that there\u0027s a special case for rejecting ufrag munging even if it\u0027s not in IsSdpMungingAllowed. Would a better fix be to integrate the handling of WebRTC-NoSdpMangleUfrag into IsSdpMungingAllowed?",
+      "fixSuggestions": [
+        {
+          "fixId": "c2c5cf36_923366dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    // Special case: Reject ufrag munging if `WebRTC-NoSdpMangleUfrag` is\n    // enabled, even if `IsSdpMungingAllowed` might return true for other\n    // reasons.\n    // TODO(hbos): Integrate this check into `IsSdpMungingAllowed`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
