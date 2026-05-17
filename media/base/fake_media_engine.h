@@ -139,6 +139,7 @@ class RtpReceiveChannelHelper : public Base, public MediaChannelUtil {
   std::optional<uint32_t> GetUnsignaledSsrc() const override {
     return std::nullopt;
   }
+  std::vector<uint32_t> GetUnsignaledSsrcs() const override { return {}; }
 
   virtual bool SetLocalSsrc(const StreamParams& /* sp */) { return true; }
   void OnDemuxerCriteriaUpdatePending() override {}
