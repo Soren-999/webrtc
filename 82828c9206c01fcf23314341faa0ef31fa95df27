@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5dbd081_484933c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-17T21:44:14Z",
+      "side": 1,
+      "message": "Apart from the Chromium issue, this seems clean.",
+      "revId": "82828c9206c01fcf23314341faa0ef31fa95df27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe57046_8e0b64ca",
+        "filename": "rtc_base/ref_counter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-17T21:44:14Z",
+      "side": 1,
+      "message": "I think this needs RTC_EXPORT.",
+      "fixSuggestions": [
+        {
+          "fixId": "4eed6c89_b1d79a5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ref_counter.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/rtc_export.h\"\n"
+            },
+            {
+              "path": "rtc_base/ref_counter.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  RTC_EXPORT void IncRef();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82828c9206c01fcf23314341faa0ef31fa95df27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
