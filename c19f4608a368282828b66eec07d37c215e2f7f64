@@ -261,6 +261,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27677ee_d0437643",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-18T08:57:05Z",
+      "side": 1,
+      "message": "Let\u0027s hope this works out. I was considering the attack scenario where an attacker would deliberately set the bits to cause a frame discard message on every received packet. But we haven\u0027t audited the whole code against that kind of attack, so not hardening this point against such an attack is probably tolerable.",
+      "parentUuid": "85f39f91_9cac9638",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2641165_800fd1c5",
