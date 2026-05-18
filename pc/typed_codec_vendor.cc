@@ -35,133 +35,22 @@ namespace webrtc {
 
 namespace {
 
-// Create the voice codec configurations. Do not allocate payload types at this
-// time.
-std::vector<CodecConfiguration> CollectAudioCodecConfigurations(
-    const std::vector<AudioCodecSpec>& specs) {
-  std::vector<CodecConfiguration> out;
-
-  // Audio RED is handled by the engine, not the factory, and is always
-  // available for Opus.
-  bool has_red = true;
-
-  // Only generate CN payload types for these clockrates:
-  std::map<int, bool, std::greater<int>> generate_cn = {{8000, false}};
-  // Only generate telephone-event payload types for these clockrates:
-  std::map<int, bool, std::greater<int>> generate_dtmf = {{8000, false},
-                                                          {48000, false}};
-
-  for (const auto& spec : specs) {
-    if (absl::EqualsIgnoreCase(spec.format.name, kRedCodecName)) {
-      continue;
-    }
-
-    CodecConfiguration config;
-    config.codec = CreateAudioCodec(spec.format);
-    if (spec.info.supports_network_adaption) {
-      config.codec.AddFeedbackParam(
-          FeedbackParam(kRtcpFbParamTransportCc, kParamValueEmpty));
-    }
-
-    if (spec.info.allow_comfort_noise) {
-      // Generate a CN entry if the decoder allows it and we support the
-      // clockrate.
-      auto cn = generate_cn.find(spec.format.clockrate_hz);
-      if (cn != generate_cn.end()) {
-        cn->second = true;
-      }
-    }
-
-    // Generate a telephone-event entry if we support the clockrate.
-    auto dtmf = generate_dtmf.find(spec.format.clockrate_hz);
-    if (dtmf != generate_dtmf.end()) {
-      dtmf->second = true;
-    }
-
-    if (has_red && config.codec.name == kOpusCodecName) {
-      config.resiliency.red = true;
-    }
-    out.push_back(config);
-  }
-
-  // Add CN codecs after "proper" audio codecs.
-  for (const auto& cn : generate_cn) {
-    if (cn.second) {
-      CodecConfiguration cn_config;
-      cn_config.codec = CreateAudioCodec({kCnCodecName, cn.first, 1});
-      out.push_back(cn_config);
-    }
-  }
-
-  // Add telephone-event codecs last.
-  for (const auto& dtmf : generate_dtmf) {
-    if (dtmf.second) {
-      CodecConfiguration dtmf_config;
-      dtmf_config.codec = CreateAudioCodec({kDtmfCodecName, dtmf.first, 1});
-      out.push_back(dtmf_config);
-    }
-  }
-  return out;
-}
-
 std::vector<CodecConfiguration> AudioCodecConfigurationsFromFactory(
     const VoiceEngineInterface& voice,
     bool is_sender) {
-  RTC_DCHECK(!is_sender || voice.encoder_factory()) << "No encoder factory";
-  RTC_DCHECK(is_sender || voice.decoder_factory()) << "No decoder factory";
-  return CollectAudioCodecConfigurations(
-      is_sender ? voice.encoder_factory()->GetSupportedEncoders()
-                : voice.decoder_factory()->GetSupportedDecoders());
-}
-
-std::vector<CodecConfiguration> CollectVideoCodecConfigurations(
-    const std::vector<SdpVideoFormat>& formats,
-    bool rtx_enabled,
-    const FieldTrialsView& trials) {
-  if (formats.empty()) {
-    return {};
-  }
-
-  bool has_red = false;
-  bool has_ulpfec = false;
-  bool has_flexfec = false;
-  bool has_rtx = false;
-
-  for (const auto& format : formats) {
-    if (absl::EqualsIgnoreCase(format.name, kRedCodecName)) {
-      has_red = true;
-    } else if (absl::EqualsIgnoreCase(format.name, kUlpfecCodecName)) {
-      has_ulpfec = true;
-    } else if (absl::EqualsIgnoreCase(format.name, kFlexfecCodecName)) {
-      has_flexfec = true;
-    } else if (absl::EqualsIgnoreCase(format.name, kRtxCodecName)) {
-      has_rtx = true;
-    }
-  }
-
+  std::vector<Codec> codecs =
+      is_sender ? voice.LegacySendCodecs(false) : voice.LegacyRecvCodecs(false);
   std::vector<CodecConfiguration> out;
-  for (const auto& format : formats) {
-    Codec codec = CreateVideoCodec(format);
+  for (const auto& codec : codecs) {
     if (codec.IsResiliencyCodec()) {
       continue;
     }
-
-    AddDefaultFeedbackParams(&codec, trials);
-
     CodecConfiguration config;
     config.codec = codec;
     config.codec.id = PayloadType::NotSet();
-    if (rtx_enabled && has_rtx) {
-      Codec::ResiliencyType resiliency_type = codec.GetResiliencyType();
-      if (resiliency_type != Codec::ResiliencyType::kFlexfec &&
-          resiliency_type != Codec::ResiliencyType::kUlpfec) {
-        config.resiliency.rtx = true;
-      }
-    }
-    config.resiliency.red = has_red;
-    config.resiliency.ulpfec = has_ulpfec;
-    if (trials.IsEnabled("WebRTC-FlexFEC-03-Advertised")) {
-      config.resiliency.flexfec = has_flexfec;
+    config.codec.params = codec.params;
+    if (codec.name == kOpusCodecName) {
+      config.resiliency.red = true;
     }
     out.push_back(config);
   }
@@ -173,8 +62,48 @@ std::vector<CodecConfiguration> VideoCodecConfigurationsFromFactory(
     bool is_sender,
     bool rtx_enabled,
     const FieldTrialsView& trials) {
-  return CollectVideoCodecConfigurations(video.GetSupportedFormats(!is_sender),
-                                         rtx_enabled, trials);
+  std::vector<Codec> codecs =
+      is_sender ? video.LegacySendCodecs(false) : video.LegacyRecvCodecs(false);
+  std::vector<Codec> codecs_with_rtx =
+      is_sender ? video.LegacySendCodecs(true) : video.LegacyRecvCodecs(true);
+
+  std::vector<CodecConfiguration> out;
+  for (const auto& codec : codecs) {
+    if (codec.IsResiliencyCodec()) {
+      continue;
+    }
+
+    CodecConfiguration config;
+    config.codec = codec;
+    config.codec.id = PayloadType::NotSet();
+    AddDefaultFeedbackParams(&config.codec, trials);
+    if (rtx_enabled) {
+      for (const auto& other : codecs_with_rtx) {
+        if (other.name == kRtxCodecName) {
+          int apt;
+          if (other.GetParam(kCodecParamAssociatedPayloadType, &apt) &&
+              apt == codec.id.value()) {
+            config.resiliency.rtx = true;
+            break;
+          }
+        }
+      }
+    }
+    for (const auto& other : codecs_with_rtx) {
+      if (other.name == kRedCodecName) {
+        config.resiliency.red = true;
+      }
+      if (other.name == kUlpfecCodecName) {
+        config.resiliency.ulpfec = true;
+      }
+      if (other.name == kFlexfecCodecName &&
+          trials.IsEnabled("WebRTC-FlexFEC-03-Advertised")) {
+        config.resiliency.flexfec = true;
+      }
+    }
+    out.push_back(config);
+  }
+  return out;
 }
 
 Codecs CodecsFromConfigurations(
