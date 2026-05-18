@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0181212_4ce24529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-18T06:24:36Z",
+      "side": 1,
+      "message": "there\u0027s no change in the unit test, so obviously the test did not exercise the failure scenario.",
+      "parentUuid": "f0ad82bf_9d23606f",
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f77dd5da_e10bac5d",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 1
@@ -185,6 +203,24 @@
       "side": 1,
       "message": "The \"first hit wins\" logic (which led to the error) makes this complicated.\n\nI hope we can disallow ufrag/pwd munging and then hbos can go delete-delete.",
       "parentUuid": "3de0009e_6c04baa1",
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25934f37_50196595",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2744,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-18T06:24:36Z",
+      "side": 1,
+      "message": "should the munge detector internally create a set instead of an enum and base the go/no-go decision on that?\n\ndon\u0027t think we can disallow ufrag/pwd munging any time soon - rate still too high.",
+      "parentUuid": "7673aa19_a93840be",
       "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
