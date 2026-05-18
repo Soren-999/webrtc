@@ -33,6 +33,23 @@
       "message": "LTS Sheriff: LGTM.",
       "revId": "dd5e327379e18c8621889db5946a8ca38fb7b71d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8278521_c65849d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-05-18T03:48:31Z",
+      "side": 1,
+      "message": "sprang@webrtc.org and ssilkin@webrtc.org: I don\u0027t have permission to merge this CL. Could you please merge this CL instead?",
+      "revId": "dd5e327379e18c8621889db5946a8ca38fb7b71d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
