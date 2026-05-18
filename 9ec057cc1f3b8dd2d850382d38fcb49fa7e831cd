@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "69489828_2468729b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-18T14:41:47Z",
+      "side": 1,
+      "message": "It\u0027s actually not that we depend on a deleted file - the problem appears to be the imported code itself. Evidently we have stricter validation for .cc targets that headers - it and it\u0027s not liking that we depend on `decoder_state.h` which is not technically part of the public api. I\u0027ll have to add a workaround for that...",
+      "parentUuid": "18df9cde_665efa09",
+      "revId": "9ec057cc1f3b8dd2d850382d38fcb49fa7e831cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ecf61c5_a36514aa",
         "filename": "modules/video_coding/utility/av1_qp_parser.h",
         "patchSetId": 3
@@ -78,6 +96,30 @@
           ]
         }
       ],
+      "revId": "9ec057cc1f3b8dd2d850382d38fcb49fa7e831cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ce185d_5f957643",
+        "filename": "modules/video_coding/utility/av1_qp_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-18T14:41:47Z",
+      "side": 1,
+      "message": "That\u0027s fine. This target is still `test_only\u003dtrue`, so will for now only be used for bitstream validation purposes.",
+      "parentUuid": "7da994c7_f143346f",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
       "revId": "9ec057cc1f3b8dd2d850382d38fcb49fa7e831cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
