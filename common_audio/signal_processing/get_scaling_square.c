@@ -21,17 +21,18 @@ int16_t WebRtcSpl_GetScalingSquare(int16_t* in_vector,
                                    size_t times) {
   int16_t nbits = WebRtcSpl_GetSizeInBits((uint32_t)times);
   size_t i;
-  int16_t smax = -1;
-  int16_t sabs;
+  int32_t smax = -1;
+  int32_t sabs;
   int16_t* sptr = in_vector;
   int16_t t;
   size_t looptimes = in_vector_length;
 
   for (i = looptimes; i > 0; i--) {
-    sabs = (*sptr > 0 ? *sptr++ : -*sptr++);
+    int32_t v = *sptr++;
+    sabs = (v < 0 ? -v : v);
     smax = (sabs > smax ? sabs : smax);
   }
-  t = WebRtcSpl_NormW32(WEBRTC_SPL_MUL(smax, smax));
+  t = WebRtcSpl_NormW32(smax * smax);
 
   if (smax == 0) {
     return 0;  // Since norm(0) returns 0
