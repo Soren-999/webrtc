@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ad82bf_9d23606f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-18T06:21:03Z",
+      "side": 1,
+      "message": "lives in the sdp munging detector unit test file.",
+      "parentUuid": "e7f8b619_3da78a09",
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f77dd5da_e10bac5d",
@@ -100,6 +118,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09b603b_717c91ff",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-18T06:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77dd5da_e10bac5d",
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de0009e_6c04baa1",
@@ -131,6 +167,24 @@
           ]
         }
       ],
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7673aa19_a93840be",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2744,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-18T06:21:03Z",
+      "side": 1,
+      "message": "The \"first hit wins\" logic (which led to the error) makes this complicated.\n\nI hope we can disallow ufrag/pwd munging and then hbos can go delete-delete.",
+      "parentUuid": "3de0009e_6c04baa1",
       "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
