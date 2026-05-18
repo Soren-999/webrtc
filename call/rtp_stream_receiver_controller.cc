@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "absl/base/nullability.h"
+#include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
@@ -31,7 +32,8 @@ RtpStreamReceiverController::Receiver::Receiver(
     RtpPacketSinkInterface* sink)
     : controller_(controller), sink_(sink) {
   controller_->sink_validator_->OnSinkAdded(sink_);
-  auto add_sink =
+  auto add_sink = SafeTask(
+      controller_->network_safety_,
       [controller = controller_, ssrc, sink = sink_] {
         if (!controller->AddSink(ssrc, sink)) {
           RTC_LOG(LS_ERROR)
@@ -39,25 +41,26 @@ RtpStreamReceiverController::Receiver::Receiver(
                  "could not be added for SSRC="
               << ssrc << ".";
         }
-      };
+      });
   if (controller_->network_thread_->IsCurrent()) {
-    add_sink();
+    std::move(add_sink)();
   } else {
-    controller_->network_thread_->PostTask(
-        SafeTask(controller_->network_safety_, std::move(add_sink)));
+    controller_->network_thread_->PostTask(std::move(add_sink));
   }
 }
 
 RtpStreamReceiverController::Receiver::~Receiver() {
   controller_->sink_validator_->OnSinkRemoved(sink_);
-  auto remove_sink = [controller = controller_, sink = sink_] {
-    controller->RemoveSink(sink);
+  auto remove_sink = [controller = controller_, sink = sink_,
+                      flag = controller_->network_safety_]() mutable {
+    if (flag->alive()) {
+      controller->RemoveSink(sink);
+    }
   };
   if (controller_->network_thread_->IsCurrent()) {
     remove_sink();
   } else {
-    controller_->network_thread_->PostTask(
-        SafeTask(controller_->network_safety_, std::move(remove_sink)));
+    controller_->network_thread_->PostTask(std::move(remove_sink));
   }
 }
 
@@ -87,6 +90,15 @@ void RtpStreamReceiverController::DisconnectFromNetworkThread() {
   RTC_DCHECK_RUN_ON(network_thread_);
   demuxer_.RemoveAllSinks();
   network_safety_->SetNotAlive();
+}
+
+void RtpStreamReceiverController::DestroyReceiverNetworkState(uint32_t ssrc) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  RtpPacketSinkInterface* sink = demuxer_.GetSinkBySsrc(ssrc);
+  if (sink) {
+    demuxer_.RemoveSink(sink);
+    sink->DisconnectFromNetworkThread();
+  }
 }
 
 bool RtpStreamReceiverController::IsEmpty() const {
