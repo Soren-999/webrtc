@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18df9cde_665efa09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2026-05-18T06:57:25Z",
+      "side": 1,
+      "message": "LGTM, some general comments to keep in mind only.\n\nAlso looks like internal tests fails since we depend on the deleted file. Maybe this should be parsed into 2 CLs?",
+      "revId": "9ec057cc1f3b8dd2d850382d38fcb49fa7e831cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecf61c5_a36514aa",
+        "filename": "modules/video_coding/utility/av1_qp_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2026-05-18T06:57:25Z",
+      "side": 1,
+      "message": "Good to add this! As discussed over chat, we don\u0027t have any implementation for this yet. The idea at the time was to implement this, but it turned out to be harder than anticipated. Especially because, AV1 has some sophisticated entropy coding system -- if I understood it right, one needs to encode everything everytime since there are some probabilistic approach to it.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "9ec057cc1f3b8dd2d850382d38fcb49fa7e831cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da994c7_f143346f",
+        "filename": "modules/video_coding/utility/av1_qp_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2026-05-18T06:57:25Z",
+      "side": 1,
+      "message": "One thing to keep in mind is that, this implementation has never been tested on **actual** real-time streams. It has only been tested on video files, as this was the main use case for the corruption detection algorithm evaluation pipe. \n\nSo, an unexpected behaviour **might** occur, especially with the spatial layers in real-time encoding. However, if the frame data is given as chunks of `one temporal unit` it should work.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "634973b8_1da8cb4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/av1_qp_parser.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// One thing to keep in mind is that, this implementation has never been tested\n// on **actual** real-time streams. It has only been tested on video files, as\n// this was the main use case for the corruption detection algorithm evaluation\n// pipe. So, an unexpected behaviour **might** occur, especially with the\n// spatial layers in real-time encoding. However, if the frame daa is given as\n// chunks of `one temporal unit` it should work.\n//\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ec057cc1f3b8dd2d850382d38fcb49fa7e831cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
