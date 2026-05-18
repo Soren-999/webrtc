@@ -71,6 +71,7 @@ class RtpStreamReceiverController : public RtpStreamReceiverControllerInterface,
   void OnRecoveredPacket(const RtpPacketReceived& packet) override;
 
   void DisconnectFromNetworkThread();
+  void DestroyReceiverNetworkState(uint32_t ssrc);
 
   bool IsEmpty() const;
 
