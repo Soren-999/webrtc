@@ -451,16 +451,13 @@ rtc_library("typed_codec_vendor") {
     "../api:payload_type",
     "../api:rtp_parameters",
     "../api/audio_codecs:audio_codecs_api",
-    "../api/video_codecs:video_codecs_api",
     "../media:codec",
     "../media:codec_list",
     "../media:media_constants",
     "../media:media_engine",
     "../rtc_base:checks",
-    "../rtc_base:logging",
     "../rtc_base/containers:flat_set",
     "//third_party/abseil-cpp/absl/base:nullability",
-    "//third_party/abseil-cpp/absl/strings",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }

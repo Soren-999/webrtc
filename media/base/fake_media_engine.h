@@ -854,7 +854,8 @@ class FakeVoiceEngine : public VoiceEngineInterface {
           info.supports_network_adaption = false;
         }
         specs.push_back(AudioCodecSpec{
-            .format = {codec.name, codec.clockrate, channels}, .info = info});
+            .format = {codec.name, codec.clockrate, channels, codec.params},
+            .info = info});
       }
       return specs;
     }
@@ -889,7 +890,8 @@ class FakeVoiceEngine : public VoiceEngineInterface {
           info.supports_network_adaption = false;
         }
         specs.push_back(AudioCodecSpec{
-            .format = {codec.name, codec.clockrate, channels}, .info = info});
+            .format = {codec.name, codec.clockrate, channels, codec.params},
+            .info = info});
       }
       return specs;
     }
