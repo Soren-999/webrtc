@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b845fd7_9d812369",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:23:53Z",
+      "side": 1,
+      "message": "commit message needs formatting",
+      "range": {
+        "startLine": 9,
+        "startChar": 60,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "949fe0204b8e7eaa2d4c12b14aee628e1091e70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c532a285_58769a7f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,117 @@
       "writtenOn": "2026-05-19T13:10:02Z",
       "side": 1,
       "message": "Gemini claims that this completes the work of the PT allocation redesign.",
+      "revId": "949fe0204b8e7eaa2d4c12b14aee628e1091e70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543b21db_1e75a7ba",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:23:53Z",
+      "side": 1,
+      "message": "missing bug (webrtc:360058654)? or remove todo?",
+      "fixSuggestions": [
+        {
+          "fixId": "66caa183_c3554630",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "                                            // TODO(webrtc:360058654): Use local.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "949fe0204b8e7eaa2d4c12b14aee628e1091e70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2114fc_e5462220",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:23:53Z",
+      "side": 1,
+      "message": "nit: This can be done without the explicit loop:\n\n```cpp\nreturn std::vector\u003cstd::pair\u003cPayloadType, Codec\u003e\u003e(\n    payload_type_to_codec_.begin(), payload_type_to_codec_.end());\n```",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0eb77218_b0a8169e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker.cc",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 325,
+                "endChar": 0
+              },
+              "replacement": "  return std::vector\u003cstd::pair\u003cPayloadType, Codec\u003e\u003e(\n      payload_type_to_codec_.begin(), payload_type_to_codec_.end());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "949fe0204b8e7eaa2d4c12b14aee628e1091e70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d6e945_5e1d05b7",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:23:53Z",
+      "side": 1,
+      "message": "formatting needed",
+      "fixSuggestions": [
+        {
+          "fixId": "f1620c3c_9587cb2b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/todo/payload_type_redesign.md",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "The new strategy is implemented for audio codecs and is being enabled for video\ncodecs. Several issues that caused test failures when enabling the\n`WebRTC-PayloadTypesInTransport` field trial have been identified and fixed:\n"
+            }
+          ]
+        }
+      ],
       "revId": "949fe0204b8e7eaa2d4c12b14aee628e1091e70b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
