@@ -16,6 +16,75 @@
       "message": "Please?",
       "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff8d3a4_9c908441",
+        "filename": "modules/congestion_controller/scream/loss_rate_estimator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-19T08:05:50Z",
+      "side": 1,
+      "message": "I don\u0027t remember how the other scream classes are written, but it might be cleaner to just store the values that we care about.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056b1d69_6445b710",
+        "filename": "test/peer_scenario/bwe_integration_tests/scream_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-19T08:05:50Z",
+      "side": 1,
+      "message": "Should we also check that result.caller().subspan(2) is non-empty?",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 35
+      },
+      "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5c6e38_94d40ae1",
+        "filename": "test/peer_scenario/bwe_integration_tests/scream_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-19T08:05:50Z",
+      "side": 1,
+      "message": "Should this be uncommented or removed?",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 65
+      },
+      "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
