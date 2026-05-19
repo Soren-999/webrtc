@@ -105,6 +105,24 @@
       "parentUuid": "74115900_33d928ca",
       "revId": "143a35b9310fe837f419545644be8b79bef720bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27c23bb_5761df71",
+        "filename": "sdk/android/src/java/org/webrtc/CameraSession.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-05-19T07:25:02Z",
+      "side": 1,
+      "message": "We have a [credible explanation](https://phabricator.services.mozilla.com/D301207#inline-1628743) now. We should be able to fix this in gecko.",
+      "parentUuid": "1b8c715f_c6ef410f",
+      "revId": "143a35b9310fe837f419545644be8b79bef720bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
