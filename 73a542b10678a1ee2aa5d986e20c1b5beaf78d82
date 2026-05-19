@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9750e24_00fb4f8f",
+        "filename": "modules/congestion_controller/scream/loss_rate_estimator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-19T10:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff8d3a4_9c908441",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "056b1d69_6445b710",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0349c0f0_cb4bbbc8",
+        "filename": "test/peer_scenario/bwe_integration_tests/scream_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-19T10:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "056b1d69_6445b710",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 35
+      },
+      "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5c6e38_94d40ae1",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-05-19T08:05:50Z",
       "side": 1,
       "message": "Should this be uncommented or removed?",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 65
+      },
+      "revId": "73a542b10678a1ee2aa5d986e20c1b5beaf78d82",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f02acf_26aed77b",
+        "filename": "test/peer_scenario/bwe_integration_tests/scream_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-19T10:39:02Z",
+      "side": 1,
+      "message": "sorry... thanks",
+      "parentUuid": "2c5c6e38_94d40ae1",
       "range": {
         "startLine": 877,
         "startChar": 0,
