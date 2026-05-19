@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef204cb_70a7bf41",
+        "filename": "audio/channel_receive_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T15:53:00Z",
+      "side": 1,
+      "message": "This is to satisfy the `absl_nonnull` production requirement.",
+      "revId": "7022de895d065dc9c3857152d2f04e8730c02ddc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22019fd_2456cfbc",
+        "filename": "audio/channel_receive_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T15:53:00Z",
+      "side": 1,
+      "message": "This is to satisfy the `absl_nonnull` production requirement.",
+      "revId": "7022de895d065dc9c3857152d2f04e8730c02ddc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
