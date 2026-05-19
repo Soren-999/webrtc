@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cc2917_17cc5037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T19:55:45Z",
+      "side": 1,
+      "message": "oh nice - no need for `weak_factory_` anymore!",
+      "revId": "b7ff215a02b7c1f9ecf3912a2488b79d015ccfbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
