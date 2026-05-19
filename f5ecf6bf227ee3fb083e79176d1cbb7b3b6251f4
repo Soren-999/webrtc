@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "96526be9_5c8a4712",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-19T08:12:02Z",
+      "side": 1,
+      "message": "The presubmit bot error is: \"Bug entry requires issue tracker prefix, e.g. chromium:514425860\"\n\nThis should work:\n```\nBug: webrtc:514425860\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "f5ecf6bf227ee3fb083e79176d1cbb7b3b6251f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ed1904a_2e6416c1",
