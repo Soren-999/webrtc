@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5767fd3_f8af0d68",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:17:44Z",
+      "side": 1,
+      "message": "I think that must be an instrumentation failure. It\u0027s used in a lot of places.\nThe suggested comment is wrong - the value is used on line 60.",
+      "parentUuid": "9132f726_99f8cdcd",
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7272c0ea_85663b90",
@@ -49,6 +67,30 @@
       "writtenOn": "2026-05-19T13:34:04Z",
       "side": 1,
       "message": "Auto-review: Replacing step 1 with \"Identify failing tests\" breaks the logical flow of the numbered list. Step 2 still says \"When a failure is identified on the canary branch...\" which now references a step that was moved to the bottom of this section. \n\nConsider updating step 2 to say \"When a failure is identified in step 1...\" or adjust the list to keep the \"Canary Branch\" narrative consistent.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ab6c5b_1b748a80",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:17:44Z",
+      "side": 1,
+      "message": "Made the narrative consistent. Hopefully we\u0027re near the end!",
+      "parentUuid": "7272c0ea_85663b90",
       "range": {
         "startLine": 216,
         "startChar": 0,
@@ -100,6 +142,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819e7ddd_74c61941",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b41f74d_796bf93f",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29893293_e05de7c5",
@@ -141,6 +207,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cdc448_7f474289",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:17:44Z",
+      "side": 1,
+      "message": "Good question. Removed. (I suspect this was a leftover from a previous abandoned approach.)",
+      "parentUuid": "29893293_e05de7c5",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b3d4c14_7a92ad3a",
@@ -172,6 +262,24 @@
           ]
         }
       ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbc36b2_9b3ca7f2",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3d4c14_7a92ad3a",
       "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -213,6 +321,30 @@
           ]
         }
       ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2aa67da_9d315904",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:17:44Z",
+      "side": 1,
+      "message": "This comparison is a bit suspect. But names should never be case sensitive. Changed.",
+      "parentUuid": "e54ff23b_6288ef96",
+      "range": {
+        "startLine": 874,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 0
+      },
       "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
