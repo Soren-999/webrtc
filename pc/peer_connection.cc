@@ -128,6 +128,8 @@ namespace webrtc {
 
 namespace {
 const int REPORT_USAGE_PATTERN_DELAY_MS = 60000;
+constexpr absl::string_view kDtlsHandshakeErrorSignalingThreadFieldTrial =
+    "WebRTC-DtlsHandshakeErrorSignalingThread";
 
 class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
  public:
@@ -631,12 +633,24 @@ PeerConnection::InitializeNetworkThread(
   config.ice_transport_factory = ice_transport_factory_.get();
   config.dtls_transport_factory = dtls_transport_factory_.get();
   config.rtp_transport_factory = rtp_transport_factory_.get();
-  config.on_dtls_handshake_error =
-      [weak_ptr = weak_factory_.GetWeakPtr()](SSLHandshakeError s) {
-        if (weak_ptr) {
-          weak_ptr->OnTransportControllerDtlsHandshakeError(s);
-        }
-      };
+  if (env_.field_trials().IsDisabled(
+          kDtlsHandshakeErrorSignalingThreadFieldTrial)) {
+    config.on_dtls_handshake_error =
+        [weak_ptr = weak_factory_.GetWeakPtr()](SSLHandshakeError s) {
+          if (weak_ptr) {
+            weak_ptr->OnTransportControllerDtlsHandshakeError(s);
+          }
+        };
+  } else {
+    config.on_dtls_handshake_error = [this](SSLHandshakeError s) {
+      RTC_DCHECK_RUN_ON(network_thread());
+      signaling_thread()->PostTask(
+          SafeTask(signaling_thread_safety_.flag(), [this, s]() {
+            RTC_DCHECK_RUN_ON(signaling_thread());
+            OnTransportControllerDtlsHandshakeError(s);
+          }));
+    };
+  }
   config.signal_ice_candidates_gathered =
       [this](absl::string_view transport,
              const std::vector<Candidate>& candidates) {

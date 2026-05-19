@@ -33,6 +33,7 @@
 #include "api/audio_options.h"
 #include "api/data_channel_interface.h"
 #include "api/environment/environment.h"
+#include "api/jsep.h"
 #include "api/make_ref_counted.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_error.h"
@@ -41,6 +42,10 @@
 #include "api/sctp_transport_interface.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
+#include "p2p/dtls/dtls_transport_internal.h"
+#include "pc/peer_connection.h"
+#include "pc/peer_connection_proxy.h"
+#include "pc/session_description.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/physical_socket_server.h"
@@ -155,6 +160,26 @@ class PeerConnectionEndToEndBaseTest : public ::testing::Test {
     callee_->WaitForConnection();
   }
 
+  void SignalCallerDtlsHandshakeErrorOnNetworkThread() {
+    const SessionDescriptionInterface* local_description =
+        caller_->pc()->local_description();
+    ASSERT_NE(local_description, nullptr);
+    ASSERT_FALSE(local_description->description()->contents().empty());
+    const std::string mid =
+        local_description->description()->contents()[0].mid();
+    auto* pc_proxy =
+        static_cast<PeerConnectionProxyWithInternal<PeerConnectionInterface>*>(
+            caller_->pc());
+    PeerConnection* pc = static_cast<PeerConnection*>(pc_proxy->internal());
+
+    network_thread_->BlockingCall([pc, mid] {
+      DtlsTransportInternal* dtls_transport =
+          pc->transport_controller_n()->GetDtlsTransport(mid);
+      ASSERT_NE(dtls_transport, nullptr);
+      dtls_transport->SendDtlsHandshakeError(SSLHandshakeError::UNKNOWN);
+    });
+  }
+
   void OnCallerAddedDataChanel(DataChannelInterface* dc) {
     caller_signaled_data_channels_.push_back(
         scoped_refptr<DataChannelInterface>(dc));
@@ -265,6 +290,13 @@ class PeerConnectionEndToEndTest
       public ::testing::WithParamInterface<SdpSemantics> {
  protected:
   PeerConnectionEndToEndTest() : PeerConnectionEndToEndBaseTest(GetParam()) {}
+};
+
+class PeerConnectionEndToEndDtlsHandshakeErrorTest
+    : public PeerConnectionEndToEndBaseTest {
+ protected:
+  PeerConnectionEndToEndDtlsHandshakeErrorTest()
+      : PeerConnectionEndToEndBaseTest(SdpSemantics::kUnifiedPlan) {}
 };
 
 namespace {
@@ -410,6 +442,17 @@ TEST_P(PeerConnectionEndToEndTest, Call) {
   GetAndAddUserMedia();
   Negotiate();
   WaitForCallEstablished();
+}
+
+TEST_F(PeerConnectionEndToEndDtlsHandshakeErrorTest,
+       DtlsHandshakeErrorOnNetworkThreadDoesNotCrashOnDestroy) {
+  CreatePcs(CreateOpusAudioEncoderFactory(), CreateOpusAudioDecoderFactory());
+  GetAndAddUserMedia(/*audio=*/true, AudioOptions(), /*video=*/false);
+  Negotiate();
+  WaitForConnection();
+
+  SignalCallerDtlsHandshakeErrorOnNetworkThread();
+  caller_ = nullptr;
 }
 
 #if defined(IS_FUCHSIA)
