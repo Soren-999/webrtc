@@ -631,12 +631,11 @@ PeerConnection::InitializeNetworkThread(
   config.ice_transport_factory = ice_transport_factory_.get();
   config.dtls_transport_factory = dtls_transport_factory_.get();
   config.rtp_transport_factory = rtp_transport_factory_.get();
-  config.on_dtls_handshake_error =
-      [weak_ptr = weak_factory_.GetWeakPtr()](SSLHandshakeError s) {
-        if (weak_ptr) {
-          weak_ptr->OnTransportControllerDtlsHandshakeError(s);
-        }
-      };
+  config.on_dtls_handshake_error = [](SSLHandshakeError s) {
+    RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.DtlsHandshakeError",
+                              static_cast<int>(s),
+                              static_cast<int>(SSLHandshakeError::MAX_VALUE));
+  };
   config.signal_ice_candidates_gathered =
       [this](absl::string_view transport,
              const std::vector<Candidate>& candidates) {
@@ -2539,13 +2538,6 @@ void PeerConnection::OnTransportControllerCandidatesRemoved(
 void PeerConnection::OnTransportControllerCandidateChanged(
     const CandidatePairChangeEvent& event) {
   OnSelectedCandidatePairChanged(event);
-}
-
-void PeerConnection::OnTransportControllerDtlsHandshakeError(
-    SSLHandshakeError error) {
-  RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.DtlsHandshakeError",
-                            static_cast<int>(error),
-                            static_cast<int>(SSLHandshakeError::MAX_VALUE));
 }
 
 // Returns the media index for a local ice candidate given the content name.
