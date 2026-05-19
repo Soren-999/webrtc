@@ -79,6 +79,24 @@
       "parentUuid": "2184d01f_0def96fe",
       "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34a45e7_01098c67",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T05:45:32Z",
+      "side": 1,
+      "message": "Aha. I misremembered the error report.",
+      "parentUuid": "18eaf9b2_180de32c",
+      "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
