@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8023bb7_634a400e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-19T07:49:57Z",
+      "side": 1,
+      "message": "lgtm,but please add `#include \u003capi/video/video_rotation.h\u003e` to appease the iwyu checker.",
+      "revId": "8629dfca0d8e2c2d16fa9ab0dbfc1062cc71fa3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
