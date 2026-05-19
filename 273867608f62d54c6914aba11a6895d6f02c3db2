@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25d4810_6305c66e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T14:32:52Z",
+      "side": 1,
+      "message": "All done - there\u0027s some confusion wrt the CL in the relation chain, hoping to resolve that by landing it, so not uploading the fixes quite yet.",
+      "revId": "273867608f62d54c6914aba11a6895d6f02c3db2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
