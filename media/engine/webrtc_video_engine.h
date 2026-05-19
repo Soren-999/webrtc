@@ -132,10 +132,12 @@ class WebRtcVideoEngine : public VideoEngineInterface {
   VideoDecoderFactory* decoder_factory() const override {
     return decoder_factory_.get();
   }
-
   std::vector<SdpVideoFormat> GetSupportedFormats(
       bool is_decoder) const override;
 
+  bool NeedsAuxiliaryCodecsAdded() const override { return true; }
+
+ private:
   std::vector<RtpHeaderExtensionCapability> GetRtpHeaderExtensions(
       /* optional field trials from PeerConnection that override those from
          PeerConnectionFactory */
