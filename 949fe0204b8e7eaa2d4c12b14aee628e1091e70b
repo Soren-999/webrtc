@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c532a285_58769a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T13:10:02Z",
+      "side": 1,
+      "message": "Gemini claims that this completes the work of the PT allocation redesign.",
+      "revId": "949fe0204b8e7eaa2d4c12b14aee628e1091e70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
