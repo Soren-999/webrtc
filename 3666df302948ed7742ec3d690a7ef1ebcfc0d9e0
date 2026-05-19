@@ -61,6 +61,24 @@
       ],
       "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18eaf9b2_180de32c",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-19T05:43:16Z",
+      "side": 1,
+      "message": "the test needs to assert that munging both ufrag (not rejected) and sctp-init (rejected) still rejects.\n\nThe test fails on main (SLD returns true) but passes on the branch of this CL.\nSince it looks for sctp-init munging earlier we don\u0027t record the ufrag munging - the histogram is a \"we would reject this based on X\"",
+      "parentUuid": "2184d01f_0def96fe",
+      "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
