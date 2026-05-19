@@ -256,6 +256,7 @@ TEST_F(GenericDecoderTest, UsesMappedColorSpaceIfSet) {
   FrameInfo frame_info;
   frame_info.rtp_timestamp = kRtpTimestamp;
   frame_info.decode_start = Timestamp::Zero();
+  frame_info.rotation = kVideoRotation_0;
   frame_info.content_type = VideoContentType::UNSPECIFIED;
   frame_info.frame_type = VideoFrameType::kVideoFrameKey;
   frame_info.color_space = kMappedColorSpace;
@@ -324,6 +325,7 @@ TEST_F(GenericDecoderTest, UsesDecoderColorSpaceIfNoneMapped) {
   FrameInfo frame_info;
   frame_info.rtp_timestamp = kRtpTimestamp;
   frame_info.decode_start = Timestamp::Zero();
+  frame_info.rotation = kVideoRotation_0;
   frame_info.content_type = VideoContentType::UNSPECIFIED;
   frame_info.frame_type = VideoFrameType::kVideoFrameKey;
   frame_info.color_space = std::nullopt;
