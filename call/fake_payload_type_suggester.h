@@ -15,6 +15,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/payload_type.h"
@@ -95,6 +96,7 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
       const RtpExtension& extension,
       bool local) override {
     return rtp_extension_picker_.AddMapping(extension.id, extension.uri,
+                                            // TODO: Use local.
                                             extension.encrypt);
   }
 
@@ -102,8 +104,9 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
   bool IsPayloadTypeConflict(absl::string_view mid,
                              PayloadType payload_type,
                              const Codec& codec) const {
-    for (const auto& kv : recorders_) {
-      RTCErrorOr<Codec> existing = kv.second->LookupCodec(payload_type);
+    auto it = recorders_.find(mid);
+    if (it != recorders_.end()) {
+      RTCErrorOr<Codec> existing = it->second->LookupCodec(payload_type);
       if (existing.ok()) {
         if (!MatchesWithReferenceAttributes(existing.value(), codec)) {
           return true;
