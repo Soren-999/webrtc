@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9132f726_99f8cdcd",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:34:04Z",
+      "side": 1,
+      "message": "the code for this test class doesn\u0027t show up as covered - is it just a matter of the test binary not being included in the coverage report?",
+      "fixSuggestions": [
+        {
+          "fixId": "ba1c9b86_9317acb2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "      bool pick_from_top_of_range \u003d false) override {  // Placeholder change.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7272c0ea_85663b90",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:34:04Z",
+      "side": 1,
+      "message": "Auto-review: Replacing step 1 with \"Identify failing tests\" breaks the logical flow of the numbered list. Step 2 still says \"When a failure is identified on the canary branch...\" which now references a step that was moved to the bottom of this section. \n\nConsider updating step 2 to say \"When a failure is identified in step 1...\" or adjust the list to keep the \"Canary Branch\" narrative consistent.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b41f74d_796bf93f",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:34:04Z",
+      "side": 1,
+      "message": "`private:` moved but the one below is still there",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85fb265c_955b6a15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.h",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29893293_e05de7c5",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:34:04Z",
+      "side": 1,
+      "message": "`primary_it` is refreshed here, but it is not used in the rest of this loop iteration. Does the iterator need to be refreshed?",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b0b38bb8_d3733cde",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 331,
+                "startChar": 0,
+                "endLine": 335,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3d4c14_7a92ad3a",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:34:04Z",
+      "side": 1,
+      "message": "remove use of auto? (below as well)",
+      "fixSuggestions": [
+        {
+          "fixId": "ba0ee906_f7261d42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 872,
+                "startChar": 0,
+                "endLine": 874,
+                "endChar": 0
+              },
+              "replacement": "      for (const CodecConfiguration\u0026 send_config : send_configs) {\n        for (const CodecConfiguration\u0026 recv_config : recv_configs) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54ff23b_6288ef96",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T13:34:04Z",
+      "side": 1,
+      "message": "using `\u003d\u003d` here is case-sensitive. Intentional? `MatchesWithCodecRules` uses absl::EqualsIgnoreCase.",
+      "range": {
+        "startLine": 874,
+        "startChar": 0,
+        "endLine": 874,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "458b68d3_c405c7ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 874,
+                "startChar": 0,
+                "endLine": 875,
+                "endChar": 0
+              },
+              "replacement": "          if (absl::EqualsIgnoreCase(send_config.codec.name,\n                                     recv_config.codec.name) \u0026\u0026\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf73110e366b8428de6c705ddb04402b6825f7dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
