@@ -259,6 +259,24 @@
       "parentUuid": "25934f37_50196595",
       "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7f660b_f030755b",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2744,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T05:22:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ab1f031_0df89f38",
+      "revId": "0e04b42a90c473e24f5b77dcc32fc03657033367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

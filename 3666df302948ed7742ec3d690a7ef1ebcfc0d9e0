@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8134b141_7e690048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T05:22:36Z",
+      "side": 1,
+      "message": "Ack on no set this time, but wondering about the choice of what to test for.",
+      "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2184d01f_0def96fe",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T05:22:36Z",
+      "side": 1,
+      "message": "You can get it rejected by setting WebRTC-NoSdpMangleUfrag/Enabled/ in the field trials and choosing a non-rejected \"other\" munge, which is verifying the behavior that the bug reported (I think).",
+      "fixSuggestions": [
+        {
+          "fixId": "e13973f0_1731d8ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_munging_detector_unittest.cc",
+              "range": {
+                "startLine": 1553,
+                "startChar": 0,
+                "endLine": 1554,
+                "endChar": 0
+              },
+              "replacement": "  auto pc \u003d CreatePeerConnection(\n      \"WebRTC-Sctp-Snap/Enabled/WebRTC-NoSdpMangleUfrag/Enabled/\");\n"
+            },
+            {
+              "path": "pc/sdp_munging_detector_unittest.cc",
+              "range": {
+                "startLine": 1581,
+                "startChar": 0,
+                "endLine": 1582,
+                "endChar": 0
+              },
+              "replacement": "      UnorderedElementsAre(Pair(SdpMungingType::kIceUfrag, 1),\n                           Pair(SdpMungingType::kDataChannelSctpInit, 1)));\n  EXPECT_THAT(\n      metrics::Samples(\"WebRTC.PeerConnection.SdpMunging.SdpOutcome.Rejected\"),\n      ElementsAre(Pair(SdpMungingType::kIceUfrag, 1)));\n  EXPECT_THAT(\n      metrics::Samples(\"WebRTC.PeerConnection.SdpMunging.Outcome\"),\n      ElementsAre(Pair(static_cast\u003cint\u003e(SdpMungingOutcome::kRejected), 1)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
