@@ -16,6 +16,24 @@
       "message": "I don\u0027t mind landing this ungated as well, so this is your call.",
       "revId": "eb8780ef5f4e9e610776fe8b437713106ff0f14f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bea6a5_b4954c72",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-19T19:10:16Z",
+      "side": 1,
+      "message": "yes, ungated sgtm. The current implementation is incorrect and your fix follows an existing pattern.\n\nAnother option could be to simply remove `PeerConnection::OnTransportControllerDtlsHandshakeError` and do\n```\n  config.on_dtls_handshake_error \u003d [](SSLHandshakeError error) {\n    RTC_HISTOGRAM_ENUMERATION(\"WebRTC.PeerConnection.DtlsHandshakeError\",\n                              static_cast\u003cint\u003e(error),\n                              static_cast\u003cint\u003e(SSLHandshakeError::MAX_VALUE));\n  };\n```",
+      "parentUuid": "18cc4add_35cd8677",
+      "revId": "eb8780ef5f4e9e610776fe8b437713106ff0f14f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
