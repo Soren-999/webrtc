@@ -317,7 +317,11 @@ RTCError PayloadTypeRecorder::AddMapping(PayloadType payload_type,
 
 std::vector<std::pair<PayloadType, Codec>> PayloadTypeRecorder::GetMappings()
     const {
-  return std::vector<std::pair<PayloadType, Codec>>{};
+  std::vector<std::pair<PayloadType, Codec>> mappings;
+  for (const auto& iter : payload_type_to_codec_) {
+    mappings.push_back(std::make_pair(iter.first, iter.second));
+  }
+  return mappings;
 }
 
 RTCErrorOr<PayloadType> PayloadTypeRecorder::LookupPayloadType(
