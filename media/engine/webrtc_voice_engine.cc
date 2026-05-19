@@ -88,6 +88,7 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 #include "rtc_base/dscp.h"
 #include "rtc_base/experiments/struct_parameters_parser.h"
 #include "rtc_base/logging.h"
@@ -2182,6 +2183,28 @@ WebRtcVoiceReceiveChannel::~WebRtcVoiceReceiveChannel() {
   }
 }
 
+void WebRtcVoiceReceiveChannel::SetReceiveSsrcs_n(
+    const flat_set<uint32_t>& ssrcs) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  ssrcs_n_.insert(ssrcs.begin(), ssrcs.end());
+}
+
+void WebRtcVoiceReceiveChannel::ClearReceiveSinks_n(std::vector<uint32_t> ssrcs,
+                                                    bool permanent_teardown) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  if (permanent_teardown) {
+    for (uint32_t ssrc : ssrcs_n_) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+    }
+    ssrcs_n_.clear();
+  } else {
+    for (uint32_t ssrc : ssrcs) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+      ssrcs_n_.erase(ssrc);
+    }
+  }
+}
+
 bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
     const AudioReceiverParameters& params) {
   TRACE_EVENT0("webrtc", "WebRtcVoiceMediaChannel::SetReceiverParameters");
@@ -2478,6 +2501,25 @@ bool WebRtcVoiceReceiveChannel::RemoveRecvStream(uint32_t ssrc) {
   it->second->SetRawAudioSink(nullptr);
   delete it->second;
   recv_streams_.erase(it);
+
+  // For signaled streams removed during SDP negotiation
+  // (`UpdateRemoteStreams_w`), `ClearReceiveSinks_n` runs first on the network
+  // thread and erases the SSRC, making this erase a no-op. However, for
+  // unsignaled streams removed during `ResetUnsignaledRecvStream` or evicted
+  // during `MaybeCreateDefaultReceiveStream`, `ClearReceiveSinks_n` is not
+  // called. This task is strictly required in production to erase unsignaled
+  // SSRCs from `ssrcs_n_`.
+  auto erase_ssrc = [this, ssrc] {
+    RTC_DCHECK_RUN_ON(&network_thread_checker_);
+    ssrcs_n_.erase(ssrc);
+  };
+  if (call_->network_thread()->IsCurrent()) {
+    erase_ssrc();
+  } else {
+    call_->network_thread()->PostTask(
+        SafeTask(network_thread_safety_, std::move(erase_ssrc)));
+  }
+
   return true;
 }
 
@@ -2506,6 +2548,11 @@ std::optional<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrc() const {
   // In the event of multiple unsignaled ssrcs, the last in the vector will be
   // the most recent one (the one forwarded to the MediaStreamTrack).
   return unsignaled_recv_ssrcs_.back();
+}
+
+std::vector<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrcs() const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  return unsignaled_recv_ssrcs_;
 }
 
 // Not implemented.
@@ -2617,11 +2664,34 @@ void WebRtcVoiceReceiveChannel::OnPacketReceived(RtpPacketReceived packet) {
 
 bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
     const RtpPacketReceived& packet) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+
+  ssrcs_n_.insert(packet.Ssrc());
+
+  worker_thread_->PostTask(SafeTask(task_safety_.flag(), [this, packet] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    CreateDefaultReceiveStream_w(packet);
+  }));
+
+  return true;
+}
+
+void WebRtcVoiceReceiveChannel::CreateDefaultReceiveStream_w(
+    const RtpPacketReceived& packet) {
   RTC_DCHECK_RUN_ON(worker_thread_);
+  uint32_t ssrc = packet.Ssrc();
+  if (recv_streams_.find(ssrc) != recv_streams_.end()) {
+    call_->network_thread()->PostTask(
+        SafeTask(network_thread_safety_, [this, packet] {
+          RTC_DCHECK_RUN_ON(&network_thread_checker_);
+          OnPacketReceived(packet);
+        }));
+    return;
+  }
+
   // Create an unsignaled receive stream for this previously not received
   // ssrc. If there already is N unsignaled receive streams, delete the
   // oldest. See: https://bugs.chromium.org/p/webrtc/issues/detail?id=5208
-  uint32_t ssrc = packet.Ssrc();
   RTC_DCHECK(!absl::c_linear_search(unsignaled_recv_ssrcs_, ssrc));
 
   // Add new stream.
@@ -2630,7 +2700,7 @@ bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
   RTC_LOG(LS_INFO) << "Creating unsignaled receive stream for SSRC=" << ssrc;
   if (!AddRecvStream(sp)) {
     RTC_LOG(LS_WARNING) << "Could not create unsignaled receive stream.";
-    return false;
+    return;
   }
   unsignaled_recv_ssrcs_.push_back(ssrc);
   RTC_HISTOGRAM_COUNTS_LINEAR("WebRTC.Audio.NumOfUnsignaledStreams",
@@ -2665,7 +2735,12 @@ bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
         new ProxySink(default_sink_.get()));
     SetRawAudioSink(ssrc, std::move(proxy_sink));
   }
-  return true;
+
+  call_->network_thread()->PostTask(
+      SafeTask(network_thread_safety_, [this, packet] {
+        RTC_DCHECK_RUN_ON(&network_thread_checker_);
+        OnPacketReceived(packet);
+      }));
 }
 
 bool WebRtcVoiceReceiveChannel::GetStats(VoiceMediaReceiveInfo* info,
