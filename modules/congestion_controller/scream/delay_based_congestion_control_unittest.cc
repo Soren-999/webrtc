@@ -221,7 +221,7 @@ TEST(DelayBasedCongestionControlTest,
          delay_controller.IsQueueDrainedInTime(clock.CurrentTime())) {
     TransportPacketsFeedback feedback =
         feedback_generator.ProcessUntilNextFeedback(
-            DataRate::KilobitsPerSec(150), clock);
+            DataRate::KilobitsPerSec(110), clock);
     delay_controller.OnTransportPacketsFeedback(feedback, /*alr=*/false);
   }
   EXPECT_LT(clock.CurrentTime(), start_time + TimeDelta::Seconds(30));
