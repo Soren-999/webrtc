@@ -50,6 +50,24 @@
       "message": "Can you add some documentation here for why comparing only name and clockrate is sufficient in this case? (what about other parameters like profile, channel count, etc.?)",
       "revId": "c90e7124a63eed6f1dd85d5282dc06eb5a543aa0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006c6399_4bf47eaf",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-19T20:59:13Z",
+      "side": 1,
+      "message": "Actually this is a Really Good Question. Explained current logic and filed a bug to reconsider the logic.",
+      "parentUuid": "0d584e7a_9dcd0ac5",
+      "revId": "c90e7124a63eed6f1dd85d5282dc06eb5a543aa0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
