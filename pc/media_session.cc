@@ -730,7 +730,7 @@ MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
       sctp_factory_(sctp_factory),
       codec_lookup_helper_(codec_lookup_helper),
       payload_types_in_transport_trial_enabled_(
-          env.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")),
+          !env.field_trials().IsDisabled("WebRTC-PayloadTypesInTransport")),
       env_(env) {
   RTC_CHECK(transport_desc_factory_);
   RTC_CHECK(codec_lookup_helper_);
