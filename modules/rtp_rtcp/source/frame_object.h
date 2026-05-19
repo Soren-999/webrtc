@@ -73,9 +73,17 @@ class RtpFrameObject : public EncodedFrame {
     first_seq_num_ = first_seq_num;
   }
   void SetLastSeqNum(uint16_t last_seq_num) { last_seq_num_ = last_seq_num; }
+
+  // Replaces rtp_video_header_ from insertable-streams |VideoFrameMetadata|.
+  // Used when a receiver encoded frame transform rewrites frame id and
+  // dependencies (TransformableVideoReceiverFrame::SetMetadata in
+  // rtp_video_stream_receiver_frame_transformer_delegate.cc). The default RTP
+  // receive path does not call this; it passes a full RTPVideoHeader into the
+  // constructor (e.g. RtpVideoStreamReceiver2 after packet assembly).
   void SetHeaderFromMetadata(const VideoFrameMetadata& metadata);
 
  private:
+  void SyncIsDdRecoveryPoint();
   // Reference for mutable access.
   scoped_refptr<EncodedImageBuffer> image_buffer_;
   RTPVideoHeader rtp_video_header_;

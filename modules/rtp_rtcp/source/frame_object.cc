@@ -22,13 +22,18 @@
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_content_type.h"
-#include "api/video/video_frame_metadata.h"
 #include "api/video/video_frame_type.h"
 #include "api/video/video_rotation.h"
 #include "api/video/video_timing.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 
 namespace webrtc {
+
+void RtpFrameObject::SyncIsDdRecoveryPoint() {
+  is_dd_recovery_point = rtp_video_header_.generic.has_value() &&
+                         rtp_video_header_.generic->IsDdRecoveryPoint();
+}
+
 RtpFrameObject::RtpFrameObject(
     uint16_t first_seq_num,
     uint16_t last_seq_num,
@@ -107,6 +112,8 @@ RtpFrameObject::RtpFrameObject(
                                   : -1;
   timing_.flags = timing.flags;
   is_last_spatial_layer = markerBit;
+
+  SyncIsDdRecoveryPoint();
 }
 
 RtpFrameObject::~RtpFrameObject() {}
@@ -149,5 +156,6 @@ const RTPVideoHeader& RtpFrameObject::GetRtpVideoHeader() const {
 
 void RtpFrameObject::SetHeaderFromMetadata(const VideoFrameMetadata& metadata) {
   rtp_video_header_.SetFromMetadata(metadata);
+  SyncIsDdRecoveryPoint();
 }
 }  // namespace webrtc

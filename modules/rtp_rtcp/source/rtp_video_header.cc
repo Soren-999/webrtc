@@ -25,6 +25,24 @@ RTPVideoHeader::GenericDescriptorInfo::GenericDescriptorInfo(
     const GenericDescriptorInfo& other) = default;
 RTPVideoHeader::GenericDescriptorInfo::~GenericDescriptorInfo() = default;
 
+bool RTPVideoHeader::GenericDescriptorInfo::IsDdRecoveryPoint() const {
+  if (chain_diffs.empty() || decode_target_indications.empty()) {
+    return false;
+  }
+  for (DecodeTargetIndication dti : decode_target_indications) {
+    if (dti == DecodeTargetIndication::kRequired ||
+        dti == DecodeTargetIndication::kDiscardable) {
+      return false;
+    }
+  }
+  for (int diff : chain_diffs) {
+    if (diff != 0) {
+      return false;
+    }
+  }
+  return true;
+}
+
 // static
 RTPVideoHeader RTPVideoHeader::FromMetadata(
     const VideoFrameMetadata& metadata) {

@@ -57,6 +57,10 @@ struct RTPVideoHeader {
     absl::InlinedVector<int64_t, 5> dependencies;
     absl::InlinedVector<int, 4> chain_diffs;
     std::bitset<32> active_decode_targets = ~uint32_t{0};
+
+    // True when DD signals all decode targets kSwitch/kNotPresent and all
+    // chain_diffs are zero (see EncodedFrame::is_dd_recovery_point).
+    bool IsDdRecoveryPoint() const;
   };
 
   static RTPVideoHeader FromMetadata(const VideoFrameMetadata& metadata);
