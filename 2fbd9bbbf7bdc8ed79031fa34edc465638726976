@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06aefd57_2d167360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T21:38:23Z",
+      "side": 1,
+      "message": "Unfortunately there\u0027s downstream code that depends on having a default constructor :-( can you make a third direction \"sendrecv\" and have that as a default, deprecated direction?",
+      "revId": "2fbd9bbbf7bdc8ed79031fa34edc465638726976",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
