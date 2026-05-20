@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb156d4f_978aa20c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T14:09:26Z",
+      "side": 1,
+      "message": "That\u0027s not what the CL does. Please rewrite.\n\nSuggested change: \"Record DTLS handshake errors without referencing the PeerConnection object\".",
+      "revId": "b7ff215a02b7c1f9ecf3912a2488b79d015ccfbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a0cc2917_17cc5037",
@@ -14,6 +31,40 @@
       "writtenOn": "2026-05-19T19:55:45Z",
       "side": 1,
       "message": "oh nice - no need for `weak_factory_` anymore!",
+      "revId": "b7ff215a02b7c1f9ecf3912a2488b79d015ccfbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17747cef_6b3ff939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T14:09:26Z",
+      "side": 1,
+      "message": "Code is good, but the description is not right.",
+      "revId": "b7ff215a02b7c1f9ecf3912a2488b79d015ccfbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e4119a_8fc48ba9",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T14:09:26Z",
+      "side": 1,
+      "message": "This actually points out that pc/jsep_transport_controller.h does not document which thread the callbacks will be called on, which I think is worth documenting. That\u0027s a lot of callbacks..... not needed for this CL.",
       "revId": "b7ff215a02b7c1f9ecf3912a2488b79d015ccfbd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
