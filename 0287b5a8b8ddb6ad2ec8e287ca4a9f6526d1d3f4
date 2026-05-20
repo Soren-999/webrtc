@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3291d317_28d92243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T14:27:11Z",
+      "side": 1,
+      "message": "I think it looks good, but I think there\u0027s a logic error in the ToIdx function.\nIf this was copied from somewhere, that place may need updating too - or we could just RTC_CHECK that the buffer size is a power of 2.",
+      "revId": "0287b5a8b8ddb6ad2ec8e287ca4a9f6526d1d3f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc344df_4278502d",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T14:27:11Z",
+      "side": 1,
+      "message": "I\u0027m confused by this. It will give correct results if buffer_.size() is evenly divisible into 0x10000, but if it\u0027s not, I think it will not give the right number.\n\nPlease add a test where the buffer size is not a power of 2 (such as 7), and the buffer attempts to reassemble a sequence number sequence that crosses the uint16_t boundary.",
+      "fixSuggestions": [
+        {
+          "fixId": "76e7886f_11c855b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // The previous implementation:\n  //   return static_cast\u003cuint16_t\u003e(seq_num) % buffer_.size();\n  // was incorrect for buffer sizes not dividing evenly into 0x10000.\n  // Although seq_num is an int64_t, casting to uint16_t before the modulo\n  // operation caused the index to wrap around based on the uint16_t range\n  // (65536), rather than the buffer size.\n  //\n  // Example Test Case:\n  // Given a buffer size of 7.\n  // ToIdx(65535): uint16_t(65535) % 7 \u003d 3. Correct (65535 % 7 \u003d 3).\n  // ToIdx(65536): uint16_t(65536) \u003d 0. 0 % 7 \u003d 0. Incorrect. Expected: 65536 % 7 \u003d 4.\n  // ToIdx(65537): uint16_t(65537) \u003d 1. 1 % 7 \u003d 1. Incorrect. Expected: 65537 % 7 \u003d 5.\n  //\n  // The correct index should be based on the full int64_t sequence number.\n"
+            },
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.h",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "    // seq_num is an unwrapped sequence number, always non-negative.\n    return static_cast\u003csize_t\u003e(seq_num % buffer_.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0287b5a8b8ddb6ad2ec8e287ca4a9f6526d1d3f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
