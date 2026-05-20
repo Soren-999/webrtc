@@ -51,6 +51,24 @@
       "parentUuid": "5d664b0a_61d4bdda",
       "revId": "973ddc4145b41a3ad8c6fd32d48d52b9dfcd5736",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "947cebc5_329f0833",
+        "filename": "pc/srtp_session.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-20T12:46:47Z",
+      "side": 1,
+      "message": "I suspect in SDES one could update the key on a existing session. With DTLS-SRTP I wonder if update gets called even... will DCHECK and it looks tentatively good but too big for a drive-by.",
+      "parentUuid": "6a559989_186eea27",
+      "revId": "973ddc4145b41a3ad8c6fd32d48d52b9dfcd5736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

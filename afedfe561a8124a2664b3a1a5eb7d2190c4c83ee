@@ -16,6 +16,41 @@
       "message": "So this change doesn\u0027t split the classes, it just tells the SrtpSession which direction it\u0027s configured for... makes sense to me!",
       "revId": "afedfe561a8124a2664b3a1a5eb7d2190c4c83ee",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b761d427_8daf8791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-20T12:46:47Z",
+      "side": 1,
+      "message": "Yeah, splitting the classes doesn\u0027t give us much imo.",
+      "parentUuid": "8f1f72c5_47d76a53",
+      "revId": "afedfe561a8124a2664b3a1a5eb7d2190c4c83ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98cc0be_8a9e2bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-20T12:46:47Z",
+      "side": 1,
+      "message": "could you run the internal bot please?",
+      "revId": "afedfe561a8124a2664b3a1a5eb7d2190c4c83ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
