@@ -11,6 +11,8 @@
 #ifndef MODULES_AUDIO_CODING_ACM2_CALL_STATISTICS_H_
 #define MODULES_AUDIO_CODING_ACM2_CALL_STATISTICS_H_
 
+#include <atomic>
+
 #include "api/audio/audio_frame.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 
@@ -23,8 +25,7 @@
 //
 // Thread Safety
 // =============
-// Please note that this class in not thread safe. The class must be protected
-// if different APIs are called from different threads.
+// This class is thread-safe.
 //
 
 namespace webrtc {
@@ -48,13 +49,17 @@ class CallStatistics {
   // Get statistics for decoding. The statistics include the number of calls to
   // NetEq and silence generator, as well as the type of speech pulled of off
   // NetEq, c.f. declaration of AudioDecodingCallStats for detailed description.
-  const AudioDecodingCallStats& GetDecodingStatistics() const;
+  AudioDecodingCallStats GetDecodingStatistics() const;
 
  private:
-  // Reset the decoding statistics.
-  void ResetDecodingStatistics();
-
-  AudioDecodingCallStats decoding_stat_;
+  std::atomic<int> calls_to_silence_generator_{0};
+  std::atomic<int> calls_to_neteq_{0};
+  std::atomic<int> decoded_normal_{0};
+  std::atomic<int> decoded_neteq_plc_{0};
+  std::atomic<int> decoded_codec_plc_{0};
+  std::atomic<int> decoded_cng_{0};
+  std::atomic<int> decoded_plc_cng_{0};
+  std::atomic<int> decoded_muted_output_{0};
 };
 
 }  // namespace acm2
