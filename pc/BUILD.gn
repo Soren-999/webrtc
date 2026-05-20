@@ -1234,6 +1234,7 @@ rtc_library("sdp_payload_type_suggester") {
   deps = [
     ":jsep_transport_collection",
     ":session_description",
+    "../api:field_trials_view",
     "../api:jsep",
     "../api:payload_type",
     "../api:peer_connection_interface",
