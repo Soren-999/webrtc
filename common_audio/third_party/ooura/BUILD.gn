@@ -55,4 +55,52 @@ rtc_library("fft_size_256") {
     "fft_size_256/fft4g.cc",
     "fft_size_256/fft4g.h",
   ]
+
+  deps = [ "../../../rtc_base/system:arch" ]
+
+  if (current_cpu == "x86" || current_cpu == "x64") {
+    deps += [
+      ":fft_size_256_avx2",
+      "../../../rtc_base:cpu_info",
+    ]
+  }
+}
+
+if (current_cpu == "x86" || current_cpu == "x64") {
+  rtc_library("fft_size_256_avx2") {
+    sources = [
+      "fft_size_256/ooura_fft4g_avx2.cc",
+      "fft_size_256/ooura_fft4g_avx2.h",
+    ]
+    deps = [ "../../../rtc_base/system:arch" ]
+    cflags = [
+      "-mavx2",
+      "-mfma",
+    ]
+  }
+
+  rtc_library("fft_size_256_avx2_unittests") {
+    testonly = true
+    sources = [ "fft_size_256/ooura_fft4g_avx2_unittest.cc" ]
+    deps = [
+      ":fft_size_256",
+      ":fft_size_256_avx2",
+      "../../../rtc_base:cpu_info",
+      "../../../rtc_base/system:arch",
+      "../../../test:test_support",
+      "//testing/gtest",
+    ]
+  }
+}
+
+# Standalone perf/power A/B runner: invokes WebRtc_rdft on a 20 ms cadence for
+# a configurable duration. Useful for comparing scalar vs AVX2 paths.
+rtc_executable("rdft_perf_runner") {
+  testonly = true
+  sources = [ "fft_size_256/rdft_perf_runner.cc" ]
+  deps = [
+    ":fft_size_256",
+    "//third_party/abseil-cpp/absl/flags:flag",
+    "//third_party/abseil-cpp/absl/flags:parse",
+  ]
 }

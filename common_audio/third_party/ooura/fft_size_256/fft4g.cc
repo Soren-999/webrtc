@@ -290,8 +290,67 @@ Appendix :
 
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
+#include <cstring>
+
+#include "rtc_base/system/arch.h"
+
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+#include <atomic>
+
+#include "common_audio/third_party/ooura/fft_size_256/ooura_fft4g_avx2.h"
+#include "rtc_base/cpu_info.h"
+#endif
 
 namespace webrtc {
+
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+namespace {
+
+// Tri-state override controlled by `WebRtc_rdft_SetUseAvx2`:
+//   -1: not explicitly set; fall back to env var + CPU detection.
+//    0: AVX2 disabled.
+//    1: AVX2 enabled (still gated on CPU support at decision time).
+std::atomic<int> g_avx2_override{-1};
+
+bool DetectAvx2FromEnv() {
+  const char* env = std::getenv("WEBRTC_RDFT_DISABLE_AVX2");
+  if (env != nullptr && env[0] != '\0' &&
+      !(env[0] == '0' && env[1] == '\0')) {
+    return false;
+  }
+  return cpu_info::Supports(cpu_info::ISA::kAVX2);
+}
+
+bool ResolveUseAvx2() {
+  const int override_value = g_avx2_override.load(std::memory_order_relaxed);
+  if (override_value >= 0) {
+    return override_value != 0 &&
+           cpu_info::Supports(cpu_info::ISA::kAVX2);
+  }
+  // Cache the env-var + CPU-detection result on first use.
+  static const bool kFromEnv = DetectAvx2FromEnv();
+  return kFromEnv;
+}
+
+}  // namespace
+#endif  // defined(WEBRTC_ARCH_X86_FAMILY)
+
+void WebRtc_rdft_SetUseAvx2(bool enabled) {
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+  g_avx2_override.store(enabled ? 1 : 0, std::memory_order_relaxed);
+#else
+  (void)enabled;
+#endif
+}
+
+bool WebRtc_rdft_GetUseAvx2() {
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+  return ResolveUseAvx2();
+#else
+  return false;
+#endif
+}
 
 namespace {
 
@@ -839,13 +898,33 @@ void WebRtc_rdft(size_t n, int isgn, float* a, size_t* ip, float* w) {
     nc = n >> 2;
     makect(nc, ip, w + nw);
   }
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+  const bool use_avx2 = ResolveUseAvx2();
+#else
+  constexpr bool use_avx2 = false;
+#endif
   if (isgn >= 0) {
     if (n > 4) {
       bitrv2(n, ip + 2, a);
-      cftfsub(n, a, w);
-      rftfsub(n, a, nc, w + nw);
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+      if (use_avx2) {
+        cftfsub_AVX2(n, a, w);
+        rftfsub_AVX2(n, a, nc, w + nw);
+      } else
+#endif
+      {
+        cftfsub(n, a, w);
+        rftfsub(n, a, nc, w + nw);
+      }
     } else if (n == 4) {
-      cftfsub(n, a, w);
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+      if (use_avx2) {
+        cftfsub_AVX2(n, a, w);
+      } else
+#endif
+      {
+        cftfsub(n, a, w);
+      }
     }
     xi = a[0] - a[1];
     a[0] += a[1];
@@ -854,11 +933,27 @@ void WebRtc_rdft(size_t n, int isgn, float* a, size_t* ip, float* w) {
     a[1] = 0.5f * (a[0] - a[1]);
     a[0] -= a[1];
     if (n > 4) {
-      rftbsub(n, a, nc, w + nw);
-      bitrv2(n, ip + 2, a);
-      cftbsub(n, a, w);
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+      if (use_avx2) {
+        rftbsub_AVX2(n, a, nc, w + nw);
+        bitrv2(n, ip + 2, a);
+        cftbsub_AVX2(n, a, w);
+      } else
+#endif
+      {
+        rftbsub(n, a, nc, w + nw);
+        bitrv2(n, ip + 2, a);
+        cftbsub(n, a, w);
+      }
     } else if (n == 4) {
-      cftfsub(n, a, w);
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+      if (use_avx2) {
+        cftfsub_AVX2(n, a, w);
+      } else
+#endif
+      {
+        cftfsub(n, a, w);
+      }
     }
   }
 }
