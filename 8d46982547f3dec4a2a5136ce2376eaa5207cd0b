@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59dc0eb_3fc1a070",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5798
+      },
+      "writtenOn": "2026-05-20T22:06:49Z",
+      "side": 0,
+      "message": "For clarity and to enable static analysis, please add the thread guard annotation to this member, as it is accessed under `queue_lock_`.\n\n```cpp\nstd::unique_ptr\u003cSharedMemoryFactory\u003e shared_memory_factory_ RTC_GUARDED_BY(\u0026queue_lock_);\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "8d46982547f3dec4a2a5136ce2376eaa5207cd0b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

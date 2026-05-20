@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca845879_55746cd8",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5798
+      },
+      "writtenOn": "2026-05-20T22:06:49Z",
+      "side": 1,
+      "message": "There is a race condition here. `CaptureFrame()` only acquires `latest_frame_lock_`. If it runs between line 111 and 113, it will try to access `latest_available_frame_`, which is now a dangling pointer because `queue_.Reset()` has already destroyed the frame.\n\nYou should acquire `latest_frame_lock_` and nullify `latest_available_frame_` BEFORE calling `queue_.Reset()`.\n\nExample:\n```cpp\n    MutexLock lock(\u0026queue_lock_);\n    shared_memory_factory_ \u003d std::move(shared_memory_factory);\n    {\n      MutexLock latest_frame_lock(\u0026latest_frame_lock_);\n      latest_available_frame_ \u003d nullptr;\n    }\n    queue_.Reset();\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "a8f6320cf441f332068550bc2f922dc5e6ac891f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
