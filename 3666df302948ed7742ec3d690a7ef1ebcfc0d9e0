@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd0e364_72a3ab43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-20T07:48:31Z",
+      "side": 1,
+      "message": "WPT disabled in https://chromium-review.googlesource.com/c/chromium/src/+/7857772 even though I think it passes for the wrong reason now.",
+      "revId": "3666df302948ed7742ec3d690a7ef1ebcfc0d9e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2184d01f_0def96fe",
