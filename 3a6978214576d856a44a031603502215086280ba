@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec639dd_f886eee2",
+        "filename": "call/payload_type_picker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T09:04:17Z",
+      "side": 1,
+      "message": "Prefer to pass around \u0027Environment\u0027 instead of just the field trials.\n\nit is a bit harder, but same time saves you against forgetting to pass around the field trial and accidentally relying on the defaults.",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 51
+      },
+      "revId": "3a6978214576d856a44a031603502215086280ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b28cec_4481e437",
+        "filename": "call/payload_type_picker_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T09:04:17Z",
+      "side": 1,
+      "message": "please expand auto in the new tests to make them more readable.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 6
+      },
+      "revId": "3a6978214576d856a44a031603502215086280ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
