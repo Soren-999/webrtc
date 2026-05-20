@@ -22,6 +22,30 @@
       },
       "revId": "a8f6320cf441f332068550bc2f922dc5e6ac891f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef52e488_3aaf4f9f",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5798
+      },
+      "writtenOn": "2026-05-20T22:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca845879_55746cd8",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "a8f6320cf441f332068550bc2f922dc5e6ac891f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
