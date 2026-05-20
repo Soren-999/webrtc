@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ae8d1e_6a54ab74",
+        "filename": "pc/channel_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T20:49:57Z",
+      "side": 1,
+      "message": "Drive-by: PCMU and PCMA always have clock rate 8000, and iSAC is removed from the codebase. While this is test-only, it still looks strange.",
+      "fixSuggestions": [
+        {
+          "fixId": "5c3ad498_5e8416ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/channel_unittest.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "const webrtc::Codec kPcmuCodec \u003d webrtc::CreateAudioCodec(0, \"PCMU\", 8000, 1);\nconst webrtc::Codec kPcmaCodec \u003d webrtc::CreateAudioCodec(8, \"PCMA\", 8000, 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ca5242ce556d51a744fbf8efa0b78c2e4c25760",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
