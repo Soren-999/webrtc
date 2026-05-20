@@ -16,6 +16,210 @@
       "message": "Looks better?",
       "revId": "a6a708f0b8f93e7fd70985e3feccf99bf465423b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f204394_49ae7bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T10:55:14Z",
+      "side": 1,
+      "message": "Yes, thank you!\nLooks much better.",
+      "parentUuid": "b5b040bd_3111a2a0",
+      "revId": "a6a708f0b8f93e7fd70985e3feccf99bf465423b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7cdc1e_db4306ef",
+        "filename": "call/payload_type_picker_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T10:55:14Z",
+      "side": 1,
+      "message": "Either #include \"api/environment/environment.h\"\nor skip mentioning \u0027Environment\u0027 type directly:\n`RtpHeaderExtensionRecorder recorder(CreateTestEnvironment());`",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb6eeb96_70abd6d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 275,
+                "endChar": 0
+              },
+              "replacement": "  RtpHeaderExtensionRecorder recorder(CreateTestEnvironment());\n"
+            },
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "  RtpHeaderExtensionRecorder recorder(CreateTestEnvironment());\n"
+            },
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "  RtpHeaderExtensionRecorder recorder(CreateTestEnvironment(\n      {.field_trials \u003d \"WebRTC-ErrorOnRtpExtensionRedefinition/Enabled/\"}));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6a708f0b8f93e7fd70985e3feccf99bf465423b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f628fde7_af535997",
+        "filename": "pc/sdp_payload_type_suggester.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T10:55:14Z",
+      "side": 1,
+      "message": "prefer to put Environment as 1st construction parameter.\n\n(and feel free to drop \u0027explicit\u0027 now that constructor has two arguments.\nBut keeping it is allowed too)",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ca352f7_4ea24e31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  SdpPayloadTypeSuggester(const Environment\u0026 env,\n                          PeerConnectionInterface::BundlePolicy bundle_policy)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6a708f0b8f93e7fd70985e3feccf99bf465423b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d507935b_c63cf074",
+        "filename": "pc/sdp_payload_type_suggester.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T10:55:14Z",
+      "side": 1,
+      "message": "Prefer to put Environment as first member variable.\n\n\n\n```suggestion\n\n  const Environment env_;\n  PayloadTypePicker payload_type_picker_;\n  RtpHeaderExtensionPicker rtp_header_extension_picker_;\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "a6a708f0b8f93e7fd70985e3feccf99bf465423b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c15b690_30a30848",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-20T10:55:14Z",
+      "side": 1,
+      "message": "\u0027auto\u0027 is recommended when capturing result of std::make_unique\n\n\nhttps://google.github.io/styleguide/cppguide.html#Type_deduction\n“you can assume that the return type of make_unique\u003cFoo\u003e() is obvious”",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b6f5e03a_3195c33b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    auto audio \u003d std::make_unique\u003cAudioContentDescription\u003e();\n"
+            },
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  auto offer \u003d std::make_unique\u003cSessionDescription\u003e();\n"
+            },
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  auto offer \u003d std::make_unique\u003cSessionDescription\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6a708f0b8f93e7fd70985e3feccf99bf465423b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
