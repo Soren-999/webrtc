@@ -333,6 +333,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // Apply RTC_GUARDED_BY(worker_thread_) when no longer accessed from unknown
   // threads. Alternatively make const.
   scoped_refptr<FrameEncryptorInterface> frame_encryptor_;
+  scoped_refptr<SframeEncrypterInterface> sframe_encrypter_;
   // `last_transaction_id_` is used to verify that `SetParameters` is receiving
   // the parameters object that was last returned from `GetParameters`.
   // As such, it is used for internal verification and is not observable by the

@@ -135,6 +135,8 @@ class RtpReceiverBase : public RtpReceiverInternal {
   std::optional<uint32_t> signaled_ssrc_ RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameDecryptorInterface> frame_decryptor_
       RTC_GUARDED_BY(worker_thread_);
+  scoped_refptr<SframeDecrypterInterface> sframe_decrypter_
+      RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_
       RTC_GUARDED_BY(worker_thread_);
 

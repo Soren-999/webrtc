@@ -1,0 +1,71 @@
+# Copyright 2025 The WebRTC project authors. All Rights Reserved.
+#
+# Use of this source code is governed by a BSD-style license
+# that can be found in the LICENSE file in the root of the source
+# tree. An additional intellectual property rights grant can be found
+# in the file PATENTS.  All contributing project authors may
+# be found in the AUTHORS file in the root of the source tree.
+
+import("../../webrtc.gni")
+
+rtc_library("sframe_media_encrypter_interface") {
+  visibility = [ "*" ]
+  sources = [ "sframe_media_encrypter_interface.h" ]
+  deps = [
+    "../../api:rtc_error",
+    "../../api:sframe_encrypter_interface",
+  ]
+}
+
+rtc_library("sframe_media_decrypter_interface") {
+  visibility = [ "*" ]
+  sources = [ "sframe_media_decrypter_interface.h" ]
+  deps = [
+    "../../api:rtc_error",
+    "../../api:sframe_decrypter_interface",
+  ]
+}
+
+rtc_library("sframe_encrypter") {
+  visibility = [ "*" ]
+  sources = [
+    "sframe_encrypter.cc",
+    "sframe_encrypter.h",
+  ]
+  deps = [
+    ":sframe_media_encrypter_interface",
+    "../../api:make_ref_counted",
+    "../../api:scoped_refptr",
+    "../../api:sframe_types",
+  ]
+  public_deps =  # no-presubmit-check TODO(webrtc:8603)
+      [ "//third_party/sframe" ]
+}
+
+rtc_library("sframe_decrypter") {
+  visibility = [ "*" ]
+  sources = [
+    "sframe_decrypter.cc",
+    "sframe_decrypter.h",
+  ]
+  deps = [
+    ":sframe_media_decrypter_interface",
+    "../../api:make_ref_counted",
+    "../../api:scoped_refptr",
+    "../../api:sframe_types",
+  ]
+  public_deps =  # no-presubmit-check TODO(webrtc:8603)
+      [ "//third_party/sframe" ]
+}
+
+if (rtc_include_tests) {
+  rtc_library("sframe_unittests") {
+    testonly = true
+    sources = [ "sframe_encrypter_decrypter_unittest.cc" ]
+    deps = [
+      ":sframe_decrypter",
+      ":sframe_encrypter",
+      "../../test:test_support",
+    ]
+  }
+}

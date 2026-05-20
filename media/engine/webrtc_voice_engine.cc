@@ -60,6 +60,8 @@
 #include "api/rtp_transceiver_direction.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/sframe/sframe_decrypter_interface.h"
+#include "api/sframe/sframe_encrypter_interface.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/bitrate_settings.h"
 #include "api/transport/rtp/rtp_source.h"
@@ -1703,6 +1705,15 @@ void WebRtcVoiceSendChannel::SetFrameEncryptor(
   }
 }
 
+void WebRtcVoiceSendChannel::SetSframeEncrypter(
+    uint32_t ssrc,
+    scoped_refptr<SframeEncrypterInterface> sframe_encrypter) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  // TODO(bugs.webrtc.org/479862368): Forward sframe encrypter to the
+  // send stream so it can be used in the RTP send pipeline.
+  RTC_LOG(LS_INFO) << "SetSframeEncrypter: ssrc=" << ssrc;
+}
+
 bool WebRtcVoiceSendChannel::InsertDtmf(uint32_t ssrc,
                                         int event,
                                         int duration) {
@@ -2601,6 +2612,15 @@ void WebRtcVoiceReceiveChannel::SetFrameDecryptor(
   if (ssrc == 0) {
     unsignaled_frame_decryptor_ = frame_decryptor;
   }
+}
+
+void WebRtcVoiceReceiveChannel::SetSframeDecrypter(
+    uint32_t ssrc,
+    scoped_refptr<SframeDecrypterInterface> sframe_decrypter) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  // TODO(bugs.webrtc.org/479862368): Forward sframe decrypter to the
+  // receive stream so it can be used in the RTP receive pipeline.
+  RTC_LOG(LS_INFO) << "SetSframeDecrypter: ssrc=" << ssrc;
 }
 
 void WebRtcVoiceReceiveChannel::OnPacketReceived(RtpPacketReceived packet) {
