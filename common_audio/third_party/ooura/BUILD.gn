@@ -28,6 +28,7 @@ rtc_library("fft_size_128") {
     if (is_posix || is_fuchsia) {
       cflags += [ "-msse2" ]
     }
+    deps += [ ":fft_size_128_avx2" ]
   }
 
   if (rtc_build_with_neon) {
@@ -47,6 +48,51 @@ rtc_library("fft_size_128") {
 
   if (current_cpu == "mipsel" && mips_float_abi == "hard") {
     sources += [ "fft_size_128/ooura_fft_mips.cc" ]
+  }
+}
+
+# AVX2 + FMA variants of the SSE2 kernels, isolated in their own
+# translation unit so the rest of `fft_size_128` remains buildable
+# (and runnable) on non-AVX2 hosts. Runtime selection happens in
+# `OouraFft`. Only defined on x86/x64.
+if (current_cpu == "x86" || current_cpu == "x64") {
+  rtc_library("fft_size_128_avx2") {
+    sources = [
+      "fft_size_128/ooura_fft_avx2.cc",
+      "fft_size_128/ooura_fft_tables_neon_sse2.h",
+    ]
+    deps = [ "../../../rtc_base/system:arch" ]
+    cflags = [
+      "-mavx2",
+      "-mfma",
+    ]
+  }
+
+  if (rtc_include_tests && !build_with_chromium) {
+    rtc_library("fft_size_128_avx2_unittests") {
+      testonly = true
+      sources = [ "fft_size_128/ooura_fft_avx2_unittest.cc" ]
+      deps = [
+        ":fft_size_128",
+        ":fft_size_128_avx2",
+        "../../../rtc_base:cpu_info",
+        "../../../rtc_base/system:arch",
+        "../../../test:test_support",
+        "//testing/gtest",
+      ]
+    }
+
+    # Standalone perf/power A/B runner: invokes `OouraFft::Fft` on a 20 ms
+    # cadence for `--duration_s` seconds and reports per-tick statistics.
+    rtc_executable("ooura_fft_128_perf_runner") {
+      testonly = true
+      sources = [ "fft_size_128/ooura_fft_128_perf_runner.cc" ]
+      deps = [
+        ":fft_size_128",
+        "//third_party/abseil-cpp/absl/flags:flag",
+        "//third_party/abseil-cpp/absl/flags:parse",
+      ]
+    }
   }
 }
 

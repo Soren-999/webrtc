@@ -390,6 +390,10 @@ if (rtc_include_tests && !build_with_chromium) {
       "//third_party/abseil-cpp/absl/base:core_headers",
     ]
 
+    if (current_cpu == "x86" || current_cpu == "x64") {
+      deps += [ "third_party/ooura:fft_size_128_avx2_unittests" ]
+    }
+
     if (is_android) {
       shard_timeout = 900
     }

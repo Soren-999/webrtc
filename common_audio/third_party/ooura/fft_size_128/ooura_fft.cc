@@ -23,9 +23,16 @@
 
 #include "common_audio/third_party/ooura/fft_size_128/ooura_fft.h"
 
+#include <cstdlib>
+#include <cstring>
+
 #include "common_audio/third_party/ooura/fft_size_128/ooura_fft_tables_common.h"
 #include "rtc_base/cpu_info.h"
 #include "rtc_base/system/arch.h"
+
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+#include <atomic>
+#endif
 
 namespace webrtc {
 
@@ -313,19 +320,74 @@ void rftbsub_128_C(float* a) {
 
 }  // namespace
 
+#if defined(WEBRTC_ARCH_X86_FAMILY)
+namespace {
+
+// Tri-state override controlled by `OouraFft_SetUseAvx2`:
+//   -1 = unset (env var + CPU detection decide), 0 = forced off,
+//    1 = forced on (subject to CPU support).
+std::atomic<int> g_ooura_fft_avx2_override{-1};
+
+bool ResolveUseAvx2() {
+  const int override_value =
+      g_ooura_fft_avx2_override.load(std::memory_order_relaxed);
+  if (override_value == 0) {
+    return false;
+  }
+  if (!cpu_info::Supports(cpu_info::ISA::kAVX2) ||
+      !cpu_info::Supports(cpu_info::ISA::kFMA3)) {
+    return false;
+  }
+  if (override_value == 1) {
+    return true;
+  }
+  // Default-off: A/B measurements on Windows/clang-cl showed the AVX2
+  // port of `cft1st_128` is ~20% slower than the SSE2 baseline on this
+  // class of hardware (cross-lane shuffle overhead dominates the gain
+  // from doubling per-iteration work). The path stays available for
+  // opt-in experimentation; enable it via `OouraFft_SetUseAvx2(true)`
+  // or by setting the env var `WEBRTC_OOURA_FFT_ENABLE_AVX2` to a
+  // non-empty value other than "0".
+  const char* env = std::getenv("WEBRTC_OOURA_FFT_ENABLE_AVX2");
+  if (env == nullptr || env[0] == '\0') {
+    return false;
+  }
+  return std::strcmp(env, "0") != 0;
+}
+
+}  // namespace
+
+void OouraFft_SetUseAvx2(bool enabled) {
+  g_ooura_fft_avx2_override.store(enabled ? 1 : 0, std::memory_order_relaxed);
+}
+
+bool OouraFft_GetUseAvx2() {
+  return ResolveUseAvx2();
+}
+#else
+void OouraFft_SetUseAvx2(bool /*enabled*/) {}
+bool OouraFft_GetUseAvx2() {
+  return false;
+}
+#endif  // defined(WEBRTC_ARCH_X86_FAMILY)
+
 OouraFft::OouraFft([[maybe_unused]] bool sse2_available) {
 #if defined(WEBRTC_ARCH_X86_FAMILY)
   use_sse2_ = sse2_available;
+  use_avx2_ = sse2_available && ResolveUseAvx2();
 #else
   use_sse2_ = false;
+  use_avx2_ = false;
 #endif
 }
 
 OouraFft::OouraFft() {
 #if defined(WEBRTC_ARCH_X86_FAMILY)
   use_sse2_ = cpu_info::Supports(cpu_info::ISA::kSSE2);
+  use_avx2_ = ResolveUseAvx2();
 #else
   use_sse2_ = false;
+  use_avx2_ = false;
 #endif
 }
 
@@ -354,7 +416,9 @@ void OouraFft::cft1st_128(float* a) const {
 #elif defined(WEBRTC_HAS_NEON)
   cft1st_128_neon(a);
 #elif defined(WEBRTC_ARCH_X86_FAMILY)
-  if (use_sse2_) {
+  if (use_avx2_) {
+    cft1st_128_AVX2(a);
+  } else if (use_sse2_) {
     cft1st_128_SSE2(a);
   } else {
     cft1st_128_C(a);
@@ -369,7 +433,9 @@ void OouraFft::cftmdl_128(float* a) const {
 #elif defined(WEBRTC_HAS_NEON)
   cftmdl_128_neon(a);
 #elif defined(WEBRTC_ARCH_X86_FAMILY)
-  if (use_sse2_) {
+  if (use_avx2_) {
+    cftmdl_128_AVX2(a);
+  } else if (use_sse2_) {
     cftmdl_128_SSE2(a);
   } else {
     cftmdl_128_C(a);
@@ -384,7 +450,9 @@ void OouraFft::rftfsub_128(float* a) const {
 #elif defined(WEBRTC_HAS_NEON)
   rftfsub_128_neon(a);
 #elif defined(WEBRTC_ARCH_X86_FAMILY)
-  if (use_sse2_) {
+  if (use_avx2_) {
+    rftfsub_128_AVX2(a);
+  } else if (use_sse2_) {
     rftfsub_128_SSE2(a);
   } else {
     rftfsub_128_C(a);
@@ -400,7 +468,9 @@ void OouraFft::rftbsub_128(float* a) const {
 #elif defined(WEBRTC_HAS_NEON)
   rftbsub_128_neon(a);
 #elif defined(WEBRTC_ARCH_X86_FAMILY)
-  if (use_sse2_) {
+  if (use_avx2_) {
+    rftbsub_128_AVX2(a);
+  } else if (use_sse2_) {
     rftbsub_128_SSE2(a);
   } else {
     rftbsub_128_C(a);

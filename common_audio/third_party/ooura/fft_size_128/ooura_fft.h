@@ -20,6 +20,13 @@ void cft1st_128_SSE2(float* a);
 void cftmdl_128_SSE2(float* a);
 void rftfsub_128_SSE2(float* a);
 void rftbsub_128_SSE2(float* a);
+// AVX2 + FMA variants. Each is behaviour-equivalent to the matching
+// `*_SSE2` routine up to floating-point reordering of associative
+// sums; runtime selection happens in `OouraFft`.
+void cft1st_128_AVX2(float* a);
+void cftmdl_128_AVX2(float* a);
+void rftfsub_128_AVX2(float* a);
+void rftbsub_128_AVX2(float* a);
 #endif
 
 #if defined(MIPS_FPU_LE)
@@ -57,7 +64,29 @@ class OouraFft {
   void cftbsub_128(float* a) const;
   void bitrv2_128(float* a) const;
   bool use_sse2_;
+  bool use_avx2_;
 };
+
+// Runtime opt-in for the AVX2 path used by `OouraFft`. Intended for
+// power/perf A/B experiments. The flag is process-wide and is consulted
+// the next time an `OouraFft` instance is constructed.
+//
+// Resolution order at `OouraFft` construction:
+//   1. If `OouraFft_SetUseAvx2` has been called explicitly, that value
+//      wins (subject to CPU support).
+//   2. Otherwise, if the environment variable
+//      `WEBRTC_OOURA_FFT_ENABLE_AVX2` is set to a non-empty value other
+//      than "0", AVX2 is enabled (subject to CPU support).
+//   3. Otherwise, AVX2 is disabled.
+//
+// AVX2 is opt-in (not auto-enabled on capable CPUs) because A/B testing
+// of `cft1st_128_AVX2` showed it regresses against the SSE2 baseline on
+// the hardware we measured. The path is kept for further experimentation
+// only.
+//
+// On non-x86 builds these are no-ops / always return false.
+void OouraFft_SetUseAvx2(bool enabled);
+bool OouraFft_GetUseAvx2();
 
 }  // namespace webrtc
 
