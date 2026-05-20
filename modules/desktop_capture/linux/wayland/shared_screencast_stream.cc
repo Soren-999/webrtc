@@ -103,7 +103,16 @@ class SharedScreenCastStreamPrivate {
   }
   void SetSharedMemoryFactory(
       std::unique_ptr<webrtc::SharedMemoryFactory> shared_memory_factory) {
+    MutexLock lock(&queue_lock_);
     shared_memory_factory_ = std::move(shared_memory_factory);
+    // Clear any frames currently in the queue and any cached latest frame, so
+    // that we do not propagate frames allocated prior to setting the new
+    // shared memory factory.
+    // Acquire latest_frame_lock_ first to safely clear latest_available_frame_
+    // before resetting queue_, avoiding Use-After-Free on concurrent captures.
+    MutexLock latest_frame_lock(&latest_frame_lock_);
+    latest_available_frame_ = nullptr;
+    queue_.Reset();
   }
   void StopScreenCastStream();
   std::unique_ptr<SharedDesktopFrame> CaptureFrame();
@@ -137,7 +146,8 @@ class SharedScreenCastStreamPrivate {
 
   int64_t modifier_;
   std::unique_ptr<EglDmaBuf> egl_dmabuf_;
-  std::unique_ptr<SharedMemoryFactory> shared_memory_factory_;
+  std::unique_ptr<SharedMemoryFactory> shared_memory_factory_
+      RTC_GUARDED_BY(&queue_lock_);
 
   // PipeWire types
   std::unique_ptr<PipeWireInitializer> pw_initializer_;
