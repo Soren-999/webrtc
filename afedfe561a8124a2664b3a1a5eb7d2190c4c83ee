@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1f72c5_47d76a53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T12:10:18Z",
+      "side": 1,
+      "message": "So this change doesn\u0027t split the classes, it just tells the SrtpSession which direction it\u0027s configured for... makes sense to me!",
+      "revId": "afedfe561a8124a2664b3a1a5eb7d2190c4c83ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

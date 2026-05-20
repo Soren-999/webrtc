@@ -33,6 +33,24 @@
       "message": "maybe merge those two as well? Only used by SRTP session in the same place. Might have made more sense for SDES ...",
       "revId": "973ddc4145b41a3ad8c6fd32d48d52b9dfcd5736",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a559989_186eea27",
+        "filename": "pc/srtp_session.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-20T12:10:18Z",
+      "side": 1,
+      "message": "Seems like one initializes and the other doesn\u0027t. That\u0027s not enough difference to keep them separate - if you really need to initialize that late, a bool \"inited\" will get you that.",
+      "parentUuid": "5d664b0a_61d4bdda",
+      "revId": "973ddc4145b41a3ad8c6fd32d48d52b9dfcd5736",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
