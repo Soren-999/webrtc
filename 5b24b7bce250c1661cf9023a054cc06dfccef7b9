@@ -486,6 +486,24 @@
       "parentUuid": "585598e6_3ec38031",
       "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fdb3546_9cb371e5",
+        "filename": "modules/rtp_rtcp/include/rtp_header_extension_map.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:38:10Z",
+      "side": 1,
+      "message": "Based on this suggestion I got another idea: do not use \u0027StrongAlias\u0027 helper given there is extra type RtpHeaderExtensionId anyway.\n\ninstead implement manually few things StrongAlias provides:\naccessor \u0027value\u0027 (or accessor \u0027*\u0027), or do not re-implement accessor at all in favor of the (in the future) explicit conversion operator, default comparision for equality, may be order comparison [but may be don\u0027t add order - it is not natural for these ids]\n\nas an implementation details use \u0027uint8_t\u0027 to have size smaller, but in the api take and return \u0027int\u0027.\n\n\n[regarding copying it into every packet... That wasn\u0027t initial design choice, but later it turned out to be simplest. individual packets do need to know id\u003c-\u003etype mapping to return the right extension when it is queried or set by type, and keeping this map was simplest. but sure such design can be changed.]",
+      "parentUuid": "203c6dea_27636c94",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
