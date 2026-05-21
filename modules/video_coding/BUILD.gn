@@ -575,7 +575,8 @@ rtc_library("webrtc_vp8_temporal_layers") {
   ]
 }
 
-# This target includes VP9 files that may be used for any VP9 codec, internal SW or external HW.
+# This target includes VP9 files that may be used for any VP9 codec, internal SW
+# or external HW.
 rtc_library("webrtc_vp9_helpers") {
   sources = [
     "codecs/vp9/svc_config.cc",
@@ -1019,6 +1020,7 @@ if (rtc_include_tests) {
       "../../media:rtc_simulcast_encoder_adapter",
       "../../rtc_base:checks",
       "../../rtc_base:timeutils",
+      "../../test:create_test_environment",
       "../../test:create_test_field_trials",
       "../../test:fileutils",
       "../../test:test_support",
