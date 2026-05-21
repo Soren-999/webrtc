@@ -138,6 +138,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49a89c36_66d6148b",
+        "filename": "api/DEPS",
+        "patchSetId": 13
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "Typical \"exceptions accumulate until someone calls them out\".\nI see that StrFormat isn\u0027t mentioned in g3doc/abseil-in-webrtc, I think we should discuss this before changing the toplevel DEPS.\nLeaving as-is for now.",
+      "parentUuid": "8001523e_98718ab5",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6c1a8bfa_5bac88ae",
         "filename": "api/rtp_header_extension_id.h",
         "patchSetId": 13
@@ -149,6 +167,24 @@
       "writtenOn": "2026-05-21T13:08:47Z",
       "side": 1,
       "message": "Would be good to add a bit of class description.\nSuch description can refer rfc8285 where these particular ids are defined.",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a900345_90137dd9",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6c1a8bfa_5bac88ae",
       "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -166,6 +202,30 @@
       "writtenOn": "2026-05-21T13:08:47Z",
       "side": 1,
       "message": "put factory functions before the constructors.\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n“4. Factory functions\n5. Constructors and assignment operators”",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f05883f_5074de8f",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c8181c_e4ecf5fc",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -199,6 +259,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25742ab_91a650cc",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "I don\u0027t know - all that I\u0027m sure of is that the assignments downstream are of the form \"int x \u003d extension.id\" where extension has an RtpHeaderExtensionId id field.\n\nI\u0027m happy to generate errors on new implicit conversions!",
+      "parentUuid": "69969501_76b378f7",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6aed48_b6e71f50",
@@ -212,6 +296,24 @@
       "writtenOn": "2026-05-21T13:08:47Z",
       "side": 1,
       "message": "There are two ways for representing \u0027id not set\u0027 - special value 0, and std::nullopt.\n\nThis type suggests both. I think it would be good to propose single way of representing \u0027value not set\u0027.\n\n(But I do not have strong opinion which way should it be)",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13558b64_210f56bc",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "I thought this was being used, but it isn\u0027t - so under the YAGNI principle (You Ain\u0027t Gonna Need It), we can remove this.",
+      "parentUuid": "dd6aed48_b6e71f50",
       "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -247,6 +349,24 @@
           ]
         }
       ],
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62928b4d_75a8e2ef",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "TODO added.",
+      "parentUuid": "364723a3_8f5e4c36",
       "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -288,6 +408,30 @@
           ]
         }
       ],
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a0f6ae_1b8f9db9",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:24:09Z",
+      "side": 1,
+      "message": "For a single-word variable, pass-by-value should be simpler than pass-by-reference...",
+      "parentUuid": "07f96f80_9ff4dd08",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 69
+      },
       "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
