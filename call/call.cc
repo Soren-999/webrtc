@@ -1459,17 +1459,18 @@ void Call::DeliverRtpPacket(MediaType media_type,
     sink = receiver_controller.ResolveSink(packet);
   }
 
-  if (media_type == MediaType::AUDIO && sink != nullptr) {
+  if (sink != nullptr) {
     sink->OnRtpPacket(packet);
     if (worker_thread_->IsCurrent()) {
       RTC_DCHECK_RUN_ON(worker_thread_);
       NotifyBweOfReceivedPacket(packet, media_type);
     } else {
-      worker_thread_->PostTask(SafeTask(
-          task_safety_.flag(), [this, packet = std::move(packet)]() mutable {
-            RTC_DCHECK_RUN_ON(worker_thread_);
-            NotifyBweOfReceivedPacket(packet, MediaType::AUDIO);
-          }));
+      worker_thread_->PostTask(
+          SafeTask(task_safety_.flag(),
+                   [this, packet = std::move(packet), media_type]() mutable {
+                     RTC_DCHECK_RUN_ON(worker_thread_);
+                     NotifyBweOfReceivedPacket(packet, media_type);
+                   }));
     }
     return;
   }
