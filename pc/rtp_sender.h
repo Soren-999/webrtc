@@ -44,6 +44,7 @@
 #include "media/base/audio_source.h"
 #include "media/base/codec.h"
 #include "media/base/media_channel.h"
+#include "modules/sframe/sframe_media_encrypter_interface.h"
 #include "pc/dtmf_sender.h"
 #include "pc/legacy_stats_collector_interface.h"
 #include "pc/scoped_operations_batcher.h"
@@ -333,6 +334,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // Apply RTC_GUARDED_BY(worker_thread_) when no longer accessed from unknown
   // threads. Alternatively make const.
   scoped_refptr<FrameEncryptorInterface> frame_encryptor_;
+  scoped_refptr<SframeMediaEncrypterInterface> sframe_encrypter_;
   // `last_transaction_id_` is used to verify that `SetParameters` is receiving
   // the parameters object that was last returned from `GetParameters`.
   // As such, it is used for internal verification and is not observable by the
