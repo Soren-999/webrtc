@@ -114,6 +114,12 @@ class MockVoiceMediaReceiveChannelInterface
               GetUnsignaledSsrc,
               (),
               (const, override));
+  MOCK_METHOD(std::vector<uint32_t>, GetUnsignaledSsrcs, (), (const, override));
+  MOCK_METHOD(void, SetReceiveSsrcs_n, (const flat_set<uint32_t>&), (override));
+  MOCK_METHOD(void,
+              ClearReceiveSinks_n,
+              (std::vector<uint32_t>, bool),
+              (override));
   MOCK_METHOD(void, OnDemuxerCriteriaUpdatePending, (), (override));
   MOCK_METHOD(void, OnDemuxerCriteriaUpdateComplete, (), (override));
   MOCK_METHOD(void,

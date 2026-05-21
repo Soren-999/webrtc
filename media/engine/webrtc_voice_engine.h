@@ -62,6 +62,7 @@
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -342,6 +343,9 @@ class WebRtcVoiceReceiveChannel final
           : network_thread_safety_->SetNotAlive();
     MediaChannelUtil::SetInterface(iface);
   }
+  void SetReceiveSsrcs_n(const flat_set<uint32_t>& ssrcs) override;
+  void ClearReceiveSinks_n(std::vector<uint32_t> ssrcs,
+                           bool permanent_teardown = false) override;
   bool SetReceiverParameters(const AudioReceiverParameters& params) override;
   RtpParameters GetRtpReceiverParameters(uint32_t ssrc) const override;
   RtpParameters GetDefaultRtpReceiveParameters() const override;
@@ -352,6 +356,7 @@ class WebRtcVoiceReceiveChannel final
   void ResetUnsignaledRecvStream() override;
   absl::AnyInvocable<void() &&> GetResetUnsignaledRecvStreamTask() override;
   std::optional<uint32_t> GetUnsignaledSsrc() const override;
+  std::vector<uint32_t> GetUnsignaledSsrcs() const override;
 
   void OnDemuxerCriteriaUpdatePending() override;
   void OnDemuxerCriteriaUpdateComplete() override;
@@ -468,6 +473,7 @@ class WebRtcVoiceReceiveChannel final
       RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameTransformerInterface> unsignaled_frame_transformer_
       RTC_GUARDED_BY(worker_thread_);
+  flat_set<uint32_t> ssrcs_n_ RTC_GUARDED_BY(network_thread_checker_);
 };
 
 }  //  namespace webrtc

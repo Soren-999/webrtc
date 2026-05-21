@@ -3202,6 +3202,36 @@ TEST_F(WebRtcVideoChannelTest, RecvStreamNoRtx) {
   ASSERT_EQ(0U, recv_stream->GetConfig().rtp.rtx_ssrc);
 }
 
+TEST_F(WebRtcVideoChannelTest, GetUnsignaledSsrcs) {
+  // Initially no default streams.
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), IsEmpty());
+
+  // Add a default recv stream.
+  constexpr uint32_t ssrc1 = 123;
+  EXPECT_TRUE(receive_channel_->AddDefaultRecvStreamForTesting(
+      StreamParams::CreateLegacy(ssrc1)));
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), ElementsAre(ssrc1));
+
+  // Add a normal recv stream (should not be returned as unsignaled).
+  constexpr uint32_t ssrc2 = 456;
+  AddRecvStream(StreamParams::CreateLegacy(ssrc2));
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), ElementsAre(ssrc1));
+
+  // Remove the first default stream.
+  receive_channel_->RemoveRecvStream(ssrc1);
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), IsEmpty());
+
+  // Add another default recv stream.
+  constexpr uint32_t ssrc3 = 789;
+  EXPECT_TRUE(receive_channel_->AddDefaultRecvStreamForTesting(
+      StreamParams::CreateLegacy(ssrc3)));
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), ElementsAre(ssrc3));
+
+  // Clean up.
+  receive_channel_->RemoveRecvStream(ssrc3);
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), IsEmpty());
+}
+
 // Test propagation of extmap allow mixed setting.
 TEST_F(WebRtcVideoChannelTest, SetExtmapAllowMixedAsCaller) {
   TestExtmapAllowMixedCaller(/*extmap_allow_mixed=*/true);

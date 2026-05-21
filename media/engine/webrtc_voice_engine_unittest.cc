@@ -87,6 +87,7 @@ namespace {
 using ::testing::_;
 using ::testing::ContainerEq;
 using ::testing::Contains;
+using ::testing::ElementsAre;
 using ::testing::Field;
 using ::testing::IsEmpty;
 using ::testing::Mock;
@@ -1592,6 +1593,45 @@ TEST_P(WebRtcVoiceEngineTestFake, GetRtpReceiveParametersWithUnsignaledSsrc) {
   rtp_parameters = receive_channel_->GetDefaultRtpReceiveParameters();
   ASSERT_EQ(1u, rtp_parameters.encodings.size());
   EXPECT_FALSE(rtp_parameters.encodings[0].ssrc);
+}
+
+TEST_P(WebRtcVoiceEngineTestFake, GetUnsignaledSsrcs) {
+  ASSERT_TRUE(SetupChannel());
+  // Initially no unsignaled streams.
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), IsEmpty());
+
+  // Call necessary methods to configure receiving a default stream as
+  // soon as it arrives.
+  AudioReceiverParameters parameters;
+  parameters.codecs.push_back(kPcmuCodec);
+  EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
+
+  // Set a default sink to enable unsignaled streams.
+  receive_channel_->SetDefaultRawAudioSink(std::make_unique<FakeAudioSink>());
+
+  // Receive PCMU packet (SSRC=1).
+  DeliverPacket(kPcmuFrame);
+
+  // Now there should be 1 unsignaled stream with SSRC=1.
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), ElementsAre(1));
+
+  // Remove the stream.
+  receive_channel_->RemoveRecvStream(1);
+  EXPECT_THAT(receive_channel_->GetUnsignaledSsrcs(), IsEmpty());
+}
+
+TEST_P(WebRtcVoiceEngineTestFake, SetReceiveSsrcsAndClearReceiveSinks) {
+  ASSERT_TRUE(SetupChannel());
+
+  // Let's add active SSRCs.
+  flat_set<uint32_t> ssrcs = {123, 456};
+  receive_channel_->SetReceiveSsrcs_n(ssrcs);
+
+  // Clean up receiver sinks.
+  receive_channel_->ClearReceiveSinks_n({123});
+
+  // Doing permanent teardown should clean up remaining.
+  receive_channel_->ClearReceiveSinks_n({}, /*permanent_teardown=*/true);
 }
 
 TEST_P(WebRtcVoiceEngineTestFake, OnPacketReceivedIdentifiesExtensions) {
