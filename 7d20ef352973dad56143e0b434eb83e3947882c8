@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c035320_c606d6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-21T14:21:15Z",
+      "side": 1,
+      "message": "Thank you for adding this!",
+      "revId": "7d20ef352973dad56143e0b434eb83e3947882c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436eacca_8dca8fe1",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_test_helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-21T14:21:15Z",
+      "side": 1,
+      "message": "This state seems unnecessary, can the estimator be created as needed in GetNeuralResidualEchoEstimator()?\n\nThat way, the helper state will be smaller, and will not depend on whether GetNeuralResidualEchoEstimator() has been called in the past.\n\nBasically:\n\nNeuralResidualEchoEstimatorTestHelperImpl(): load and check the model\nGetNeuralResidualEchoEstimator(): create op_resolver, create estimator, return estimator",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "7d20ef352973dad56143e0b434eb83e3947882c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7634a9_9aaf3b4e",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_test_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-21T14:21:15Z",
+      "side": 1,
+      "message": "This is unnecessary (but poorly documented, sorry about that). ops_resolver_ can be moved into [...]TestHelperImpl().\n\nCould you also note this in the webrtc::CreateNeuralResidualEchoEstimator docstring ([link](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/audio/neural_residual_echo_estimator_creator.h;l\u003d27-36;drc\u003d9ab103b8f323de5202d819f17eb37250ec682e50))? Something like:\n```\n// `model` needs to outlive the created estimator. `op_resolver` is only used during this call.\n```\n\nThe OpResolver only needs to live until the interpreter is constructed:\n```\n/// * `op_resolver`: An instance that implements the `OpResolver` interface,\n///   which maps custom op names and builtin op codes to op registrations. The\n///   lifetime of the provided `op_resolver` object must be at least as long as\n///   the `InterpreterBuilder`; unlike `model` and `error_reporter`, the\n///   `op_resolver` does not need to exist for the duration of any created\n///   `Interpreter` objects.\n```\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/tflite/src/tensorflow/lite/core/interpreter_builder.h;l\u003d54-59;drc\u003daefc135e9414a43c336ceca186ba59831d6f11d4\n\n...and the interpreter is constructed immediately within LoadTfLiteModel:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc;l\u003d412-417;drc\u003daefc135e9414a43c336ceca186ba59831d6f11d4",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "7d20ef352973dad56143e0b434eb83e3947882c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09071fc5_ec63a23c",
+        "filename": "modules/audio_processing/audio_processing_impl_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-21T14:21:15Z",
+      "side": 1,
+      "message": "nit: `ASSERT_NE(ree_estimator, nullptr);`",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 650,
+        "endChar": 13
+      },
+      "revId": "7d20ef352973dad56143e0b434eb83e3947882c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73f41ca_514e5a9e",
+        "filename": "modules/audio_processing/audio_processing_impl_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-21T14:21:15Z",
+      "side": 1,
+      "message": "nit: `ASSERT_NE(apm, nullptr);`",
+      "range": {
+        "startLine": 655,
+        "startChar": 2,
+        "endLine": 655,
+        "endChar": 13
+      },
+      "revId": "7d20ef352973dad56143e0b434eb83e3947882c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e98d22_468242a4",
+        "filename": "modules/audio_processing/audio_processing_impl_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-05-21T14:21:15Z",
+      "side": 1,
+      "message": "Can this be changed to stereo? Just to get more coverage. We know the NeuralResidualEchoEstimator has some special handling for multi-channel, and I recently saw a bug get unnecessarily close to prod precisely because the only integration test was mono.",
+      "range": {
+        "startLine": 660,
+        "startChar": 34,
+        "endLine": 660,
+        "endChar": 35
+      },
+      "revId": "7d20ef352973dad56143e0b434eb83e3947882c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
