@@ -2481,10 +2481,14 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithBundle) {
 
 TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithBandwidth) {
   std::string sdp_with_bandwidth = kSdpFullString;
-  InjectAfter("a=mid:video_content_name\r\na=sendrecv\r\n", "b=AS:100\r\n",
-              &sdp_with_bandwidth);
-  InjectAfter("a=mid:audio_content_name\r\na=sendrecv\r\n", "b=AS:50\r\n",
-              &sdp_with_bandwidth);
+  InjectAfter(
+      "a=mid:video_content_name\r\n"
+      "a=sendrecv\r\n",
+      "b=AS:100\r\n", &sdp_with_bandwidth);
+  InjectAfter(
+      "a=mid:audio_content_name\r\n"
+      "a=sendrecv\r\n",
+      "b=AS:50\r\n", &sdp_with_bandwidth);
   std::unique_ptr<SessionDescriptionInterface> jdesc_with_bandwidth =
       SdpDeserialize(sdp_with_bandwidth);
   ASSERT_THAT(jdesc_with_bandwidth, NotNull());
@@ -2497,10 +2501,14 @@ TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithBandwidth) {
 
 TEST_F(WebRtcSdpTest, DeserializeSessionDescriptionWithTiasBandwidth) {
   std::string sdp_with_bandwidth = kSdpFullString;
-  InjectAfter("a=mid:video_content_name\r\na=sendrecv\r\n", "b=TIAS:100000\r\n",
-              &sdp_with_bandwidth);
-  InjectAfter("a=mid:audio_content_name\r\na=sendrecv\r\n", "b=TIAS:50000\r\n",
-              &sdp_with_bandwidth);
+  InjectAfter(
+      "a=mid:video_content_name\r\n"
+      "a=sendrecv\r\n",
+      "b=TIAS:100000\r\n", &sdp_with_bandwidth);
+  InjectAfter(
+      "a=mid:audio_content_name\r\n"
+      "a=sendrecv\r\n",
+      "b=TIAS:50000\r\n", &sdp_with_bandwidth);
   std::unique_ptr<SessionDescriptionInterface> jdesc_with_bandwidth =
       SdpDeserialize(sdp_with_bandwidth);
   ASSERT_THAT(jdesc_with_bandwidth, NotNull());
