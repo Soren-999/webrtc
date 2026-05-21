@@ -16,6 +16,209 @@
       "message": "This iteration in the War Against The Int seems ready for review.",
       "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a53574_2b2f0b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:54:19Z",
+      "side": 1,
+      "message": "I have some general concern with introducing this type, as value of introducing it is unclear to me.\nIn particular when reading the linked issue, I do not see how \"use strong type\" follows from \"the allocation should be in a single place\".\n\nTypes are not free, they add extra readability load. For this type specifically it is not clear from the type\u0027s name if this is the global id of the extension (uri), or is it peer-connection specific id (integer value).\n\nTypes can add value by preventing certain common mistakes/pitfalls. What kind of pitfalls this type would prevent?\n\n(side note, the cl description is detailed on what is changing, but is very shallow on why.\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\nI would welcome more \u0027why\u0027 part in the description. In particular when digging into old CLs, I usually search on why change was made as I already know at that point what was changed)",
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6503becb_6ab3d9b7",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:54:19Z",
+      "side": 1,
+      "message": "given this type is used in low-level RtpPacket class, I wonder if it would be better to have it in its own file and its own build target to avoid adding extra dependencies this file pulls in.",
+      "fixSuggestions": [
+        {
+          "fixId": "11d3fdaa_0df0bd00",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "#include \u003ccstdint\u003e\n"
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/rtp_header_extension_id.h\"\n"
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7392b600_5c7bde33",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:54:19Z",
+      "side": 1,
+      "message": "constexpr",
+      "fixSuggestions": [
+        {
+          "fixId": "77c9d97e_c9f2cc01",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  constexpr RtpHeaderExtensionId() : StrongAlias(0) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1461bf02_100444da",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:54:19Z",
+      "side": 1,
+      "message": "do you think it should be constexpr?\nor users that want a constexpr construction should just use the constructor?",
+      "fixSuggestions": [
+        {
+          "fixId": "d3997535_3d8afa59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr std::optional\u003cRtpHeaderExtensionId\u003e Create(int id) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8929ae_9422b9cf",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:54:19Z",
+      "side": 1,
+      "message": "this should be part of public api. \n\n(it is public api that this type is printable)",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2d408f7a_5459eff3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "template \u003ctypename Sink\u003e\nvoid AbslStringify(Sink\u0026 sink, const RtpHeaderExtensionId id) {\n  absl::Format(\u0026sink, \"%d\", id.value());\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
