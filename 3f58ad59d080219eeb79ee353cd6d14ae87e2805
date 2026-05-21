@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8303f8e_7934e4dc",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 0,
+      "message": "May be keep documentation of this convention and remove just to reference to the ORTC.\nAlternatively it might be relevant to mention WebRTC spec instead of the ORTC.",
+      "range": {
+        "startLine": 53,
+        "startChar": 46,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "3f58ad59d080219eeb79ee353cd6d14ae87e2805",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

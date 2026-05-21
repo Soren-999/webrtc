@@ -438,6 +438,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55abeb48_1f42a15d",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "not sure RtpHeaderExtensionId should have an order.\n\nMay be instead it should have function \u0027CanBeUsedInOneByteHeaderExtension\u0027 or similar.\nAt the very least it would be better to compare it to kOneByteHeaderExtensionMaxId",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "585598e6_3ec38031",
         "filename": "modules/rtp_rtcp/include/rtp_header_extension_map.h",
         "patchSetId": 13

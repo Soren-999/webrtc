@@ -33,6 +33,641 @@
       "message": "Missed the extension map comment....",
       "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8352d788_a1710183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "next pass, looked through api/ and audio/",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a052779e_187e6679",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "May be do not use \u0027Id\u0027 in these names as that is not implied by the type,",
+      "range": {
+        "startLine": 30,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e75d927_61eab8c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  static const RtpHeaderExtensionId kMin;\n  static const RtpHeaderExtensionId kMax;\n  static const RtpHeaderExtensionId kOneByteHeaderExtensionMax;\n"
+            },
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "inline constexpr RtpHeaderExtensionId RtpHeaderExtensionId::kMin \u003d\n"
+            },
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "inline constexpr RtpHeaderExtensionId RtpHeaderExtensionId::kMax \u003d\n"
+            },
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    RtpHeaderExtensionId::kOneByteHeaderExtensionMax \u003d RtpHeaderExtensionId(14);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "074d8609_4ae6efe0",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "for consistency with \u0027NotSet\u0027 these can be constexpr functions instead of const values.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528d62ba_e4383690",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "Does this mean you plan to remove the default constructor?",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba640b5_da19768c",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "previously comment described what these structures are (implementation of the ortc structures) with extra comment on one of the usage.\nNow this comment become just \u0027used for\u0027 comment which is discouraged ( http://go/totw/138  “Avoid \"Used For\" API comments”)\nAnd not even accurate - these structures are used with connection to RtpSender/RtpReceiver.\n\nEither remove \u0027used for\u0027 part completely, or find a new description what are the types in this file are.",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab547ea1_252d8730",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "with line above removed, this comment become harder to read, in particular it is unclear what is it compared to when using word \u0027instead\u0027",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc63d2c3_425df6d5",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "\u0027This\u0027 was probably referring to the deleted line. Should this line be deleted too?",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 9
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfec518d_8ee75686",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "not sure having 5 or 8 constructors is convenient....\nbut that looks like it is an unrelated problem.",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0db1501_57b3b34a",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "do you want to deprecated them,\nor are they used in chromium too?",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc15a236_a8fa3405",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "ABSL_DEPRECATE_AND_INLINE ?",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9e03b966_7de9c310",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/base/macros.h\"\n"
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 494,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": "  ABSL_DEPRECATE_AND_INLINE()\n"
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 496,
+                "startChar": 0,
+                "endLine": 497,
+                "endChar": 0
+              },
+              "replacement": "  ABSL_DEPRECATE_AND_INLINE()\n"
+            },
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 499,
+                "startChar": 0,
+                "endLine": 500,
+                "endChar": 0
+              },
+              "replacement": "  ABSL_DEPRECATE_AND_INLINE()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c705f858_84e93ac2",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "with ORTC comparison removed, do you think this line still has value?",
+      "fixSuggestions": [
+        {
+          "fixId": "68676377_6e51c6bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters.h",
+              "range": {
+                "startLine": 822,
+                "startChar": 0,
+                "endLine": 823,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75325b49_debc555b",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5037,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "May be compare as RtpHeaderExtensionId\n\n```suggestion\n  EXPECT_EQ(extensions[0].id, RtpHeaderExtensionId(3));\n```\n\n\nbecause optional::value and similar accessors are discouraged - https://abseil.io/tips/224\nI\u0027m always worried when I see \u0027.value()\u0027 and question if that is the right one.",
+      "range": {
+        "startLine": 5037,
+        "startChar": 0,
+        "endLine": 5037,
+        "endChar": 41
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72970023_34c4de0d",
+        "filename": "audio/audio_send_stream.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "Yay for avoiding implicit conversion from integer to boolean!",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9eecb32_87c89c59",
+        "filename": "audio/audio_send_stream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "With the new type this part of the comment is no longer relevant.\n(and, btw, RFC5285 is obsoleted by 8285, so may be update the number)",
+      "range": {
+        "startLine": 197,
+        "startChar": 62,
+        "endLine": 199,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1f716c0_f46d7622",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_send_stream.h",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  // RFC 8285: Each distinct extension MUST have a unique ID.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1a02b9_46559754",
+        "filename": "audio/audio_send_stream_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "May be instead update type of the \u0027kAudioLevelId\u0027",
+      "range": {
+        "startLine": 242,
+        "startChar": 42,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67186dcb_624a3e8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kAudioLevelId(2);\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 243,
+                "endChar": 0
+              },
+              "replacement": "                                    true, kAudioLevelId))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6553b53_5f4a2a40",
+        "filename": "audio/audio_send_stream_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "ditto, prefer update type of the \u0027kStransportSquenceNumberId\u0027",
+      "fixSuggestions": [
+        {
+          "fixId": "5095fbe3_fae7a594",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kTransportSequenceNumberId(4);\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 801,
+                "startChar": 0,
+                "endLine": 802,
+                "endChar": 0
+              },
+              "replacement": "      RtpExtension::kTransportSequenceNumberUri, kTransportSequenceNumberId.value()));\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 803,
+                "startChar": 0,
+                "endLine": 807,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(*helper.rtp_rtcp(), RegisterRtpHeaderExtension(\n                                      TransportSequenceNumber::Uri(),\n                                      kTransportSequenceNumberId))\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 817,
+                "startChar": 0,
+                "endLine": 818,
+                "endChar": 0
+              },
+              "replacement": "        RtpExtension::kTransportSequenceNumberUri, kTransportSequenceNumberId.value()));\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 819,
+                "startChar": 0,
+                "endLine": 823,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_CALL(*helper.rtp_rtcp(), RegisterRtpHeaderExtension(\n                                        TransportSequenceNumber::Uri(),\n                                        kTransportSequenceNumberId))\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 841,
+                "startChar": 0,
+                "endLine": 842,
+                "endChar": 0
+              },
+              "replacement": "        RtpExtension::kTransportSequenceNumberUri, kTransportSequenceNumberId.value()));\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 843,
+                "startChar": 0,
+                "endLine": 847,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_CALL(*helper.rtp_rtcp(), RegisterRtpHeaderExtension(\n                                        TransportSequenceNumber::Uri(),\n                                        kTransportSequenceNumberId))\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 851,
+                "startChar": 0,
+                "endLine": 853,
+                "endChar": 0
+              },
+              "replacement": "    constexpr RtpHeaderExtensionId kNewTransportSequenceNumberId(\n        kTransportSequenceNumberId.value() + 1);\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 859,
+                "startChar": 0,
+                "endLine": 860,
+                "endChar": 0
+              },
+              "replacement": "                     kNewTransportSequenceNumberId.value()));\n"
+            },
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 865,
+                "startChar": 0,
+                "endLine": 869,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_CALL(*helper.rtp_rtcp(), RegisterRtpHeaderExtension(\n                                        TransportSequenceNumber::Uri(),\n                                        kNewTransportSequenceNumberId))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a7f66d_ea0b76bb",
+        "filename": "audio/channel_send.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T15:25:04Z",
+      "side": 1,
+      "message": "with RtpHeaderExtensionId supporting explicit value for \u0027not set\u0027 I wounder if 1st parameter is helpful.",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 83,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "74b2846b_6402acbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send.h",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "  virtual void SetSendAudioLevelIndicationStatus(RtpHeaderExtensionId id) \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
