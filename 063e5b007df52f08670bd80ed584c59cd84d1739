@@ -16,6 +16,180 @@
       "message": "Written by agent for agent.\n\nMain question is whether this one is good enough to be useful.",
       "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543b6670_3180a0bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:56:29Z",
+      "side": 1,
+      "message": "Nice skill! Some comments.",
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891421b9_495dd855",
+        "filename": "agents/skills/api-compat-reviewer/references/bad_patterns.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:56:29Z",
+      "side": 1,
+      "message": "actually I think the build that breaks on this is the Chromium component build. One of the non-internal bots SHOULD break on this.",
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b817700_c38f804d",
+        "filename": "agents/skills/api-compat-reviewer/references/bad_patterns.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:56:29Z",
+      "side": 1,
+      "message": "I think I\u0027d recommend RTC_CHECK_NOTREACHED - there\u0027s no execution-time overhead here.",
+      "fixSuggestions": [
+        {
+          "fixId": "2e49123d_8d1e3f8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/api-compat-reviewer/references/bad_patterns.md",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "return, or `{ RTC_CHECK_NOTREACHED(); }` — so existing subclasses\n"
+            }
+          ]
+        }
+      ],
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88383dd_4b4f1e45",
+        "filename": "agents/skills/api-compat-reviewer/references/checklist.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:56:29Z",
+      "side": 1,
+      "message": "Nit: TODO: bugs.wbrtc.org/NNNNN - description",
+      "fixSuggestions": [
+        {
+          "fixId": "2970d68e_dffad7cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/api-compat-reviewer/references/checklist.md",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "- [ ] **`TODO: bugs.webrtc.org/NNNNN - description`** above the polyfill, tracking\n"
+            }
+          ]
+        }
+      ],
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d091b156_a9380338",
+        "filename": "agents/skills/api-compat-reviewer/references/checklist.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:56:29Z",
+      "side": 1,
+      "message": "strictly speaking, it is not a pure virtual if it has a default body - \"for new virtual methods\" would be correct.",
+      "fixSuggestions": [
+        {
+          "fixId": "0527dfef_c33209d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/api-compat-reviewer/references/checklist.md",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "- [ ] **Default body** for new virtual methods (e.g.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69bc5cd2_2b4ff8b3",
+        "filename": "agents/skills/api-compat-reviewer/references/checklist.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:56:29Z",
+      "side": 1,
+      "message": ".... if it is intended to eventually become pure virtual.",
+      "fixSuggestions": [
+        {
+          "fixId": "80299628_d2b8bba7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/api-compat-reviewer/references/checklist.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      if it is intended to eventually become pure virtual.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
