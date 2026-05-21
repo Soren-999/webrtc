@@ -60,6 +60,7 @@
   config.activeResetSrtpParams = YES;
   config.cryptoOptions = [[RTC_OBJC_TYPE(RTCCryptoOptions) alloc]
            initWithSrtpEnableGcmCryptoSuites:YES
+                   srtpPreferGcmCryptoSuites:NO
          srtpEnableAes128Sha1_32CryptoCipher:YES
       srtpEnableEncryptedRtpHeaderExtensions:NO
                 sframeRequireFrameEncryption:NO];

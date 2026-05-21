@@ -27,6 +27,12 @@ RTC_OBJC_EXPORT
  */
 @property(nonatomic, assign) BOOL srtpEnableGcmCryptoSuites;
 /**
+ * If set, GCM crypto suites are listed before kSrtpAes128CmSha1_80 in the
+ * SRTP cipher preference order, so GCM is selected whenever both peers
+ * support it. Otherwise GCM is offered last.
+ */
+@property(nonatomic, assign) BOOL srtpPreferGcmCryptoSuites;
+/**
  * If set to true, the (potentially insecure) crypto cipher
  * kSrtpAes128CmSha1_32 will be included in the list of supported ciphers
  * during negotiation. It will only be used if both peers support it and no
@@ -52,6 +58,7 @@ RTC_OBJC_EXPORT
  */
 - (instancetype)
          initWithSrtpEnableGcmCryptoSuites:(BOOL)srtpEnableGcmCryptoSuites
+                 srtpPreferGcmCryptoSuites:(BOOL)srtpPreferGcmCryptoSuites
        srtpEnableAes128Sha1_32CryptoCipher:
            (BOOL)srtpEnableAes128Sha1_32CryptoCipher
     srtpEnableEncryptedRtpHeaderExtensions:

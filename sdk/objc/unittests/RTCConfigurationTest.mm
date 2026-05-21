@@ -50,6 +50,7 @@
   config.shouldPruneTurnPorts = YES;
   config.cryptoOptions = [[RTC_OBJC_TYPE(RTCCryptoOptions) alloc]
            initWithSrtpEnableGcmCryptoSuites:YES
+                   srtpPreferGcmCryptoSuites:YES
          srtpEnableAes128Sha1_32CryptoCipher:YES
       srtpEnableEncryptedRtpHeaderExtensions:YES
                 sframeRequireFrameEncryption:YES];
@@ -118,6 +119,7 @@
   config.shouldPruneTurnPorts = YES;
   config.cryptoOptions = [[RTC_OBJC_TYPE(RTCCryptoOptions) alloc]
            initWithSrtpEnableGcmCryptoSuites:YES
+                   srtpPreferGcmCryptoSuites:NO
          srtpEnableAes128Sha1_32CryptoCipher:NO
       srtpEnableEncryptedRtpHeaderExtensions:NO
                 sframeRequireFrameEncryption:NO];
