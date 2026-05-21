@@ -42,6 +42,7 @@
 #include "api/priority.h"
 #include "api/ref_count.h"
 #include "api/rtc_error.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_headers.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
@@ -603,7 +604,8 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
     SetSenderParameters(send_parameters_);
     EXPECT_EQ(1u, GetSendStreamConfig(kSsrcX).rtp.extensions.size());
     EXPECT_EQ(ext, GetSendStreamConfig(kSsrcX).rtp.extensions[0].uri);
-    EXPECT_EQ(id, GetSendStreamConfig(kSsrcX).rtp.extensions[0].id);
+    EXPECT_EQ(RtpHeaderExtensionId(id),
+              GetSendStreamConfig(kSsrcX).rtp.extensions[0].id);
 
     // Ensure extension is set properly on new stream.
     EXPECT_TRUE(
@@ -612,7 +614,8 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
               call_.GetAudioSendStream(kSsrcY));
     EXPECT_EQ(1u, GetSendStreamConfig(kSsrcY).rtp.extensions.size());
     EXPECT_EQ(ext, GetSendStreamConfig(kSsrcY).rtp.extensions[0].uri);
-    EXPECT_EQ(id, GetSendStreamConfig(kSsrcY).rtp.extensions[0].id);
+    EXPECT_EQ(RtpHeaderExtensionId(id),
+              GetSendStreamConfig(kSsrcY).rtp.extensions[0].id);
 
     // Ensure all extensions go back off with an empty list.
     send_parameters_.codecs.push_back(kPcmuCodec);
