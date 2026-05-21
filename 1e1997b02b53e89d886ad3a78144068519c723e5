@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae227d31_1cf8d732",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-05-21T18:42:25Z",
+      "side": 1,
+      "message": "But we may have already propogated those frames? I\u0027m not sure how clearing them here is the solution?",
+      "range": {
+        "startLine": 108,
+        "startChar": 75,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "1e1997b02b53e89d886ad3a78144068519c723e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad59b0a_d440b9c4",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-05-21T18:42:25Z",
+      "side": 1,
+      "message": "Not necessary. If the linter is saying it is, you should just grab the lock after assigning.",
+      "revId": "1e1997b02b53e89d886ad3a78144068519c723e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
