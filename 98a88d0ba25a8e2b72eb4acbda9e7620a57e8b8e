@@ -22,6 +22,30 @@
       },
       "revId": "98a88d0ba25a8e2b72eb4acbda9e7620a57e8b8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae10e721_7dff84c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T09:16:44Z",
+      "side": 1,
+      "message": "The production factory defaults to injecting defaults, which includes an empty set of field trials, I think. Probably correct to say that it \"defaults to no field trials\".",
+      "parentUuid": "915c0712_bfdeaf25",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "98a88d0ba25a8e2b72eb4acbda9e7620a57e8b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
