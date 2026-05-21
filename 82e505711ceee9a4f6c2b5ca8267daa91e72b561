@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "82e505711ceee9a4f6c2b5ca8267daa91e72b561",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d622e2f_ead48b74",
+        "filename": "g3doc/testing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:28:48Z",
+      "side": 1,
+      "message": "I find \u0027never\u0027 too strong.\nPrefer something less strong:\n \u0027so in tests prefer to use `CreateTestEnvironment`\u0027\nor \u0027so should be avoided in unittests\u0027\n\nI can imagine reasons not to use \u0027CreateTestEnvironment\u0027, for example in fuzzers it is better not to use that helper to avoid extra overhead of reading command line flag when performance is much more important.",
+      "range": {
+        "startLine": 191,
+        "startChar": 41,
+        "endLine": 191,
+        "endChar": 64
+      },
+      "revId": "82e505711ceee9a4f6c2b5ca8267daa91e72b561",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

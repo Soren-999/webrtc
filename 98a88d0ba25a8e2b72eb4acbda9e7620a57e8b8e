@@ -46,6 +46,30 @@
       },
       "revId": "98a88d0ba25a8e2b72eb4acbda9e7620a57e8b8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e1ed4d_26934b66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:28:48Z",
+      "side": 1,
+      "message": "Yes, for production factory it is correct to say \u0027defaults to no field trials\u0027.\n\nThat is not entirely true - I still haven\u0027t finished cleanining up some android and ios users from using legacy global field trials, but in pure c++ code it is no longer possible to set them.",
+      "parentUuid": "ae10e721_7dff84c1",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "98a88d0ba25a8e2b72eb4acbda9e7620a57e8b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
