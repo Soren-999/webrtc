@@ -1,0 +1,312 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12665612_fb269c29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "Thank you!\nThat explains me the value of the new type.",
+      "range": {
+        "startLine": 19,
+        "startChar": 66,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883e99fd_2b825a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "2nd pass,\nNow that I\u0027m conviced the new type is helpful I put extra attention at the type itself, but haven\u0027t checked all the usage of it.",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8001523e_98718ab5",
+        "filename": "api/DEPS",
+        "patchSetId": 13
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "I do not find \u0027RtpHeaderExtensionId\u0027 special when using str_format.\n\nWould rather see this DEPs rule in the root DEPS - StrFormat is helpful for any type that implements AbslStringify",
+      "fixSuggestions": [
+        {
+          "fixId": "412bd18b_60021abd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    \"+absl/strings/str_format.h\",\n"
+            },
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/DEPS",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1a8bfa_5bac88ae",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "Would be good to add a bit of class description.\nSuch description can refer rfc8285 where these particular ids are defined.",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c8181c_e4ecf5fc",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "put factory functions before the constructors.\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n“4. Factory functions\n5. Constructors and assignment operators”",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69969501_76b378f7",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "why limit conversion operator to const references?\nwouldn\u0027t that prevent converting temporaries?\n\nI wounder if that theoretical code would compile:\n```\nRTPHeaderExtensionId NewApiReturnsId();\n\n// old code\nint id \u003d NewApiReturnsId();\n```\n\nSame time I do not mind having implicit conversion function over-restrictive - should make easier to migrate away from it to an explicit conversion.",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6aed48_b6e71f50",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "There are two ways for representing \u0027id not set\u0027 - special value 0, and std::nullopt.\n\nThis type suggests both. I think it would be good to propose single way of representing \u0027value not set\u0027.\n\n(But I do not have strong opinion which way should it be)",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364723a3_8f5e4c36",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "May be add a TODO into constructor to at least DCHECK only valid ids are used.\n\nI understand doing that right away is risky, but it smells it should be part of the plan of this type to ensure only valid ids are used as ids.",
+      "fixSuggestions": [
+        {
+          "fixId": "9d5c1628_f8c3d302",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "      : StrongAlias(id) {\n    // TODO: b/347677465 - DCHECK that id is within the valid range [1, 255]\n    // or is 0 (for NotSet).\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f96f80_9ff4dd08",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "either `const RtpHeaderExtensionId\u0026 id` or just `RtpHeaderExtensionId`",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc6789fc_c66edd6b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  friend void AbslStringify(Sink\u0026 sink, RtpHeaderExtensionId id) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585598e6_3ec38031",
+        "filename": "modules/rtp_rtcp/include/rtp_header_extension_map.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T13:08:47Z",
+      "side": 1,
+      "message": "`RtpHeaderExtensionMap` is copied into every RtpPacket, so it tries to be small.\nusing int here instead of \u0027uint8_t\u0027 increases its size.\n\nMay be that it is fine, but it might be better to postpone such change to reduce risks of rollback of this change.",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
