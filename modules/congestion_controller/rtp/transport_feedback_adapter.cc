@@ -294,9 +294,11 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
                                        *last_feedback_compact_ntp_time_)
                                  : TimeDelta::Zero();
   last_feedback_compact_ntp_time_ = feedback.report_timestamp_compact_ntp();
-  if (feedback_delta < TimeDelta::Zero()) {
+
+  if (feedback_delta < -TimeDelta::Millis(500)) {
     RTC_LOG(LS_WARNING) << "Unexpected feedback ntp time delta "
-                        << feedback_delta << ".";
+                        << feedback_delta
+                        << ". Feedback packet is likely reordered.";
     current_offset_ = feedback_receive_time;
   } else {
     current_offset_ += feedback_delta;
