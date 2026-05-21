@@ -29,6 +29,12 @@ public final class CryptoOptions {
      */
     private final boolean enableGcmCryptoSuites;
     /**
+     * If set, GCM crypto suites are listed before kSrtpAes128CmSha1_80 in the
+     * SRTP cipher preference order, so GCM is selected whenever both peers
+     * support it. Otherwise GCM is offered last.
+     */
+    private final boolean preferGcmCryptoSuites;
+    /**
      * If set to true, the (potentially insecure) crypto cipher
      * kSrtpAes128CmSha1_32 will be included in the list of supported ciphers
      * during negotiation. It will only be used if both peers support it and no
@@ -41,9 +47,10 @@ public final class CryptoOptions {
      */
     private final boolean enableEncryptedRtpHeaderExtensions;
 
-    private Srtp(boolean enableGcmCryptoSuites, boolean enableAes128Sha1_32CryptoCipher,
-        boolean enableEncryptedRtpHeaderExtensions) {
+    private Srtp(boolean enableGcmCryptoSuites, boolean preferGcmCryptoSuites,
+        boolean enableAes128Sha1_32CryptoCipher, boolean enableEncryptedRtpHeaderExtensions) {
       this.enableGcmCryptoSuites = enableGcmCryptoSuites;
+      this.preferGcmCryptoSuites = preferGcmCryptoSuites;
       this.enableAes128Sha1_32CryptoCipher = enableAes128Sha1_32CryptoCipher;
       this.enableEncryptedRtpHeaderExtensions = enableEncryptedRtpHeaderExtensions;
     }
@@ -51,6 +58,11 @@ public final class CryptoOptions {
     @CalledByNative
     public boolean getEnableGcmCryptoSuites() {
       return enableGcmCryptoSuites;
+    }
+
+    @CalledByNative
+    public boolean getPreferGcmCryptoSuites() {
+      return preferGcmCryptoSuites;
     }
 
     @CalledByNative
@@ -89,10 +101,11 @@ public final class CryptoOptions {
   private final Srtp srtp;
   private final SFrame sframe;
 
-  private CryptoOptions(boolean enableGcmCryptoSuites, boolean enableAes128Sha1_32CryptoCipher,
-      boolean enableEncryptedRtpHeaderExtensions, boolean requireFrameEncryption) {
-    this.srtp = new Srtp(
-        enableGcmCryptoSuites, enableAes128Sha1_32CryptoCipher, enableEncryptedRtpHeaderExtensions);
+  private CryptoOptions(boolean enableGcmCryptoSuites, boolean preferGcmCryptoSuites,
+      boolean enableAes128Sha1_32CryptoCipher, boolean enableEncryptedRtpHeaderExtensions,
+      boolean requireFrameEncryption) {
+    this.srtp = new Srtp(enableGcmCryptoSuites, preferGcmCryptoSuites,
+        enableAes128Sha1_32CryptoCipher, enableEncryptedRtpHeaderExtensions);
     this.sframe = new SFrame(requireFrameEncryption);
   }
 
@@ -112,6 +125,7 @@ public final class CryptoOptions {
 
   public static class Builder {
     private boolean enableGcmCryptoSuites;
+    private boolean preferGcmCryptoSuites;
     private boolean enableAes128Sha1_32CryptoCipher;
     private boolean enableEncryptedRtpHeaderExtensions;
     private boolean requireFrameEncryption;
@@ -120,6 +134,11 @@ public final class CryptoOptions {
 
     public Builder setEnableGcmCryptoSuites(boolean enableGcmCryptoSuites) {
       this.enableGcmCryptoSuites = enableGcmCryptoSuites;
+      return this;
+    }
+
+    public Builder setPreferGcmCryptoSuites(boolean preferGcmCryptoSuites) {
+      this.preferGcmCryptoSuites = preferGcmCryptoSuites;
       return this;
     }
 
@@ -140,8 +159,9 @@ public final class CryptoOptions {
     }
 
     public CryptoOptions createCryptoOptions() {
-      return new CryptoOptions(enableGcmCryptoSuites, enableAes128Sha1_32CryptoCipher,
-          enableEncryptedRtpHeaderExtensions, requireFrameEncryption);
+      return new CryptoOptions(enableGcmCryptoSuites, preferGcmCryptoSuites,
+          enableAes128Sha1_32CryptoCipher, enableEncryptedRtpHeaderExtensions,
+          requireFrameEncryption);
     }
   }
 }

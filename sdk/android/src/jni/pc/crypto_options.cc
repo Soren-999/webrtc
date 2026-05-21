@@ -35,6 +35,8 @@ CryptoOptions JavaToNativeCryptoOptions(
 
   native_crypto_options.srtp.enable_gcm_crypto_suites =
       Java_Srtp_getEnableGcmCryptoSuites(jni, j_srtp);
+  native_crypto_options.srtp.prefer_gcm_crypto_suites =
+      Java_Srtp_getPreferGcmCryptoSuites(jni, j_srtp);
   native_crypto_options.srtp.enable_aes128_sha1_32_crypto_cipher =
       Java_Srtp_getEnableAes128Sha1_32CryptoCipher(jni, j_srtp);
   native_crypto_options.srtp.enable_encrypted_rtp_header_extensions =
