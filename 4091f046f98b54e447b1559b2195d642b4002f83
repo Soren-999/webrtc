@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a632dd_ec9a3c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T15:04:10Z",
+      "side": 1,
+      "message": "one of the threema patches, the Android/iOS ones merge a second.\n\nOld bug :-)",
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
