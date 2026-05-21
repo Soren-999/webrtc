@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d34c0_5fb21fc0",
+        "filename": "modules/congestion_controller/rtp/transport_feedback_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-21T14:29:09Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "3c8b9d50_0e0c714b",
+      "revId": "9ab5d3ad1819f986582a4a9dc1fce089bd1d597e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "439b6247_50fc8348",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-05-21T14:16:22Z",
       "side": 1,
       "message": "when function takes `std::span`, but you want to pass list of values to it, you can use double \u0027{{\u0027 (more concise and avoid std::vector that is not needed here):\n\n```suggestion\n      CreateAndProcessFeedback({{packet_2}}, adapter,\n```",
+      "range": {
+        "startLine": 689,
+        "startChar": 31,
+        "endLine": 689,
+        "endChar": 68
+      },
+      "revId": "9ab5d3ad1819f986582a4a9dc1fce089bd1d597e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc21b33_3c0f343d",
+        "filename": "modules/congestion_controller/rtp/transport_feedback_adapter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-21T14:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439b6247_50fc8348",
       "range": {
         "startLine": 689,
         "startChar": 31,
@@ -127,6 +169,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7227a6_432ab35c",
+        "filename": "modules/congestion_controller/rtp/transport_feedback_adapter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-21T14:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5642163c_4536f526",
+      "range": {
+        "startLine": 696,
+        "startChar": 31,
+        "endLine": 696,
+        "endChar": 54
+      },
+      "revId": "9ab5d3ad1819f986582a4a9dc1fce089bd1d597e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fc9414_0657d74e",
@@ -140,6 +206,30 @@
       "writtenOn": "2026-05-21T14:16:22Z",
       "side": 1,
       "message": "There is webrtc matcher exactly for this scenario\n```\n#include \"test/near_matcher.h\"\n\nEXPECT_THAT(\nresult2.receive_time - result2.sent_packet.send_time,\nNear(result1.receive_time - result1.sent_packet.send_time),\nTimeDelta::Millis(1));\n```\n\nalso, last parameter can be omitted as 1ms precision is the default:\n```\nEXPECT_THAT(result2.receive_time - result2.sent_packet.send_time,\n            Near(result1.receive_time - result1.sent_packet.send_time));\n```",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 80
+      },
+      "revId": "9ab5d3ad1819f986582a4a9dc1fce089bd1d597e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e949e060_4e44633c",
+        "filename": "modules/congestion_controller/rtp/transport_feedback_adapter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-21T14:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fc9414_0657d74e",
       "range": {
         "startLine": 705,
         "startChar": 0,
