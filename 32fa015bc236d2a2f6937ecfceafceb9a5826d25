@@ -22,6 +22,30 @@
       },
       "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2078fa_67139d75",
+        "filename": "video/pc_full_stack_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-21T14:57:05Z",
+      "side": 1,
+      "message": "can we make that decision separately? I\u0027m wondering if we land this now, possibly have to quickly revert it, we don\u0027t need to involve those changes in it (and those changes themselves might also affect whether or not the CL would stick)",
+      "parentUuid": "986298f8_396529b0",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
