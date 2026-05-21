@@ -46,6 +46,30 @@
       },
       "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a695745_49245f3a",
+        "filename": "video/pc_full_stack_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-21T15:22:57Z",
+      "side": 1,
+      "message": "Up to you but please dont forget to do it. Ie. with this change, all versions of ParameterizedPCFullStackTest will test the same thing - despite having different names.",
+      "parentUuid": "ee2078fa_67139d75",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
