@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3ac6a5_120f8ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:36:23Z",
+      "side": 1,
+      "message": "IDs are usually numbers. URIs are URIs or names. RFC 8285 uses \"ID\" for the number identifying the extension (section 4.1.2) and \"URI\" for the URI (section 5).\n\nThe code previous to this change has many different places where it defines what a valid ID is (between 1 and 255) by checking it - having a separate type allows us to centralize that check for validity. (I want to make the constructor DCHECK on illegal values, but thought that this was too risky a change to introduce together with all the others, just in case there\u0027s some code somewhere that uses -1 as a placeholder or something like that.)\n\nIDs need to be allocated at an RTP transport level. Manufacturing your own ID is a footgun - sooner or later the ID you manufacture will be used by the allocator, leading to an unexpected error situation. Having a separate type allows you to easily figure out where IDs are being created, and verify that it\u0027s either in an unit test or in the allocator.\n\nI\u0027ll insert that text in the CL description.",
+      "parentUuid": "c1a53574_2b2f0b70",
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6503becb_6ab3d9b7",
@@ -100,6 +118,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198ef3ab_58e23e30",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:36:23Z",
+      "side": 1,
+      "message": "Ack. I was going back and forth a bit on this one.",
+      "parentUuid": "6503becb_6ab3d9b7",
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7392b600_5c7bde33",
@@ -137,6 +173,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "88ef2a24_bce5488e",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:36:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7392b600_5c7bde33",
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1461bf02_100444da",
         "filename": "api/rtp_parameters.h",
         "patchSetId": 10
@@ -166,6 +220,24 @@
           ]
         }
       ],
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e33920_25963472",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:36:23Z",
+      "side": 1,
+      "message": "It should be constexpr. (Still haven\u0027t gotten used to routinely using that modifier.) However, declaring the consts contexpr didn\u0027t work, so that means we\u0027re back to checking for 1 and 255 by number not by value. Sigh.",
+      "parentUuid": "1461bf02_100444da",
       "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -217,6 +289,30 @@
           ]
         }
       ],
+      "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fe0317_05801d68",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:36:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8929ae_9422b9cf",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 3
+      },
       "revId": "e46319ddb8c880913b0a647535a8a59fd0d6cd89",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

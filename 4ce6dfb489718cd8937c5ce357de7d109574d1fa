@@ -16,6 +16,24 @@
       "message": "How modifying this comments is related to the new RtpHeaderExtensionId class?\n\n(if not, please avoid making unrelated changes in this already very large change.\nunrleated changes slow down reviews - need to read through it, evaluate if it is related, switch context if not, evalute in different context, switch back to the main context, etc. And since the change is large, it is likely I would need to review it multiple time, especially this file that contains the core change]",
       "revId": "4ce6dfb489718cd8937c5ce357de7d109574d1fa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b7ebc7_fdb1e5de",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T10:36:23Z",
+      "side": 0,
+      "message": "Gemini started complaining that the comments were referencing types it could not find. So I told it to delete the ORTC comments; if they confused Gemini, they are also likely to confuse humans. Deletions should be relatively easy to review.",
+      "parentUuid": "52647b6a_57187174",
+      "revId": "4ce6dfb489718cd8937c5ce357de7d109574d1fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
