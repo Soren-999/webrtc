@@ -89,6 +89,7 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 #include "rtc_base/dscp.h"
 #include "rtc_base/experiments/struct_parameters_parser.h"
 #include "rtc_base/logging.h"
@@ -2183,6 +2184,28 @@ WebRtcVoiceReceiveChannel::~WebRtcVoiceReceiveChannel() {
   }
 }
 
+void WebRtcVoiceReceiveChannel::SetReceiveSsrcs_n(
+    const flat_set<uint32_t>& ssrcs) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  ssrcs_n_.insert(ssrcs.begin(), ssrcs.end());
+}
+
+void WebRtcVoiceReceiveChannel::ClearReceiveSinks_n(std::vector<uint32_t> ssrcs,
+                                                    bool permanent_teardown) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  if (permanent_teardown) {
+    for (uint32_t ssrc : ssrcs_n_) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+    }
+    ssrcs_n_.clear();
+  } else {
+    for (uint32_t ssrc : ssrcs) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+      ssrcs_n_.erase(ssrc);
+    }
+  }
+}
+
 bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
     const AudioReceiverParameters& params) {
   TRACE_EVENT0("webrtc", "WebRtcVoiceMediaChannel::SetReceiverParameters");
@@ -2479,6 +2502,18 @@ bool WebRtcVoiceReceiveChannel::RemoveRecvStream(uint32_t ssrc) {
   it->second->SetRawAudioSink(nullptr);
   delete it->second;
   recv_streams_.erase(it);
+
+  auto erase_ssrc = [this, ssrc] {
+    RTC_DCHECK_RUN_ON(&network_thread_checker_);
+    ssrcs_n_.erase(ssrc);
+  };
+  if (call_->network_thread()->IsCurrent()) {
+    erase_ssrc();
+  } else {
+    call_->network_thread()->PostTask(
+        SafeTask(network_thread_safety_, std::move(erase_ssrc)));
+  }
+
   return true;
 }
 
@@ -2507,6 +2542,11 @@ std::optional<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrc() const {
   // In the event of multiple unsignaled ssrcs, the last in the vector will be
   // the most recent one (the one forwarded to the MediaStreamTrack).
   return unsignaled_recv_ssrcs_.back();
+}
+
+std::vector<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrcs() const {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  return unsignaled_recv_ssrcs_;
 }
 
 // Not implemented.

@@ -1484,6 +1484,20 @@ TEST_F(RtpDemuxerTest, ResolveSinkReturnsCorrectSink) {
   EXPECT_EQ(demuxer_.ResolveSink(*unknown_packet), nullptr);
 }
 
+TEST_F(RtpDemuxerTest, GetSinkBySsrcReturnsCorrectSink) {
+  constexpr uint32_t ssrc1 = 101;
+  constexpr uint32_t ssrc2 = 202;
+  MockRtpPacketSink sink1;
+  MockRtpPacketSink sink2;
+
+  EXPECT_TRUE(AddSinkOnlySsrc(ssrc1, &sink1));
+  EXPECT_TRUE(AddSinkOnlySsrc(ssrc2, &sink2));
+
+  EXPECT_EQ(demuxer_.GetSinkBySsrc(ssrc1), &sink1);
+  EXPECT_EQ(demuxer_.GetSinkBySsrc(ssrc2), &sink2);
+  EXPECT_EQ(demuxer_.GetSinkBySsrc(ssrc1 + ssrc2), nullptr);
+}
+
 #if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 
 TEST_F(RtpDemuxerDeathTest, MidMustNotExceedMaximumLength) {

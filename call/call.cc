@@ -285,6 +285,7 @@ class Call final : public webrtc::Call,
   std::optional<int> FeedbackAccordingToTransportCcCount() override;
 
   void DisconnectFromNetworkThread() override;
+  void DestroyAudioReceiveStreamNetworkState(uint32_t ssrc) override;
 
   TaskQueueBase* network_thread() const override;
   TaskQueueBase* worker_thread() const override;
@@ -1184,6 +1185,11 @@ void Call::DisconnectFromNetworkThread() {
   audio_receiver_controller_.DisconnectFromNetworkThread();
   video_receiver_controller_.DisconnectFromNetworkThread();
   network_safety_->SetNotAlive();
+}
+
+void Call::DestroyAudioReceiveStreamNetworkState(uint32_t ssrc) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  audio_receiver_controller_.DestroyReceiverNetworkState(ssrc);
 }
 
 TaskQueueBase* Call::network_thread() const {
