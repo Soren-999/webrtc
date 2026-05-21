@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c88780c_04721dc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-05-21T01:08:23Z",
+      "side": 1,
+      "message": "merge disabling with openssl in https://webrtc-review.git.corp.google.com/c/src/+/473941\n\nthis is good to review again!",
+      "revId": "594c20882cfc3b63fdce304f1610f8ffeb0a8244",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
