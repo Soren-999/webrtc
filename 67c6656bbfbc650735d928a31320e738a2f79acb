@@ -169,6 +169,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd80bd0f_db41625c",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "Tried removing it; several structures depend on a default constructor being available, where avoiding it would just be clutter. Removing the comment instead.",
+      "parentUuid": "528d62ba_e4383690",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba640b5_da19768c",
@@ -186,6 +210,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b998e7af_210db35b",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "Deleted this comment.",
+      "parentUuid": "dba640b5_da19768c",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab547ea1_252d8730",
@@ -199,6 +241,30 @@
       "writtenOn": "2026-05-21T15:25:04Z",
       "side": 1,
       "message": "with line above removed, this comment become harder to read, in particular it is unclear what is it compared to when using word \u0027instead\u0027",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5764fe_9d0792cb",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "1. was worthless. 2. belonged elsewhere. Moved.",
+      "parentUuid": "ab547ea1_252d8730",
       "range": {
         "startLine": 155,
         "startChar": 21,
@@ -234,6 +300,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c9744d8a_8160d45f",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "The info that keys are lowercase makes sense to keep, actually.",
+      "parentUuid": "dc63d2c3_425df6d5",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 9
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cfec518d_8ee75686",
         "filename": "api/rtp_parameters.h",
         "patchSetId": 14
@@ -251,6 +341,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02ab6859_6c4d7cce",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "The idea of \"preferred id\" is asking for trouble (people expect the preference to be honored, and then get bitten when we\u0027re in a situation where we can\u0027t). I\u0027d like to remove those - but - different CL.",
+      "parentUuid": "cfec518d_8ee75686",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b0db1501_57b3b34a",
         "filename": "api/rtp_parameters.h",
         "patchSetId": 14
@@ -262,6 +370,24 @@
       "writtenOn": "2026-05-21T15:25:04Z",
       "side": 1,
       "message": "do you want to deprecated them,\nor are they used in chromium too?",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f303b2_e7af79e8",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure they\u0027re used at all, actually. I instructed Gemini to write backwards compatibility shims for all interfaces in api/ (better safe than sorry), and it complied. My plan for a next CL is to tell it to look for all the TODOs with this bug and add [[deprecated]] or ABSL_DEPRECATE_AND_INLINE.",
+      "parentUuid": "b0db1501_57b3b34a",
       "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -337,6 +463,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0e6b14_aa2478cb",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "Actually better.",
+      "parentUuid": "dc15a236_a8fa3405",
+      "range": {
+        "startLine": 494,
+        "startChar": 2,
+        "endLine": 494,
+        "endChar": 52
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c705f858_84e93ac2",
@@ -368,6 +518,24 @@
           ]
         }
       ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73beda75_60ddfbd2",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "No, it has no value.",
+      "parentUuid": "c705f858_84e93ac2",
       "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -453,6 +621,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf775121_ebde89e5",
+        "filename": "audio/audio_send_stream.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "Rephrased to reference picking during SDP offer/answer.",
+      "parentUuid": "a9eecb32_87c89c59",
+      "range": {
+        "startLine": 197,
+        "startChar": 62,
+        "endLine": 199,
+        "endChar": 69
+      },
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1a02b9_46559754",
@@ -500,6 +692,30 @@
           ]
         }
       ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235d9a30_d61e2f08",
+        "filename": "audio/audio_send_stream_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "A few bits of clarity to be gained here! Done.",
+      "parentUuid": "df1a02b9_46559754",
+      "range": {
+        "startLine": 242,
+        "startChar": 42,
+        "endLine": 242,
+        "endChar": 77
+      },
       "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -631,6 +847,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7a087f69_9a9fe933",
+        "filename": "audio/audio_send_stream_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6553b53_5f4a2a40",
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "61a7f66d_ea0b76bb",
         "filename": "audio/channel_send.h",
         "patchSetId": 14
@@ -666,6 +900,30 @@
           ]
         }
       ],
+      "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a61b5e_f7fbd538",
+        "filename": "audio/channel_send.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T21:42:34Z",
+      "side": 1,
+      "message": "Seems like an easy fix.... done. But needs commenting at declaration site.",
+      "parentUuid": "61a7f66d_ea0b76bb",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 83,
+        "endChar": 61
+      },
       "revId": "67c6656bbfbc650735d928a31320e738a2f79acb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
