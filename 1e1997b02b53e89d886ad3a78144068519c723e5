@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67efd1d3_08f44db9",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5798
+      },
+      "writtenOn": "2026-05-21T23:49:01Z",
+      "side": 1,
+      "message": "That\u0027s a valid concern. I\u0027ve found a better fix in Chromium (crrev.com/c/7870040) that doesn\u0027t require changing the WebRTC code, so I\u0027m reverting this CL.",
+      "parentUuid": "ae227d31_1cf8d732",
+      "range": {
+        "startLine": 108,
+        "startChar": 75,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "1e1997b02b53e89d886ad3a78144068519c723e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ad59b0a_d440b9c4",
