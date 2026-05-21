@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ed9a54_988aadfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-21T08:25:37Z",
+      "side": 1,
+      "message": "+titovartem@ as owner for `g3doc/`",
+      "revId": "730696fa5e97e8bfec414c6d54f357f1a362ade2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
