@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f960457f_c62fac1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T07:48:35Z",
+      "side": 1,
+      "message": "More downstream incompatibilities: They call SetSend, SetReceive, UpdateSend and UpdateReceive by name :-(",
+      "revId": "aab2ce50daf22824c96fb149127f9084f7a85b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
