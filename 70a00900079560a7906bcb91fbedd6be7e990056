@@ -33,6 +33,24 @@
       "message": "Note: this may not be what we can ship",
       "revId": "70a00900079560a7906bcb91fbedd6be7e990056",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed485a9_594e9e8d",
+        "filename": "api/crypto/crypto_options.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T04:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dddb66fe_be7804d7",
+      "revId": "70a00900079560a7906bcb91fbedd6be7e990056",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

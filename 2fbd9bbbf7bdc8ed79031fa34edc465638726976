@@ -16,6 +16,24 @@
       "message": "Unfortunately there\u0027s downstream code that depends on having a default constructor :-( can you make a third direction \"sendrecv\" and have that as a default, deprecated direction?",
       "revId": "2fbd9bbbf7bdc8ed79031fa34edc465638726976",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df8ea43_8d629f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T04:28:27Z",
+      "side": 1,
+      "message": "this was for the SrtpSession constructor in https://webrtc-review.googlesource.com/c/src/+/472420/ ? That makes the change not worthwhile then...",
+      "parentUuid": "06aefd57_2d167360",
+      "revId": "2fbd9bbbf7bdc8ed79031fa34edc465638726976",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
