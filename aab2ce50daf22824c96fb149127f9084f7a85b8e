@@ -34,6 +34,24 @@
       "parentUuid": "f960457f_c62fac1e",
       "revId": "aab2ce50daf22824c96fb149127f9084f7a85b8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f0fe35_f8cfaa84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T08:30:05Z",
+      "side": 1,
+      "message": "Unless you want to decorate the whole thing with a ton of deprecated backwards compatibility API, we might have to approach this from another direction (more steps).",
+      "parentUuid": "245dab93_9ee242c0",
+      "revId": "aab2ce50daf22824c96fb149127f9084f7a85b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
