@@ -52,6 +52,24 @@
       "parentUuid": "245dab93_9ee242c0",
       "revId": "aab2ce50daf22824c96fb149127f9084f7a85b8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7013cfc1_c833b609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T08:31:33Z",
+      "side": 1,
+      "message": "mechanical effort but without the same mechanics being applied to the blocking codebase... not worth it :-/",
+      "parentUuid": "51f0fe35_f8cfaa84",
+      "revId": "aab2ce50daf22824c96fb149127f9084f7a85b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
