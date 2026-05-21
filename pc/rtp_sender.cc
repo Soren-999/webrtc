@@ -46,9 +46,11 @@
 #include "media/base/codec.h"
 #include "media/base/media_channel.h"
 #include "media/base/media_engine.h"
+#include "modules/sframe/sframe_encrypter.h"
 #include "pc/dtmf_sender.h"
 #include "pc/legacy_stats_collector_interface.h"
 #include "pc/scoped_operations_batcher.h"
+#include "pc/sframe_encrypter_proxy.h"
 #include "pc/simulcast_description.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
@@ -830,6 +832,9 @@ void RtpSenderBase::SetSsrc(uint32_t ssrc) {
     if (frame_encryptor_) {
       media_channel_->SetFrameEncryptor(ssrc, frame_encryptor_);
     }
+    if (sframe_encrypter_) {
+      media_channel_->SetSframeEncrypter(ssrc, sframe_encrypter_);
+    }
     if (frame_transformer_) {
       media_channel_->SetEncoderToPacketizerFrameTransformer(
           ssrc, frame_transformer_);
@@ -919,6 +924,9 @@ ScopedOperationsBatcher::BatchTaskWithFinalizer RtpSenderBase::SetSsrcTask(
     // and selector to the current media channel.
     if (frame_encryptor_ != nullptr) {
       media_channel_->SetFrameEncryptor(ssrc, frame_encryptor_);
+    }
+    if (sframe_encrypter_ != nullptr) {
+      media_channel_->SetSframeEncrypter(ssrc, sframe_encrypter_);
     }
     if (frame_transformer_ != nullptr) {
       media_channel_->SetEncoderToPacketizerFrameTransformer(
@@ -1089,9 +1097,21 @@ RtpSenderBase::CreateSframeEncrypterOrError(
     return error;
   }
 
-  // TODO(bugs.webrtc.org/479862368): Implement Sframe encrypter creation.
-  return RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
-                  "Sframe encrypter not yet implemented");
+  auto encrypter = SframeEncrypter::Create(options.cipher_suite);
+
+  // Store the encrypter and push to the underlying channel.
+  worker_thread_->BlockingCall([&, ssrc = ssrc_] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    sframe_encrypter_ = encrypter;
+    if (media_channel_ && ssrc != 0) {
+      media_channel_->SetSframeEncrypter(ssrc, sframe_encrypter_);
+    }
+  });
+
+  // Return a proxy that marshals key management calls to the worker thread.
+  scoped_refptr<SframeEncrypterInterface> proxy =
+      SframeEncrypterProxy::Create(worker_thread_, std::move(encrypter));
+  return proxy;
 }
 
 LocalAudioSinkAdapter::LocalAudioSinkAdapter() : sink_(nullptr) {}

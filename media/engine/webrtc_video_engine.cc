@@ -48,6 +48,8 @@
 #include "api/rtp_transceiver_direction.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "modules/sframe/sframe_media_decrypter_interface.h"
+#include "modules/sframe/sframe_media_encrypter_interface.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/transport/rtp/rtp_source.h"
@@ -1817,6 +1819,14 @@ void WebRtcVideoSendChannel::SetFrameEncryptor(
   }
 }
 
+void WebRtcVideoSendChannel::SetSframeEncrypter(
+    uint32_t ssrc,
+    scoped_refptr<SframeMediaEncrypterInterface> sframe_encrypter) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  // TODO(bugs.webrtc.org/479862368): Forward sframe encrypter to the
+  // send stream so it can be used in the RTP send pipeline.
+}
+
 void WebRtcVideoSendChannel::SetEncoderSelector(
     uint32_t ssrc,
     scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>
@@ -3413,6 +3423,14 @@ void WebRtcVideoReceiveChannel::SetFrameDecryptor(
   if (matching_stream != receive_streams_.end()) {
     matching_stream->second->SetFrameDecryptor(frame_decryptor);
   }
+}
+
+void WebRtcVideoReceiveChannel::SetSframeDecrypter(
+    uint32_t ssrc,
+    scoped_refptr<SframeMediaDecrypterInterface> sframe_decrypter) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  // TODO(bugs.webrtc.org/479862368): Forward sframe decrypter to the
+  // receive stream so it can be used in the RTP receive pipeline.
 }
 
 bool WebRtcVideoReceiveChannel::SetBaseMinimumPlayoutDelayMs(uint32_t ssrc,

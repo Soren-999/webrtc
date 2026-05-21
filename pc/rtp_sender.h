@@ -38,6 +38,7 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/sframe/sframe_encrypter_interface.h"
+#include "modules/sframe/sframe_media_encrypter_interface.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video_codecs/video_encoder_factory.h"
@@ -333,6 +334,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // Apply RTC_GUARDED_BY(worker_thread_) when no longer accessed from unknown
   // threads. Alternatively make const.
   scoped_refptr<FrameEncryptorInterface> frame_encryptor_;
+  scoped_refptr<SframeMediaEncrypterInterface> sframe_encrypter_;
   // `last_transaction_id_` is used to verify that `SetParameters` is receiving
   // the parameters object that was last returned from `GetParameters`.
   // As such, it is used for internal verification and is not observable by the

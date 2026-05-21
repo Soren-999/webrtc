@@ -31,6 +31,7 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/sframe/sframe_decrypter_interface.h"
+#include "modules/sframe/sframe_media_decrypter_interface.h"
 #include "api/sframe/sframe_types.h"
 #include "media/base/media_channel.h"
 #include "rtc_base/system/no_unique_address.h"
@@ -134,6 +135,8 @@ class RtpReceiverBase : public RtpReceiverInternal {
   Thread* const worker_thread_;
   std::optional<uint32_t> signaled_ssrc_ RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameDecryptorInterface> frame_decryptor_
+      RTC_GUARDED_BY(worker_thread_);
+  scoped_refptr<SframeMediaDecrypterInterface> sframe_decrypter_
       RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_
       RTC_GUARDED_BY(worker_thread_);

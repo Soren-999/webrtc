@@ -47,6 +47,8 @@
 #include "api/rtp_sender_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "modules/sframe/sframe_media_decrypter_interface.h"
+#include "modules/sframe/sframe_media_encrypter_interface.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/transport/rtp/rtp_source.h"
@@ -235,6 +237,10 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
       uint32_t ssrc,
       scoped_refptr<FrameEncryptorInterface> frame_encryptor) override;
 
+  void SetSframeEncrypter(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaEncrypterInterface> sframe_encrypter) override;
+
   bool CanInsertDtmf() override;
   bool InsertDtmf(uint32_t ssrc, int event, int duration) override;
 
@@ -363,6 +369,10 @@ class WebRtcVoiceReceiveChannel final
   void SetFrameDecryptor(
       uint32_t ssrc,
       scoped_refptr<FrameDecryptorInterface> frame_decryptor) override;
+
+  void SetSframeDecrypter(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaDecrypterInterface> sframe_decrypter) override;
 
   bool SetOutputVolume(uint32_t ssrc, double volume) override;
   // Applies the new volume to current and future unsignaled streams.
