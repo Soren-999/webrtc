@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcc6d00_9dc6cc08",
+        "filename": "agents/skills/api-compat-reviewer/references/bad_patterns.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T12:45:26Z",
+      "side": 1,
+      "message": "yep, life was much harder without that bot! But it is slooooow...",
+      "parentUuid": "891421b9_495dd855",
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b817700_c38f804d",
@@ -83,6 +101,24 @@
           ]
         }
       ],
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980c90f9_3a9ac146",
+        "filename": "agents/skills/api-compat-reviewer/references/bad_patterns.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T12:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b817700_c38f804d",
       "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -122,6 +158,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a9c002_e31d6170",
+        "filename": "agents/skills/api-compat-reviewer/references/checklist.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T12:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88383dd_4b4f1e45",
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d091b156_a9380338",
@@ -157,6 +211,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a691ec_7946d319",
+        "filename": "agents/skills/api-compat-reviewer/references/checklist.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T12:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d091b156_a9380338",
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69bc5cd2_2b4ff8b3",
@@ -188,6 +260,24 @@
           ]
         }
       ],
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4784a1a4_2e726c18",
+        "filename": "agents/skills/api-compat-reviewer/references/checklist.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T12:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bc5cd2_2b4ff8b3",
       "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
