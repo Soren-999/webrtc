@@ -3178,6 +3178,17 @@ std::optional<uint32_t> WebRtcVideoReceiveChannel::GetUnsignaledSsrc() const {
   return ssrc;
 }
 
+std::vector<uint32_t> WebRtcVideoReceiveChannel::GetUnsignaledSsrcs() const {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  std::vector<uint32_t> ssrcs;
+  for (auto it = receive_streams_.begin(); it != receive_streams_.end(); ++it) {
+    if (it->second->IsDefaultStream()) {
+      ssrcs.push_back(it->first);
+    }
+  }
+  return ssrcs;
+}
+
 void WebRtcVideoReceiveChannel::OnDemuxerCriteriaUpdatePending() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   ++demuxer_criteria_id_;
