@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915c0712_bfdeaf25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-21T09:02:13Z",
+      "side": 1,
+      "message": "not sure what \u0027global test environment state\u0027 is.\n\n\u0027CreaeTestEnvironment\u0027 ensures \u0027--force-fieldtrials\u0027 flag is respected, but otherwise doesn\u0027t add features in the context of this change.",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "98a88d0ba25a8e2b72eb4acbda9e7620a57e8b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
