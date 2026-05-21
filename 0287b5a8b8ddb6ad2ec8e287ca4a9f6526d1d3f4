@@ -61,6 +61,24 @@
       ],
       "revId": "0287b5a8b8ddb6ad2ec8e287ca4a9f6526d1d3f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3564ed64_0354f632",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-21T08:45:23Z",
+      "side": 1,
+      "message": "Hey @hta@chromium.org Thank you for catching this! I\u0027ll fix ToIdx to use your suggestion so it handles negative unwrapped values correctly without truncating to uint16_t.\n\nI think I will add an RTC_DCHECK anyway in the SFramePacketBuffer constructor to enforce that buffer_size is a power of 2, same as PacketBuffer does.\nThat means I won\u0027t be able to include this test, as it will run into the dcheck, but we should expct a proper behavior of ToIdx. What do you think about it?\n\nWhile implementing this i was following original PacketBuffer implmenetation, which looks like has the same limitation, but it has a check for DCHECK size, which prevents issue from occuring. Should i also update original packet buffer implementation? Or it\u0027s not really necessary?",
+      "parentUuid": "4dc344df_4278502d",
+      "revId": "0287b5a8b8ddb6ad2ec8e287ca4a9f6526d1d3f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
