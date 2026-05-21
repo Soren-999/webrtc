@@ -451,6 +451,24 @@
       "message": "`RtpHeaderExtensionMap` is copied into every RtpPacket, so it tries to be small.\nusing int here instead of \u0027uint8_t\u0027 increases its size.\n\nMay be that it is fine, but it might be better to postpone such change to reduce risks of rollback of this change.",
       "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203c6dea_27636c94",
+        "filename": "modules/rtp_rtcp/include/rtp_header_extension_map.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-21T14:40:20Z",
+      "side": 1,
+      "message": "we could make RtpHeaderExtensionId a StrongAlias\u003cuint8_t\u003e - there\u0027s no usages outside the 0-255 range. Copying this info into every packet seems like an odd design choice, though, given that the map (as long as rules are followed) can only expand, its entries can never change.",
+      "parentUuid": "585598e6_3ec38031",
+      "revId": "5b24b7bce250c1661cf9023a054cc06dfccef7b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
