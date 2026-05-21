@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986298f8_396529b0",
+        "filename": "video/pc_full_stack_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-21T14:43:50Z",
+      "side": 1,
+      "message": "If you decide that we dont need these tests running on multiple threads - please remove ParameterizedPCFullStackTest and use PCFullStackTest directly.",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
