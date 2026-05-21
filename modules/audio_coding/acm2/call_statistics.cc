@@ -10,6 +10,8 @@
 
 #include "modules/audio_coding/acm2/call_statistics.h"
 
+#include <atomic>
+
 #include "api/audio/audio_frame.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/checks.h"
@@ -20,29 +22,29 @@ namespace acm2 {
 
 void CallStatistics::DecodedByNetEq(AudioFrame::SpeechType speech_type,
                                     bool muted) {
-  ++decoding_stat_.calls_to_neteq;
+  calls_to_neteq_.fetch_add(1, std::memory_order_relaxed);
   if (muted) {
-    ++decoding_stat_.decoded_muted_output;
+    decoded_muted_output_.fetch_add(1, std::memory_order_relaxed);
   }
   switch (speech_type) {
     case AudioFrame::kNormalSpeech: {
-      ++decoding_stat_.decoded_normal;
+      decoded_normal_.fetch_add(1, std::memory_order_relaxed);
       break;
     }
     case AudioFrame::kPLC: {
-      ++decoding_stat_.decoded_neteq_plc;
+      decoded_neteq_plc_.fetch_add(1, std::memory_order_relaxed);
       break;
     }
     case AudioFrame::kCodecPLC: {
-      ++decoding_stat_.decoded_codec_plc;
+      decoded_codec_plc_.fetch_add(1, std::memory_order_relaxed);
       break;
     }
     case AudioFrame::kCNG: {
-      ++decoding_stat_.decoded_cng;
+      decoded_cng_.fetch_add(1, std::memory_order_relaxed);
       break;
     }
     case AudioFrame::kPLCCNG: {
-      ++decoding_stat_.decoded_plc_cng;
+      decoded_plc_cng_.fetch_add(1, std::memory_order_relaxed);
       break;
     }
     case AudioFrame::kUndefined: {
@@ -53,11 +55,22 @@ void CallStatistics::DecodedByNetEq(AudioFrame::SpeechType speech_type,
 }
 
 void CallStatistics::DecodedBySilenceGenerator() {
-  ++decoding_stat_.calls_to_silence_generator;
+  calls_to_silence_generator_.fetch_add(1, std::memory_order_relaxed);
 }
 
-const AudioDecodingCallStats& CallStatistics::GetDecodingStatistics() const {
-  return decoding_stat_;
+AudioDecodingCallStats CallStatistics::GetDecodingStatistics() const {
+  AudioDecodingCallStats stats;
+  stats.calls_to_silence_generator =
+      calls_to_silence_generator_.load(std::memory_order_relaxed);
+  stats.calls_to_neteq = calls_to_neteq_.load(std::memory_order_relaxed);
+  stats.decoded_normal = decoded_normal_.load(std::memory_order_relaxed);
+  stats.decoded_neteq_plc = decoded_neteq_plc_.load(std::memory_order_relaxed);
+  stats.decoded_codec_plc = decoded_codec_plc_.load(std::memory_order_relaxed);
+  stats.decoded_cng = decoded_cng_.load(std::memory_order_relaxed);
+  stats.decoded_plc_cng = decoded_plc_cng_.load(std::memory_order_relaxed);
+  stats.decoded_muted_output =
+      decoded_muted_output_.load(std::memory_order_relaxed);
+  return stats;
 }
 
 }  // namespace acm2
