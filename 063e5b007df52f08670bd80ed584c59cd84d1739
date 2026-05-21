@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef3197b_50b9c3fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-21T08:45:54Z",
+      "side": 1,
+      "message": "Written by agent for agent.\n\nMain question is whether this one is good enough to be useful.",
+      "revId": "063e5b007df52f08670bd80ed584c59cd84d1739",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
