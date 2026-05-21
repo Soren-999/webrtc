@@ -29,6 +29,7 @@
 #include "api/field_trials.h"
 #include "api/function_view.h"
 #include "api/make_ref_counted.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/test/mock_frame_encryptor.h"
@@ -237,8 +238,8 @@ class ConfigHelper {
         .Times(1);
     EXPECT_CALL(rtp_rtcp_, SetExtmapAllowMixed(false)).Times(1);
     EXPECT_CALL(*channel_send_, SetCsrcs(ElementsAreArray(kCsrcs))).Times(1);
-    EXPECT_CALL(*channel_send_,
-                SetSendAudioLevelIndicationStatus(true, kAudioLevelId))
+    EXPECT_CALL(*channel_send_, SetSendAudioLevelIndicationStatus(
+                                    true, RtpHeaderExtensionId(kAudioLevelId)))
         .Times(1);
     EXPECT_CALL(rtp_transport_, GetRtcpObserver)
         .WillRepeatedly(Return(&rtcp_observer_));
@@ -800,8 +801,9 @@ TEST(AudioSendStreamTest, ConfiguresTransportCcIfExtensionNegotiated) {
       RtpExtension::kTransportSequenceNumberUri, kTransportSequenceNumberId));
 
   EXPECT_CALL(*helper.rtp_rtcp(),
-              RegisterRtpHeaderExtension(TransportSequenceNumber::Uri(),
-                                         kTransportSequenceNumberId))
+              RegisterRtpHeaderExtension(
+                  TransportSequenceNumber::Uri(),
+                  RtpHeaderExtensionId(kTransportSequenceNumberId)))
       .Times(1);
   auto send_stream = helper.CreateAudioSendStream();
 }
@@ -815,8 +817,9 @@ TEST(AudioSendStreamTest, ReconfigureTransportCcResetsFirst) {
         RtpExtension::kTransportSequenceNumberUri, kTransportSequenceNumberId));
 
     EXPECT_CALL(*helper.rtp_rtcp(),
-                RegisterRtpHeaderExtension(TransportSequenceNumber::Uri(),
-                                           kTransportSequenceNumberId))
+                RegisterRtpHeaderExtension(
+                    TransportSequenceNumber::Uri(),
+                    RtpHeaderExtensionId(kTransportSequenceNumberId)))
         .Times(1);
     {
       ::testing::InSequence seq;
@@ -838,8 +841,9 @@ TEST(AudioSendStreamTest, ReconfigureTransportCcDeregistersExtension) {
         RtpExtension::kTransportSequenceNumberUri, kTransportSequenceNumberId));
 
     EXPECT_CALL(*helper.rtp_rtcp(),
-                RegisterRtpHeaderExtension(TransportSequenceNumber::Uri(),
-                                           kTransportSequenceNumberId))
+                RegisterRtpHeaderExtension(
+                    TransportSequenceNumber::Uri(),
+                    RtpHeaderExtensionId(kTransportSequenceNumberId)))
         .Times(1);
     auto send_stream = helper.CreateAudioSendStream();
 
@@ -859,8 +863,9 @@ TEST(AudioSendStreamTest, ReconfigureTransportCcDeregistersExtension) {
                                         TransportSequenceNumber::Uri()))
         .Times(1);
     EXPECT_CALL(*helper.rtp_rtcp(),
-                RegisterRtpHeaderExtension(TransportSequenceNumber::Uri(),
-                                           kNewTransportSequenceNumberId))
+                RegisterRtpHeaderExtension(
+                    TransportSequenceNumber::Uri(),
+                    RtpHeaderExtensionId(kNewTransportSequenceNumberId)))
         .Times(1);
     {
       ::testing::InSequence seq;
