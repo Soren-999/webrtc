@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'cb50e2da7547a4ec27b771273ec384f57e1b5995',
+  'chromium_revision': '857172c2d18b095acfd8e1a5ced0a5e89763a931',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -71,7 +71,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@e7883e147220539937d48a9f7f0c27052f6e1c02',
+    'https://chromium.googlesource.com/chromium/src/build@548b9c90dc82cb39734a339c34bb39577dcb70cc',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@4aacaa165bb602de929db8c20a7aaa02b166e706',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@3045acd16374ffe74760dc0d177d4f49308ccc40',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@91b6102b142e2420cba586eef24bffd1ebc56cf1',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@ae320886e6f8285fdf938a0418d9eaf86e0ded68',
+    'https://chromium.googlesource.com/chromium/src/testing@9e2d5ba7e47fa432256f4e3503f9ec5ea95abe7d',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@90c71054226c66f3036282c0bb99182fa53b6374',
+    'https://chromium.googlesource.com/chromium/src/third_party@3d031c96de714a148b172152e5039249a5ddc76a',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -643,7 +643,7 @@ deps = {
 
   # Used by boringssl.
   'src/third_party/nasm': {
-      'url': 'https://chromium.googlesource.com/chromium/deps/nasm.git@358842b6b7dd69b2ed635bef17f941e030a05e5f'
+      'url': 'https://chromium.googlesource.com/chromium/deps/nasm.git@71c752b614ec8936dc3b9079eea5651857ce372b'
   },
 
   'src/third_party/openh264/src':
@@ -680,7 +680,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@c2b6f32868dc8c52b278b45b33e0d3d632842261',
+    'https://chromium.googlesource.com/chromium/src/tools@46504fa4c2f6f4de9f750095f228ecd5e42cf542',
 
   'src/third_party/espresso': {
       'packages': [
@@ -719,7 +719,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'zyYkvdGpdbAZr-ebWBDb6N8GmqtWMwbkJM8tmSg4Mo0C',
+          'version': 'LG_HSOQY4U_Gaf7K3b74J1Bb4MAahqJh3Mwedqz95gkC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
