@@ -43,8 +43,13 @@ struct RTC_EXPORT CryptoOptions {
   // SRTP Related Peer Connection options.
   struct Srtp {
     // Enable GCM crypto suites from RFC 7714 for SRTP. GCM will only be used
-    // if both sides enable it.
+    // if both sides support and the server prefers it.
     bool enable_gcm_crypto_suites = true;
+
+    // If set, GCM crypto suites are listed before kSrtpAes128CmSha1_80 in the
+    // SRTP cipher preference order, so GCM is selected whenever both peers
+    // support it. Otherwise GCM is offered last.
+    bool prefer_gcm_crypto_suites = false;
 
     // If set to true, the (potentially insecure) crypto cipher
     // kSrtpAes128CmSha1_32 will be included in the list of supported ciphers

@@ -16,6 +16,7 @@
 
 #include "api/field_trials.h"
 #include "rtc_base/openssl_stream_adapter.h"  // IWYU pragma: keep
+#include "rtc_base/ssl_stream_adapter.h"
 #include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 
@@ -142,6 +143,21 @@ TEST(EphemeralKeyExchangeCipherGroupsTest, CopyCryptoOptions) {
   webrtc::CryptoOptions copy2(options);
   EXPECT_EQ(options, copy1);
   EXPECT_EQ(options, copy2);
+}
+
+TEST(CryptoOptionsTest, GetSupportedDtlsSrtpCryptoSuitesDefault) {
+  CryptoOptions options;
+  EXPECT_EQ(options.GetSupportedDtlsSrtpCryptoSuites(),
+            (std::vector<int>{kSrtpAes128CmSha1_80, kSrtpAeadAes256Gcm,
+                              kSrtpAeadAes128Gcm}));
+}
+
+TEST(CryptoOptionsTest, GetSupportedDtlsSrtpCryptoSuitesPrefersGcm) {
+  CryptoOptions options;
+  options.srtp.prefer_gcm_crypto_suites = true;
+  EXPECT_EQ(options.GetSupportedDtlsSrtpCryptoSuites(),
+            (std::vector<int>{kSrtpAeadAes256Gcm, kSrtpAeadAes128Gcm,
+                              kSrtpAes128CmSha1_80}));
 }
 
 }  // namespace
