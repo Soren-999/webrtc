@@ -26,7 +26,9 @@ public class CryptoOptionsTest {
   public void testBuilderDefaultsAreFalse() {
     CryptoOptions cryptoOptions = CryptoOptions.builder().createCryptoOptions();
     assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isFalse();
     assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isFalse();
   }
@@ -37,7 +39,21 @@ public class CryptoOptionsTest {
     CryptoOptions cryptoOptions =
         CryptoOptions.builder().setEnableGcmCryptoSuites(true).createCryptoOptions();
     assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isTrue();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isFalse();
+    assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isFalse();
+  }
+
+  @Test
+  public void testBuilderCorrectlyInitializingPreferGcmCryptoSuites() {
+    CryptoOptions cryptoOptions =
+        CryptoOptions.builder().setPreferGcmCryptoSuites(true).createCryptoOptions();
+    assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isTrue();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isFalse();
     assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isFalse();
   }
@@ -47,7 +63,21 @@ public class CryptoOptionsTest {
     CryptoOptions cryptoOptions =
         CryptoOptions.builder().setEnableAes128Sha1_32CryptoCipher(true).createCryptoOptions();
     assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isTrue();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isFalse();
+    assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isFalse();
+  }
+
+  @Test
+  public void testBuilderCorrectlyInitializingAes128Sha1_80CryptoCipher() {
+    CryptoOptions cryptoOptions =
+        CryptoOptions.builder().setEnableAes128Sha1_80CryptoCipher(true).createCryptoOptions();
+    assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isTrue();
     assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isFalse();
     assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isFalse();
   }
@@ -57,7 +87,9 @@ public class CryptoOptionsTest {
     CryptoOptions cryptoOptions =
         CryptoOptions.builder().setEnableEncryptedRtpHeaderExtensions(true).createCryptoOptions();
     assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isTrue();
     assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isFalse();
   }
@@ -67,7 +99,9 @@ public class CryptoOptionsTest {
     CryptoOptions cryptoOptions =
         CryptoOptions.builder().setRequireFrameEncryption(true).createCryptoOptions();
     assertThat(cryptoOptions.getSrtp().getEnableGcmCryptoSuites()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getPreferGcmCryptoSuites()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_32CryptoCipher()).isFalse();
+    assertThat(cryptoOptions.getSrtp().getEnableAes128Sha1_80CryptoCipher()).isFalse();
     assertThat(cryptoOptions.getSrtp().getEnableEncryptedRtpHeaderExtensions()).isFalse();
     assertThat(cryptoOptions.getSFrame().getRequireFrameEncryption()).isTrue();
   }
