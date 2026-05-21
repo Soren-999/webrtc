@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93382629_71ef04dd",
+        "filename": "modules/sframe/sframe_decrypter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-21T13:53:46Z",
+      "side": 1,
+      "message": "Not entirely sure if this impl pattern there is necessary. I\u0027ve done it mainly due to pre-submit error which I\u0027ve encountered about including third-party headers in the `.h` files which could lead to header leak. Let me know if that\u0027s correct way to handle it, or i should handle it differently.\nSame applies to encrypter",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f6f1bd_c73c6b85",
+        "filename": "modules/sframe/sframe_media_decrypter_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-21T13:53:46Z",
+      "side": 1,
+      "message": "Not sure if we need this additional header or if it would be good enough to put it directly in the sframe_encrypter.h. Created it for better separation, but i\u0027m ok to move it into the other header.\nSame applies to the encrypter.",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a407d1ff_7417097f",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-21T13:53:46Z",
+      "side": 1,
+      "message": "Currently I\u0027m not preventing from sframe encrypter/decrypter recreation, since there might be a usecase where we could want to change a ciphersuite during the call (not sure if will ever be user or no, but who knows). This will simply overwrite existing encrypter/decrypter, which shouldnt be an issue itself.\nThe only case is that, after creating a new encrypter/decrypter user by mistake could try to update keys on old object, which would work, but new encrypter/decrypter won\u0027t get updated. Should we leave it up to the API user to be responsible for managing properly objects, or rather implement some kind of \"detaching\" machanism, so that we would \"detach\" (or whatever we would like to call it) which would work in the way that after triggering it any call to the encrypter/decrypter API would return appropriate error.\nWhat do you think?",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

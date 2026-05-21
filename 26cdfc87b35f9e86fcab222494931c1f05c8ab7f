@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01c62b8_cb05daac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-21T13:53:46Z",
+      "side": 1,
+      "message": "I\u0027ve posted couple questions. \nPlease let me know also if modules/sframe is proper place for the encrypter/decrypter implementation or it should live somewhere else, maybe pc?",
+      "revId": "26cdfc87b35f9e86fcab222494931c1f05c8ab7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
