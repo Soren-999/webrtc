@@ -123,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb14f530_675154f9",
+        "filename": "api/crypto/crypto_options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:38:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef3e4af3_3c77b4c7",
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5826a4_f20ceaad",
