@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab9296d_a64827eb",
+        "filename": "api/payload_type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T12:49:16Z",
+      "side": 1,
+      "message": "No reason for value here, just compare with \"this\"....",
+      "parentUuid": "7bad62f1_1dd2f145",
+      "revId": "9eea2c4a7760b9c38f55790b7b1dbbb26ccd5d40",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b368130_21e5e53e",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-05-22T12:05:17Z",
       "side": 1,
       "message": "nit: should IsDynamic() instead be a member function of PayloadType?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "9eea2c4a7760b9c38f55790b7b1dbbb26ccd5d40",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36abed5f_303a7400",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T12:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b368130_21e5e53e",
       "range": {
         "startLine": 58,
         "startChar": 5,
