@@ -16,6 +16,151 @@
       "message": "One bug at a time...",
       "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c34305b_64a2096f",
+        "filename": "GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T08:50:17Z",
+      "side": 1,
+      "message": "This looks like an unintended change",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b3c93a1_02b56be5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "GEMINI.md",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7ea311_623ba1d8",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T08:50:17Z",
+      "side": 1,
+      "message": "The code doesn\u0027t check for -1 anymore - fix the comment?",
+      "range": {
+        "startLine": 226,
+        "startChar": 18,
+        "endLine": 226,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "17a40e6d_44bdf014",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker.cc",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "  // themselves. Codecs with unassigned IDs will have `codec.id.IsSet()` be\n  // false.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd6e1bb_1a913da0",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T08:50:17Z",
+      "side": 1,
+      "message": "use constants?",
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13add903_09e4c8cf",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T08:50:17Z",
+      "side": 1,
+      "message": "`pick_from_top_of_range` has been changed from `true` to `false` in several places in this file. This changes the allocation behavior but isn\u0027t mentioned in the commit message.",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4dab660_8304d35f",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T08:50:17Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem related to the rest of the CL. Was this included by accident?",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1262,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
