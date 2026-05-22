@@ -94,6 +94,30 @@
       },
       "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2527bd54_53c0e094",
+        "filename": "video/pc_full_stack_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-22T05:18:43Z",
+      "side": 1,
+      "message": "I am very fine with unifying and always just use one thread as worker/network thread. I am however unsure of how many other tests that actually use separate threads and thus if you do this, do we still have test coverage ? If we do - just go ahead and submit. \n\nMy point with ParameterizedPCFullStackTest is just that it is useless after this cl and yes, I would prefer if you remove it in this cl, or change this cl so at least one test branch of those tests run with separate network and worker threads.",
+      "parentUuid": "cd3007ee_a09bd98e",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
