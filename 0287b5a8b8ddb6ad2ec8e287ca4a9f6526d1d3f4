@@ -79,6 +79,24 @@
       "parentUuid": "4dc344df_4278502d",
       "revId": "0287b5a8b8ddb6ad2ec8e287ca4a9f6526d1d3f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86aa8bb6_9753b44d",
+        "filename": "modules/video_coding/sframe_packet_buffer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:31:51Z",
+      "side": 1,
+      "message": "Don\u0027t touch irrelevant code in this CL! if you think PacketBuffer should change, make a CL that touches just that and let Danil and the bots evaluate it!\n\nAnyway, this change looks good.",
+      "parentUuid": "3564ed64_0354f632",
+      "revId": "0287b5a8b8ddb6ad2ec8e287ca4a9f6526d1d3f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

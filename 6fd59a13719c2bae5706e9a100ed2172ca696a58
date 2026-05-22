@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380af743_11ebae6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:31:51Z",
+      "side": 1,
+      "message": "Approving the CL!",
+      "revId": "6fd59a13719c2bae5706e9a100ed2172ca696a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cd6bd0_164658d0",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:31:51Z",
+      "side": 1,
+      "message": "Interesting way to check for a power of 2!",
+      "revId": "6fd59a13719c2bae5706e9a100ed2172ca696a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
