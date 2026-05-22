@@ -186,6 +186,24 @@
       ],
       "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac03878_291ede7c",
+        "filename": "api/crypto/crypto_options_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-22T09:55:10Z",
+      "side": 1,
+      "message": "ah... done and now tests NoGcm too!",
+      "parentUuid": "1a5826a4_f20ceaad",
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
