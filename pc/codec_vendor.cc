@@ -197,9 +197,10 @@ RTCError MergeRtxCodec(const CodecConfiguration& config,
                     : CreateVideoCodec(PayloadType::NotSet(), kRtxCodecName);
     rtx.SetParam(kCodecParamAssociatedPayloadType, primary_codec.id.value());
     // Convention: RTX PT = primary PT + 1.
-    // Suggester will ignore this if it is already in use.
+    // Suggester will ignore this if it is already in use or invalid.
     int preferred_id = primary_codec.id.value() + 1;
-    if (preferred_id <= 127) {
+    if ((preferred_id >= 35 && preferred_id <= 63) ||
+        (preferred_id >= 96 && preferred_id <= 127)) {
       rtx.id = PayloadType(preferred_id);
     }
     RTCErrorOr<PayloadType> result =
@@ -933,8 +934,8 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
       }
     }
     MergeCodecsByDirection(media_description_options.type,
-                           RtpTransceiverDirection::kSendRecv, mid, codecs,
-                           pt_suggester, /*pick_from_top_of_range=*/true);
+                           media_description_options.direction, mid, codecs,
+                           pt_suggester, /*pick_from_top_of_range=*/false);
   } else {
     // LEGACY path: Assume codecs have PTs.
     // If current content exists and is not being recycled, use its codecs.
@@ -947,7 +948,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
       }
       // Use MergeCodecsLegacy in order to handle PT clashes.
       MergeCodecsLegacy(checked_codec_list.value(), mid, codecs, pt_suggester,
-                        /*pick_from_top_of_range=*/true);
+                        /*pick_from_top_of_range=*/false);
     }
     // Add our codecs that are not in the current description.
     if (media_description_options.type == MediaType::AUDIO) {
@@ -1062,7 +1063,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
   if (payload_types_in_transport_) {
     AssignCodecIdsAndLinkRedRefactored(pt_suggester, mid,
                                        filtered_codecs.writable_codecs(),
-                                       /*pick_from_top_of_range=*/true);
+                                       /*pick_from_top_of_range=*/false);
   } else {
     RecordCodecIdsAndLinkRed(pt_suggester, mid,
                              filtered_codecs.writable_codecs());

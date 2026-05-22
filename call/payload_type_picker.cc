@@ -55,6 +55,13 @@ struct MapTableEntry {
   int payload_type;
 };
 
+bool IsDynamicPayloadType(int pt) {
+  return (pt >= kFirstDynamicPayloadTypeLowerRange &&
+          pt <= kLastDynamicPayloadTypeLowerRange) ||
+         (pt >= kFirstDynamicPayloadTypeUpperRange &&
+          pt <= kLastDynamicPayloadTypeUpperRange);
+}
+
 // Helper function to determine whether a codec should use the [35, 63] range.
 // Should be used when adding new codecs (or variants).
 bool CodecPrefersLowerRange(const Codec& codec) {
@@ -214,10 +221,10 @@ RTCErrorOr<PayloadType> PayloadTypePicker::SuggestMapping(
     Codec codec,
     const PayloadTypeRecorder* excluder,
     bool pick_from_top_of_range) {
-  // Test compatibility: If the codec contains a PT, and it is free, use it.
-  // This saves having to rewrite tests that set the codec ID themselves.
-  // Codecs with unassigned IDs should have -1 as their id.
-  if (codec.id >= 0 && codec.id <= kLastDynamicPayloadTypeUpperRange &&
+  // Test compatibility: If the codec contains a PT, and it is free and valid,
+  // use it. This saves having to rewrite tests that set the codec ID
+  // themselves. Codecs with unassigned IDs should have -1 as their id.
+  if (codec.id.IsSet() && IsDynamicPayloadType(codec.id.value()) &&
       seen_payload_types_.count(codec.id.value()) == 0) {
     AddMapping(PayloadType(codec.id), codec);
     return PayloadType(codec.id);
