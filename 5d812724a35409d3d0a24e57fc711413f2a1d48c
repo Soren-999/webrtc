@@ -51,6 +51,24 @@
       ],
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9288ac0_dd3d936a",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-22T07:57:07Z",
+      "side": 1,
+      "message": "Sure, that was my initial idea, but decided to extend it a little bit to showcase that actually import and sframe library as chromium third_party works.\nI will do it right away",
+      "parentUuid": "2384e461_3759e826",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
