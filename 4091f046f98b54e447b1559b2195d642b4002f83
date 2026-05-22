@@ -16,6 +16,140 @@
       "message": "one of the threema patches, the Android/iOS ones merge a second.\n\nOld bug :-)",
       "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9533bb09_cf04a897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:51:37Z",
+      "side": 1,
+      "message": "Not quite there....",
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f340f13e_e7821b7b",
+        "filename": "api/crypto/crypto_options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:51:37Z",
+      "side": 1,
+      "message": "Add a helper method called PreferGcm, for symmetry?\n\nConsider making the default constructor private to force use of the helpers; this may be a much larger change than this CL can accomodate, so it\u0027s fine to say \"considered, but not doing this now\".",
+      "fixSuggestions": [
+        {
+          "fixId": "5f7834b8_69ddf58e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/crypto/crypto_options.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Helper method to return an instance of the CryptoOptions with GCM crypto\n  // suites preferred.\n  static CryptoOptions PreferGcm();\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93424a4_bc784bd6",
+        "filename": "api/crypto/crypto_options.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:51:37Z",
+      "side": 1,
+      "message": "Should this either be true by default or have a TODO referencing a bug (feature request) where you want to make it a default?",
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5826a4_f20ceaad",
+        "filename": "api/crypto/crypto_options_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:51:37Z",
+      "side": 1,
+      "message": "Easier to read if you use EXPECT_THAT(... ElementsAre().",
+      "fixSuggestions": [
+        {
+          "fixId": "cd0f3461_507cf014",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/crypto/crypto_options_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"testing/base/public/gmock.h\"\n"
+            },
+            {
+              "path": "api/crypto/crypto_options_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAre;\n\n"
+            },
+            {
+              "path": "api/crypto/crypto_options_unittest.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(options.GetSupportedDtlsSrtpCryptoSuites(),\n              ElementsAre(kSrtpAes128CmSha1_80, kSrtpAeadAes256Gcm,\n                          kSrtpAeadAes128Gcm));\n"
+            },
+            {
+              "path": "api/crypto/crypto_options_unittest.cc",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(options.GetSupportedDtlsSrtpCryptoSuites(),\n              ElementsAre(kSrtpAeadAes256Gcm, kSrtpAeadAes128Gcm,\n                          kSrtpAes128CmSha1_80));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4091f046f98b54e447b1559b2195d642b4002f83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
