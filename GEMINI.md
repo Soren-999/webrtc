@@ -1,5 +1,7 @@
 # General workflow
 
+* **ALWAYS** compile after switching branches.
+
 @agents/prompts/common.md
 
 # Searching Downstream
