@@ -16,6 +16,145 @@
       "message": "no longer based on the split change.",
       "revId": "6bcc978bd33876e09a5a55d8c8937347a161eae6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd0da97_615de753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:26:05Z",
+      "side": 1,
+      "message": "I think this is fine, just a couple of nits, mainly about not doing changes where they\u0027re not needed.",
+      "revId": "6bcc978bd33876e09a5a55d8c8937347a161eae6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec823ce_9616575b",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:26:05Z",
+      "side": 1,
+      "message": "I take it this is just a sideswipe reformat?",
+      "revId": "6bcc978bd33876e09a5a55d8c8937347a161eae6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89574488_30bb0165",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:26:05Z",
+      "side": 1,
+      "message": "Seems odd to patch a random test with this new property. Better tests are elsewhere - just don\u0027t change anything here?",
+      "fixSuggestions": [
+        {
+          "fixId": "0e16e36d_82dc3754",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 957,
+                "startChar": 0,
+                "endLine": 959,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bcc978bd33876e09a5a55d8c8937347a161eae6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a4b9de_2da7acd2",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4127,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:26:05Z",
+      "side": 1,
+      "message": "Superfluous comment, given the name of the function.",
+      "fixSuggestions": [
+        {
+          "fixId": "43cd7fc4_73c24b6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 4127,
+                "startChar": 0,
+                "endLine": 4128,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bcc978bd33876e09a5a55d8c8937347a161eae6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d1195d_5f36e474",
+        "filename": "test/peer_scenario/peer_scenario_client.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:26:05Z",
+      "side": 1,
+      "message": "Not needed as long as this is the default, I think. Should we leave this untouched until we change the default?",
+      "fixSuggestions": [
+        {
+          "fixId": "8642c080_2bae6138",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/peer_scenario_client.cc",
+              "range": {
+                "startLine": 323,
+                "startChar": 0,
+                "endLine": 327,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bcc978bd33876e09a5a55d8c8937347a161eae6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
