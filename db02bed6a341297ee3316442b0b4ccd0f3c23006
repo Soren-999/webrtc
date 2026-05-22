@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c53b05e0_5b36bcbd",
+        "filename": "GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T11:12:36Z",
+      "side": 1,
+      "message": "I think this is too broad to check into the general repo though. You can put this into your private GEMINI.md file. Regardless of that, even if we were to check it in, it\u0027s not relevant for the payload change. Consider for example if this CL gets reverted because of the payload changes - should should agents go back to not compiling on branch switch?",
+      "parentUuid": "e2c2038b_1e281a99",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d7ea311_623ba1d8",
         "filename": "call/payload_type_picker.cc",
         "patchSetId": 2
@@ -267,6 +291,30 @@
       "side": 1,
       "message": "It\u0027s a relevant change, in that I think FieldTrials() ignores --force-fieldtrials on the command line, while CreateTestFieldTrialsPtr will include it. This made some of the bugs solved here hard to debug. (I did another CL yesterday that converted most usages of CreateEnvironment() to CreateTestEnvironment() for the same reason).",
       "parentUuid": "c4dab660_8304d35f",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1262,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b89054_ac01dd33",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T11:12:36Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be better to commit that as a separate change? It might affect many more tests than the payload change.",
+      "parentUuid": "46c28442_89d1f5f7",
       "range": {
         "startLine": 1262,
         "startChar": 0,

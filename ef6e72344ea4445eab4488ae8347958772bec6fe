@@ -16,6 +16,51 @@
       "message": "Added more constants, and found the bug in the test. PTAL?",
       "revId": "ef6e72344ea4445eab4488ae8347958772bec6fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5668da_152d2056",
+        "filename": "api/payload_type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T11:12:36Z",
+      "side": 1,
+      "message": "you should be able to use `static constexpr` and specify the value here.",
+      "fixSuggestions": [
+        {
+          "fixId": "41d85589_57b3e239",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 55,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr PayloadType kLowerDynamicRangeMin \u003d PayloadType(35);\n  static constexpr PayloadType kLowerDynamicRangeMax \u003d PayloadType(63);\n  static constexpr PayloadType kUpperDynamicRangeMin \u003d PayloadType(96);\n  static constexpr PayloadType kUpperDynamicRangeMax \u003d PayloadType(127);\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ef6e72344ea4445eab4488ae8347958772bec6fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
