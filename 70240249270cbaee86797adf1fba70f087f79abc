@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfb7248_7aff669f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "no longer true.\n\n(personally not sure this sentence is helpful in the description)",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fd89c38a_b035c33f",
@@ -14,6 +37,1102 @@
       "writtenOn": "2026-05-21T21:42:34Z",
       "side": 1,
       "message": "Thanks again!\nORTC deletion definitely needed the cleanup.",
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6345b421_c1115c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "next batch of comments (read up to `modules`, still bunch of files to read through)",
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bddf7c0_b71c4514",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "a bit unsure about this sentence.\nUsers of this type shouldn\u0027t need to know that \u0027not set\u0027 is represented with value \u00270\u0027,\nbut still need to know that there is special value for representing not set.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5205da09_8ad53c9f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "// This type also supports a special \"not set\" state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b23f008_05833c46",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "Do you find both \u0027default\u0027 and explicit factory function to create \u0027not set\u0027 values helpful?\nMay be keep just the default constructor.\n\n(btw, \u0027NotSet()\u0027 can call the default constructor since that one is not going away.\nThis way you can also remove the private constructor [for now] as unused)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c0a323_f19ddc44",
+        "filename": "audio/audio_send_stream_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "you do not have to repeat type name twice",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "851dc3b9_07dbe4b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_send_stream_unittest.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kAudioLevelId(2);\nconstexpr RtpHeaderExtensionId kTransportSequenceNumberId(4);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef468bf_ba152885",
+        "filename": "audio/audio_send_stream_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "hm, strong alias supports addition? strange...\nI wouldn\u0027t expected it to.\n\nI guess this code actually rely on implicit conversion to/from int, which probably better not to.\n\n\n```suggestion\n    constexpr RtpHeaderExtensionId kNewTransportSequenceNumberId(\n        kTransportSequenceNumberId.value() + 1);\n```",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 850,
+        "endChar": 39
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b322e676_8bb032f6",
+        "filename": "audio/channel_send.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "There is no \u0027kNotSet\u0027constant\ndid you mean `RtpHeaderExtensionId::NotSet()` ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de2537fc_03387ef9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send.h",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  // Use RtpHeaderExtensionId::NotSet() to indicate that the extension should be\n  // disabled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8800cce_8bba3dc4",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "```suggestion\n    if (preferred_id \u003c\u003d RtpHeaderExtensionId::kOneByteHeaderExtensionMaxId) {\n```",
+      "range": {
+        "startLine": 433,
+        "startChar": 24,
+        "endLine": 433,
+        "endChar": 48
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5256efd7_31b711b3",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "```suggestion\n    if (preferred_id \u003e RtpHeaderExtensionId::kOneByteHeaderExtensionMaxId) {\n```",
+      "range": {
+        "startLine": 440,
+        "startChar": 8,
+        "endLine": 440,
+        "endChar": 48
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566d9a00_4b7bd910",
+        "filename": "call/payload_type_picker_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "please do not hide type with \u0027auto\u0027",
+      "fixSuggestions": [
+        {
+          "fixId": "9e5ae0d7_ade4f702",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  RTCErrorOr\u003cRtpHeaderExtensionId\u003e result \u003d recorder.LookupId(\"uri\", false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e43e7c_c814b68d",
+        "filename": "call/payload_type_picker_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": ".value().value() loooks strange. prefer compare values as \u0027RtpHeaderExtensionId\u0027 type.",
+      "fixSuggestions": [
+        {
+          "fixId": "1b607a84_2a9da994",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(result.value(), RtpHeaderExtensionId(1));\n"
+            },
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(recorder.LookupId(\"uri\", false).value(), RtpHeaderExtensionId(2));\n"
+            },
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(recorder.LookupId(\"uri\", false).value(), RtpHeaderExtensionId(1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d87908f_3ebaad45",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "`rtp_extensions` is a vector of \u0027RtpExtension\u0027 that do support RtpExtensionTypeId as 2nd construction parameter - drop .value() accessor.",
+      "range": {
+        "startLine": 709,
+        "startChar": 14,
+        "endLine": 709,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9898ac8b_be5eac4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+              "range": {
+                "startLine": 709,
+                "startChar": 0,
+                "endLine": 710,
+                "endChar": 0
+              },
+              "replacement": "      config-\u003ertp_extensions.emplace_back(kExtensions[i].name, id);\n"
+            },
+            {
+              "path": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+              "range": {
+                "startLine": 727,
+                "startChar": 0,
+                "endLine": 728,
+                "endChar": 0
+              },
+              "replacement": "      config-\u003ertp_extensions.emplace_back(kExtensions[i].name, id);\n"
+            },
+            {
+              "path": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+              "range": {
+                "startLine": 753,
+                "startChar": 0,
+                "endLine": 754,
+                "endChar": 0
+              },
+              "replacement": "      config-\u003ertp_extensions.emplace_back(kExtensions[i].name, id);\n"
+            },
+            {
+              "path": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+              "range": {
+                "startLine": 773,
+                "startChar": 0,
+                "endLine": 774,
+                "endChar": 0
+              },
+              "replacement": "      config-\u003ertp_extensions.emplace_back(kExtensions[i].name, id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b381db_281ad201",
+        "filename": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "looks like one of the example where \u0027-1\u0027 is used as special value.\n\nGiven this is test-only code (and log-only), consider using `RtpHeaderExtensionId::NotSet()` instead",
+      "range": {
+        "startLine": 1371,
+        "startChar": 32,
+        "endLine": 1371,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85b00a9b_29a87c88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "logging/rtc_event_log/rtc_event_log_unittest_helper.cc",
+              "range": {
+                "startLine": 1371,
+                "startChar": 0,
+                "endLine": 1373,
+                "endChar": 0
+              },
+              "replacement": "        \u003c\u003c original_id.value_or(RtpHeaderExtensionId::NotSet())\n        \u003c\u003c \". Parsed ID \"\n        \u003c\u003c logged_id.value_or(RtpHeaderExtensionId::NotSet()) \u003c\u003c \".\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8294bb61_689780be",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "const RtpHeaderExtensionId id(1);\n(then no need to use .value() accessor below)",
+      "fixSuggestions": [
+        {
+          "fixId": "66679669_f24204fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 2941,
+                "startChar": 0,
+                "endLine": 2942,
+                "endChar": 0
+              },
+              "replacement": "    const RtpHeaderExtensionId id(1);\n"
+            },
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 2950,
+                "startChar": 0,
+                "endLine": 2951,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(id, send_stream-\u003eGetConfig().rtp.extensions[0].id);\n"
+            },
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 2966,
+                "startChar": 0,
+                "endLine": 2967,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(id, send_stream-\u003eGetConfig().rtp.extensions[0].id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d72438_f88cc954",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "prefer to convert here:\nconst RtpHeaderExtensionId id(1);\n\n(then you would also avoid using deprecated constructor next line)",
+      "fixSuggestions": [
+        {
+          "fixId": "17ce7846_b229e10c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine_unittest.cc",
+              "range": {
+                "startLine": 603,
+                "startChar": 0,
+                "endLine": 604,
+                "endChar": 0
+              },
+              "replacement": "    const RtpHeaderExtensionId id(1);\n"
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine_unittest.cc",
+              "range": {
+                "startLine": 608,
+                "startChar": 0,
+                "endLine": 610,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(id, GetSendStreamConfig(kSsrcX).rtp.extensions[0].id);\n"
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine_unittest.cc",
+              "range": {
+                "startLine": 618,
+                "startChar": 0,
+                "endLine": 620,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(id, GetSendStreamConfig(kSsrcY).rtp.extensions[0].id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a06f0b_08621270",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "This function shouldn\u0027t be used when rtp_sender_ is nullptr,\nso prefer to RTC_CHECK (or RTC_DCHECK) instead that the pointer is not nullptr\n\n```suggestion\n  RTC_CHECK(rtp_sender !\u003d nullptr);\n  bool registered \u003d rtp_sender_-\u003epacket_generator.RegisterRtpHeaderExtension(uri, id);\n  RTC_CHECK(registered);\n```",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 3
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fa0c19_7e22d3fb",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "consider changing parameter type instead (and type of the constants passed into this function)",
+      "range": {
+        "startLine": 241,
+        "startChar": 54,
+        "endLine": 241,
+        "endChar": 57
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81852a73_fba8907d",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_interface.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "I think downstream code should no longer use this interface,\nand if they do, there is still implicit conversion from int to the RtpHeaderExtensionId\n\nbut yes, better be safe.",
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9599ecc2_b233178a",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "prefer update type of these constants instead",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28f9a43e_c56a3d6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kAudioLevelExtensionId(1);\nconstexpr RtpHeaderExtensionId kAbsoluteCaptureTimeExtensionId(2);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    receivers_extensions_.Register\u003cAudioLevelExtension\u003e(kAudioLevelExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "        kAbsoluteCaptureTimeExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "  rtp_module_-\u003eRegisterRtpHeaderExtension(AudioLevelExtension::Uri(),\n                                          kAudioLevelExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "      AbsoluteCaptureTimeExtension::Uri(), kAbsoluteCaptureTimeExtensionId);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0473142d_6ab5d00d",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "ditto, prefer update type of these constants instead of converting them into RtpHeaderExtensionId at each call site.\n\n\n\n```suggestion\nconstexpr RtpHeaderExtensionId kAbsoluteSendTimeExtensionId(1);\nconstexpr RtpHeaderExtensionId kAudioLevelExtensionId(2);\nconstexpr RtpHeaderExtensionId kGenericDescriptorId(3);\nconstexpr RtpHeaderExtensionId kMidExtensionId(4);\nconstexpr RtpHeaderExtensionId kRepairedRidExtensionId(5);\nconstexpr RtpHeaderExtensionId kRidExtensionId(6);\nconstexpr RtpHeaderExtensionId kTransmissionTimeOffsetExtensionId(7);\nconstexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(8);\nconstexpr RtpHeaderExtensionId kVideoRotationExtensionId(9);\nconstexpr RtpHeaderExtensionId kVideoTimingExtensionId(10);\n\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "revId": "70240249270cbaee86797adf1fba70f087f79abc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ba726d_dcad3271",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:29:56Z",
+      "side": 1,
+      "message": "ditto,\nremove enum, declear these constants with  RtpHeaderExtensionId type instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "b3355c83_eda6a46e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kAbsoluteSendTimeExtensionId(1);\nconstexpr RtpHeaderExtensionId kGenericDescriptorId(2);\nconstexpr RtpHeaderExtensionId kDependencyDescriptorId(3);\nconstexpr RtpHeaderExtensionId kTransmissionTimeOffsetExtensionId(4);\nconstexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(5);\nconstexpr RtpHeaderExtensionId kVideoRotationExtensionId(6);\nconstexpr RtpHeaderExtensionId kVideoTimingExtensionId(7);\nconstexpr RtpHeaderExtensionId kAbsoluteCaptureTimeExtensionId(8);\nconstexpr RtpHeaderExtensionId kPlayoutDelayExtensionId(9);\nconstexpr RtpHeaderExtensionId kVideoLayersAllocationExtensionId(10);\nconstexpr RtpHeaderExtensionId kCorruptionDetectionExtensionId(11);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "    receivers_extensions_.Register\u003cTransmissionOffset\u003e(kTransmissionTimeOffsetExtensionId);\n    receivers_extensions_.Register\u003cAbsoluteSendTime\u003e(kAbsoluteSendTimeExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "        kTransportSequenceNumberExtensionId);\n    receivers_extensions_.Register\u003cVideoOrientation\u003e(kVideoRotationExtensionId);\n    receivers_extensions_.Register\u003cVideoTimingExtension\u003e(kVideoTimingExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "        kGenericDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "        kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "        kAbsoluteCaptureTimeExtensionId);\n    receivers_extensions_.Register\u003cPlayoutDelayLimits\u003e(kPlayoutDelayExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "        kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "        kCorruptionDetectionExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "      VideoOrientation::Uri(), kVideoRotationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 253,
+                "endChar": 0
+              },
+              "replacement": "      VideoTimingExtension::Uri(), kVideoTimingExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "      CorruptionDetectionExtension::Uri(), kCorruptionDetectionExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "      CorruptionDetectionExtension::Uri(), kCorruptionDetectionExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "      VideoOrientation::Uri(), kVideoRotationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "      VideoOrientation::Uri(), kVideoRotationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 599,
+                "startChar": 0,
+                "endLine": 603,
+                "endChar": 0
+              },
+              "replacement": "  rtp_module_-\u003eRegisterRtpHeaderExtension(RtpMid::Uri(), kAbsoluteSendTimeExtensionId);\n  rtp_module_-\u003eRegisterRtpHeaderExtension(RtpStreamId::Uri(), kGenericDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 604,
+                "startChar": 0,
+                "endLine": 605,
+                "endChar": 0
+              },
+              "replacement": "                                          kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 606,
+                "startChar": 0,
+                "endLine": 607,
+                "endChar": 0
+              },
+              "replacement": "                                          kTransmissionTimeOffsetExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 662,
+                "startChar": 0,
+                "endLine": 664,
+                "endChar": 0
+              },
+              "replacement": "      RtpDependencyDescriptorExtension::Uri(), kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 734,
+                "startChar": 0,
+                "endLine": 736,
+                "endChar": 0
+              },
+              "replacement": "      RtpDependencyDescriptorExtension::Uri(), kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 790,
+                "startChar": 0,
+                "endLine": 792,
+                "endChar": 0
+              },
+              "replacement": "      RtpDependencyDescriptorExtension::Uri(), kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 826,
+                "startChar": 0,
+                "endLine": 828,
+                "endChar": 0
+              },
+              "replacement": "      RtpDependencyDescriptorExtension::Uri(), kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 862,
+                "startChar": 0,
+                "endLine": 864,
+                "endChar": 0
+              },
+              "replacement": "      RtpDependencyDescriptorExtension::Uri(), kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 941,
+                "startChar": 0,
+                "endLine": 943,
+                "endChar": 0
+              },
+              "replacement": "      RtpDependencyDescriptorExtension::Uri(), kDependencyDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 984,
+                "startChar": 0,
+                "endLine": 986,
+                "endChar": 0
+              },
+              "replacement": "      RtpGenericFrameDescriptorExtension00::Uri(), kGenericDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1018,
+                "startChar": 0,
+                "endLine": 1020,
+                "endChar": 0
+              },
+              "replacement": "      RtpGenericFrameDescriptorExtension00::Uri(), kGenericDescriptorId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1055,
+                "startChar": 0,
+                "endLine": 1057,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1094,
+                "startChar": 0,
+                "endLine": 1096,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1145,
+                "startChar": 0,
+                "endLine": 1147,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1193,
+                "startChar": 0,
+                "endLine": 1195,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1237,
+                "startChar": 0,
+                "endLine": 1239,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1279,
+                "startChar": 0,
+                "endLine": 1281,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1324,
+                "startChar": 0,
+                "endLine": 1326,
+                "endChar": 0
+              },
+              "replacement": "      RtpVideoLayersAllocationExtension::Uri(), kVideoLayersAllocationExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1362,
+                "startChar": 0,
+                "endLine": 1364,
+                "endChar": 0
+              },
+              "replacement": "      AbsoluteCaptureTimeExtension::Uri(), kAbsoluteCaptureTimeExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1386,
+                "startChar": 0,
+                "endLine": 1388,
+                "endChar": 0
+              },
+              "replacement": "      AbsoluteCaptureTimeExtension::Uri(), kAbsoluteCaptureTimeExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1424,
+                "startChar": 0,
+                "endLine": 1426,
+                "endChar": 0
+              },
+              "replacement": "      AbsoluteCaptureTimeExtension::Uri(), kAbsoluteCaptureTimeExtensionId);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1457,
+                "startChar": 0,
+                "endLine": 1459,
+                "endChar": 0
+              },
+              "replacement": "      PlayoutDelayLimits::Uri(), kPlayoutDelayExtensionId);\n"
+            }
+          ]
+        }
+      ],
       "revId": "70240249270cbaee86797adf1fba70f087f79abc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
