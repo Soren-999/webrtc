@@ -33,6 +33,29 @@
       "message": "Interesting way to check for a power of 2!",
       "revId": "6fd59a13719c2bae5706e9a100ed2172ca696a58",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bc3e1d_e2707595",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T09:28:51Z",
+      "side": 1,
+      "message": "Since c++20 this trick is no longer needed:\nhttps://en.cppreference.com/cpp/numeric/has_single_bit\n\n\n```suggestion\n  RTC_DCHECK(std::has_single_bit(buffer_size));\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "6fd59a13719c2bae5706e9a100ed2172ca696a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
