@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "826c2c9e_6e1e5abf",
+        "filename": "modules/sframe/sframe_decrypter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:17:50Z",
+      "side": 1,
+      "message": "That probably just needs the relevant DEPS file to be updated. Including third party files in modules/filename.h should be perfectly normal and expected.",
+      "parentUuid": "93382629_71ef04dd",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0f6f1bd_c73c6b85",
         "filename": "modules/sframe/sframe_media_decrypter_interface.h",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "283df443_c43ad0ff",
+        "filename": "modules/sframe/sframe_media_decrypter_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:17:50Z",
+      "side": 1,
+      "message": "Virtual functions have some cognitive overhead, so not having more levels seems like a win to me. These APIs are not exposed in api/, so we\u0027re not worried about external stability, which is what the extensive use of \"virtual \u003d 0\" is usually done for.",
+      "parentUuid": "f0f6f1bd_c73c6b85",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a407d1ff_7417097f",
         "filename": "pc/rtp_receiver.cc",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2026-05-21T13:53:46Z",
       "side": 1,
       "message": "Currently I\u0027m not preventing from sframe encrypter/decrypter recreation, since there might be a usecase where we could want to change a ciphersuite during the call (not sure if will ever be user or no, but who knows). This will simply overwrite existing encrypter/decrypter, which shouldnt be an issue itself.\nThe only case is that, after creating a new encrypter/decrypter user by mistake could try to update keys on old object, which would work, but new encrypter/decrypter won\u0027t get updated. Should we leave it up to the API user to be responsible for managing properly objects, or rather implement some kind of \"detaching\" machanism, so that we would \"detach\" (or whatever we would like to call it) which would work in the way that after triggering it any call to the encrypter/decrypter API would return appropriate error.\nWhat do you think?",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714f58a3_9794c6f4",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:17:50Z",
+      "side": 1,
+      "message": "If you switch to the channel owning the encrypter/decrypter, this solves itself, I think - there\u0027s only one encrypter/decrypter active per channel at any given time, encrypters/decrypters have no effect until pushed into a channel, and once they\u0027re in a channel, you must go via the channel to get at them to set keys.",
+      "parentUuid": "a407d1ff_7417097f",
       "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

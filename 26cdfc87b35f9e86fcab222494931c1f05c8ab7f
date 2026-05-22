@@ -16,6 +16,24 @@
       "message": "I\u0027ve posted couple questions. \nPlease let me know also if modules/sframe is proper place for the encrypter/decrypter implementation or it should live somewhere else, maybe pc?",
       "revId": "26cdfc87b35f9e86fcab222494931c1f05c8ab7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505e6e25_2187dec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:17:50Z",
+      "side": 1,
+      "message": "modules/sframe sounds good to me. It\u0027s a fairly isolated function, and pc/ is getting too crowded for comfort.",
+      "parentUuid": "d01c62b8_cb05daac",
+      "revId": "26cdfc87b35f9e86fcab222494931c1f05c8ab7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad7875b_49a1304f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:17:50Z",
+      "side": 1,
+      "message": "Offering structural advice only, haven\u0027t started scanning the code yet.",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2384e461_3759e826",
@@ -67,6 +84,51 @@
       "side": 1,
       "message": "Sure, that was my initial idea, but decided to extend it a little bit to showcase that actually import and sframe library as chromium third_party works.\nI will do it right away",
       "parentUuid": "2384e461_3759e826",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a441f76_df86ce2b",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T08:17:50Z",
+      "side": 1,
+      "message": "Ownership thing: Are you sure you want to use scoped_refptr here? Is there a real need for the caller and the callee to both hold a reference, and the lifetime of the object to depend on both dropping their reference?\n\nIf we can use a std::unique_ptr here, and let the caller access the channel\u0027s Sframe encrypter when needed, that would be a cleaner lifetime story.\n\nAlso - are you sure you want this interface on WebRtcVideoSendChannel, and not on MediaChannelUtil? It seems like keeping commonality between video and audio is important here, which is what MediaChannelUtil is for.",
+      "fixSuggestions": [
+        {
+          "fixId": "52b38467_c7cc36ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.h",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 245,
+                "endChar": 0
+              },
+              "replacement": "      std::unique_ptr\u003cSframeMediaEncrypterInterface\u003e sframe_encrypter) override;\n"
+            },
+            {
+              "path": "media/engine/webrtc_video_engine.h",
+              "range": {
+                "startLine": 573,
+                "startChar": 0,
+                "endLine": 574,
+                "endChar": 0
+              },
+              "replacement": "      std::unique_ptr\u003cSframeMediaDecrypterInterface\u003e sframe_decrypter) override;\n"
+            }
+          ]
+        }
+      ],
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
