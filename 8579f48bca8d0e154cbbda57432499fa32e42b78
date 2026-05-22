@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230a531b_4408f528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:40:37Z",
+      "side": 1,
+      "message": "Note that Jetski doesn\u0027t read GEMINI.md, so we\u0027ll have to start over....",
+      "revId": "8579f48bca8d0e154cbbda57432499fa32e42b78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
