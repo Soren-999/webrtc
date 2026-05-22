@@ -142,6 +142,30 @@
       },
       "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faddc9e7_d9bcaf52",
+        "filename": "video/pc_full_stack_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-22T08:01:39Z",
+      "side": 1,
+      "message": "Thanks. lgtm.  Yes I very much agree. If we remove the possibility to use two separate threads - our work will be simpler.",
+      "parentUuid": "b5930a79_d50b238b",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
