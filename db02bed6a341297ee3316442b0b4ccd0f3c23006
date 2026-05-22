@@ -107,6 +107,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa2b061_78318441",
+        "filename": "GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:20:34Z",
+      "side": 1,
+      "message": "OK, reverting. It\u0027s such a basic thing that I can\u0027t understand why Gemini needs to be told....",
+      "parentUuid": "c53b05e0_5b36bcbd",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d7ea311_623ba1d8",

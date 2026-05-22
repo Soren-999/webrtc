@@ -61,6 +61,24 @@
       ],
       "revId": "ef6e72344ea4445eab4488ae8347958772bec6fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096f6058_b23a1777",
+        "filename": "api/payload_type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:20:34Z",
+      "side": 1,
+      "message": "That doesn\u0027t work - because C++ thinks that at that time it doesn\u0027t have enough information to lay out the object. It seems to be a well known C++ trap - this is the workaround. Maybe fixed in C++\u002735?\n\n(That was my first attempt also. I couldn\u0027t believe C++ didn\u0027t allow that....)",
+      "parentUuid": "6d5668da_152d2056",
+      "revId": "ef6e72344ea4445eab4488ae8347958772bec6fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
