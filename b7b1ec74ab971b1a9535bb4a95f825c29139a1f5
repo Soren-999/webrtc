@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b35d268_f06e074b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-22T13:56:35Z",
+      "side": 1,
+      "message": "I read this class often, and consider various changes there.\nso want to fix bunch of old style so that it won\u0027t distract me.",
+      "revId": "b7b1ec74ab971b1a9535bb4a95f825c29139a1f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
