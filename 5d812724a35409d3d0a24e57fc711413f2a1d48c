@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d43a363_20c44964",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-22T08:40:13Z",
+      "side": 1,
+      "message": "I\u0027ve created a CL to include just sframe library in deps:\nhttps://webrtc-review.googlesource.com/c/src/+/474364",
+      "parentUuid": "e9288ac0_dd3d936a",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a441f76_df86ce2b",
         "filename": "media/engine/webrtc_video_engine.h",
         "patchSetId": 7
