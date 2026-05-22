@@ -2625,6 +2625,7 @@ void SdpOfferAnswerHandler::ApplyRemoteDescriptionUpdateTransceiverState(
         worker_tasks.Add(transceiver->GetStopTransceiverProcedure());
       }
     }
+    transceiver->SetRtpHeaderEncryptionNegotiated(media_desc->cryptex());
     if (!content->rejected && RtpTransceiverDirectionHasRecv(local_direction)) {
       if (!media_desc->streams().empty() &&
           media_desc->streams()[0].has_ssrcs()) {

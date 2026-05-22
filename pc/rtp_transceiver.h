@@ -387,6 +387,10 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RTCError SetHeaderExtensionsToNegotiate(
       std::span<const RtpHeaderExtensionCapability> header_extensions) override;
 
+  bool rtpHeaderEncryptionNegotiated() const override;
+  // Update the [[RtpHeaderEncryptionNegotiated]] slot.
+  void SetRtpHeaderEncryptionNegotiated(bool negotiated);
+
   // Called on the signaling thread when the local or remote content description
   // is updated. Used to update the negotiated header extensions.
   // TODO(tommi): The implementation of this method is currently very simple and
@@ -528,6 +532,7 @@ class RtpTransceiver : public RtpTransceiverInterface {
   std::optional<RtpTransceiverDirection> current_direction_;
   std::optional<RtpTransceiverDirection> fired_direction_;
   std::optional<bool> sframe_enabled_ RTC_GUARDED_BY(thread_) = std::nullopt;
+  bool cryptex_ RTC_GUARDED_BY(thread_) = false;
   std::optional<std::string> mid_;
   std::optional<std::string> transport_name_ RTC_GUARDED_BY(thread_) =
       std::nullopt;
@@ -596,6 +601,7 @@ PROXY_CONSTMETHOD0(std::vector<RtpHeaderExtensionCapability>,
 PROXY_METHOD1(RTCError,
               SetHeaderExtensionsToNegotiate,
               std::span<const RtpHeaderExtensionCapability>)
+PROXY_CONSTMETHOD0(bool, rtpHeaderEncryptionNegotiated)
 PROXY_CONSTMETHOD0(std::optional<bool>, SframeEnabled)
 END_PROXY_MAP(RtpTransceiver)
 
