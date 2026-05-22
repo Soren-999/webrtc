@@ -118,6 +118,30 @@
       },
       "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5930a79_d50b238b",
+        "filename": "video/pc_full_stack_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-22T06:10:26Z",
+      "side": 1,
+      "message": "Most of the non-perf tests that use multiple threads, still use separate threads for network and worker threads, so we have coverage.\n\nI\u0027m now including the the change for ParameterizedPCFullStackTest.\n\nOn the point of \"you decide/do this\" - just double checking that you agree? This change isn\u0027t strictly necessary now but there is a clear difference in terms of performance and it is more aligned with the most common ways of configuring webrtc.",
+      "parentUuid": "2527bd54_53c0e094",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "32fa015bc236d2a2f6937ecfceafceb9a5826d25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
