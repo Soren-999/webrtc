@@ -1063,7 +1063,8 @@ void DtlsTransportInternalImpl::OnNetworkRouteChanged(
 void DtlsTransportInternalImpl::MaybeStartDtls() {
   //  When adding the DTLS handshake in STUN we want to call StartSSL even
   //  before the ICE transport is ready.
-  if (dtls_ && (ice_transport()->writable() || dtls_in_stun_)) {
+  if (dtls_ && (ice_transport()->writable() ||
+                (dtls_in_stun_ && !dtls_in_stun_complete_))) {
     ConfigureHandshakeTimeout();
 
     RTC_LOG(LS_INFO)
@@ -1219,7 +1220,7 @@ void DtlsTransportInternalImpl::ConfigureHandshakeTimeout() {
     RTC_LOG(LS_INFO) << ToString() << ": configuring DTLS handshake timeout "
                      << initial_timeout_ms << "ms based on ICE RTT " << *rtt_ms;
     dtls_->SetInitialRetransmissionTimeout(initial_timeout_ms);
-  } else if (dtls_in_stun_) {
+  } else if (dtls_in_stun_ && !dtls_in_stun_complete_) {
     // Configure a very high timeout to effectively disable the DTLS timeout
     // and avoid fragmented resends. This is ok since DTLS-in-STUN caches
     // the handshake pacets and resends them using the pacing of ICE.
@@ -1286,7 +1287,7 @@ void DtlsTransportInternalImpl::FlushPendingDtlsPacket() {
   }
 
   if (ice_transport()->writable() && dtls_in_stun_) {
-    auto data_to_send = dtls_stun_piggyback_controller_.GetPending();
+    auto data_to_send = dtls_stun_piggyback_controller_.GetAndClearPending();
     if (data_to_send.empty()) {
       // No data to send, we're done.
       return;

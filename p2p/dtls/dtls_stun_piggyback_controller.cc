@@ -159,10 +159,10 @@ DtlsStunPiggybackController::GetAckToPiggyback(
   return handshake_messages_received_;
 }
 
-std::vector<std::span<const uint8_t>>
-DtlsStunPiggybackController::GetPending() {
+std::vector<std::vector<uint8_t>>
+DtlsStunPiggybackController::GetAndClearPending() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  return pending_packets_.GetAll();
+  return pending_packets_.GetAndClearAll();
 }
 
 void DtlsStunPiggybackController::ReportDataPiggybacked(
@@ -183,9 +183,7 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
       // => peer does not support.
       RTC_LOG(LS_INFO) << "DTLS-STUN piggybacking not supported by peer.";
       state_ = State::OFF;
-      // TODO: bugs.webrtc.org/367395350 - We should call CallCompleteCallback
-      // here but this causes a slew of failed tests. Investigate why!
-      // CallCompleteCallback(/*success=*/false);
+      CallCompleteCallback(/*success=*/false);
       return;
     }
     // We sent dtls piggybacked and got something in return => peer does
@@ -259,7 +257,14 @@ void DtlsStunPiggybackController::ReportDtlsPacket(
 
 void DtlsStunPiggybackController::CallCompleteCallback(bool success) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  pending_packets_.clear();
+  // If piggybacking failed, we must NOT clear the pending packets. This is
+  // because the handshake was started early for piggybacking, and those early
+  // packets (e.g. ClientHello) were dropped by the network because ICE was not
+  // writable yet. We need to keep them in the stash so that DtlsTransport
+  // can flush them as plain DTLS packets once ICE becomes writable.
+  if (success) {
+    pending_packets_.clear();
+  }
   handshake_messages_received_.clear();
   if (!piggyback_complete_callback_) {
     RTC_DCHECK_NOTREACHED() << "CompleteCallback called twice!";

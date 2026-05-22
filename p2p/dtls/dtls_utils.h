@@ -41,7 +41,7 @@ class PacketStash {
   size_t Prune(const absl::flat_hash_set<uint32_t>& packet_hashes);
   void Prune(uint32_t max_size);
   std::span<const uint8_t> GetNext();
-  std::vector<std::span<const uint8_t>> GetAll() const;
+  std::vector<std::vector<uint8_t>> GetAndClearAll();
 
   void clear() {
     packets_.clear();

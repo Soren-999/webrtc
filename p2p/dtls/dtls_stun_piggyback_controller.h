@@ -91,7 +91,7 @@ class DtlsStunPiggybackController {
       StunMessageType stun_message_type);
   std::optional<const std::vector<uint32_t>> GetAckToPiggyback(
       StunMessageType stun_message_type);
-  std::vector<std::span<const uint8_t>> GetPending();
+  std::vector<std::vector<uint8_t>> GetAndClearPending();
 
   // Called by Connection when receiving a STUN BINDING { REQUEST / RESPONSE }.
   void ReportDataPiggybacked(std::optional<std::span<uint8_t>> data,

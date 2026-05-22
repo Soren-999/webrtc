@@ -118,13 +118,14 @@ std::span<const uint8_t> PacketStash::GetNext() {
   return std::span<const uint8_t>(buffer->data(), buffer->size());
 }
 
-std::vector<std::span<const uint8_t>> PacketStash::GetAll() const {
-  std::vector<std::span<const uint8_t>> ret;
+std::vector<std::vector<uint8_t>> PacketStash::GetAndClearAll() {
+  std::vector<std::vector<uint8_t>> ret;
   ret.reserve(packets_.size());
   for (const auto& buffer : packets_) {
-    const uint8_t* ptr = buffer.buffer->data();
-    ret.push_back(std::span<const uint8_t>(ptr, buffer.buffer->size()));
+    ret.emplace_back(buffer.buffer->data(),
+                     buffer.buffer->data() + buffer.buffer->size());
   }
+  clear();
   return ret;
 }
 
