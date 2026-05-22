@@ -19,6 +19,7 @@ class RtpPacketSinkInterface {
  public:
   virtual ~RtpPacketSinkInterface() = default;
   virtual void OnRtpPacket(const RtpPacketReceived& packet) = 0;
+  virtual void DisconnectFromNetworkThread() {}
 };
 
 }  // namespace webrtc
