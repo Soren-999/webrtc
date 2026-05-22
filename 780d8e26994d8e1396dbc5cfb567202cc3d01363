@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055504ce_20e6825a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:36:05Z",
+      "side": 1,
+      "message": "Looks good. I\u0027ve seen people bitten by the RTC_EXPORT thing on the \"import to Chromium\" step rather than on the \"pass the bots\" step, but I\u0027m not sure what it takes to get that far (or even if you can get there with current configs).\n\nBut it\u0027s not clear it\u0027s relevant here, so let\u0027s not mention it.",
+      "revId": "780d8e26994d8e1396dbc5cfb567202cc3d01363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
