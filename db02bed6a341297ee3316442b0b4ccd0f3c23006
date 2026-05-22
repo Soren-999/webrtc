@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2c2038b_1e281a99",
+        "filename": "GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:01:57Z",
+      "side": 1,
+      "message": "Very intentional, after barking at Gemini repeatedly for running tests after switching branches without recompiling first. But yes, unrelated to the main subject of this CL. Tell me if you want to put it into a separate CL.",
+      "parentUuid": "5c34305b_64a2096f",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d7ea311_623ba1d8",
         "filename": "call/payload_type_picker.cc",
         "patchSetId": 2
@@ -100,6 +124,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c3c91c_3367155c",
+        "filename": "call/payload_type_picker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:01:57Z",
+      "side": 1,
+      "message": "IsSet() checks for a value in the 0-127 range. Rewriting comment to refer to IsSet.",
+      "parentUuid": "9d7ea311_623ba1d8",
+      "range": {
+        "startLine": 226,
+        "startChar": 18,
+        "endLine": 226,
+        "endChar": 70
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dd6e1bb_1a913da0",
@@ -113,6 +161,24 @@
       "writtenOn": "2026-05-22T08:50:17Z",
       "side": 1,
       "message": "use constants?",
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cab133_d35fbf2d",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:01:57Z",
+      "side": 1,
+      "message": "I learned how to put constants into classes yesterday, so doing that... significant number of changes caused.",
+      "parentUuid": "3dd6e1bb_1a913da0",
       "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -140,6 +206,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e86fba_00e8a030",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:01:57Z",
+      "side": 1,
+      "message": "Modified commit message. It seems that the choice to pick from top of range was a bug in several places (it was introduced to preserve backwards compatibility with the deleted UsedPayloadTypes class).",
+      "parentUuid": "13add903_09e4c8cf",
+      "range": {
+        "startLine": 938,
+        "startChar": 0,
+        "endLine": 938,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4dab660_8304d35f",
@@ -153,6 +243,30 @@
       "writtenOn": "2026-05-22T08:50:17Z",
       "side": 1,
       "message": "This change doesn\u0027t seem related to the rest of the CL. Was this included by accident?",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1262,
+        "endChar": 0
+      },
+      "revId": "db02bed6a341297ee3316442b0b4ccd0f3c23006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c28442_89d1f5f7",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T11:01:57Z",
+      "side": 1,
+      "message": "It\u0027s a relevant change, in that I think FieldTrials() ignores --force-fieldtrials on the command line, while CreateTestFieldTrialsPtr will include it. This made some of the bugs solved here hard to debug. (I did another CL yesterday that converted most usages of CreateEnvironment() to CreateTestEnvironment() for the same reason).",
+      "parentUuid": "c4dab660_8304d35f",
       "range": {
         "startLine": 1262,
         "startChar": 0,
