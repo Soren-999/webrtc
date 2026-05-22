@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c189cb_5e765871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-22T13:30:13Z",
+      "side": 1,
+      "message": "there was more than nits... PTAL at /34..41\n\ncryptex is now declarative and the level is matched to the offer and bundle consistency ignores datachannel for consistency.\n\nFighting tests in a good way!",
+      "revId": "d4c8703a128e71f7f9996a5abc1aaf05aefe661a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
