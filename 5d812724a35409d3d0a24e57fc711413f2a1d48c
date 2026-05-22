@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6178d95_3dbfd570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:39:56Z",
+      "side": 1,
+      "message": "Just asking for a breakout, haven\u0027t started reviewing yet.",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2384e461_3759e826",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-22T07:39:56Z",
+      "side": 1,
+      "message": "Can you make this a separate CL? I\u0027d like to get that approved quickly so that we can get the imports done, the rest of the CL depends on this, but not vice versa.\n\nUse chained CLs to get this CL to depend on that one.",
+      "fixSuggestions": [
+        {
+          "fixId": "2a6a7244_91d96bf0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "DEPS",
+              "range": {
+                "startLine": 657,
+                "startChar": 0,
+                "endLine": 658,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
