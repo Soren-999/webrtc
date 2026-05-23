@@ -619,11 +619,12 @@ scoped_refptr<AudioState> FakeVoiceEngine::GetAudioState() const {
   return scoped_refptr<AudioState>();
 }
 std::unique_ptr<VoiceMediaSendChannelInterface>
-FakeVoiceEngine::CreateSendChannel(const Environment& /*env*/,
-                                   Call* call,
-                                   const MediaConfig& /* config */,
-                                   const AudioOptions& options,
-                                   const CryptoOptions& /* crypto_options */) {
+FakeVoiceEngine::CreateSendChannel(
+    const Environment& /*env*/,
+    Call* call,
+    const MediaConfig& /* config */,
+    const AudioOptions& options,
+    const CryptoOptions& /* crypto_options */) const {
   std::unique_ptr<FakeVoiceMediaSendChannel> ch =
       std::make_unique<FakeVoiceMediaSendChannel>(options,
                                                   call->network_thread());
@@ -635,7 +636,7 @@ FakeVoiceEngine::CreateReceiveChannel(
     Call* call,
     const MediaConfig& /* config */,
     const AudioOptions& options,
-    const CryptoOptions& /* crypto_options */) {
+    const CryptoOptions& /* crypto_options */) const {
   std::unique_ptr<FakeVoiceMediaReceiveChannel> ch =
       std::make_unique<FakeVoiceMediaReceiveChannel>(options,
                                                      call->network_thread());
@@ -702,7 +703,7 @@ FakeVideoEngine::CreateSendChannel(
     const CryptoOptions& /* crypto_options */,
     VideoBitrateAllocatorFactory* /* video_bitrate_allocator_factory */,
     VideoMediaSendChannelInterface::EncoderSwitchRequestCallback
-    /* video_encoder_switch_request_callback */) {
+    /* video_encoder_switch_request_callback */) const {
   std::unique_ptr<FakeVideoMediaSendChannel> ch =
       std::make_unique<FakeVideoMediaSendChannel>(options,
                                                   call->network_thread());
@@ -714,7 +715,7 @@ FakeVideoEngine::CreateReceiveChannel(
     Call* call,
     const MediaConfig& /* config */,
     const VideoOptions& options,
-    const CryptoOptions& /* crypto_options */) {
+    const CryptoOptions& /* crypto_options */) const {
   std::unique_ptr<FakeVideoMediaReceiveChannel> ch =
       std::make_unique<FakeVideoMediaReceiveChannel>(options,
                                                      call->network_thread());
