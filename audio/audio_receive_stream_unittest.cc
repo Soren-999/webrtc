@@ -155,11 +155,6 @@ struct ConfigHelper {
     channel_receive_ = new ::testing::StrictMock<MockChannelReceive>();
     EXPECT_CALL(*channel_receive_, SetNACKStatus(true, 15)).Times(1);
     EXPECT_CALL(*channel_receive_, SetRtcpMode(_)).Times(1);
-    EXPECT_CALL(*channel_receive_,
-                RegisterReceiverCongestionControlObjects(&packet_router_))
-        .Times(1);
-    EXPECT_CALL(*channel_receive_, ResetReceiverCongestionControlObjects())
-        .Times(1);
     EXPECT_CALL(*channel_receive_, SetReceiveCodecs(_))
         .WillRepeatedly([](const std::map<int, SdpAudioFormat>& codecs) {
           EXPECT_THAT(codecs, ::testing::IsEmpty());
