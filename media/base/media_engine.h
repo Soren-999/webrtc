@@ -106,7 +106,9 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
       Call* call,
       const MediaConfig& config,
       const AudioOptions& options,
-      const CryptoOptions& crypto_options) const = 0;
+      const CryptoOptions& crypto_options,
+      absl::AnyInvocable<void()> parameters_changed_callback =
+          nullptr) const = 0;
 
   // Safe to be called from the signaling thread.
   virtual std::unique_ptr<VoiceMediaReceiveChannelInterface>
@@ -158,7 +160,9 @@ class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
       const CryptoOptions& crypto_options,
       VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
       VideoMediaSendChannelInterface::EncoderSwitchRequestCallback
-          video_encoder_switch_request_callback = nullptr) const = 0;
+          video_encoder_switch_request_callback = nullptr,
+      absl::AnyInvocable<void()> parameters_changed_callback =
+          nullptr) const = 0;
 
   // Safe to be called from the signaling thread.
   virtual std::unique_ptr<VideoMediaReceiveChannelInterface>
