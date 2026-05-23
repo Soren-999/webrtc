@@ -581,25 +581,36 @@ scoped_refptr<AudioState> WebRtcVoiceEngine::GetAudioState() const {
 }
 
 std::unique_ptr<VoiceMediaSendChannelInterface>
-WebRtcVoiceEngine::CreateSendChannel(const Environment& env,
-                                     Call* call,
-                                     const MediaConfig& config,
-                                     const AudioOptions& options,
-                                     const CryptoOptions& crypto_options) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  return std::make_unique<WebRtcVoiceSendChannel>(env, this, config, options,
-                                                  crypto_options, call);
+WebRtcVoiceEngine::CreateSendChannel(
+    const Environment& env,
+    Call* call,
+    const MediaConfig& config,
+    const AudioOptions& options,
+    const CryptoOptions& crypto_options) const {
+  // The const_cast is safe because WebRtcVoiceSendChannel does not mutate the
+  // local state of WebRtcVoiceEngine during construction. The non-const pointer
+  // is needed however since post-construction use of the send channel requires
+  // the engine pointer to call mutating methods on the shared, thread-safe
+  // APM/ADM components (such as `ApplyOptions`).
+  return std::make_unique<WebRtcVoiceSendChannel>(
+      env, const_cast<WebRtcVoiceEngine*>(this), config, options,
+      crypto_options, call);
 }
 
 std::unique_ptr<VoiceMediaReceiveChannelInterface>
-WebRtcVoiceEngine::CreateReceiveChannel(const Environment& env,
-                                        Call* call,
-                                        const MediaConfig& config,
-                                        const AudioOptions& options,
-                                        const CryptoOptions& crypto_options) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  return std::make_unique<WebRtcVoiceReceiveChannel>(env, this, config, options,
-                                                     crypto_options, call);
+WebRtcVoiceEngine::CreateReceiveChannel(
+    const Environment& env,
+    Call* call,
+    const MediaConfig& config,
+    const AudioOptions& options,
+    const CryptoOptions& crypto_options) const {
+  // The const_cast is safe because WebRtcVoiceReceiveChannel does not mutate
+  // the local state of WebRtcVoiceEngine. It only uses the engine pointer to
+  // call mutating methods on the shared, thread-safe APM/ADM components (such
+  // as `ApplyOptions`).
+  return std::make_unique<WebRtcVoiceReceiveChannel>(
+      env, const_cast<WebRtcVoiceEngine*>(this), config, options,
+      crypto_options, call);
 }
 
 void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
