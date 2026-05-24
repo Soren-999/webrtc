@@ -586,7 +586,8 @@ WebRtcVoiceEngine::CreateSendChannel(
     Call* call,
     const MediaConfig& config,
     const AudioOptions& options,
-    const CryptoOptions& crypto_options) const {
+    const CryptoOptions& crypto_options,
+    absl::AnyInvocable<void()> parameters_changed_callback) const {
   // The const_cast is safe because WebRtcVoiceSendChannel does not mutate the
   // local state of WebRtcVoiceEngine during construction. The non-const pointer
   // is needed however since post-construction use of the send channel requires
@@ -594,7 +595,7 @@ WebRtcVoiceEngine::CreateSendChannel(
   // APM/ADM components (such as `ApplyOptions`).
   return std::make_unique<WebRtcVoiceSendChannel>(
       env, const_cast<WebRtcVoiceEngine*>(this), config, options,
-      crypto_options, call);
+      crypto_options, call, std::move(parameters_changed_callback));
 }
 
 std::unique_ptr<VoiceMediaReceiveChannelInterface>
@@ -1275,7 +1276,8 @@ WebRtcVoiceSendChannel::WebRtcVoiceSendChannel(
     const MediaConfig& config,
     const AudioOptions& options,
     const CryptoOptions& crypto_options,
-    Call* call)
+    Call* call,
+    absl::AnyInvocable<void()> parameters_changed_callback)
     : MediaChannelUtil(call->network_thread(), config.enable_dscp),
       env_(env),
       worker_thread_(call->worker_thread()),
@@ -1283,7 +1285,8 @@ WebRtcVoiceSendChannel::WebRtcVoiceSendChannel(
       options_(options),
       call_(call),
       audio_config_(config.audio),
-      crypto_options_(crypto_options) {
+      crypto_options_(crypto_options),
+      parameters_changed_callback_(std::move(parameters_changed_callback)) {
   RTC_LOG(LS_VERBOSE) << "WebRtcVoiceSendChannel::WebRtcVoiceSendChannel";
   RTC_DCHECK(call);
 }
