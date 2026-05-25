@@ -334,7 +334,11 @@ size_t Merge::CorrelateAndPeakSearch(size_t start_position,
 
   // Normalize correlation to 14 bits and copy to a 16-bit array.
   const size_t pad_length = expand_->overlap_length() - 1;
-  const size_t correlation_buffer_size = 2 * pad_length + kMaxCorrelationLength;
+  // Adding 1 to the size of `correlation_buffer_size` because of how it is used
+  // by the peak-detection algorithm (it expects one extra element when
+  // num_peaks == 1).
+  const size_t correlation_buffer_size =
+      2 * pad_length + kMaxCorrelationLength + 1;
   std::unique_ptr<int16_t[]> correlation16(
       new int16_t[correlation_buffer_size]);
   memset(correlation16.get(), 0, correlation_buffer_size * sizeof(int16_t));

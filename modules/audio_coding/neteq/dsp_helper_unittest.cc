@@ -87,4 +87,22 @@ TEST(DspHelper, RampSignalAudioMultiVector) {
     }
   }
 }
+
+TEST(DspHelper, PeakDetectionOOB) {
+  const size_t kLen = 118;
+  // Allocate kLen + 1 elements (matching the fix in Merge) to ensure
+  // PeakDetection has the extra element it expects when num_peaks == 1.
+  int16_t data[kLen + 1];
+  memset(data, 0, sizeof(data));
+
+  // Force peak_index to be kLen - 1 (which is data_length - 2 after increment)
+  data[kLen - 1] = 1000;
+
+  size_t peak_index[1] = {0};
+  int16_t peak_value[1] = {0};
+
+  // This call should be SAFE now because we allocated kLen + 1 elements
+  DspHelper::PeakDetection(data, kLen, 1, 6, peak_index, peak_value);
+}
+
 }  // namespace webrtc
