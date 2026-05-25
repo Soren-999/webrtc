@@ -27,8 +27,10 @@
 #include "api/sequence_checker.h"
 #include "api/sframe/sframe_decrypter_interface.h"
 #include "api/sframe/sframe_types.h"
+#include "modules/sframe/sframe_decrypter.h"
 #include "pc/media_stream.h"
 #include "pc/media_stream_proxy.h"
+#include "pc/sframe_decrypter_proxy.h"
 #include "rtc_base/thread.h"
 
 namespace webrtc {
@@ -106,10 +108,21 @@ RtpReceiverBase::CreateSframeDecrypterOrError(SframeCipherSuite cipher_suite) {
     return error;
   }
 
-  // TODO(bugs.webrtc.org/479862368): Create the internal Sframe decryption
-  // pipeline and return a key management handle.
-  return RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
-                  "Sframe decrypter not yet implemented");
+  auto decrypter = SframeDecrypter::Create(cipher_suite);
+
+  // Store the decrypter and push to the underlying channel.
+  worker_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    sframe_decrypter_ = decrypter;
+    if (media_channel() && signaled_ssrc_) {
+      media_channel()->SetSframeDecrypter(*signaled_ssrc_, sframe_decrypter_);
+    }
+  });
+
+  // Return a proxy that marshals key management calls to the worker thread.
+  scoped_refptr<SframeDecrypterInterface> proxy =
+      SframeDecrypterProxy::Create(worker_thread_, std::move(decrypter));
+  return proxy;
 }
 
 }  // namespace webrtc
