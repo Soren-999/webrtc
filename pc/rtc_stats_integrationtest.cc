@@ -1090,6 +1090,54 @@ TEST_F(RTCStatsIntegrationTest, GetStatsFromCallee) {
   RTCStatsReportVerifier(report.get()).VerifyReport({});
 }
 
+// A recvonly endpoint never sends RTP and therefore cannot measure RTT via
+// SR/RR; it must use non-sender RTT (RRTR/DLRR, RFC 3611), which should be
+// surfaced on the remote-outbound-rtp stats for both audio and video. This is
+// a regression test for the video path (bugs.webrtc.org/12529).
+TEST_F(RTCStatsIntegrationTest, RecvonlyEndpointMeasuresNonSenderRtt) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+  PeerConnectionInterface::IceServer ice_server;
+  ice_server.uri = "stun:1.1.1.1:3478";
+  config.servers.push_back(ice_server);
+  EXPECT_TRUE(caller_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  EXPECT_TRUE(callee_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
+
+  // Only the caller adds media; the callee adds none, so its transceivers are
+  // negotiated recvonly.
+  caller_->GetAndAddUserMedia(true, AudioOptions(), true);
+  caller_->CreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());
+  EXPECT_TRUE(caller_->WaitForConnection());
+  EXPECT_TRUE(callee_->WaitForCallEstablished());
+
+  scoped_refptr<const RTCStatsReport> report;
+  constexpr int kMaxWaitMs = 10000;
+  // Both the audio and video remote-outbound-rtp stats must report a
+  // non-sender RTT measurement.
+  auto AllRemoteOutboundHaveRtt = [&report, this] {
+    report = GetStatsFromCallee();
+    auto remote_outbound =
+        report->GetStatsOfType<RTCRemoteOutboundRtpStreamStats>();
+    if (remote_outbound.size() < 2u)
+      return false;
+    for (const auto* stats : remote_outbound) {
+      if (!stats->round_trip_time.has_value() ||
+          !stats->round_trip_time_measurements.has_value() ||
+          *stats->round_trip_time_measurements == 0u) {
+        return false;
+      }
+    }
+    return true;
+  };
+  EXPECT_THAT(
+      WaitUntil([&] { return AllRemoteOutboundHaveRtt(); }, IsTrue(),
+                {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
+      IsRtcOk());
+}
+
 // These tests exercise the integration of the stats selection algorithm inside
 // of PeerConnection. See rtcstatstraveral_unittest.cc for more detailed stats
 // traversal tests on particular stats graphs.
