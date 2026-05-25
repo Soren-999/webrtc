@@ -1,0 +1,237 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8f6147_9a176d6d",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-25T08:59:00Z",
+      "side": 1,
+      "message": "nit: prefer auto-capture when lambda can\u0027t escape current scope\n\nhttp://go/c-readability-advice#explicit-vs-implicit-lambda-capture-clauses",
+      "range": {
+        "startLine": 209,
+        "startChar": 20,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed99be70_134756cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 209,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "                  [\u0026](const std::string\u0026 id) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07f24cf_8d580eda",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-25T08:59:00Z",
+      "side": 1,
+      "message": "may be use constructor that takes count as 1st parameter,\nto avoid confusion with default constructor\n```suggestion\n          CalculateInitialEncodings(std::vector\u003cRtpEncodingParameters\u003e(1),\n```",
+      "range": {
+        "startLine": 1369,
+        "startChar": 70,
+        "endLine": 1369,
+        "endChar": 74
+      },
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fd443b_113320f3",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-25T08:59:00Z",
+      "side": 1,
+      "message": "I think 2nd parameter can be omitted:\nand use 3rd constructor\nhttps://en.cppreference.com/cpp/container/vector/vector",
+      "range": {
+        "startLine": 424,
+        "startChar": 46,
+        "endLine": 424,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1ba02f3_f0637eb6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.h",
+              "range": {
+                "startLine": 424,
+                "startChar": 0,
+                "endLine": 425,
+                "endChar": 0
+              },
+              "replacement": "          std::vector\u003cRtpEncodingParameters\u003e(1),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4956c68f_287bfd94",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-25T08:59:00Z",
+      "side": 1,
+      "message": "do you need to calculate these outside the lambda?\n\nwould reduce capture state if you calculate it inside.",
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2640be92_7505d307",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-25T08:59:00Z",
+      "side": 1,
+      "message": "this expression is repeated multiple times, so may be put into the the helper.",
+      "range": {
+        "startLine": 745,
+        "startChar": 6,
+        "endLine": 747,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5aff6e1d_dac122f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 330,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "  sender_internal-\u003eSetSendCodecs(GetSendCodecs());\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 388,
+                "startChar": 0,
+                "endLine": 392,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cCodec\u003e send_codecs \u003d GetSendCodecs();\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 744,
+                "startChar": 0,
+                "endLine": 748,
+                "endChar": 0
+              },
+              "replacement": "  sender-\u003einternal()-\u003eSetSendCodecs(GetSendCodecs());\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 762,
+                "startChar": 0,
+                "endLine": 766,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cCodec\u003e send_codecs \u003d GetSendCodecs();\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "std::vector\u003cCodec\u003e RtpTransceiver::GetSendCodecs() const {\n  if (media_type_ \u003d\u003d MediaType::VIDEO) {\n    return codec_vendor().video_send_codecs().codecs();\n  } else {\n    return codec_vendor().audio_send_codecs().codecs();\n  }\n}\n\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 1169,
+                "startChar": 0,
+                "endLine": 1170,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cCodec\u003e send_codecs \u003d GetSendCodecs();\n  std::vector\u003cCodec\u003e recv_codecs;\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 1171,
+                "startChar": 0,
+                "endLine": 1172,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 1174,
+                "startChar": 0,
+                "endLine": 1175,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
