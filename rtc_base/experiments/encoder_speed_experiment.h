@@ -34,7 +34,7 @@ class EncoderSpeedExperiment {
                           absl::string_view trial_string,
                           ComplexitySettings& settings);
 
-  bool dynamic_speed_enabled_ = false;
+  bool dynamic_speed_enabled_;
   ComplexitySettings av1_complexity_;
   ComplexitySettings vp8_complexity_;
   ComplexitySettings vp9_complexity_;

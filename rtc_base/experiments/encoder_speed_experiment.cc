@@ -56,21 +56,28 @@ void EncoderSpeedExperiment::ParseCodecSettings(absl::string_view codec_name,
   ParseFieldTrial({&camera_complexity, &screenshare_complexity}, trial_string);
   if (auto complexity = ParseComplexity(camera_complexity.Get())) {
     settings.camera = *complexity;
+  } else if (codec_name == "av1") {
+    settings.camera = VideoCodecComplexity::kComplexityHigh;
   }
 
   if (auto complexity = ParseComplexity(screenshare_complexity.Get())) {
     settings.screenshare = *complexity;
+  } else if (codec_name == "av1") {
+    settings.screenshare = VideoCodecComplexity::kComplexityLow;
   }
 }
 
 EncoderSpeedExperiment::EncoderSpeedExperiment(
-    const FieldTrialsView& field_trials) {
+    const FieldTrialsView& field_trials)
+    : dynamic_speed_enabled_(true),
+      av1_complexity_({.camera = VideoCodecComplexity::kComplexityHigh,
+                       .screenshare = VideoCodecComplexity::kComplexityLow}) {
   std::string trial_string = field_trials.Lookup(kFieldTrialName);
   if (trial_string.empty()) {
     return;
   }
 
-  FieldTrialParameter<bool> dynamic_speed_enabled("dynamic_speed", false);
+  FieldTrialParameter<bool> dynamic_speed_enabled("dynamic_speed", true);
   ParseFieldTrial({&dynamic_speed_enabled}, trial_string);
   dynamic_speed_enabled_ = dynamic_speed_enabled.Get();
 
