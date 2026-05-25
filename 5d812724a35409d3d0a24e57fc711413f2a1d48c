@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc2df2b_bf012f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-25T10:32:23Z",
+      "side": 1,
+      "message": "Thank you Harald for your review! I will",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2384e461_3759e826",
@@ -147,6 +164,24 @@
           ]
         }
       ],
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa462451_483b9747",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-25T10:32:23Z",
+      "side": 1,
+      "message": "Before getting to the MediaChannelUtil question, one bit of lifecycle context\nthat shapes the ownership story:\n\nThe application has to be able to create the SFrame encrypter/decrypter\nbefore the first setLocalDescription, because the SFrame parameters get\nbaked into the offer and the transceiver\u0027s SFrame state is locked from that\npoint on. But the concrete WebRtc{Voice,Video}{Send,Receive}Channel — and\ntherefore MediaChannelUtil — only gets constructed when SDP is applied, via\nSdpOfferAnswerHandler::UpdateTransceiverChannel -\u003e\nRtpTransceiver::CreateChannel. The two sides aren\u0027t symmetric here:\n\nOfferer:\n  1. addTransceiver()                      -\u003e sender exists, no channel\n  2. sender.CreateSframeEncrypterOrError() -\u003e must happen here, no channel\n  3. setLocalDescription(offer)            -\u003e channel (MediaChannelUtil) born\n\nAnswerer:\n  1. setRemoteDescription(offer)           -\u003e transceiver + channel both born\n                                              (UpdateTransceiversAndDataChannels\n                                              runs with CS_REMOTE and creates\n                                              channels for each m-section)\n  2. sender.CreateSframeEncrypterOrError() -\u003e channel already exists\n  3. createAnswer() / setLocalDescription(answer)\n\nPractically that means we have to support both attachment paths: applying\nthe encrypter/decrypter to the channel immediately, when the channel\nalready exists (answerer case, or any subsequent CreateSframe* call after\nthe first SDP has been applied), and deferring it on the sender/receiver\nuntil a channel is created later (offerer case, before the first SDP).\nWhatever shape the ownership ends up with has to cover both.\n\nThat said, no matter whether we switch to unique_ptr or stick with\nscoped_refptr, we\u0027ll need to keep an encrypter/decrypter reference (or\nproxy) on the sender/receiver, so we can push it down when the channel\nisn\u0027t created yet.\n\nOn the audio/video commonality side — I see the appeal, and the\nchannel-side storage (the SSRC -\u003e encrypter map and the setter/getter) is\ngenuinely identical for audio and video, so it would be a clean spot to\ndeduplicate. That said, I\u0027m not sure MediaChannelUtil is the right home\nfor SFrame specifically: its current responsibilities are mostly\ntransport-level plumbing shared by all four channel types, and it isn\u0027t\nwired into the sender/receiver-side machinery that deals with frames and\npacketizers, which is where the encrypter actually has to be invoked.\nHoisting just the storage and Set/Get plumbing in there is\nstraightforward, but it would be the first SFrame-specific thing in a\nclass that today is scoped to transport concerns, and pushing the rest of\nthe SFrame logic down would mean expanding MediaChannelUtil\u0027s\nresponsibilities meaningfully.\n\nOne more practical wrinkle: MediaChannelUtil isn\u0027t actually called from\nRtpSender/RtpReceiver today — its methods are invoked from inside the\nconcrete WebRtc{Voice,Video}{Send,Receive}Channel subclasses, which see\nit as their own base. The sender/receiver only hold a pointer to the\nmedia-specific interface (MediaSendChannelInterface /\nMediaReceiveChannelInterface), and those interfaces don\u0027t derive from\nMediaChannelUtil — they\u0027re two parallel base classes of the concrete\nchannels, so there\u0027s no plain cast between them. So if the SFrame setter\nlived only on MediaChannelUtil, the sender/receiver would either need a\nsecond MediaChannelUtil* alongside the existing media-channel pointer, or\na virtual accessor on the interface (media_channel_util()) — both of\nwhich feel a bit awkward, especially given that MediaChannelUtil today\nexposes mostly transport-level methods and isn\u0027t part of the\nsender/receiver-facing surface. For that reason I\u0027d lean toward not\nputting SFrame on MediaChannelUtil and keeping the setter on the\nmedia-specific interface, even if it means a small amount of repetition\nacross the four concrete channels.\n\nOne alternative would be to introduce yet another interface that\nMediaSendChannelInterface / MediaReceiveChannelInterface derive from and\nthat holds the shared implementation — but that would probably lead to a\nbigger refactor across all the subclasses.\n\nWhat do you think?",
+      "parentUuid": "5a441f76_df86ce2b",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
