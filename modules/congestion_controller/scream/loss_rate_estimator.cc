@@ -66,11 +66,15 @@ bool LossRateEstimator::Update(const TransportPacketsFeedback& msg,
 
   if (msg.feedback_time - last_rtt_update_time_ >= max_rtt) {
     last_rtt_update_time_ = msg.feedback_time;
-
-    double g = loss_event_this_rtt_ ? loss_event_rate_avg_g_loss_
-                                    : loss_event_rate_avg_g_no_loss_;
-    loss_event_rate_ =
-        g * (loss_event_this_rtt_ ? 1.0 : 0.0) + (1.0 - g) * loss_event_rate_;
+    if (loss_event_this_rtt_) {
+      loss_event_rate_ = loss_event_rate_avg_g_loss_ +
+                         (1.0 - loss_event_rate_avg_g_loss_) * loss_event_rate_;
+    } else {
+      loss_event_rate_ =
+          -loss_event_rate_avg_g_no_loss_ +
+          (1.0 - loss_event_rate_avg_g_no_loss_) * loss_event_rate_;
+    }
+    loss_event_rate_ = std::max(0.0, loss_event_rate_);
     loss_event_this_rtt_ = false;
   }
   return has_lost_packets;
