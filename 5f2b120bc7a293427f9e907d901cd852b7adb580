@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39f7b46_bc8a0af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-25T05:31:52Z",
+      "side": 1,
+      "message": "PS1 failed on *some* of the compile bots due to -Werror,-Wdeprecated-declarations:\n- android_chromium_compile and win_chromium_compile_dbg failed\n- linux_chromium_compile_dbg worked\nwhich seems inconsistent across platforms.\n\nI dropped both CLs into my local linux chromium and it worked which matches my recollection of how it is supposed to work.\n\njleconte: can you please check?",
+      "revId": "5f2b120bc7a293427f9e907d901cd852b7adb580",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
