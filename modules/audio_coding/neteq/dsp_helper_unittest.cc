@@ -87,4 +87,29 @@ TEST(DspHelper, RampSignalAudioMultiVector) {
     }
   }
 }
+
+TEST(DspHelper, PeakDetectionOOB) {
+  // 118 represents the exact correlation buffer size at 48 kHz:
+  // 2 * pad_length + kMaxCorrelationLength = 2 * 29 + 60 = 118.
+  const size_t kLen = 118;
+  // Allocate kLen + 1 elements (matching the fix in Merge) to ensure
+  // PeakDetection has the extra element it expects when num_peaks == 1.
+  int16_t data[kLen + 1];
+  memset(data, 0, sizeof(data));
+
+  // Force peak_index to be kLen - 1 (which is data_length - 2 after increment)
+  data[kLen - 1] = 1000;
+
+  size_t peak_index[1] = {0};
+  int16_t peak_value[1] = {0};
+
+  // This call should be SAFE now because we allocated kLen + 1 elements
+  DspHelper::PeakDetection(data, kLen, 1, 6, peak_index, peak_value);
+
+  // Verify that the boundary parabolic fit math executed correctly.
+  // peak_index[0] is in full sample rate domain: 117 * 2 * 6 = 1404.
+  EXPECT_EQ(1404u, peak_index[0]);
+  EXPECT_EQ(1000, peak_value[0]);
+}
+
 }  // namespace webrtc
