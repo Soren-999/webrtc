@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb69c6db_0aab12e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-05-25T12:36:36Z",
+      "side": 1,
+      "message": "Hi, this CL fixes RTT measurement for recvonly video endpoints (e.g., SFU subscribers). Currently they\u0027re stuck at the 100ms default because RRTR/DLRR is never enabled. The fix mirrors the existing voice channel pattern. Happy to add unit tests in a follow-up patchset. Thanks for taking a look!",
+      "revId": "fcab2fe3391dcf018236e04c14df0557ae9dacbc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
