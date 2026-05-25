@@ -3485,6 +3485,17 @@ std::vector<RtpSource> WebRtcVideoReceiveChannel::GetSources(
   return it->second->GetSources();
 }
 
+void WebRtcVideoReceiveChannel::SetReceiveNonSenderRttEnabled(bool enabled) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  if (enable_non_sender_rtt_ != enabled) {
+    RTC_LOG(LS_INFO) << "Changing receive-side RTT status on receive streams.";
+    enable_non_sender_rtt_ = enabled;
+    for (auto& [ssrc, receive_stream] : receive_streams_) {
+      receive_stream->SetNonSenderRttMeasurement(enable_non_sender_rtt_);
+    }
+  }
+}
+
 WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::WebRtcVideoReceiveStream(
     const Environment& env,
     Call* call,
@@ -3769,6 +3780,13 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::StopReceiveStream() {
   receiving_ = false;
   stream_->Stop();
   RecreateReceiveStream();
+}
+
+void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::
+    SetNonSenderRttMeasurement(bool enabled) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  config_.rtp.rtcp_xr.receiver_reference_time_report = enabled;
+  stream_->SetRtcpXr(config_.rtp.rtcp_xr);
 }
 
 void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::OnFrame(

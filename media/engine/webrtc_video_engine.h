@@ -571,6 +571,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
       uint32_t ssrc,
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
+  void SetReceiveNonSenderRttEnabled(bool enabled) override;
 
  private:
   class WebRtcVideoReceiveStream;
@@ -659,6 +660,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
     void UpdateRtxSsrc(uint32_t ssrc);
     void StartReceiveStream();
     void StopReceiveStream();
+    void SetNonSenderRttMeasurement(bool enabled);
 
    private:
     // Attempts to reconfigure an already existing `flexfec_stream_`, create
@@ -722,6 +724,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   RTC_NO_UNIQUE_ADDRESS SequenceChecker thread_checker_;
 
   bool receiving_ RTC_GUARDED_BY(&thread_checker_);
+  bool enable_non_sender_rtt_ RTC_GUARDED_BY(&thread_checker_) = false;
   Call* const call_;
 
   VideoSinkInterface<VideoFrame>* default_sink_ RTC_GUARDED_BY(thread_checker_);
