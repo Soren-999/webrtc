@@ -106,6 +106,55 @@ TEST(EncoderSpeedExperimentTest, InvalidDynamicSpeedValue) {
   EXPECT_FALSE(config.IsDynamicSpeedEnabled());  // Should default to false
 }
 
+TEST(EncoderSpeedExperimentTest, Vp9LowComplexityFallbackEnabled) {
+  for (bool dynamic_speed : {false, true}) {
+    FieldTrials field_trials(dynamic_speed
+                                 ? "WebRTC-EncoderSpeed/dynamic_speed:true/"
+                                 : "WebRTC-EncoderSpeed/dynamic_speed:false/");
+    EncoderSpeedExperiment config(field_trials,
+                                  /*use_low_complexity_for_vp9=*/true);
+
+    // VP9 should fallback to low complexity.
+    EXPECT_EQ(config.GetComplexity(kVideoCodecVP9, /*is_screenshare=*/false),
+              VideoCodecComplexity::kComplexityLow);
+    EXPECT_EQ(config.GetComplexity(kVideoCodecVP9, /*is_screenshare=*/true),
+              VideoCodecComplexity::kComplexityLow);
+
+    // Other codecs should still be normal complexity.
+    EXPECT_EQ(config.GetComplexity(kVideoCodecVP8, /*is_screenshare=*/false),
+              VideoCodecComplexity::kComplexityNormal);
+    EXPECT_EQ(config.GetComplexity(kVideoCodecAV1, /*is_screenshare=*/false),
+              VideoCodecComplexity::kComplexityNormal);
+  }
+}
+
+TEST(EncoderSpeedExperimentTest,
+     Vp9LowComplexityFallbackDisabledByFieldTrials) {
+  FieldTrials field_trials(
+      "WebRTC-EncoderSpeed/"
+      "dynamic_speed:false,vp9_camera:high,vp9_screenshare:max/");
+  EncoderSpeedExperiment config(field_trials,
+                                /*use_low_complexity_for_vp9=*/true);
+
+  // VP9 should use the configured complexity instead of falling back.
+  EXPECT_EQ(config.GetComplexity(kVideoCodecVP9, /*is_screenshare=*/false),
+            VideoCodecComplexity::kComplexityHigh);
+  EXPECT_EQ(config.GetComplexity(kVideoCodecVP9, /*is_screenshare=*/true),
+            VideoCodecComplexity::kComplexityMax);
+}
+
+TEST(EncoderSpeedExperimentTest, Vp9LowComplexityFallbackDisabled) {
+  FieldTrials field_trials("WebRTC-EncoderSpeed/dynamic_speed:true/");
+  EncoderSpeedExperiment config(field_trials,
+                                /*use_low_complexity_for_vp9=*/false);
+
+  // VP9 should be normal complexity.
+  EXPECT_EQ(config.GetComplexity(kVideoCodecVP9, /*is_screenshare=*/false),
+            VideoCodecComplexity::kComplexityNormal);
+  EXPECT_EQ(config.GetComplexity(kVideoCodecVP9, /*is_screenshare=*/true),
+            VideoCodecComplexity::kComplexityNormal);
+}
+
 }  // namespace
 
 }  // namespace webrtc
