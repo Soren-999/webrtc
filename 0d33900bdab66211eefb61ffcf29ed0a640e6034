@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18df4877_9aebc7b0",
+        "filename": "audio/audio_receive_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-05-25T10:27:29Z",
+      "side": 1,
+      "message": "This could be removed?",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71a27b96_0182ae3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_receive_stream.cc",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0d33900bdab66211eefb61ffcf29ed0a640e6034",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5b5a11_1f398daa",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-05-25T10:27:29Z",
+      "side": 1,
+      "message": "packet_router is declared nonnull AudioReceiveStream, do we need to have support for nullable here?",
+      "range": {
+        "startLine": 592,
+        "startChar": 18,
+        "endLine": 592,
+        "endChar": 31
+      },
+      "revId": "0d33900bdab66211eefb61ffcf29ed0a640e6034",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
