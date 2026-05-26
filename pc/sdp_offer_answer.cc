@@ -2832,6 +2832,14 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
   // If application was successful, we change the codec vendor's codec
   // tables according to the mangle.
   // Note that this depends on there being a single codec vendor for all MIDs.
+  // We call both SetRawPacketization and ModifyVideoCodecs because:
+  // - SetRawPacketization updates the configurations_ vector used by the
+  //   redesign path (payload_types_in_transport_ = true).
+  // - ModifyVideoCodecs updates the codecs_ vector used by the legacy path.
+  // This ensures the raw packetization hack works in both paths.
+  for (const auto& change : codecs_mangled_to_raw) {
+    codec_lookup_helper_->GetCodecVendor()->SetRawPacketization(change.first);
+  }
   codec_lookup_helper_->GetCodecVendor()->ModifyVideoCodecs(
       codecs_mangled_to_raw);
 

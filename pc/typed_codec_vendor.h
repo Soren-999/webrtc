@@ -41,6 +41,8 @@ class TypedCodecVendor {
   // part of the `CodecVendor::ModifyVideoCodecs` workaround.
   explicit TypedCodecVendor(CodecList codecs) : codecs_(std::move(codecs)) {}
 
+  void SetRawPacketization(const Codec& codec);
+
   TypedCodecVendor(const MediaEngineInterface* media_engine,
                    MediaType type,
                    bool is_sender,
