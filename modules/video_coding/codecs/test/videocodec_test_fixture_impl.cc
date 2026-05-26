@@ -28,10 +28,13 @@
 #include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
 #include "api/rtp_parameters.h"
+#include "api/task_queue/task_queue_factory.h"
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
 #include "api/test/metrics/metric.h"
 #include "api/test/videocodec_test_fixture.h"
 #include "api/test/videocodec_test_stats.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
 #include "api/video/resolution.h"
 #include "api/video/video_codec_constants.h"
@@ -76,6 +79,7 @@
 #include "test/testsupport/frame_reader.h"
 #include "test/testsupport/frame_writer.h"
 #include "test/testsupport/ivf_frame_reader.h"
+#include "test/time_controller/simulated_time_controller.h"
 #include "test/video_codec_settings.h"
 #include "video/config/encoder_stream_factory.h"
 #include "video/config/video_encoder_config.h"
@@ -466,7 +470,15 @@ VideoCodecTestFixtureImpl::VideoCodecTestFixtureImpl(Config config)
                                           OpenH264DecoderTemplateAdapter,
                                           Dav1dDecoderTemplateAdapter>>()),
       config_(std::move(config)),
-      env_(CreateEnvironment(&config_.field_trials)) {}
+      time_controller_(RunEncodeInRealTime(config_)
+                           ? nullptr
+                           : std::make_unique<GlobalSimulatedTimeController>(
+                                 Timestamp::Seconds(10000))),
+      env_(CreateEnvironment(
+          &config_.field_trials,
+          time_controller_ ? time_controller_->GetClock() : nullptr,
+          time_controller_ ? time_controller_->GetTaskQueueFactory()
+                           : nullptr)) {}
 
 VideoCodecTestFixtureImpl::VideoCodecTestFixtureImpl(
     Config config,
@@ -475,7 +487,15 @@ VideoCodecTestFixtureImpl::VideoCodecTestFixtureImpl(
     : encoder_factory_(std::move(encoder_factory)),
       decoder_factory_(std::move(decoder_factory)),
       config_(std::move(config)),
-      env_(CreateEnvironment(&config_.field_trials)) {}
+      time_controller_(RunEncodeInRealTime(config_)
+                           ? nullptr
+                           : std::make_unique<GlobalSimulatedTimeController>(
+                                 Timestamp::Seconds(10000))),
+      env_(CreateEnvironment(
+          &config_.field_trials,
+          time_controller_ ? time_controller_->GetClock() : nullptr,
+          time_controller_ ? time_controller_->GetTaskQueueFactory()
+                           : nullptr)) {}
 
 VideoCodecTestFixtureImpl::~VideoCodecTestFixtureImpl() = default;
 
@@ -489,7 +509,8 @@ void VideoCodecTestFixtureImpl::RunTest(
 
   // To emulate operation on a production VideoStreamEncoder, we call the
   // codecs on a task queue.
-  TaskQueueForTest task_queue("VidProc TQ");
+  TaskQueueForTest task_queue(env_.task_queue_factory().CreateTaskQueue(
+      "VidProc TQ", TaskQueueFactory::Priority::kNormal));
 
   bool is_setup_succeeded = SetUpAndInitObjects(
       &task_queue, rate_profiles[0].target_kbps, rate_profiles[0].input_fps);
@@ -536,6 +557,9 @@ void VideoCodecTestFixtureImpl::ProcessAllFrames(
       const int frame_duration_ms =
           std::ceil(kNumMillisecsPerSec / rate_profile->input_fps);
       Thread::SleepMs(frame_duration_ms);
+    } else {
+      time_controller_->AdvanceTime(
+          TimeDelta::Seconds(1.0 / rate_profile->input_fps));
     }
   }
 
@@ -546,7 +570,11 @@ void VideoCodecTestFixtureImpl::ProcessAllFrames(
 
   // Give the VideoProcessor pipeline some time to process the last frame,
   // and then release the codecs.
-  Thread::SleepMs(1 * kNumMillisecsPerSec);
+  if (time_controller_) {
+    time_controller_->AdvanceTime(TimeDelta::Seconds(1));
+  } else {
+    Thread::SleepMs(1 * kNumMillisecsPerSec);
+  }
   cpu_process_time_->Stop();
 }
 
