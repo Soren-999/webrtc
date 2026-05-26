@@ -16,6 +16,76 @@
       "message": "Tidying up a bit.",
       "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93683346_c349c331",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T07:15:25Z",
+      "side": 1,
+      "message": "this seems a bit strange without context. `primary/primary`. Can you add some clarification (I\u0027m assuming https://datatracker.ietf.org/doc/html/rfc2198#section-5)\nAlso, is there a test that covers correctness of the format?",
+      "fixSuggestions": [
+        {
+          "fixId": "dc8f138a_bfc64752",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      // As per RFC 2198, the fmtp parameter for RED consists of a slash-\n      // separated list of payload types. The first payload type is the\n      // redundant encoding, followed by one or more primary encodings.\n      // Here, we configure the RED codec to indicate that both the redundant\n      // and the primary payload types are the same as the primary codec\u0027s ID.\n      // This effectively means that the RED encapsulation will carry a single\n      // instance of the primary codec\u0027s payload.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec5145c_16927b32",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T07:15:25Z",
+      "side": 1,
+      "message": "you could call Release() here.\n\nBtw,\n`SetParam(const std::string\u0026 key, const std::string\u0026 value)`\nshould rather be\n`SetParam(absl::string_view key, std::string value)`",
+      "fixSuggestions": [
+        {
+          "fixId": "012896a2_025e33fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.cc",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "      red.SetParam(kCodecParamNotInNameValueFormat, param.Release());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
