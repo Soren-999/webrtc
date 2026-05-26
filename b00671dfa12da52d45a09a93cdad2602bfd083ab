@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8fe63a2_7578d725",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3730,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-05-26T13:37:11Z",
+      "side": 1,
+      "message": "The use of auto seems consistent with the surrounding code style, but the style guide recommends explicit type declarations. Thoughts?",
+      "range": {
+        "startLine": 3730,
+        "startChar": 0,
+        "endLine": 3730,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f8868bc_5f655ba7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3730,
+                "startChar": 0,
+                "endLine": 3731,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cIceMessage\u003e modified_request1 \u003d request1-\u003eClone();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b00671dfa12da52d45a09a93cdad2602bfd083ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795fb247_cf7ebae2",
         "filename": "p2p/base/port_unittest.cc",
         "patchSetId": 1
@@ -76,6 +117,47 @@
       "writtenOn": "2026-05-26T05:05:51Z",
       "side": 1,
       "message": "Any reason you don\u0027t need to touch the fingerprint in this sequence?",
+      "revId": "b00671dfa12da52d45a09a93cdad2602bfd083ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "763b7db5_a6333f87",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3815,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-05-26T13:37:11Z",
+      "side": 1,
+      "message": "Could this be checked in code, e.g. ASSERT?",
+      "range": {
+        "startLine": 3815,
+        "startChar": 0,
+        "endLine": 3815,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89b665b4_07e07846",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3815,
+                "startChar": 0,
+                "endLine": 3816,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_EQ(0U, list-\u003eSize());\n"
+            }
+          ]
+        }
+      ],
       "revId": "b00671dfa12da52d45a09a93cdad2602bfd083ab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
