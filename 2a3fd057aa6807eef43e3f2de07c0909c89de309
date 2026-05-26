@@ -46,6 +46,30 @@
       },
       "revId": "2a3fd057aa6807eef43e3f2de07c0909c89de309",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9483d0d8_dd733f47",
+        "filename": "modules/video_coding/utility/av1_qp_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-26T07:45:57Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters that the test bitstream is \"long\".\n\nIt would have been nice to use [`#embed`](https://en.cppreference.com/cpp/preprocessor/embed) in this case, but that was introduced in c++26...",
+      "parentUuid": "bb00d58a_770adb76",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "2a3fd057aa6807eef43e3f2de07c0909c89de309",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
