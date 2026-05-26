@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cee138_7d83829a",
+        "filename": ".gitignore",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "This was one of two attempts to get rid of an error from presubmit. Both seem to have been wrong. Reverted.",
+      "parentUuid": "8d129848_80a036ac",
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e7fa9e_2a7d27d2",
@@ -49,6 +67,30 @@
       "writtenOn": "2026-05-26T09:50:29Z",
       "side": 1,
       "message": "StorngAlias\u003cuint8_t\u003e\nor do not specify the underneath type",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37091940_7f6c5312",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e7fa9e_2a7d27d2",
       "range": {
         "startLine": 9,
         "startChar": 49,
@@ -106,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a703e205_94e15bec",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Since the change to uint8_t might mask errors, I\u0027m making these CHECK for now.\nLet\u0027s see what fails.",
+      "parentUuid": "9f8d740b_e00f60c6",
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e800dd5c_6fd61cbe",
         "filename": "call/payload_type_picker_unittest.cc",
         "patchSetId": 18
@@ -135,6 +195,24 @@
           ]
         }
       ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ededd644_1cddc4d1",
+        "filename": "call/payload_type_picker_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e800dd5c_6fd61cbe",
       "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -170,6 +248,24 @@
           ]
         }
       ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80af2275_fbb35e26",
+        "filename": "media/base/fake_rtp.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea7429f_67217013",
       "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -225,6 +321,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6232d1a8_43858819",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Sending Jetski on one chase after another ... there seems to be many ways to get this problem.",
+      "parentUuid": "8c1985ad_42aa3eda",
+      "range": {
+        "startLine": 2967,
+        "startChar": 63,
+        "endLine": 2967,
+        "endChar": 71
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5912e10f_23f7f9de",
@@ -256,6 +376,24 @@
           ]
         }
       ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5a4f8c_5e1571e5",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5912e10f_23f7f9de",
       "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -301,6 +439,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "104e6105_7090ecbf",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d482f218_05965ee5",
+      "range": {
+        "startLine": 116,
+        "startChar": 34,
+        "endLine": 116,
+        "endChar": 54
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fca79ded_da26e7ec",
@@ -332,6 +494,24 @@
           ]
         }
       ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5f7915_688d129a",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca79ded_da26e7ec",
       "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -379,6 +559,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c89d3ae0_144028d8",
+        "filename": "sdk/objc/api/peerconnection/RTCRtpHeaderExtensionCapability.mm",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "I read that TOTW earlier, and I don\u0027t agree that it addresses use of value(), it talks about at(). .value() and -\u003e are synonmys for optional AFAIK, and I personally find value() to be more readable (optionals are not pointers). Since this is in Swift-land, I prefer to keep things as simple as possible (otherwise I would have changed the Swift type here too).",
+      "parentUuid": "a6646d0c_bf0a4925",
+      "range": {
+        "startLine": 37,
+        "startChar": 71,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87da176_2c6176ea",
         "filename": "test/pc/e2e/sdp/sdp_changer.cc",
         "patchSetId": 18
@@ -414,6 +618,30 @@
           ]
         }
       ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7b2734_d67ca232",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "Can simplify this even more by using id.IsSet()....",
+      "parentUuid": "e87da176_2c6176ea",
+      "range": {
+        "startLine": 168,
+        "startChar": 42,
+        "endLine": 168,
+        "endChar": 65
+      },
       "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

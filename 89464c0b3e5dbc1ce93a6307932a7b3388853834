@@ -16,6 +16,24 @@
       "message": "does this file need to be uploaded to the codebase?",
       "revId": "89464c0b3e5dbc1ce93a6307932a7b3388853834",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79e1bc5_13231858",
+        "filename": ".jetskicli/96c09114-a790-495b-bd40-1a9e0076a277.json",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 0,
+      "message": "It should not have been. I did not see it when doing \"git diff\", and that explains some other oddities. Fixed.",
+      "parentUuid": "76212867_22842efc",
+      "revId": "89464c0b3e5dbc1ce93a6307932a7b3388853834",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

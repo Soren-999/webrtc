@@ -34,6 +34,24 @@
       "parentUuid": "6b13c95d_41821029",
       "revId": "3411bd1a21d74519c00b3164a6221a29e0ea99ab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e552dafd_e438af7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:56:49Z",
+      "side": 1,
+      "message": "My tactic this week is to let jetski/gemini do its thing and then pull up the version with the comments and the version with the fixes side by side and see if we caught them all - this also means that failing to answer optional comments is strictly on me!",
+      "parentUuid": "be5e34a8_409ccf6b",
+      "revId": "3411bd1a21d74519c00b3164a6221a29e0ea99ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
