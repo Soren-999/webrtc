@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc359b55_36d32a85",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8f6147_9a176d6d",
+      "range": {
+        "startLine": 209,
+        "startChar": 20,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d07f24cf_8d580eda",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-05-25T08:59:00Z",
       "side": 1,
       "message": "may be use constructor that takes count as 1st parameter,\nto avoid confusion with default constructor\n```suggestion\n          CalculateInitialEncodings(std::vector\u003cRtpEncodingParameters\u003e(1),\n```",
+      "range": {
+        "startLine": 1369,
+        "startChar": 70,
+        "endLine": 1369,
+        "endChar": 74
+      },
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8c0bb0_fc94ab53",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d07f24cf_8d580eda",
       "range": {
         "startLine": 1369,
         "startChar": 70,
@@ -108,6 +156,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fc49792a_ae558b91",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T10:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3fd443b_113320f3",
+      "range": {
+        "startLine": 424,
+        "startChar": 46,
+        "endLine": 424,
+        "endChar": 71
+      },
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4956c68f_287bfd94",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 5
@@ -119,6 +191,24 @@
       "writtenOn": "2026-05-25T08:59:00Z",
       "side": 1,
       "message": "do you need to calculate these outside the lambda?\n\nwould reduce capture state if you calculate it inside.",
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db12949c_cd19bcf5",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T10:53:17Z",
+      "side": 1,
+      "message": "yes at the moment it is needed because the codec info can\u0027t be read on the worker thread (where CreateSender is currently called). However, this CL is a step towards eventually removing the thread specific callbacks.",
+      "parentUuid": "4956c68f_287bfd94",
       "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -230,6 +320,30 @@
           ]
         }
       ],
+      "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cc3bfb_0afbc501",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T10:53:17Z",
+      "side": 1,
+      "message": "Done. GetSendCodecs added.",
+      "parentUuid": "2640be92_7505d307",
+      "range": {
+        "startLine": 745,
+        "startChar": 6,
+        "endLine": 747,
+        "endChar": 55
+      },
       "revId": "2f7184695fc007fd3c3748c73daa235c1c95c101",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
