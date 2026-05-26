@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4556d3cf_b9969b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T05:05:51Z",
+      "side": 1,
+      "message": "Seems good. One of the tests seems to me like it shouldn\u0027t have worked, though.",
+      "revId": "b00671dfa12da52d45a09a93cdad2602bfd083ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795fb247_cf7ebae2",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3731,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T05:05:51Z",
+      "side": 1,
+      "message": "This seems to indicate that my guard against modifying signed reqeusts is buggy. If it has MIC, it shouldn\u0027t allow RemoveAttribute.\nIn case I ever fix that bug, plese move RemoveAttribute(MISC) after RemoveAttriute(INTEGRITY).",
+      "fixSuggestions": [
+        {
+          "fixId": "a69f7def_0bc81f76",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3731,
+                "startChar": 0,
+                "endLine": 3733,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_TRUE(modified_request1-\u003eRemoveAttribute(STUN_ATTR_GOOG_MISC_INFO) !\u003d\n              nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b00671dfa12da52d45a09a93cdad2602bfd083ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e90cf3_47c62438",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3740,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T05:05:51Z",
+      "side": 1,
+      "message": "Any reason you don\u0027t need to touch the fingerprint in this sequence?",
+      "revId": "b00671dfa12da52d45a09a93cdad2602bfd083ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
