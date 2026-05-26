@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3c1224bb_2589eb56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-26T14:05:10Z",
+      "side": 1,
+      "message": "so you are notvolunteering for taking over \"reviews all cryptographic code moving forward\" ;-)",
+      "parentUuid": "b1a58b15_bb4894e1",
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "144c87e6_a0f88c41",
         "filename": "pc/jsep_transport.cc",
         "patchSetId": 46
@@ -125,6 +143,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49488a9_9538b2ae",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-26T14:05:10Z",
+      "side": 1,
+      "message": "hrm... taken from other tests. I\u0027ll try getting rid of that as a follow-up!",
+      "parentUuid": "8bbe17d8_91addb93",
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "753fd288_03dd488d",
@@ -138,6 +174,24 @@
       "writtenOn": "2026-05-26T13:46:47Z",
       "side": 1,
       "message": "Shouldn\u0027t the test also verify that cryptex is in fact disabled?",
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133af701_1c2971a7",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 5182,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-26T14:05:10Z",
+      "side": 1,
+      "message": "the purpose of the the test is slightly different, making sure that the libsrtp bits can go from \"cryptex not negotiated\" to \"cryptex negotiated\" in a subsequent negotiation without SetLocalDescription/SetRemoteDescription failing.",
+      "parentUuid": "753fd288_03dd488d",
       "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
