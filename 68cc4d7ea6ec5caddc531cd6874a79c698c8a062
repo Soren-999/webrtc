@@ -22,6 +22,30 @@
       },
       "revId": "68cc4d7ea6ec5caddc531cd6874a79c698c8a062",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f74c12_aaffbbe4",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T14:56:34Z",
+      "side": 1,
+      "message": "Done. not intended - thanks for catching. Now fixed by explicitly passing `std::vector\u003cRtpEncodingParameters\u003e(1)` to CreateSender",
+      "parentUuid": "9f3a591e_4ecb2ea3",
+      "range": {
+        "startLine": 1179,
+        "startChar": 8,
+        "endLine": 1179,
+        "endChar": 34
+      },
+      "revId": "68cc4d7ea6ec5caddc531cd6874a79c698c8a062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

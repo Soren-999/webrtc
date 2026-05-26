@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26eafb12_deb74a5e",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T14:56:34Z",
+      "side": 1,
+      "message": "Yes, send codecs were configured inside AddSenderPlanB. I kept setting them in both constructor and AddSenderPlanB for safety across other Plan B pathways. It\u0027s redundant but safe.",
+      "parentUuid": "5d7675fa_9cc44a68",
+      "revId": "9bc54df07b9dca337dabca64a3e6c635a25a22d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98307fb8_87ec11c9",
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "9bc54df07b9dca337dabca64a3e6c635a25a22d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43198cc_e547f4be",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T14:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98307fb8_87ec11c9",
+      "range": {
+        "startLine": 1179,
+        "startChar": 36,
+        "endLine": 1179,
+        "endChar": 47
+      },
       "revId": "9bc54df07b9dca337dabca64a3e6c635a25a22d5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
