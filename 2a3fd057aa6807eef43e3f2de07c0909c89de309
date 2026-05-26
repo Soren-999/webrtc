@@ -70,6 +70,30 @@
       },
       "revId": "2a3fd057aa6807eef43e3f2de07c0909c89de309",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54aa1b1e_b436fb00",
+        "filename": "modules/video_coding/utility/av1_qp_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-26T07:50:11Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter too much, no. Just a little harder to read the text and slightly increased test binary size. If you\u0027re ok with it we could land as-is and I\u0027ll follow up with a more compact blob later in the week. Won\u0027t be able to fix this today.",
+      "parentUuid": "9483d0d8_dd733f47",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "2a3fd057aa6807eef43e3f2de07c0909c89de309",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
