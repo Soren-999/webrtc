@@ -21,6 +21,7 @@
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_packet_sender.h"
 #include "api/rtp_parameters.h"
 #include "api/units/frequency.h"
@@ -47,18 +48,14 @@
 namespace webrtc {
 
 namespace {
-enum : int {  // The first valid value is 1.
-  kAbsoluteSendTimeExtensionId = 1,
-  kAudioLevelExtensionId,
-  kGenericDescriptorId,
-  kMidExtensionId,
-  kRepairedRidExtensionId,
-  kRidExtensionId,
-  kTransmissionTimeOffsetExtensionId,
-  kTransportSequenceNumberExtensionId,
-  kVideoRotationExtensionId,
-  kVideoTimingExtensionId,
-};
+constexpr RtpHeaderExtensionId kAbsoluteSendTimeExtensionId(1);
+constexpr RtpHeaderExtensionId kAudioLevelExtensionId(2);
+constexpr RtpHeaderExtensionId kMidExtensionId(4);
+constexpr RtpHeaderExtensionId kRepairedRidExtensionId(5);
+constexpr RtpHeaderExtensionId kRidExtensionId(6);
+constexpr RtpHeaderExtensionId kTransmissionTimeOffsetExtensionId(7);
+constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(8);
+constexpr RtpHeaderExtensionId kVideoRotationExtensionId(9);
 
 constexpr int kPayload = 100;
 constexpr int kRtxPayload = 98;
@@ -249,17 +246,19 @@ class RtpSenderTest : public ::testing::Test {
   // Enable sending of the MID header extension for both the primary SSRC and
   // the RTX SSRC.
   void EnableMidSending(absl::string_view mid) {
-    rtp_sender_->RegisterRtpHeaderExtension(RtpMid::Uri(), kMidExtensionId);
+    rtp_sender_->RegisterRtpHeaderExtension(
+        RtpMid::Uri(), RtpHeaderExtensionId(kMidExtensionId));
     rtp_sender_->SetMid(mid);
   }
 
   // Enable sending of the RSID header extension for the primary SSRC and the
   // RRSID header extension for the RTX SSRC.
   void EnableRidSending() {
-    rtp_sender_->RegisterRtpHeaderExtension(RtpStreamId::Uri(),
-                                            kRidExtensionId);
-    rtp_sender_->RegisterRtpHeaderExtension(RepairedRtpStreamId::Uri(),
-                                            kRepairedRidExtensionId);
+    rtp_sender_->RegisterRtpHeaderExtension(
+        RtpStreamId::Uri(), RtpHeaderExtensionId(kRidExtensionId));
+    rtp_sender_->RegisterRtpHeaderExtension(
+        RepairedRtpStreamId::Uri(),
+        RtpHeaderExtensionId(kRepairedRidExtensionId));
   }
 };
 
@@ -277,15 +276,20 @@ TEST_F(RtpSenderTest, AllocatePacketSetCsrcs) {
 TEST_F(RtpSenderTest, AllocatePacketReserveExtensions) {
   // Configure rtp_sender with extensions.
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransmissionOffset::Uri(), kTransmissionTimeOffsetExtensionId));
+      TransmissionOffset::Uri(),
+      RtpHeaderExtensionId(kTransmissionTimeOffsetExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      AbsoluteSendTime::Uri(), kAbsoluteSendTimeExtensionId));
+      AbsoluteSendTime::Uri(),
+      RtpHeaderExtensionId(kAbsoluteSendTimeExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      AudioLevelExtension::Uri(), kAudioLevelExtensionId));
+      AudioLevelExtension::Uri(),
+      RtpHeaderExtensionId(kAudioLevelExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      VideoOrientation::Uri(), kVideoRotationExtensionId));
+      VideoOrientation::Uri(),
+      RtpHeaderExtensionId(kVideoRotationExtensionId)));
 
   auto packet = rtp_sender_->AllocatePacket();
 
@@ -461,7 +465,8 @@ TEST_F(RtpSenderTest, CanEnableRtxWhenRtxSsrcAndPayloadTypeAreConfigured) {
 
 TEST_F(RtpSenderTest, AllowPaddingAsFirstPacketOnRtxWithTransportCc) {
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
 
   // Padding can't be sent as first packet on media SSRC since we don't know
   // what payload type to assign.
@@ -482,7 +487,8 @@ TEST_F(RtpSenderTest, AllowPaddingAsFirstPacketOnRtxWithTransportCc) {
 
 TEST_F(RtpSenderTest, AllowPaddingAsFirstPacketOnRtxWithAbsSendTime) {
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      AbsoluteSendTime::Uri(), kAbsoluteSendTimeExtensionId));
+      AbsoluteSendTime::Uri(),
+      RtpHeaderExtensionId(kAbsoluteSendTimeExtensionId)));
 
   // Padding can't be sent as first packet on media SSRC since we don't know
   // what payload type to assign.
@@ -534,7 +540,8 @@ TEST_F(RtpSenderTest, UpdatesTimestampsOnPlainRtxPadding) {
 
 TEST_F(RtpSenderTest, KeepsTimestampsOnPayloadPadding) {
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
   EnableRtx();
   // Timestamps as set based on capture time in RtpSenderTest.
   const Timestamp start_time = env_.clock().CurrentTime();
@@ -886,8 +893,9 @@ TEST_F(RtpSenderTest, OnOverheadChanged) {
   // Base RTP overhead is 12B.
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 12u);
 
-  rtp_sender_->RegisterRtpHeaderExtension(TransmissionOffset::Uri(),
-                                          kTransmissionTimeOffsetExtensionId);
+  rtp_sender_->RegisterRtpHeaderExtension(
+      TransmissionOffset::Uri(),
+      RtpHeaderExtensionId(kTransmissionTimeOffsetExtensionId));
 
   // TransmissionTimeOffset extension has a size of 3B, but with the addition
   // of header index and rounding to 4 byte boundary we end up with 20B total.
@@ -902,13 +910,15 @@ TEST_F(RtpSenderTest, CountMidOnlyUntilAcked) {
   // Base RTP overhead is 12B.
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 12u);
 
-  rtp_sender_->RegisterRtpHeaderExtension(RtpMid::Uri(), kMidExtensionId);
+  rtp_sender_->RegisterRtpHeaderExtension(
+      RtpMid::Uri(), RtpHeaderExtensionId(kMidExtensionId));
 
   // Counted only if set.
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 12u);
   rtp_sender_->SetMid("foo");
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 36u);
-  rtp_sender_->RegisterRtpHeaderExtension(RtpStreamId::Uri(), kRidExtensionId);
+  rtp_sender_->RegisterRtpHeaderExtension(
+      RtpStreamId::Uri(), RtpHeaderExtensionId(kRidExtensionId));
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 52u);
 
   // Ack received, mid/rid no longer sent.
@@ -924,19 +934,22 @@ TEST_F(RtpSenderTest, CountMidRidRridUntilAcked) {
   // overhead.
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 14u);
 
-  rtp_sender_->RegisterRtpHeaderExtension(RtpMid::Uri(), kMidExtensionId);
+  rtp_sender_->RegisterRtpHeaderExtension(
+      RtpMid::Uri(), RtpHeaderExtensionId(kMidExtensionId));
 
   // Counted only if set.
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 14u);
   rtp_sender_->SetMid("foo");
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 38u);
 
-  rtp_sender_->RegisterRtpHeaderExtension(RtpStreamId::Uri(), kRidExtensionId);
+  rtp_sender_->RegisterRtpHeaderExtension(
+      RtpStreamId::Uri(), RtpHeaderExtensionId(kRidExtensionId));
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 54u);
 
   // mid/rrid may be shared with mid/rid when both are active.
-  rtp_sender_->RegisterRtpHeaderExtension(RepairedRtpStreamId::Uri(),
-                                          kRepairedRidExtensionId);
+  rtp_sender_->RegisterRtpHeaderExtension(
+      RepairedRtpStreamId::Uri(),
+      RtpHeaderExtensionId(kRepairedRidExtensionId));
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 54u);
 
   // Ack received, mid/rid no longer sent but we still need space for
@@ -958,15 +971,21 @@ TEST_F(RtpSenderTest, DontCountVolatileExtensionsIntoOverhead) {
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 12u);
 
   rtp_sender_->RegisterRtpHeaderExtension(InbandComfortNoiseExtension::Uri(),
-                                          1);
+                                          RtpHeaderExtensionId(1));
   rtp_sender_->RegisterRtpHeaderExtension(AbsoluteCaptureTimeExtension::Uri(),
-                                          2);
-  rtp_sender_->RegisterRtpHeaderExtension(VideoOrientation::Uri(), 3);
-  rtp_sender_->RegisterRtpHeaderExtension(PlayoutDelayLimits::Uri(), 4);
-  rtp_sender_->RegisterRtpHeaderExtension(VideoContentTypeExtension::Uri(), 5);
-  rtp_sender_->RegisterRtpHeaderExtension(VideoTimingExtension::Uri(), 6);
-  rtp_sender_->RegisterRtpHeaderExtension(RepairedRtpStreamId::Uri(), 7);
-  rtp_sender_->RegisterRtpHeaderExtension(ColorSpaceExtension::Uri(), 8);
+                                          RtpHeaderExtensionId(2));
+  rtp_sender_->RegisterRtpHeaderExtension(VideoOrientation::Uri(),
+                                          RtpHeaderExtensionId(3));
+  rtp_sender_->RegisterRtpHeaderExtension(PlayoutDelayLimits::Uri(),
+                                          RtpHeaderExtensionId(4));
+  rtp_sender_->RegisterRtpHeaderExtension(VideoContentTypeExtension::Uri(),
+                                          RtpHeaderExtensionId(5));
+  rtp_sender_->RegisterRtpHeaderExtension(VideoTimingExtension::Uri(),
+                                          RtpHeaderExtensionId(6));
+  rtp_sender_->RegisterRtpHeaderExtension(RepairedRtpStreamId::Uri(),
+                                          RtpHeaderExtensionId(7));
+  rtp_sender_->RegisterRtpHeaderExtension(ColorSpaceExtension::Uri(),
+                                          RtpHeaderExtensionId(8));
 
   // Still only 12B counted since can't count on above being sent.
   EXPECT_EQ(rtp_sender_->ExpectedPerPacketOverhead(), 12u);
@@ -1035,11 +1054,14 @@ TEST_F(RtpSenderTest, GeneratedPaddingHasBweExtensions) {
   EnableRtx();
 
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransmissionOffset::Uri(), kTransmissionTimeOffsetExtensionId));
+      TransmissionOffset::Uri(),
+      RtpHeaderExtensionId(kTransmissionTimeOffsetExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      AbsoluteSendTime::Uri(), kAbsoluteSendTimeExtensionId));
+      AbsoluteSendTime::Uri(),
+      RtpHeaderExtensionId(kAbsoluteSendTimeExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
 
   // Put a packet in the history, in order to facilitate payload padding.
   std::unique_ptr<RtpPacketToSend> packet =
@@ -1118,7 +1140,8 @@ TEST_F(RtpSenderTest, GeneratePaddingResendsOldPacketsWithRtx) {
       RtpPacketHistory::StorageMode::kStoreAndCull, 1);
 
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
 
   const size_t kPayloadPacketSize = kMinPaddingSize;
   std::unique_ptr<RtpPacketToSend> packet =
@@ -1166,7 +1189,8 @@ TEST_F(RtpSenderTest, LimitsPayloadPaddingSize) {
       RtpPacketHistory::StorageMode::kStoreAndCull, 1);
 
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
 
   // Send a dummy video packet so it ends up in the packet history.
   const size_t kPayloadPacketSize = 1234u;
@@ -1201,11 +1225,14 @@ TEST_F(RtpSenderTest, GeneratePaddingCreatesPurePaddingWithoutRtx) {
   packet_history_->SetStorePacketsStatus(
       RtpPacketHistory::StorageMode::kStoreAndCull, 1);
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransmissionOffset::Uri(), kTransmissionTimeOffsetExtensionId));
+      TransmissionOffset::Uri(),
+      RtpHeaderExtensionId(kTransmissionTimeOffsetExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      AbsoluteSendTime::Uri(), kAbsoluteSendTimeExtensionId));
+      AbsoluteSendTime::Uri(),
+      RtpHeaderExtensionId(kAbsoluteSendTimeExtensionId)));
   ASSERT_TRUE(rtp_sender_->RegisterRtpHeaderExtension(
-      TransportSequenceNumber::Uri(), kTransportSequenceNumberExtensionId));
+      TransportSequenceNumber::Uri(),
+      RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
 
   const size_t kPayloadPacketSize = 1234;
   // Send a dummy video packet so it ends up in the packet history. Since we
@@ -1265,7 +1292,8 @@ TEST_F(RtpSenderTest, SupportsPadding) {
 
       for (auto extension_uri : kBweExtensionUris) {
         EXPECT_FALSE(rtp_sender_->SupportsPadding());
-        rtp_sender_->RegisterRtpHeaderExtension(extension_uri, kExtensionsId);
+        rtp_sender_->RegisterRtpHeaderExtension(
+            extension_uri, RtpHeaderExtensionId(kExtensionsId));
         if (!sending_media) {
           EXPECT_FALSE(rtp_sender_->SupportsPadding());
         } else {
