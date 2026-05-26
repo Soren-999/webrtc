@@ -1,0 +1,421 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d129848_80a036ac",
+        "filename": ".gitignore",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "I wonder if such file should be in the repository, of if it is better to put such ignores into personal .gitignore\n\n`git config --global core.excludesFile ~/.personal.gitignore`\n\n(Do you have a public link that can explain what this file is?)",
+      "fixSuggestions": [
+        {
+          "fixId": "98c6f4ef_0217ca4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": ".gitignore",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e7fa9e_2a7d27d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "StorngAlias\u003cuint8_t\u003e\nor do not specify the underneath type",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8d740b_e00f60c6",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "now that \u0027uint8_t\u0027 is stored, this check for validity become the same as \u0027!\u003d 0\u0027\n\nGiven that code often first convert to RtpHeaderExtensionId, then call this \u0027Valid()\u0027 function this effectly removes runtime checks that input id is in the valid range. Instead id implicitly converted from int to \u0027uint8_t\u0027.\n\nSo either add checks to the constructor, or add extra function that checks validity on an integer (and ensure code that takes input from untrusted sources uses that function before converting to RtpHeaderExtensionId.)",
+      "fixSuggestions": [
+        {
+          "fixId": "a72f15de_cdca12e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/checks.h\"\n"
+            },
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "      : StrongAlias(id) {\n    // Ensure the id is within the range [0, 255], which covers both\n    // valid extension IDs (1-255) and the NotSet value (0).\n    RTC_DCHECK_GE(id, 0);\n    RTC_DCHECK_LE(id, 255);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e800dd5c_6fd61cbe",
+        "filename": "call/payload_type_picker_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "prefer not to use .value().value() here too",
+      "fixSuggestions": [
+        {
+          "fixId": "14f6e008_ff7d5cdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type_picker_unittest.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(recorder.LookupId(\"uri\", false).value(), RtpHeaderExtensionId(1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea7429f_67217013",
+        "filename": "media/base/fake_rtp.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "may be this constant shouldn\u0027t exist in the header file, but while it do, it should become RtpHeaderExtensionId, not int",
+      "fixSuggestions": [
+        {
+          "fixId": "b11383ca_2256975f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/fake_rtp.h",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "static constexpr RtpHeaderExtensionId kHeaderExtensionIDs[] \u003d {\n    RtpHeaderExtensionId(1), RtpHeaderExtensionId(4)};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1985ad_42aa3eda",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "id is right type here, so .value() accessor shouldn\u0027t be needed in this line",
+      "range": {
+        "startLine": 2967,
+        "startChar": 63,
+        "endLine": 2967,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "729df6c0_4f8fc630",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 2967,
+                "startChar": 0,
+                "endLine": 2968,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(id, send_stream-\u003eGetConfig().rtp.extensions[0].id);\n"
+            },
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 3042,
+                "startChar": 0,
+                "endLine": 3044,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(expected_id, send_stream-\u003eGetConfig().rtp.extensions[0].id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5912e10f_23f7f9de",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "no need to explicitly convert RtpHeaderExtensionId to itself",
+      "fixSuggestions": [
+        {
+          "fixId": "b1dd7e46_3d59ead7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine_unittest.cc",
+              "range": {
+                "startLine": 617,
+                "startChar": 0,
+                "endLine": 619,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(id, GetSendStreamConfig(kSsrcY).rtp.extensions[0].id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d482f218_05965ee5",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "no need for casting into the same type",
+      "range": {
+        "startLine": 116,
+        "startChar": 34,
+        "endLine": 116,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "365ea523_de9d6d73",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "  rtp_module_-\u003eRegisterRtpHeaderExtension(AudioLevelExtension::Uri(),\n                                          kAudioLevelExtensionId);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca79ded_da26e7ec",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "ditto",
+      "fixSuggestions": [
+        {
+          "fixId": "f0123f80_02ca2e6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_audio_unittest.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "      AbsoluteCaptureTimeExtension::Uri(), kAbsoluteCaptureTimeExtensionId);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6646d0c_bf0a4925",
+        "filename": "sdk/objc/api/peerconnection/RTCRtpHeaderExtensionCapability.mm",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "std::optional::value is discouraged.\neither keep \u0027*\u0027 (or -\u003e) if your are sure this value can\u0027t be nullopt,\nor use `.value_or()`\n\nhttps://abseil.io/tips/224",
+      "range": {
+        "startLine": 37,
+        "startChar": 71,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ef8f219_0c7dbfae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/objc/api/peerconnection/RTCRtpHeaderExtensionCapability.mm",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "          numberWithInt:nativeRtpHeaderExtensionCapability.preferred_id-\u003evalue()];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87da176_2c6176ea",
+        "filename": "test/pc/e2e/sdp/sdp_changer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T09:50:29Z",
+      "side": 1,
+      "message": "prefer NotSet or default constructor\nor check with \u0027.IsValid()\u0027",
+      "range": {
+        "startLine": 168,
+        "startChar": 42,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "88f06980_07a85d1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/pc/e2e/sdp/sdp_changer.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "      RTC_CHECK_NE(info.rid_extension.id, RtpHeaderExtensionId::NotSet());\n      RTC_CHECK_NE(info.mid_extension.id, RtpHeaderExtensionId::NotSet());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
