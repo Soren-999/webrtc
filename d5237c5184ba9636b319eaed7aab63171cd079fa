@@ -16,6 +16,24 @@
       "message": "This should only trigger for answers in the initial offer/answer exchange, but will trigger for SLD(offer) in subsequent exchanges. Given that cryptex is not supposed to change, that may be OK.",
       "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d00592_8de9613a",
+        "filename": "pc/jsep_transport.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-26T06:48:52Z",
+      "side": 1,
+      "message": "no, this triggers on SLD after createOffer? I wasn\u0027t particularly thrilled that we push these things down at that point in time only to update them later.",
+      "parentUuid": "144c87e6_a0f88c41",
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
