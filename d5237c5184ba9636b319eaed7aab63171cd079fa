@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b1a58b15_bb4894e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-26T13:46:47Z",
+      "side": 1,
+      "message": "Nice!\nFeeling a little out of my depth here, trying to refrain from bikeshedding 😊\nlgtm % nits",
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "144c87e6_a0f88c41",
         "filename": "pc/jsep_transport.cc",
         "patchSetId": 46
@@ -49,6 +66,78 @@
       "side": 1,
       "message": "no, this triggers on SLD after createOffer? I wasn\u0027t particularly thrilled that we push these things down at that point in time only to update them later.",
       "parentUuid": "144c87e6_a0f88c41",
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbe17d8_91addb93",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-26T13:46:47Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t seem to be doing a lot of heavy lifting, and you don\u0027t use this pattern for e.g. reset_en/decoder_factory. Remove?",
+      "fixSuggestions": [
+        {
+          "fixId": "b6cdef96_30217717",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5147,
+                "startChar": 0,
+                "endLine": 5148,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5152,
+                "startChar": 0,
+                "endLine": 5153,
+                "endChar": 0
+              },
+              "replacement": "      /* reset_decoder_factory\u003d */ false, /* create_media_engine\u003d */ true));\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5157,
+                "startChar": 0,
+                "endLine": 5158,
+                "endChar": 0
+              },
+              "replacement": "      /* reset_decoder_factory\u003d */ false, /* create_media_engine\u003d */ true));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753fd288_03dd488d",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 5182,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-26T13:46:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the test also verify that cryptex is in fact disabled?",
       "revId": "d5237c5184ba9636b319eaed7aab63171cd079fa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
