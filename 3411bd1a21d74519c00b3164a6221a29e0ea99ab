@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b13c95d_41821029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T04:52:09Z",
+      "side": 1,
+      "message": "Jetski made good work of the comments; I also added some more changes in the same vein.\n\nI\u0027m somewhat nervous about fixing other strange stuff as a sideswipe (grows the changelist and increases chance of rollback), but the comments so far are all things that need to be done eventually.\n\nThe base is now uint8_t rather than int.",
+      "revId": "3411bd1a21d74519c00b3164a6221a29e0ea99ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
