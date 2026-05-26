@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7675fa_9cc44a68",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T11:10:40Z",
+      "side": 1,
+      "message": "how send codecs were configured before this change on this codepath?\n`AddSenderPlanB` ? but that function is still called, can send codecs be removed from it, or better be safe and set send codecs twice?",
+      "revId": "9bc54df07b9dca337dabca64a3e6c635a25a22d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98307fb8_87ec11c9",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T11:10:40Z",
+      "side": 1,
+      "message": "std::move the std::vector\n\n(or grab `codec_vendor_audio_send_codecs().codecs()` here directly avoiding double switch on \u0027kind\u0027)",
+      "range": {
+        "startLine": 1179,
+        "startChar": 36,
+        "endLine": 1179,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "111092dc_c27b62f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 1179,
+                "startChar": 0,
+                "endLine": 1180,
+                "endChar": 0
+              },
+              "replacement": "        /*init_send_encodings\u003d*/{}, std::move(send_codecs));\n"
+            },
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 1190,
+                "startChar": 0,
+                "endLine": 1191,
+                "endChar": 0
+              },
+              "replacement": "        /*initial_simulcast_layers\u003d*/{}, stream_ids, std::move(send_codecs));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9bc54df07b9dca337dabca64a3e6c635a25a22d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
