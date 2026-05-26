@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff99293_b15c271d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:44:17Z",
+      "side": 1,
+      "message": "Yeah, it seems like jetski is boasting about the wrong thing. Modified.",
+      "parentUuid": "d060a21a_1c1067ed",
+      "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93683346_c349c331",
@@ -72,6 +90,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c09c1f6b_2b1c342b",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:44:17Z",
+      "side": 1,
+      "message": "The first part is the base payload type, the second part is the payload type for the redundancy info. Our current usage is to send the same data twice, in staggered packets - packet N+1 contains the data for packet N+1 and for packet N, both in Opus format.\n\nThis format is unchanged in this CL.\n\nFor tests, see media/engine/webrtc_voice_engine_unittests.cc - search for \"111/111\".\n\nAdded a comment to both the places where this format is constructed (legacy\nand redesign paths).",
+      "parentUuid": "93683346_c349c331",
+      "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fec5145c_16927b32",
         "filename": "pc/codec_vendor.cc",
         "patchSetId": 1
@@ -101,6 +137,24 @@
           ]
         }
       ],
+      "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1502eaf9_62fc482d",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-26T11:44:17Z",
+      "side": 1,
+      "message": "Leaving SetParam change for a later CL!",
+      "parentUuid": "fec5145c_16927b32",
       "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
