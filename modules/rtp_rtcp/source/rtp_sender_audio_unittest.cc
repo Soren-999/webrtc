@@ -18,6 +18,7 @@
 #include "api/call/transport.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
@@ -34,10 +35,8 @@
 namespace webrtc {
 
 namespace {
-enum : int {  // The first valid value is 1.
-  kAudioLevelExtensionId = 1,
-  kAbsoluteCaptureTimeExtensionId = 2,
-};
+constexpr RtpHeaderExtensionId kAudioLevelExtensionId(1);
+constexpr RtpHeaderExtensionId kAbsoluteCaptureTimeExtensionId(2);
 
 constexpr uint16_t kSeqNum = 33;
 constexpr uint32_t kSsrc = 725242;
@@ -113,8 +112,8 @@ TEST_F(RtpSenderAudioTest, SendAudio) {
 
 TEST_F(RtpSenderAudioTest, SendAudioWithAudioLevelExtension) {
   const uint8_t kAudioLevel = 0x5a;
-  rtp_module_->RegisterRtpHeaderExtension(AudioLevelExtension::Uri(),
-                                          kAudioLevelExtensionId);
+  rtp_module_->RegisterRtpHeaderExtension(
+      AudioLevelExtension::Uri(), RtpHeaderExtensionId(kAudioLevelExtensionId));
 
   const char payload_name[] = "PAYLOAD_NAME";
   const uint8_t payload_type = 127;
@@ -159,8 +158,9 @@ TEST_F(RtpSenderAudioTest, SendAudioWithoutAbsoluteCaptureTime) {
 
 TEST_F(RtpSenderAudioTest,
        SendAudioWithAbsoluteCaptureTimeWithCaptureClockOffset) {
-  rtp_module_->RegisterRtpHeaderExtension(AbsoluteCaptureTimeExtension::Uri(),
-                                          kAbsoluteCaptureTimeExtensionId);
+  rtp_module_->RegisterRtpHeaderExtension(
+      AbsoluteCaptureTimeExtension::Uri(),
+      RtpHeaderExtensionId(kAbsoluteCaptureTimeExtensionId));
   constexpr Timestamp kAbsoluteCaptureTimestamp = Timestamp::Millis(521);
   const char payload_name[] = "audio";
   const uint8_t payload_type = 127;
