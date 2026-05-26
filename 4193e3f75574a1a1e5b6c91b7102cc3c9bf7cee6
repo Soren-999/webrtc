@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f907a5_4748523e",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-05-26T08:56:12Z",
+      "side": 1,
+      "message": "nit: same here :)",
+      "range": {
+        "startLine": 125,
+        "startChar": 18,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "4193e3f75574a1a1e5b6c91b7102cc3c9bf7cee6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
