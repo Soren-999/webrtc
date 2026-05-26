@@ -434,5 +434,43 @@ TEST_F(CodecVendorRedesignTest, VideoOfferIncludesFecAndAssignsIds) {
   }
 }
 
+TEST_F(CodecVendorRedesignTest, SetRawPacketizationAffectsSubsequentOffers) {
+  MediaDescriptionOptions options1(MediaType::VIDEO, "video1",
+                                   RtpTransceiverDirection::kSendRecv,
+                                   /*stopped=*/false);
+
+  RTCErrorOr<std::vector<Codec>> result1 = vendor_->GetNegotiatedCodecsForOffer(
+      options1, MediaSessionOptions(), /*current_content=*/nullptr,
+      pt_suggester_);
+
+  ASSERT_TRUE(result1.ok());
+
+  // Find VP8 in the result
+  auto vp8_it = absl::c_find_if(result1.value(),
+                                [](const Codec& c) { return c.name == "vp8"; });
+  ASSERT_NE(vp8_it, result1.value().end());
+
+  // Call SetRawPacketization with the VP8 codec (simulating what SdpOfferAnswer
+  // does)
+  vendor_->SetRawPacketization(*vp8_it);
+
+  // Now create an offer for a NEW media section
+  MediaDescriptionOptions options2(MediaType::VIDEO, "video2",
+                                   RtpTransceiverDirection::kSendRecv,
+                                   /*stopped=*/false);
+
+  RTCErrorOr<std::vector<Codec>> result2 = vendor_->GetNegotiatedCodecsForOffer(
+      options2, MediaSessionOptions(), /*current_content=*/nullptr,
+      pt_suggester_);
+
+  ASSERT_TRUE(result2.ok());
+
+  // Verify that VP8 in the new offer has packetization=raw
+  auto vp8_it2 = absl::c_find_if(
+      result2.value(), [](const Codec& c) { return c.name == "vp8"; });
+  ASSERT_NE(vp8_it2, result2.value().end());
+  EXPECT_EQ(vp8_it2->packetization, kPacketizationParamRaw);
+}
+
 }  // namespace
 }  // namespace webrtc
