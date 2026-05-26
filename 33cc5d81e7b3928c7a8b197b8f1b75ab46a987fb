@@ -583,6 +583,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4ea463c_caafcec0",
+        "filename": "sdk/objc/api/peerconnection/RTCRtpHeaderExtensionCapability.mm",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-26T13:42:09Z",
+      "side": 1,
+      "message": "there is explicit note about `std::optional::value` at the very end\n\nhttps://abseil.io/tips/224\n\n“Similar thinking applies to other exception-based APIs such as std::optional\u003cT\u003e::value()”\n\n`.value` and `*`/`-\u003e` are not exactly synonyms, though very close.\nIn the past I used personal preference when choosing between `.value()` vs `*`, but after this totw I\u0027ve started to avoid `.value()`",
+      "parentUuid": "c89d3ae0_144028d8",
+      "range": {
+        "startLine": 37,
+        "startChar": 71,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87da176_2c6176ea",
         "filename": "test/pc/e2e/sdp/sdp_changer.cc",
         "patchSetId": 18
