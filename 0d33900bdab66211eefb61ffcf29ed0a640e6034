@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce69515_3f7bff7a",
+        "filename": "audio/audio_receive_stream.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T08:40:50Z",
+      "side": 1,
+      "message": "yes! great - Removed and cleaned up delegating calls and test helpers.",
+      "parentUuid": "18df4877_9aebc7b0",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 44
+      },
+      "revId": "0d33900bdab66211eefb61ffcf29ed0a640e6034",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d5b5a11_1f398daa",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-05-25T10:27:29Z",
       "side": 1,
       "message": "packet_router is declared nonnull AudioReceiveStream, do we need to have support for nullable here?",
+      "range": {
+        "startLine": 592,
+        "startChar": 18,
+        "endLine": 592,
+        "endChar": 31
+      },
+      "revId": "0d33900bdab66211eefb61ffcf29ed0a640e6034",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cdc6f5_a77a6dbf",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-26T08:40:50Z",
+      "side": 1,
+      "message": "good point - changed this to `absl_nonnull` and updated the tests.",
+      "parentUuid": "8d5b5a11_1f398daa",
       "range": {
         "startLine": 592,
         "startChar": 18,
