@@ -84,6 +84,18 @@ class ConnectionContext final : public RefCountedNonVirtual<ConnectionContext> {
     return media_engine_.get();
   }
 
+  VoiceChannelFactoryInterface* voice_channel_factory() const {
+    return media_engine_
+               ? const_cast<VoiceEngineInterface*>(&media_engine_->voice())
+               : nullptr;
+  }
+
+  VideoChannelFactoryInterface* video_channel_factory() const {
+    return media_engine_
+               ? const_cast<VideoEngineInterface*>(&media_engine_->video())
+               : nullptr;
+  }
+
   bool is_configured_for_media() const { return is_configured_for_media_; }
 
   Thread* signaling_thread() { return signaling_thread_; }
