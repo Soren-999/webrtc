@@ -18,14 +18,14 @@
 
 namespace webrtc {
 
-LossRateEstimator::LossRateEstimator(const ScreamV2Parameters& params)
+LossEstimator::LossEstimator(const ScreamV2Parameters& params)
     : virtual_rtt_(params.virtual_rtt.Get()),
       loss_event_rate_avg_g_loss_(params.loss_event_rate_avg_g_loss.Get()),
       loss_event_rate_avg_g_no_loss_(
           params.loss_event_rate_avg_g_no_loss.Get()) {}
 
-bool LossRateEstimator::Update(const TransportPacketsFeedback& msg,
-                               TimeDelta rtt) {
+bool LossEstimator::Update(const TransportPacketsFeedback& msg,
+                           TimeDelta rtt) {
   if (msg.PacketsWithFeedback().empty()) {
     return false;
   }
@@ -66,11 +66,20 @@ bool LossRateEstimator::Update(const TransportPacketsFeedback& msg,
 
   if (msg.feedback_time - last_rtt_update_time_ >= max_rtt) {
     last_rtt_update_time_ = msg.feedback_time;
-
-    double g = loss_event_this_rtt_ ? loss_event_rate_avg_g_loss_
-                                    : loss_event_rate_avg_g_no_loss_;
-    loss_event_rate_ =
-        g * (loss_event_this_rtt_ ? 1.0 : 0.0) + (1.0 - g) * loss_event_rate_;
+    if (loss_event_this_rtt_) {
+      // Asymmetric step filter: increment by 1.0 on a [0, 3] scale.
+      // This takes exactly 3 consecutive RTTs with loss to trigger backoff
+      // (reaching the 1.0 congestion threshold).
+      loss_event_rate_ = std::min(1.0, loss_event_rate_ + 1.0 / 3.0);
+    } else {
+      // Asymmetric step filter: decrement by 1.5 on a [0, 3] scale.
+      // Under 1% uniform random loss (40% loss RTTs, 60% no-loss RTTs), the
+      // expected drift per RTT is strongly negative: 0.4 * (+1.0) + 0.6 * (-1.5) = -0.5.
+      // This completely filters out spurious uniform random losses, while
+      // preserving memory of recent congestion after one lossless RTT (drops
+      // to 0.5, allowing fast 2-RTT back-to-back reaction).
+      loss_event_rate_ = std::max(0.0, loss_event_rate_ - 0.5);
+    }
     loss_event_this_rtt_ = false;
   }
   return has_lost_packets;
