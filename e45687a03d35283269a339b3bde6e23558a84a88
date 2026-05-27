@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca506a3_9fe8935f",
+        "filename": "media/base/media_engine.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-27T11:48:35Z",
+      "side": 1,
+      "message": "Done. Since this was moving the existing factory functions into a different interface, where the default arguments were pre-existing (see VideoEngineInterface, VoiceEngineInterface interfaces where these are now overridden rather than declared), a few more files needed to be updated as well.",
+      "parentUuid": "7ef944c6_4fe75e46",
+      "range": {
+        "startLine": 130,
+        "startChar": 48,
+        "endLine": 130,
+        "endChar": 57
+      },
+      "revId": "e45687a03d35283269a339b3bde6e23558a84a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc3c4462_d2c0d2dc",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "e45687a03d35283269a339b3bde6e23558a84a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02e724c_5d3ae05a",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-27T11:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc3c4462_d2c0d2dc",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 22
+      },
       "revId": "e45687a03d35283269a339b3bde6e23558a84a88",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
