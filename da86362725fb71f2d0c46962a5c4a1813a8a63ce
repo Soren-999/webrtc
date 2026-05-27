@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5740d589_38fb8655",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-27T16:35:30Z",
+      "side": 1,
+      "message": "rename loss_congestion_level()",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5de456c4_af561978",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  double loss_congestion_level() const {\n    return loss_estimator_.congestion_level();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da86362725fb71f2d0c46962a5c4a1813a8a63ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0564b589_e7091969",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-27T16:35:30Z",
+      "side": 1,
+      "message": "LossCongestionLevel",
+      "range": {
+        "startLine": 814,
+        "startChar": 38,
+        "endLine": 814,
+        "endChar": 53
+      },
+      "revId": "da86362725fb71f2d0c46962a5c4a1813a8a63ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc469053_fc160c55",
+        "filename": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-05-27T16:35:30Z",
+      "side": 1,
+      "message": "rename to loss_congestion_level",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f114b065_34b626dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    double loss_congestion_leve \u003d 0.0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "da86362725fb71f2d0c46962a5c4a1813a8a63ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
