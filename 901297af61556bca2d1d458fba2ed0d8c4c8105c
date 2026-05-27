@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d06c7f_5db43682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-27T07:56:33Z",
+      "side": 1,
+      "message": "Updated path from relative to absolute GN path. Suprisingly it didnt cause for me any issue locally :/",
+      "revId": "901297af61556bca2d1d458fba2ed0d8c4c8105c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
