@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdddc99e_c683c51d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-27T05:50:00Z",
+      "side": 1,
+      "message": "Hey @philipel@webrtc.org, May I ask you for re-stamp and run CQ ? 😊",
+      "revId": "3b4c58ac55b6689a64e07d263370900bdcc37e19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
