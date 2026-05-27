@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5648401f_5e9520f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-27T09:31:13Z",
+      "side": 1,
+      "message": "ptal!",
+      "revId": "8fa8f8fc23a4467f58c91249bf96faffbde46e6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b2527e_f5d9a1e7",
+        "filename": "modules/video_coding/codecs/test/videocodec_test_av1.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-27T09:31:13Z",
+      "side": 1,
+      "message": "FTR I added these before fixing the timing thing in the video codec test. But I think this is not a bad update anyway, the threshold was _very_ close to the limit already - and we have other perf alerts that I think are more valid than this smoke test.",
+      "revId": "8fa8f8fc23a4467f58c91249bf96faffbde46e6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
