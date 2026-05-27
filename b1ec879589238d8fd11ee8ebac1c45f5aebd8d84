@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57969363_d2eb1314",
+        "filename": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-27T08:59:47Z",
+      "side": 1,
+      "message": "This is more robust in case fuzz_data would be used for some action details,\nalternative way to limit the number of action is to limit the input data in the fuzzer config in BUILD.gn\n`libfuzzer_options \u003d [ \"max_len\u003d1000\" ]`\n\n(e.g. see `rtp_video_layers_allocation_fuzzer` target as an example)",
+      "range": {
+        "startLine": 581,
+        "startChar": 38,
+        "endLine": 581,
+        "endChar": 56
+      },
+      "revId": "b1ec879589238d8fd11ee8ebac1c45f5aebd8d84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1498a79a_e4f39de4",
+        "filename": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-27T08:59:47Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Preincrement_and_Predecrement\n\n“Use the prefix form (++i) of the increment and decrement operators unless you need postfix semantics.”",
+      "fixSuggestions": [
+        {
+          "fixId": "1688b102_576b46b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+              "range": {
+                "startLine": 582,
+                "startChar": 0,
+                "endLine": 583,
+                "endChar": 0
+              },
+              "replacement": "    ++num_actions;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1ec879589238d8fd11ee8ebac1c45f5aebd8d84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
