@@ -54,9 +54,8 @@ class FrameDecodeTimingTest : public ::testing::Test {
   FrameDecodeTimingTest()
       : field_trials_(CreateTestFieldTrials()),
         clock_(Timestamp::Millis(1000)),
-        timing_(&clock_, field_trials_),
+        timing_(&clock_, field_trials_, /*render_delay=*/TimeDelta::Zero()),
         frame_decode_scheduler_(&clock_, &timing_, field_trials_) {
-    timing_.set_render_delay(TimeDelta::Zero());
     timing_.OnCompleteTemporalUnit(kNextRtp, clock_.CurrentTime());
   }
 
@@ -294,8 +293,7 @@ TEST(FrameDecodeTimingMaxWaitingTimeTest, ReturnsZeroIfTooManyFramesAreQueued) {
 TEST(FrameDecodeTimingMaxWaitingTimeTest, WithVaryingRenderTimes) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
-  timing.set_render_delay(kRenderDelay);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   UpdateDecodeTimer(timing, clock, kDecodeTime);
   FrameDecodeTiming decode_timing(&clock, &timing, field_trials);
 
