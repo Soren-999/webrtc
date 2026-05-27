@@ -57,6 +57,24 @@
       ],
       "revId": "b1ec879589238d8fd11ee8ebac1c45f5aebd8d84",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea059bc3_05019918",
+        "filename": "test/fuzzers/vp9_encoder_references_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-05-27T09:20:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1498a79a_e4f39de4",
+      "revId": "b1ec879589238d8fd11ee8ebac1c45f5aebd8d84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
