@@ -31,6 +31,7 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video_codecs/video_decoder.h"
+#include "api/video_codecs/video_encoder_builders.h"
 #include "api/video_codecs/video_encoder_factory_interface.h"
 #include "api/video_codecs/video_encoder_interface.h"
 #include "api/video_codecs/video_encoding_general.h"
@@ -54,6 +55,7 @@ using Cqp = VideoEncoderInterface::FrameEncodeSettings::Cqp;
 using EncodedData = VideoEncoderInterface::EncodedData;
 using EncodeResult = VideoEncoderInterface::EncodeResult;
 using FrameType = VideoEncoderInterface::FrameType;
+using TemporalUnitSettings = VideoEncoderInterface::TemporalUnitSettings;
 
 std::unique_ptr<test::FrameReader> CreateFrameReader() {
   return CreateY4mFrameReader(
@@ -137,62 +139,62 @@ class FrameEncoderSettingsBuilder {
       std::vector<uint8_t> unread_;
     };
 
-    frame_encode_settings_.frame_output = std::make_unique<IgnoredOutput>();
+    frame_encode_settings_.set_frame_output(std::make_unique<IgnoredOutput>());
   }
 
   FrameEncoderSettingsBuilder& Key() {
-    frame_encode_settings_.frame_type = FrameType::kKeyframe;
+    frame_encode_settings_.set_frame_type(FrameType::kKeyframe);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Start() {
-    frame_encode_settings_.frame_type = FrameType::kStartFrame;
+    frame_encode_settings_.set_frame_type(FrameType::kStartFrame);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Delta() {
-    frame_encode_settings_.frame_type = FrameType::kStartFrame;
+    frame_encode_settings_.set_frame_type(FrameType::kStartFrame);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Rate(
       const std::variant<Cqp, Cbr>& rate_options) {
-    frame_encode_settings_.rate_options = rate_options;
+    frame_encode_settings_.set_rate_options(rate_options);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& T(int id) {
-    frame_encode_settings_.temporal_id = id;
+    frame_encode_settings_.set_temporal_id(id);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& S(int id) {
-    frame_encode_settings_.spatial_id = id;
+    frame_encode_settings_.set_spatial_id(id);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Res(int width, int height) {
-    frame_encode_settings_.resolution = {.width = width, .height = height};
+    frame_encode_settings_.set_resolution({.width = width, .height = height});
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Ref(const std::vector<int>& ref) {
-    frame_encode_settings_.reference_buffers = ref;
+    frame_encode_settings_.set_reference_buffers(ref);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Upd(int upd) {
-    frame_encode_settings_.update_buffer = upd;
+    frame_encode_settings_.set_update_buffer(upd);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Effort(int effort_level) {
-    frame_encode_settings_.effort_level = effort_level;
+    frame_encode_settings_.set_effort_level(effort_level);
     return *this;
   }
 
   FrameEncoderSettingsBuilder& Out(EncOut& out) {
-    frame_encode_settings_.frame_output = std::make_unique<FrameOut>(out);
+    frame_encode_settings_.set_frame_output(std::make_unique<FrameOut>(out));
     return *this;
   }
 
@@ -261,26 +263,23 @@ double Psnr(const scoped_refptr<I420BufferInterface>& ref_buffer,
   return I420PSNR(*ref_buffer, *decoded_frame.video_frame_buffer()->ToI420());
 }
 
-constexpr VideoEncoderFactoryInterface::StaticEncoderSettings
-    kCbrEncoderSettings{
-        .max_encode_dimensions = {.width = 1920, .height = 1080},
-        .encoding_format = {.sub_sampling = EncodingFormat::SubSampling::k420,
-                            .bit_depth = 8},
-        .rc_mode =
-            VideoEncoderFactoryInterface::StaticEncoderSettings::Cbr{
-                .max_buffer_size = TimeDelta::Millis(1000),
-                .target_buffer_size = TimeDelta::Millis(600)},
-        .max_number_of_threads = 1,
-    };
+const VideoEncoderFactoryInterface::StaticEncoderSettings kCbrEncoderSettings =
+    StaticEncoderSettingsBuilder()
+        .SetMaxEncodeDimensions({.width = 1920, .height = 1080})
+        .SetEncodingFormat(
+            {.sub_sampling = EncodingFormat::SubSampling::k420, .bit_depth = 8})
+        .SetCbrRcMode(TimeDelta::Millis(1000), TimeDelta::Millis(600))
+        .SetMaxNumberOfThreads(1)
+        .Build();
 
-constexpr VideoEncoderFactoryInterface::StaticEncoderSettings
-    kCqpEncoderSettings{
-        .max_encode_dimensions = {.width = 1920, .height = 1080},
-        .encoding_format = {.sub_sampling = EncodingFormat::SubSampling::k420,
-                            .bit_depth = 8},
-        .rc_mode = VideoEncoderFactoryInterface::StaticEncoderSettings::Cqp(),
-        .max_number_of_threads = 1,
-    };
+const VideoEncoderFactoryInterface::StaticEncoderSettings kCqpEncoderSettings =
+    StaticEncoderSettingsBuilder()
+        .SetMaxEncodeDimensions({.width = 1920, .height = 1080})
+        .SetEncodingFormat(
+            {.sub_sampling = EncodingFormat::SubSampling::k420, .bit_depth = 8})
+        .SetCqpRcMode()
+        .SetMaxNumberOfThreads(1)
+        .Build();
 
 constexpr Cbr kCbr{.duration = TimeDelta::Millis(100),
                    .target_bitrate = DataRate::KilobitsPerSec(1000)};
@@ -295,9 +294,11 @@ TEST(LibaomAv1EncoderFactory, CodecSpecifics) {
 
 TEST(LibaomAv1EncoderFactory, QpRange) {
   const std::pair<int, int> kMinMaxQp = {0, 63};
-  EXPECT_THAT(
-      LibaomAv1EncoderFactory().GetEncoderCapabilities().rate_control.qp_range,
-      Eq(kMinMaxQp));
+  EXPECT_THAT(LibaomAv1EncoderFactory()
+                  .GetEncoderCapabilities()
+                  .bitrate_control()
+                  .qp_range(),
+              Eq(kMinMaxQp));
 }
 
 TEST(LibaomAv1Encoder, KeyframeUpdatesSpecifiedBuffer) {
@@ -309,7 +310,7 @@ TEST(LibaomAv1Encoder, KeyframeUpdatesSpecifiedBuffer) {
   auto raw_delta = frame_reader->PullFrame();
 
   EncOut key;
-  enc->Encode(raw_key, {.presentation_timestamp = Timestamp::Millis(0)},
+  enc->Encode(raw_key, TemporalUnitSettings(Timestamp::Millis(0)),
               ToVec({Fb().Rate(kCbr).Res(640, 360).Upd(5).Key().Out(key)}));
   ASSERT_THAT(key.bitstream, Not(IsEmpty()));
   VideoFrame decoded_key = dec.Decode(key.bitstream);
@@ -317,7 +318,7 @@ TEST(LibaomAv1Encoder, KeyframeUpdatesSpecifiedBuffer) {
   EXPECT_THAT(Psnr(raw_key, decoded_key), Gt(40));
 
   EncOut delta;
-  enc->Encode(raw_delta, {.presentation_timestamp = Timestamp::Millis(100)},
+  enc->Encode(raw_delta, TemporalUnitSettings(Timestamp::Millis(100)),
               ToVec({Fb().Rate(kCbr).Res(640, 360).Ref({0}).Out(delta)}));
   EXPECT_THAT(delta, Not(HasBitstreamAndMetaData()));
 }
@@ -328,7 +329,7 @@ TEST(LibaomAv1Encoder, MidTemporalUnitKeyframeResetsBuffers) {
 
   EncOut tu0_s2;
   enc->Encode(frame_reader->PullFrame(),
-              {.presentation_timestamp = Timestamp::Millis(0)},
+              TemporalUnitSettings(Timestamp::Millis(0)),
               ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Upd(0).Key(),
                      Fb().Rate(kCbr).Res(320, 180).S(1).Ref({0}),
                      Fb().Rate(kCbr).Res(640, 360).S(2).Ref({0}).Out(tu0_s2)}));
@@ -336,8 +337,7 @@ TEST(LibaomAv1Encoder, MidTemporalUnitKeyframeResetsBuffers) {
 
   EncOut tu1_s0;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(100)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Upd(0).Ref({0}).Out(tu1_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Upd(1).Key(),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({0})}));
@@ -350,17 +350,17 @@ TEST(LibaomAv1Encoder, ResolutionSwitching) {
 
   scoped_refptr<I420Buffer> in0 = frame_reader->PullFrame();
   EncOut tu0;
-  enc->Encode(in0, {.presentation_timestamp = Timestamp::Millis(0)},
+  enc->Encode(in0, TemporalUnitSettings(Timestamp::Millis(0)),
               ToVec({Fb().Rate(kCbr).Res(320, 180).Upd(0).Key().Out(tu0)}));
 
   scoped_refptr<I420Buffer> in1 = frame_reader->PullFrame();
   EncOut tu1;
-  enc->Encode(in1, {.presentation_timestamp = Timestamp::Millis(100)},
+  enc->Encode(in1, TemporalUnitSettings(Timestamp::Millis(100)),
               ToVec({Fb().Rate(kCbr).Res(640, 360).Ref({0}).Out(tu1)}));
 
   scoped_refptr<I420Buffer> in2 = frame_reader->PullFrame();
   EncOut tu2;
-  enc->Encode(in2, {.presentation_timestamp = Timestamp::Millis(200)},
+  enc->Encode(in2, TemporalUnitSettings(Timestamp::Millis(200)),
               ToVec({Fb().Rate(kCbr).Res(160, 90).Ref({0}).Out(tu2)}));
 
   Av1Decoder dec;
@@ -385,7 +385,7 @@ TEST(LibaomAv1Encoder, InputResolutionSwitching) {
 
   scoped_refptr<I420Buffer> in0 = frame_reader->PullFrame();
   EncOut tu0;
-  enc->Encode(in0, {.presentation_timestamp = Timestamp::Millis(0)},
+  enc->Encode(in0, TemporalUnitSettings(Timestamp::Millis(0)),
               ToVec({Fb().Rate(kCbr).Res(160, 90).Upd(0).Key().Out(tu0)}));
 
   scoped_refptr<I420Buffer> in1 = frame_reader->PullFrame(
@@ -393,7 +393,7 @@ TEST(LibaomAv1Encoder, InputResolutionSwitching) {
       /*resolution=*/{.width = 320, .height = 180},
       /*framerate_scale=*/{.num = 1, .den = 1});
   EncOut tu1;
-  enc->Encode(in1, {.presentation_timestamp = Timestamp::Millis(100)},
+  enc->Encode(in1, TemporalUnitSettings(Timestamp::Millis(100)),
               ToVec({Fb().Rate(kCbr).Res(160, 90).Ref({0}).Out(tu1)}));
 
   scoped_refptr<I420Buffer> in2 = frame_reader->PullFrame(
@@ -401,7 +401,7 @@ TEST(LibaomAv1Encoder, InputResolutionSwitching) {
       /*resolution=*/{.width = 160, .height = 90},
       /*framerate_scale=*/{.num = 1, .den = 1});
   EncOut tu2;
-  enc->Encode(in2, {.presentation_timestamp = Timestamp::Millis(200)},
+  enc->Encode(in2, TemporalUnitSettings(Timestamp::Millis(200)),
               ToVec({Fb().Rate(kCbr).Res(160, 90).Ref({0}).Out(tu2)}));
 
   Av1Decoder dec;
@@ -433,25 +433,24 @@ TEST(LibaomAv1Encoder, TempoSpatial) {
   EncOut tu0_s1;
   EncOut tu0_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(0)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
       ToVec(
           {Fb().Rate(k10Fps).Res(160, 90).S(0).Upd(0).Key().Out(tu0_s0),
            Fb().Rate(k10Fps).Res(320, 180).S(1).Ref({0}).Upd(1).Out(tu0_s1),
            Fb().Rate(k20Fps).Res(640, 360).S(2).Ref({1}).Upd(2).Out(tu0_s2)}));
 
   EncOut tu1_s2;
-  enc->Encode(frame_reader->PullFrame(),
-              {.presentation_timestamp = Timestamp::Millis(50)},
-              ToVec({Fb().Rate(k20Fps).Res(640, 360).S(2).Ref({2}).Upd(2).Out(
-                  tu1_s2)}));
+  enc->Encode(
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(50)),
+      ToVec(
+          {Fb().Rate(k20Fps).Res(640, 360).S(2).Ref({2}).Upd(2).Out(tu1_s2)}));
 
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
   EncOut tu2_s0;
   EncOut tu2_s1;
   EncOut tu2_s2;
   enc->Encode(
-      frame, {.presentation_timestamp = Timestamp::Millis(100)},
+      frame, TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec(
           {Fb().Rate(k10Fps).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu2_s0),
            Fb().Rate(k10Fps).Res(320, 180).S(1).Ref({0, 1}).Upd(1).Out(tu2_s1),
@@ -478,22 +477,20 @@ TEST(DISABLED_LibaomAv1Encoder, InvertedTempoSpatial) {
   EncOut tu0_s0;
   EncOut tu0_s1;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(0)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
       ToVec({Fb().Rate(kCbr).Res(320, 180).S(0).Upd(0).Key().Out(tu0_s0),
              Fb().Rate(kCbr).Res(640, 360).S(1).Ref({0}).Upd(1).Out(tu0_s1)}));
 
   EncOut tu1_s0;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(100)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec({Fb().Rate(kCbr).Res(320, 180).S(0).Ref({0}).Upd(0).Out(tu1_s0)}));
 
   EncOut tu2_s0;
   EncOut tu2_s1;
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
   enc->Encode(
-      frame, {.presentation_timestamp = Timestamp::Millis(200)},
+      frame, TemporalUnitSettings(Timestamp::Millis(200)),
       ToVec(
           {Fb().Rate(kCbr).Res(320, 180).S(0).Ref({0}).Upd(0).Out(tu2_s0),
            Fb().Rate(kCbr).Res(640, 360).S(1).Ref({1, 0}).Upd(1).Out(tu2_s1)}));
@@ -514,8 +511,7 @@ TEST(LibaomAv1Encoder, SkipMidLayer) {
   EncOut tu0_s1;
   EncOut tu0_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(0)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Upd(0).Key().Out(tu0_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({0}).Upd(1).Out(tu0_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({1}).Upd(2).Out(tu0_s2)}));
@@ -523,8 +519,7 @@ TEST(LibaomAv1Encoder, SkipMidLayer) {
   EncOut tu1_s0;
   EncOut tu1_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(100)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu1_s0),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({2}).Upd(2).Out(tu1_s2)}));
 
@@ -533,7 +528,7 @@ TEST(LibaomAv1Encoder, SkipMidLayer) {
   EncOut tu2_s2;
   scoped_refptr<I420Buffer> frame = frame_reader->PullFrame();
   enc->Encode(
-      frame, {.presentation_timestamp = Timestamp::Millis(200)},
+      frame, TemporalUnitSettings(Timestamp::Millis(200)),
       ToVec(
           {Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu2_s0),
            Fb().Rate(kCbr).Res(320, 180).S(1).Ref({0, 1}).Upd(1).Out(tu2_s1),
@@ -562,8 +557,7 @@ TEST(LibaomAv1Encoder, L3T1) {
   EncOut tu0_s1;
   EncOut tu0_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(0)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Upd(0).Key().Out(tu0_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({0}).Upd(1).Out(tu0_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({1}).Upd(2).Out(tu0_s2)}));
@@ -577,7 +571,7 @@ TEST(LibaomAv1Encoder, L3T1) {
   EncOut tu1_s1;
   EncOut tu1_s2;
   enc->Encode(
-      tu1_frame, {.presentation_timestamp = Timestamp::Millis(100)},
+      tu1_frame, TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec(
           {Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu1_s0),
            Fb().Rate(kCbr).Res(320, 180).S(1).Ref({1, 0}).Upd(1).Out(tu1_s1),
@@ -595,7 +589,7 @@ TEST(LibaomAv1Encoder, L3T1) {
   EncOut tu2_s1;
   EncOut tu2_s2;
   enc->Encode(
-      tu2_frame, {.presentation_timestamp = Timestamp::Millis(200)},
+      tu2_frame, TemporalUnitSettings(Timestamp::Millis(200)),
       ToVec(
           {Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu2_s0),
            Fb().Rate(kCbr).Res(320, 180).S(1).Ref({1, 0}).Upd(1).Out(tu2_s1),
@@ -621,8 +615,7 @@ TEST(LibaomAv1Encoder, L3T1_KEY) {
   EncOut tu0_s1;
   EncOut tu0_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(0)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Upd(0).Key().Out(tu0_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({0}).Upd(1).Out(tu0_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({1}).Upd(2).Out(tu0_s2)}));
@@ -643,8 +636,7 @@ TEST(LibaomAv1Encoder, L3T1_KEY) {
   EncOut tu1_s1;
   EncOut tu1_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(100)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu1_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({1}).Upd(1).Out(tu1_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({2}).Upd(2).Out(tu1_s2)}));
@@ -660,8 +652,7 @@ TEST(LibaomAv1Encoder, L3T1_KEY) {
   EncOut tu2_s1;
   EncOut tu2_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(200)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(200)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu2_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({1}).Upd(1).Out(tu2_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({2}).Upd(2).Out(tu2_s2)}));
@@ -686,8 +677,7 @@ TEST(LibaomAv1Encoder, S3T1) {
   EncOut tu0_s1;
   EncOut tu0_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(0)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Start().Upd(0).Out(tu0_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Start().Upd(1).Out(tu0_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Start().Upd(2).Out(tu0_s2)}));
@@ -702,8 +692,7 @@ TEST(LibaomAv1Encoder, S3T1) {
   EncOut tu1_s1;
   EncOut tu1_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(100)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(100)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu1_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({1}).Upd(1).Out(tu1_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({2}).Upd(2).Out(tu1_s2)}));
@@ -719,8 +708,7 @@ TEST(LibaomAv1Encoder, S3T1) {
   EncOut tu2_s1;
   EncOut tu2_s2;
   enc->Encode(
-      frame_reader->PullFrame(),
-      {.presentation_timestamp = Timestamp::Millis(200)},
+      frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(200)),
       ToVec({Fb().Rate(kCbr).Res(160, 90).S(0).Ref({0}).Upd(0).Out(tu2_s0),
              Fb().Rate(kCbr).Res(320, 180).S(1).Ref({1}).Upd(1).Out(tu2_s1),
              Fb().Rate(kCbr).Res(640, 360).S(2).Ref({2}).Upd(2).Out(tu2_s2)}));
@@ -742,7 +730,8 @@ TEST(LibaomAv1Encoder, HigherEffortLevelYieldsHigherQualityFrames) {
   }
   std::pair<int, int> effort_range = LibaomAv1EncoderFactory()
                                          .GetEncoderCapabilities()
-                                         .performance.min_max_effort_level;
+                                         .performance()
+                                         .min_max_effort_level();
   std::optional<double> psnr_last;
   for (int i = effort_range.first; i <= effort_range.second; ++i) {
     Av1Decoder dec;
@@ -752,13 +741,12 @@ TEST(LibaomAv1Encoder, HigherEffortLevelYieldsHigherQualityFrames) {
       EncOut out;
       if (tu == 0) {
         enc->Encode(
-            input_frames[tu], {.presentation_timestamp = Timestamp::Millis(0)},
+            input_frames[tu], TemporalUnitSettings(Timestamp::Millis(0)),
             ToVec({Fb().Rate(kCbr).Res(640, 360).Upd(0).Key().Effort(i).Out(
                 out)}));
       } else {
         enc->Encode(
-            input_frames[tu],
-            {.presentation_timestamp = Timestamp::Millis(100 * tu)},
+            input_frames[tu], TemporalUnitSettings(Timestamp::Millis(100 * tu)),
             ToVec({Fb().Rate(kCbr).Res(640, 360).Ref({0}).Upd(0).Effort(i).Out(
                 out)}));
       }
@@ -774,7 +762,8 @@ TEST(LibaomAv1Encoder, HigherEffortLevelYieldsHigherQualityFrames) {
 TEST(LibaomAv1Encoder, KeyframeAndStartrameAreApproximatelyEqual) {
   int max_spatial_layers = LibaomAv1EncoderFactory()
                                .GetEncoderCapabilities()
-                               .prediction_constraints.max_spatial_layers;
+                               .prediction_constraints()
+                               .max_spatial_layers();
   const Cbr kRate{.duration = TimeDelta::Millis(100),
                   .target_bitrate = DataRate::KilobitsPerSec(500)};
 
@@ -800,10 +789,10 @@ TEST(LibaomAv1Encoder, KeyframeAndStartrameAreApproximatelyEqual) {
     EncOut key;
     EncOut start;
     enc_key->Encode(
-        frame_in, {.presentation_timestamp = Timestamp::Millis(0)},
+        frame_in, TemporalUnitSettings(Timestamp::Millis(0)),
         ToVec({Fb().Rate(kRate).Res(640, 360).S(sid).Upd(0).Key().Out(key)}));
     enc_start->Encode(
-        frame_in, {.presentation_timestamp = Timestamp::Millis(0)},
+        frame_in, TemporalUnitSettings(Timestamp::Millis(0)),
         ToVec(
             {Fb().Rate(kRate).Res(640, 360).S(sid).Start().Upd(0).Out(start)}));
 
@@ -820,11 +809,11 @@ TEST(LibaomAv1Encoder, KeyframeAndStartrameAreApproximatelyEqual) {
     for (int f = 1; f < 10; ++f) {
       frame_in = frame_reader->PullFrame();
       enc_key->Encode(
-          frame_in, {.presentation_timestamp = Timestamp::Millis(f * 100)},
+          frame_in, TemporalUnitSettings(Timestamp::Millis(f * 100)),
           ToVec({Fb().Rate(kRate).Res(640, 360).S(sid).Ref({0}).Upd(0).Out(
               key)}));
       enc_start->Encode(
-          frame_in, {.presentation_timestamp = Timestamp::Millis(f * 100)},
+          frame_in, TemporalUnitSettings(Timestamp::Millis(f * 100)),
           ToVec({Fb().Rate(kRate).Res(640, 360).S(sid).Ref({0}).Upd(0).Out(
               start)}));
       total_size_key += DataSize::Bytes(key.bitstream.size());
@@ -845,7 +834,8 @@ TEST(LibaomAv1Encoder, KeyframeAndStartrameAreApproximatelyEqual) {
 TEST(LibaomAv1Encoder, BitrateConsistentAcrossSpatialLayers) {
   int max_spatial_layers = LibaomAv1EncoderFactory()
                                .GetEncoderCapabilities()
-                               .prediction_constraints.max_spatial_layers;
+                               .prediction_constraints()
+                               .max_spatial_layers();
   const Cbr kRate{.duration = TimeDelta::Millis(100),
                   .target_bitrate = DataRate::KilobitsPerSec(500)};
 
@@ -860,8 +850,7 @@ TEST(LibaomAv1Encoder, BitrateConsistentAcrossSpatialLayers) {
 
     EncOut out;
     enc->Encode(
-        frame_reader->PullFrame(),
-        {.presentation_timestamp = Timestamp::Millis(0)},
+        frame_reader->PullFrame(), TemporalUnitSettings(Timestamp::Millis(0)),
         ToVec({Fb().Rate(kRate).Res(640, 360).S(sid).Upd(0).Key().Out(out)}));
     total_size += DataSize::Bytes(out.bitstream.size());
     total_duration += kRate.duration;
@@ -869,7 +858,7 @@ TEST(LibaomAv1Encoder, BitrateConsistentAcrossSpatialLayers) {
     for (int f = 1; f < 30; ++f) {
       enc->Encode(
           frame_reader->PullFrame(),
-          {.presentation_timestamp = Timestamp::Millis(f * 100)},
+          TemporalUnitSettings(Timestamp::Millis(f * 100)),
           ToVec({Fb().Rate(kRate).Res(640, 360).S(sid).Ref({0}).Upd(0).Out(
               out)}));
       total_size += DataSize::Bytes(out.bitstream.size());
@@ -886,7 +875,8 @@ TEST(LibaomAv1Encoder, BitrateConsistentAcrossSpatialLayers) {
 TEST(LibaomAv1Encoder, ConstantQp) {
   int max_spatial_layers = LibaomAv1EncoderFactory()
                                .GetEncoderCapabilities()
-                               .prediction_constraints.max_spatial_layers;
+                               .prediction_constraints()
+                               .max_spatial_layers();
   constexpr int kQp = 30;
   for (int sid = 0; sid < max_spatial_layers; ++sid) {
     auto enc = LibaomAv1EncoderFactory().CreateEncoder(kCqpEncoderSettings, {});
@@ -896,7 +886,7 @@ TEST(LibaomAv1Encoder, ConstantQp) {
 
     EncOut out;
     enc->Encode(frame_reader->PullFrame(),
-                {.presentation_timestamp = Timestamp::Millis(0)},
+                TemporalUnitSettings(Timestamp::Millis(0)),
                 ToVec({Fb().Rate(Cqp{.target_qp = kQp})
                            .Res(640, 360)
                            .S(sid)
@@ -907,7 +897,7 @@ TEST(LibaomAv1Encoder, ConstantQp) {
 
     for (int f = 1; f < 10; ++f) {
       enc->Encode(frame_reader->PullFrame(),
-                  {.presentation_timestamp = Timestamp::Millis(f * 100)},
+                  TemporalUnitSettings(Timestamp::Millis(f * 100)),
                   ToVec({Fb().Rate(Cqp{.target_qp = kQp - f})
                              .Res(640, 360)
                              .S(sid)

@@ -16,6 +16,7 @@
 #include <string>
 
 #include "api/video/video_frame_buffer.h"
+#include "api/video_codecs/video_encoder_builders.h"
 #include "api/video_codecs/video_encoder_factory_interface.h"
 #include "api/video_codecs/video_encoder_interface.h"
 #include "api/video_codecs/video_encoding_general.h"
@@ -49,10 +50,10 @@ LibaomAv1EncoderFactory::GetEncoderCapabilities() const {
   constexpr int kMaxSpatialLayersLimit = 4;
   constexpr int kMaxTemporalLayers = 4;
 
-  constexpr std::array<VideoFrameBuffer::Type, 2> kSupportedInputFormats = {
+  const std::array<VideoFrameBuffer::Type, 2> kSupportedInputFormats = {
       VideoFrameBuffer::Type::kI420, VideoFrameBuffer::Type::kNV12};
 
-  constexpr std::array<Rational, 7> kSupportedScalingFactors = {
+  const std::array<Rational, 7> kSupportedScalingFactors = {
       {{.numerator = 2, .denominator = 1},
        {.numerator = 1, .denominator = 1},
        {.numerator = 1, .denominator = 2},
@@ -60,36 +61,39 @@ LibaomAv1EncoderFactory::GetEncoderCapabilities() const {
        {.numerator = 1, .denominator = 8},
        {.numerator = 1, .denominator = 16}}};
 
-  return {
-      .prediction_constraints = {
-           .num_buffers = kNumBuffers,
-           .max_references = kMaxReferences,
-           .max_temporal_layers = kMaxTemporalLayers,
-           .buffer_space_type = VideoEncoderFactoryInterface::Capabilities::
-               PredictionConstraints::BufferSpaceType::kSingleKeyframe,
-           .max_spatial_layers = kMaxSpatialLayersLimit,
-           .scaling_factors = {kSupportedScalingFactors.begin(),
-                               kSupportedScalingFactors.end()},
-           .supported_frame_types = {FrameType::kKeyframe,
-                                     FrameType::kStartFrame,
-                                     FrameType::kDeltaFrame}},
-      .input_constraints = {
-              .min = {.width = 64, .height = 36},
-              .max = {.width = 3840, .height = 2160},
-              .pixel_alignment = 1,
-              .input_formats = {kSupportedInputFormats.begin(),
-                                kSupportedInputFormats.end()},
-          },
-      .encoding_formats = {{.sub_sampling = EncodingFormat::k420,
-                            .bit_depth = 8}},
-      .rate_control = {
-           .qp_range = {0, kMaxQp},
-           .rc_modes = {VideoEncoderFactoryInterface::RateControlMode::kCbr,
-                        VideoEncoderFactoryInterface::RateControlMode::kCqp}},
-      .performance = {.encode_on_calling_thread = true,
-                      .min_max_effort_level = {kMinEffortLevel,
-                                               kMaxEffortLevel}},
-  };
+  return CapabilitiesBuilder()
+      .WithPredictionConstraints()
+          .SetNumBuffers(kNumBuffers)
+          .SetMaxReferences(kMaxReferences)
+          .SetMaxTemporalLayers(kMaxTemporalLayers)
+          .SetBufferSpaceType(VideoEncoderFactoryInterface::Capabilities::
+              PredictionConstraints::BufferSpaceType::kSingleKeyframe)
+          .SetMaxSpatialLayers(kMaxSpatialLayersLimit)
+          .SetScalingFactors({kSupportedScalingFactors.begin(),
+                              kSupportedScalingFactors.end()})
+          .SetSupportedFrameTypes({FrameType::kKeyframe,
+                                   FrameType::kStartFrame,
+                                   FrameType::kDeltaFrame})
+          .Build()
+      .WithInputConstraints()
+          .SetMin({.width = 64, .height = 36})
+          .SetMax({.width = 3840, .height = 2160})
+          .SetPixelAlignment(1)
+          .SetInputFormats({kSupportedInputFormats.begin(),
+                            kSupportedInputFormats.end()})
+          .Build()
+      .SetEncodingFormats({{.sub_sampling = EncodingFormat::k420,
+                            .bit_depth = 8}})
+      .WithBitrateControl()
+          .SetQpRange({0, kMaxQp})
+          .SetRcModes({VideoEncoderFactoryInterface::RateControlMode::kCbr,
+                       VideoEncoderFactoryInterface::RateControlMode::kCqp})
+          .Build()
+      .WithPerformance()
+          .SetEncodeOnCallingThread(true)
+          .SetMinMaxEffortLevel({kMinEffortLevel, kMaxEffortLevel})
+          .Build()
+      .Build();
 }
 // clang-format on
 
