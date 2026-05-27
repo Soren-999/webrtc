@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58668fea_4a41e165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-05-27T03:40:46Z",
+      "side": 1,
+      "message": "The bug was approved for M144 LTS. PTAL. And, please merge this CL after approving because I don\u0027t have permission to land this CL in webrtc Gerrit.",
+      "revId": "dbd29c932f9749b2a8b1284aefb7b49c6f6c0ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
