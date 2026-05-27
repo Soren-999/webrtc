@@ -83,7 +83,53 @@ class RtpHeaderExtensionQueryInterface {
       const FieldTrialsView* field_trials) const = 0;
 };
 
-class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
+class VoiceChannelFactoryInterface {
+ public:
+  virtual ~VoiceChannelFactoryInterface() = default;
+
+  // Safe to be called from the signaling thread.
+  virtual std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const AudioOptions& options,
+      const CryptoOptions& crypto_options) = 0;
+
+  // Safe to be called from the signaling thread.
+  virtual std::unique_ptr<VoiceMediaReceiveChannelInterface>
+  CreateReceiveChannel(const Environment& env,
+                       Call* call,
+                       const MediaConfig& config,
+                       const AudioOptions& options,
+                       const CryptoOptions& crypto_options) = 0;
+};
+
+class VideoChannelFactoryInterface {
+ public:
+  virtual ~VideoChannelFactoryInterface() = default;
+
+  // Safe to be called from the signaling thread.
+  virtual std::unique_ptr<VideoMediaSendChannelInterface> CreateSendChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const VideoOptions& options,
+      const CryptoOptions& crypto_options,
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+      VideoMediaSendChannelInterface::EncoderSwitchRequestCallback
+          video_encoder_switch_request_callback = nullptr) = 0;
+
+  // Safe to be called from the signaling thread.
+  virtual std::unique_ptr<VideoMediaReceiveChannelInterface>
+  CreateReceiveChannel(const Environment& env,
+                       Call* call,
+                       const MediaConfig& config,
+                       const VideoOptions& options,
+                       const CryptoOptions& crypto_options) = 0;
+};
+
+class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface,
+                             public VoiceChannelFactoryInterface {
  public:
   VoiceEngineInterface() = default;
   ~VoiceEngineInterface() override = default;
@@ -100,19 +146,20 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
   // TODO(solenberg): Remove once VoE API refactoring is done.
   virtual scoped_refptr<AudioState> GetAudioState() const = 0;
 
-  virtual std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
+  // VoiceChannelFactoryInterface overrides.
+  std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
       const Environment& env,
       Call* call,
       const MediaConfig& config,
       const AudioOptions& options,
-      const CryptoOptions& crypto_options) = 0;
+      const CryptoOptions& crypto_options) override = 0;
 
-  virtual std::unique_ptr<VoiceMediaReceiveChannelInterface>
-  CreateReceiveChannel(const Environment& env,
-                       Call* call,
-                       const MediaConfig& config,
-                       const AudioOptions& options,
-                       const CryptoOptions& crypto_options) = 0;
+  std::unique_ptr<VoiceMediaReceiveChannelInterface> CreateReceiveChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const AudioOptions& options,
+      const CryptoOptions& crypto_options) override = 0;
 
   // Legacy: Retrieve list of supported codecs.
   // + protection codecs, and assigns PT numbers that may have to be
@@ -139,7 +186,8 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface {
   virtual bool NeedsAuxiliaryCodecsAdded() const { return false; }
 };
 
-class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
+class VideoEngineInterface : public RtpHeaderExtensionQueryInterface,
+                             public VideoChannelFactoryInterface {
  public:
   VideoEngineInterface() = default;
   ~VideoEngineInterface() override = default;
@@ -147,7 +195,8 @@ class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
   VideoEngineInterface(const VideoEngineInterface&) = delete;
   VideoEngineInterface& operator=(const VideoEngineInterface&) = delete;
 
-  virtual std::unique_ptr<VideoMediaSendChannelInterface> CreateSendChannel(
+  // VideoChannelFactoryInterface overrides.
+  std::unique_ptr<VideoMediaSendChannelInterface> CreateSendChannel(
       const Environment& env,
       Call* call,
       const MediaConfig& config,
@@ -155,14 +204,14 @@ class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
       const CryptoOptions& crypto_options,
       VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
       VideoMediaSendChannelInterface::EncoderSwitchRequestCallback
-          video_encoder_switch_request_callback = nullptr) = 0;
+          video_encoder_switch_request_callback = nullptr) override = 0;
 
-  virtual std::unique_ptr<VideoMediaReceiveChannelInterface>
-  CreateReceiveChannel(const Environment& env,
-                       Call* call,
-                       const MediaConfig& config,
-                       const VideoOptions& options,
-                       const CryptoOptions& crypto_options) = 0;
+  std::unique_ptr<VideoMediaReceiveChannelInterface> CreateReceiveChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const VideoOptions& options,
+      const CryptoOptions& crypto_options) override = 0;
 
   // Legacy: Retrieve list of supported codecs.
   // + protection codecs, and assigns PT numbers that may have to be
