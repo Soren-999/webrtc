@@ -184,6 +184,24 @@
       "parentUuid": "5a441f76_df86ce2b",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6302a9cc_7fc41618",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T13:57:49Z",
+      "side": 1,
+      "message": "A Channel is an internal property of an RtpTransceiver, while a MediaChannel is either a send channel (associated with an RtpSender) or a receive channel (associated with an RtpReceiver).\n\nMediaChannelUtil implements functions that are exposed in the MediaChannelBase interface - there are trampoline functions all over the Media*Channel  implementation classes that vector the calls into MediaChannelUtil.\n\nBut you\u0027re right that MediaChannelUtil is shared between the send and receive MediaChannel classes.",
+      "parentUuid": "aa462451_483b9747",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
