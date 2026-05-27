@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbfa7812_66a9f199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-27T09:49:59Z",
+      "side": 1,
+      "message": "nevermind - was a draft comment that has been addressed.",
+      "parentUuid": "697be596_8f7413d9",
+      "revId": "f08e291a7b8857cb710f4b93f9989e03c58eb1b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93683346_c349c331",
