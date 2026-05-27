@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef944c6_4fe75e46",
+        "filename": "media/base/media_engine.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-27T10:58:02Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Default_Arguments\n\n“Default arguments are banned on virtual functions”",
+      "range": {
+        "startLine": 130,
+        "startChar": 48,
+        "endLine": 130,
+        "endChar": 57
+      },
+      "revId": "e45687a03d35283269a339b3bde6e23558a84a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3c4462_d2c0d2dc",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-27T10:58:02Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n“Compare pointer types to nullptr” in new code",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48d4e49c_d2c9421b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/connection_context.cc",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "  return media_engine_ !\u003d nullptr ? \u0026media_engine_-\u003evoice() : nullptr;\n"
+            },
+            {
+              "path": "pc/connection_context.cc",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "  return media_engine_ !\u003d nullptr ? \u0026media_engine_-\u003evideo() : nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e45687a03d35283269a339b3bde6e23558a84a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
