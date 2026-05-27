@@ -164,6 +164,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab93fbee_e0b79bc2",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T05:27:48Z",
+      "side": 1,
+      "message": "I\u0027m going back to int. The tests that were verifying that illegal values were rejected in DCHECK were written in such a way that adding the checks in the ID constructor caused failures at an unexpected point in the call stack. This needs more rewriting; added TODO.",
+      "parentUuid": "a703e205_94e15bec",
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e800dd5c_6fd61cbe",
@@ -595,6 +613,30 @@
       "side": 1,
       "message": "there is explicit note about `std::optional::value` at the very end\n\nhttps://abseil.io/tips/224\n\n“Similar thinking applies to other exception-based APIs such as std::optional\u003cT\u003e::value()”\n\n`.value` and `*`/`-\u003e` are not exactly synonyms, though very close.\nIn the past I used personal preference when choosing between `.value()` vs `*`, but after this totw I\u0027ve started to avoid `.value()`",
       "parentUuid": "c89d3ae0_144028d8",
+      "range": {
+        "startLine": 37,
+        "startChar": 71,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "revId": "33cc5d81e7b3928c7a8b197b8f1b75ab46a987fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4cbca9_3e5a353f",
+        "filename": "sdk/objc/api/peerconnection/RTCRtpHeaderExtensionCapability.mm",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T05:27:48Z",
+      "side": 1,
+      "message": "It seems like a sideswipe. But I found the pointer to https://abseil.io/tips/181, which seems a lot more compelling (more direct) than #224. Let\u0027s see if Swift agrees.",
+      "parentUuid": "b4ea463c_caafcec0",
       "range": {
         "startLine": 37,
         "startChar": 71,

@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "481e8e0c_2a12c653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T05:27:48Z",
+      "side": 1,
+      "message": "Backed off on using uint8_t, due to the complexity of rewriting tests and predicting resulting behavior. Added TODOs instead.",
+      "revId": "a6a82287aad6765b46d7d4231e296d29d9f3c323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50a70028_4a7b38fa",
@@ -48,6 +65,30 @@
       "writtenOn": "2026-05-26T13:42:09Z",
       "side": 1,
       "message": "This way these checks run after \u0027id\u0027 is converted to uint8_t\n\n```suggestion\n    RTC_CHECK_GE(id, kMinId.value());\n    RTC_CHECK_LE(id, kMaxId.value());\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "a6a82287aad6765b46d7d4231e296d29d9f3c323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1fca71_8af26337",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T05:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a70028_4a7b38fa",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -125,6 +166,30 @@
           ]
         }
       ],
+      "revId": "a6a82287aad6765b46d7d4231e296d29d9f3c323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb355b5_b1a65e08",
+        "filename": "pc/channel_unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T05:27:48Z",
+      "side": 1,
+      "message": "Delaying to a later time.",
+      "parentUuid": "ad0a213e_67d55a14",
+      "range": {
+        "startLine": 2130,
+        "startChar": 64,
+        "endLine": 2130,
+        "endChar": 77
+      },
       "revId": "a6a82287aad6765b46d7d4231e296d29d9f3c323",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
