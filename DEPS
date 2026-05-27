@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '7b5d707169957aabef11164e084eba35e7f53843',
+  'chromium_revision': '2dbba65c4b250ad1ed8176e71016cf1c73c5d064',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -71,7 +71,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@3dd1aaa3811ac7fe82b38c04e3e8262601c93de3',
+    'https://chromium.googlesource.com/chromium/src/build@14ab67a7bfbdab7c751f4299e5f9022226833d37',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@0497db4ed64af4c323c16f360bb2fdcfce6c765c',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@50a5f20568e4aed676169f458394dadf6c155b29',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@8655f2d98d5418ff448772d90797fe7e3c493ca2',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@c15a3440296e84d3af7c3247479325d1c1933471',
+    'https://chromium.googlesource.com/chromium/src/testing@5045c7da714fcafb7bff89fbb1994ddda3db1605',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@60b7de92babe5a3ccd01ce11d5307c08e622b405',
+    'https://chromium.googlesource.com/chromium/src/third_party@b938febc9f12fe95d3a45439e2e06bab575caefb',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -500,11 +500,11 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@e2a57cfb4d915b4ba820585aef9fdee7bca13fe5',
+    'https://boringssl.googlesource.com/boringssl.git@dc899e6a85dfbc0ae9f31a2d874f4de1fac3cc64',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@6d017fa2c0c440f914385bb794fd88de90fef736',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@adf9876b520c074d76fc3f7f0a89170ba45b2db7',
+    'https://chromium.googlesource.com/catapult.git@2852bb7e91e4995502ffb72b7ed21412ee157914',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -523,7 +523,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@e34469da3ff85bc165e5cf4fb65fc91f814420b6',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@c8b9fb337205a69b2fa5ba1313812172f00e81a8',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -680,7 +680,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@e3757ca8b3997185e366a96570028ad2b050c92d',
+    'https://chromium.googlesource.com/chromium/src/tools@e8c4fd543dbfa6f1b069910c69d66c7ec30ac50c',
 
   'src/third_party/espresso': {
       'packages': [
@@ -876,7 +876,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + 'ea6b9f1bb6e1001d8b21574d5bc78ddef62e499d',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '633c2229fcf32b3c9895c34c0bda956d00eb0e99',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + 'fc0f148ab491bf36378c5d527d8f6669ccf21b07',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
