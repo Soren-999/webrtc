@@ -850,21 +850,23 @@ TEST(ThreadPostDelayedTaskTest, InvokesAsynchronously) {
 }
 
 TEST(ThreadPostDelayedTaskTest, InvokesInDelayOrder) {
-  ScopedFakeClock clock;
-  std::unique_ptr<Thread> background_thread = Thread::Create();
-  background_thread->Start();
-
   Event first;
   Event second;
   Event third;
   Event fourth;
 
+  // In case of test failure ensure background_thread is stopped and deleted
+  // before any Events. Otherwise a posted delayed tasks might try to run when
+  // some of these Events are destroyed.
+  std::unique_ptr<Thread> background_thread = Thread::Create();
+  background_thread->Start();
+
   background_thread->PostDelayedTask(
       [&third, &fourth] { WaitAndSetEvent(&third, &fourth); },
-      TimeDelta::Millis(11));
+      TimeDelta::Millis(14));
   background_thread->PostDelayedTask(
       [&first, &second] { WaitAndSetEvent(&first, &second); },
-      TimeDelta::Millis(9));
+      TimeDelta::Millis(6));
   background_thread->PostDelayedTask(
       [&second, &third] { WaitAndSetEvent(&second, &third); },
       TimeDelta::Millis(10));
@@ -872,8 +874,7 @@ TEST(ThreadPostDelayedTaskTest, InvokesInDelayOrder) {
   // All tasks have been posted before the first one is unblocked.
   first.Set();
   // Only if the chain is invoked in delay order will the last event be set.
-  clock.AdvanceTime(TimeDelta::Millis(11));
-  EXPECT_TRUE(fourth.Wait(TimeDelta::Zero()));
+  EXPECT_TRUE(fourth.Wait(TimeDelta::Millis(15)));
 }
 
 TEST(ThreadPostDelayedTaskTest, IsCurrentTaskQueue) {
