@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d937f61_38e88ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-27T09:05:00Z",
+      "side": 1,
+      "message": "This is the next one in the \"PT redesign\" queue.",
+      "revId": "27ef25c07a60b9f201506ca725aad0ddc3a6ee83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
