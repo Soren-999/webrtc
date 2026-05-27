@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa39eb54_6dc89810",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3222,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-27T10:18:32Z",
+      "side": 1,
+      "message": "nit: can you replace use of auto with the actual type?",
+      "fixSuggestions": [
+        {
+          "fixId": "85935dff_bd7a5a1c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.cc",
+              "range": {
+                "startLine": 3222,
+                "startChar": 0,
+                "endLine": 3223,
+                "endChar": 0
+              },
+              "replacement": "  if (std::optional\u003cuint32_t\u003e ssrc \u003d GetUnsignaledSsrc()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13d5b171b276d7b5e6d50d738f8595fa86c03d7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
