@@ -1323,6 +1323,16 @@ RTCError RtpTransceiver::SetHeaderExtensionsToNegotiate(
   return RTCError::OK();
 }
 
+bool RtpTransceiver::rtpHeaderEncryptionNegotiated() const {
+  RTC_DCHECK_RUN_ON(thread_);
+  return cryptex_;
+}
+
+void RtpTransceiver::SetRtpHeaderEncryptionNegotiated(bool negotiated) {
+  RTC_DCHECK_RUN_ON(thread_);
+  cryptex_ = negotiated;
+}
+
 void RtpTransceiver::OnNegotiationUpdate(
     SdpType sdp_type,
     const MediaContentDescription* content) {
