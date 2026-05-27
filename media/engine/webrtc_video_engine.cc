@@ -814,18 +814,19 @@ WebRtcVideoEngine::CreateSendChannel(
     const CryptoOptions& crypto_options,
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
     VideoMediaSendChannelInterface::EncoderSwitchRequestCallback
-        video_encoder_switch_request_callback) {
+        video_encoder_switch_request_callback) const {
   return std::make_unique<WebRtcVideoSendChannel>(
       env, call, config, options, crypto_options, encoder_factory_.get(),
       video_bitrate_allocator_factory,
       std::move(video_encoder_switch_request_callback));
 }
 std::unique_ptr<VideoMediaReceiveChannelInterface>
-WebRtcVideoEngine::CreateReceiveChannel(const Environment& env,
-                                        Call* call,
-                                        const MediaConfig& config,
-                                        const VideoOptions& options,
-                                        const CryptoOptions& crypto_options) {
+WebRtcVideoEngine::CreateReceiveChannel(
+    const Environment& env,
+    Call* call,
+    const MediaConfig& config,
+    const VideoOptions& options,
+    const CryptoOptions& crypto_options) const {
   return std::make_unique<WebRtcVideoReceiveChannel>(
       env, call, config, options, crypto_options, decoder_factory_.get());
 }

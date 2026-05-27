@@ -223,7 +223,7 @@ std::pair<std::unique_ptr<MediaSendChannelInterface>,
 CreateMediaContentChannels(
     MediaType media_type,
     const Environment& env,
-    MediaEngineInterface* media_engine,
+    const MediaEngineInterface* media_engine,
     Call* call,
     const MediaConfig& media_config,
     const AudioOptions& audio_options,
@@ -370,7 +370,6 @@ RtpTransceiver::RtpTransceiver(
       network_thread_safety_(PendingTaskSafetyFlag::CreateAttachedToTaskQueue(
           /*alive=*/true,
           context->network_thread())),
-      media_engine_ref_(nullptr),
       context_(context),
       codec_lookup_helper_(codec_lookup_helper),
       legacy_stats_(legacy_stats),
@@ -443,7 +442,6 @@ RtpTransceiver::~RtpTransceiver() {
   }
 
   RTC_CHECK(!channel_) << "Missing call to ClearChannel?";
-  RTC_DCHECK(!media_engine_ref_);
   RTC_DCHECK(!owned_send_channel_);
   RTC_DCHECK(!owned_receive_channel_);
 }
@@ -731,7 +729,6 @@ void RtpTransceiver::ClearMediaChannelReferences() {
   SetMediaChannels(nullptr, nullptr);
   owned_send_channel_ = nullptr;
   owned_receive_channel_ = nullptr;
-  media_engine_ref_ = nullptr;
 }
 
 PLAN_B_ONLY void RtpTransceiver::AddSenderPlanB(
@@ -833,14 +830,8 @@ std::optional<std::string> RtpTransceiver::mid() const {
   return mid_;
 }
 
-// RTC_RUN_ON(context()->worker_thread())
-MediaEngineInterface* RtpTransceiver::media_engine() {
-  if (!media_engine_ref_) {
-    media_engine_ref_ =
-        std::make_unique<ConnectionContext::MediaEngineReference>(
-            scoped_refptr<ConnectionContext>(context_));
-  }
-  return media_engine_ref_->media_engine();
+const MediaEngineInterface* RtpTransceiver::media_engine() const {
+  return context_->media_engine();
 }
 
 void RtpTransceiver::OnFirstPacketReceived(uint32_t ssrc) {
