@@ -11,8 +11,8 @@
 #define API_TEST_TIME_CONTROLLER_H_
 
 #include <memory>
-#include <string>
 
+#include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
 #include "api/function_view.h"
 #include "api/task_queue/task_queue_factory.h"
@@ -40,12 +40,9 @@ class TimeController {
   // is destroyed.
   std::unique_ptr<TaskQueueFactory> CreateTaskQueueFactory();
 
-  // Creates an Thread instance. If `socket_server` is nullptr, a
-  // default noop socket server is created. Returned thread is not null and
-  // started.
-  virtual std::unique_ptr<Thread> CreateThread(
-      const std::string& name,
-      std::unique_ptr<SocketServer> socket_server = nullptr) = 0;
+  // Creates a started Thread.
+  virtual absl_nonnull std::unique_ptr<Thread> CreateThread(
+      absl::string_view name) = 0;
 
   // Creates a Thread instance that uses the provided `socket_server`.
   // The `socket_server` must outlive the returned thread.

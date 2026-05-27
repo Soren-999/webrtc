@@ -42,7 +42,7 @@ class EmulatedNetworkManager : public EmulatedNetworkManagerInterface {
     return network_thread_.get();
   }
   SocketFactory* absl_nonnull socket_factory() override {
-    return socket_server_;
+    return socket_server_.get();
   }
   absl_nonnull std::unique_ptr<NetworkManager> ReleaseNetworkManager() override;
 
@@ -58,9 +58,7 @@ class EmulatedNetworkManager : public EmulatedNetworkManagerInterface {
   TaskQueueBase* absl_nonnull const task_queue_;
   const EndpointsContainer* absl_nonnull const endpoints_container_;
 
-  // Socket server is owned by the `network_thread_'
-  SocketServer* absl_nonnull const socket_server_;
-
+  const absl_nonnull std::unique_ptr<SocketServer> socket_server_;
   const absl_nonnull std::unique_ptr<Thread> network_thread_;
   absl_nullable std::unique_ptr<NetworkManagerImpl> network_manager_;
 

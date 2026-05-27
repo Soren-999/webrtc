@@ -10,8 +10,6 @@
 #include "test/time_controller/real_time_controller.h"
 
 #include <memory>
-#include <string>
-#include <utility>
 
 #include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
@@ -56,11 +54,8 @@ TaskQueueFactory* RealTimeController::GetTaskQueueFactory() {
 }
 
 std::unique_ptr<Thread> RealTimeController::CreateThread(
-    const std::string& name,
-    std::unique_ptr<SocketServer> socket_server) {
-  if (!socket_server)
-    socket_server = std::make_unique<NullSocketServer>();
-  auto res = std::make_unique<Thread>(std::move(socket_server));
+    absl::string_view name) {
+  std::unique_ptr<Thread> res = Thread::Create();
   res->SetName(name, nullptr);
   res->Start();
   return res;

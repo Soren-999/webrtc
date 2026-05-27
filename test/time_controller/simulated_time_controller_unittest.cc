@@ -21,6 +21,7 @@
 #include "rtc_base/event.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/task_utils/repeating_task.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -131,7 +132,7 @@ TEST(SimulatedTimeControllerTest, DelayTaskRunOnTime) {
 TEST(SimulatedTimeControllerTest, ThreadYieldsOnSynchronousCall) {
   GlobalSimulatedTimeController sim(kStartTime);
   auto main_thread = sim.GetMainThread();
-  auto t2 = sim.CreateThread("thread", nullptr);
+  std::unique_ptr<Thread> t2 = sim.CreateThread("thread");
   bool task_has_run = false;
   // Posting a task to the main thread, this should not run until AdvanceTime is
   // called.

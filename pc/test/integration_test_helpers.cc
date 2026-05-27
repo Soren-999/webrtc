@@ -1787,7 +1787,7 @@ Waiter PeerConnectionIntegrationTestWithSimulatedTime::GetWaiter(
 std::unique_ptr<Thread>
 PeerConnectionIntegrationTestWithSimulatedTime::CreateThread(
     absl::string_view name) {
-  return time_controller_->CreateThread(std::string(name), nullptr);
+  return time_controller_->CreateThread(name);
 }
 
 PeerConnectionIntegrationTestWithSimulatedTime::
@@ -1795,11 +1795,7 @@ PeerConnectionIntegrationTestWithSimulatedTime::
         SdpSemantics sdp_semantics,
         std::unique_ptr<GlobalSimulatedTimeController> time_controller)
     : internal::PeerConnectionIntegrationTestBase(
-          [](TimeController* tc) {
-            CreateTestEnvironmentOptions options;
-            options.time = tc;
-            return CreateTestEnvironment(std::move(options));
-          }(time_controller.get()),
+          CreateTestEnvironment({.time = time_controller.get()}),
           sdp_semantics,
           time_controller.get()),
       time_controller_(std::move(time_controller)) {}

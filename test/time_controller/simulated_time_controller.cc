@@ -11,7 +11,6 @@
 
 #include <algorithm>
 #include <memory>
-#include <string>
 #include <utility>
 
 #include "absl/strings/string_view.h"
@@ -54,9 +53,8 @@ TaskQueueFactory* GlobalSimulatedTimeController::GetTaskQueueFactory() {
 }
 
 std::unique_ptr<Thread> GlobalSimulatedTimeController::CreateThread(
-    const std::string& name,
-    std::unique_ptr<SocketServer> socket_server) {
-  return impl_.CreateThread(name, std::move(socket_server));
+    absl::string_view name) {
+  return impl_.CreateThread(name);
 }
 
 std::unique_ptr<Thread>

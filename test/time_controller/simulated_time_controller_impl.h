@@ -16,7 +16,6 @@
 #include <unordered_set>
 #include <vector>
 
-#include "absl/base/nullability.h"
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/location.h"
@@ -64,10 +63,7 @@ class SimulatedTimeControllerImpl : public TaskQueueFactory,
   // that task is skipped.
   void YieldExecution() RTC_LOCKS_EXCLUDED(time_lock_, lock_) override;
 
-  // Create thread using provided `socket_server`.
-  std::unique_ptr<Thread> CreateThread(
-      absl::string_view name,
-      std::unique_ptr<SocketServer> absl_nullable socket_server)
+  std::unique_ptr<Thread> CreateThread(absl::string_view name)
       RTC_LOCKS_EXCLUDED(time_lock_, lock_);
 
   std::unique_ptr<Thread> CreateThreadWithSocketServer(

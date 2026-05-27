@@ -16,7 +16,6 @@
 #include <vector>
 
 #include "absl/base/nullability.h"
-#include "absl/memory/memory.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/test/network_emulation/network_emulation_interfaces.h"
@@ -62,10 +61,11 @@ EmulatedNetworkManager::EmulatedNetworkManager(
     EndpointsContainer* endpoints_container)
     : task_queue_(task_queue),
       endpoints_container_(endpoints_container),
-      socket_server_(new FakeNetworkSocketServer(endpoints_container)),
+      socket_server_(
+          std::make_unique<FakeNetworkSocketServer>(endpoints_container)),
       network_thread_(
-          time_controller->CreateThread("net_thread",
-                                        absl::WrapUnique(socket_server_))),
+          time_controller->CreateThreadWithSocketServer("net_thread",
+                                                        socket_server_.get())),
       network_manager_(
           std::make_unique<NetworkManagerImpl>(network_thread_.get(),
                                                endpoints_container)),

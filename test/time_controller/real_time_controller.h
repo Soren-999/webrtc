@@ -11,7 +11,6 @@
 #define TEST_TIME_CONTROLLER_REAL_TIME_CONTROLLER_H_
 
 #include <memory>
-#include <string>
 
 #include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
@@ -29,9 +28,7 @@ class RealTimeController : public TimeController {
 
   Clock* GetClock() override;
   TaskQueueFactory* GetTaskQueueFactory() override;
-  std::unique_ptr<Thread> CreateThread(
-      const std::string& name,
-      std::unique_ptr<SocketServer> socket_server) override;
+  std::unique_ptr<Thread> CreateThread(absl::string_view name) override;
   std::unique_ptr<Thread> CreateThreadWithSocketServer(
       absl::string_view name,
       SocketServer* socket_server) override;
