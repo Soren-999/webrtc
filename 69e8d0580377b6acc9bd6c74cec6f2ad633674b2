@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026059bd_4ddff6e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-28T06:54:45Z",
+      "side": 1,
+      "message": "This is because our layering not actually RFC 7983 but the inverse: we broadcast the packet, then subscribers reject it. The effect is the same.\n\nThis is worth a bug and TODO indeed. With the cost of fixing problems having gone down... it might happen.",
+      "parentUuid": "af95ce0b_74f24ba3",
+      "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a53f80_831008de",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-28T06:36:53Z",
       "side": 1,
       "message": "This change seems like a net improvement, but please add a TODO to say thta RFC 7983 demux should have prevented this from happening in the first place.",
+      "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac699a7_82103f8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-28T06:54:45Z",
+      "side": 1,
+      "message": "documented in the bug!",
+      "parentUuid": "59a53f80_831008de",
       "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
