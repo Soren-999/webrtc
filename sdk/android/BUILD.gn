@@ -104,6 +104,7 @@ if (is_android) {
       ":generated_metrics_jni_java",
       ":libjingle_peerconnection_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -193,6 +194,7 @@ if (is_android) {
     deps = [
       ":generated_environment_jni_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -279,6 +281,7 @@ if (is_android) {
       ":video_api_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -349,6 +352,7 @@ if (is_android) {
       ":environment_java",
       ":generated_base_jni_java",
       ":generated_peerconnection_jni_java",
+      ":generated_video_jni_java",
 
       #TODO(bugs.webrtc.org/7452): Make injection mandatory and remove this dep.
       ":java_audio_device_module_java",
@@ -358,6 +362,7 @@ if (is_android) {
       ":video_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
     srcjar_deps = [
       "//api:priority_enums",
@@ -445,10 +450,12 @@ if (is_android) {
 
     deps = [
       ":base_java",
+      ":generated_video_jni_java",
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -473,6 +480,7 @@ if (is_android) {
       ":generated_java_audio_jni_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -486,6 +494,7 @@ if (is_android) {
     deps = [
       ":audio_api_java",
       ":generated_builtin_audio_codecs_jni_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -528,6 +537,7 @@ if (is_android) {
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -543,6 +553,7 @@ if (is_android) {
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -555,6 +566,7 @@ if (is_android) {
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -564,6 +576,7 @@ if (is_android) {
     deps = [
       ":generated_dav1d_jni_java",
       ":video_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -584,6 +597,7 @@ if (is_android) {
       ":video_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 }
