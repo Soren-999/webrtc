@@ -227,7 +227,7 @@ CreateMediaContentChannels(
     VideoChannelFactoryInterface* video_factory,
     Call* call,
     const MediaConfig& media_config,
-    const AudioOptions& audio_options,
+    const AudioChannelOptions& audio_options,
     const VideoOptions& video_options,
     const CryptoOptions& crypto_options,
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
@@ -357,7 +357,7 @@ RtpTransceiver::RtpTransceiver(
     CodecLookupHelper* codec_lookup_helper,
     LegacyStatsCollectorInterface* legacy_stats,
     RtpSenderBase::SetStreamsObserver* set_streams_observer,
-    const AudioOptions& audio_options,
+    const AudioChannelOptions& audio_options,
     const VideoOptions& video_options,
     const CryptoOptions& crypto_options,
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
@@ -441,7 +441,7 @@ void RtpTransceiver::CreateChannel(
     const MediaConfig& media_config,
     bool srtp_required,
     CryptoOptions crypto_options,
-    const AudioOptions& audio_options,
+    const AudioChannelOptions& audio_options,
     const VideoOptions& video_options,
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
     absl::AnyInvocable<RtpTransportInternal*() &&> transport_lookup,
@@ -505,15 +505,6 @@ void RtpTransceiver::CreateChannel(
           RTC_DCHECK(owned_receive_channel_);
           media_send_channel = std::move(owned_send_channel_);
           media_receive_channel = std::move(owned_receive_channel_);
-          // Apply options to the voice channels for audio and send channel for
-          // video. Note that the video options are primarily for sending.
-          if (media_type() == MediaType::AUDIO) {
-            media_send_channel->AsVoiceSendChannel()->SetOptions(audio_options);
-            media_receive_channel->AsVoiceReceiveChannel()->SetOptions(
-                audio_options);
-          } else if (media_type() == MediaType::VIDEO) {
-            media_send_channel->AsVideoSendChannel()->SetOptions(video_options);
-          }
         } else {
           auto channels = CreateMediaContentChannels(
               media_type(), env_, voice_channel_factory(),
@@ -525,6 +516,16 @@ void RtpTransceiver::CreateChannel(
           media_receive_channel = std::move(channels.second);
           SetMediaChannels(media_send_channel.get(),
                            media_receive_channel.get());
+        }
+
+        // Apply options to the voice channels for audio and send channel for
+        // video. Note that the video options are primarily for sending.
+        if (media_type() == MediaType::AUDIO) {
+          media_send_channel->AsVoiceSendChannel()->SetOptions(audio_options);
+          media_receive_channel->AsVoiceReceiveChannel()->SetOptions(
+              audio_options);
+        } else if (media_type() == MediaType::VIDEO) {
+          media_send_channel->AsVideoSendChannel()->SetOptions(video_options);
         }
 
         std::unique_ptr<ChannelInterface> new_channel =

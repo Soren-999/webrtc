@@ -23,11 +23,11 @@ namespace webrtc {
 // We are moving all of the setting of options to structs like this,
 // but some things currently still use flags.
 struct RTC_EXPORT AudioOptions {
-  AudioOptions();
-  ~AudioOptions();
+  AudioOptions() = default;
+  ~AudioOptions() = default;
   void SetAll(const AudioOptions& change);
 
-  bool operator==(const AudioOptions& o) const;
+  bool operator==(const AudioOptions& o) const = default;
   bool operator!=(const AudioOptions& o) const { return !(*this == o); }
 
   std::string ToString() const;
@@ -50,6 +50,15 @@ struct RTC_EXPORT AudioOptions {
   std::optional<bool> highpass_filter;
   // Audio processing to swap the left and right channels.
   std::optional<bool> stereo_swapping;
+};
+
+struct RTC_EXPORT AudioChannelOptions {
+  void SetAll(const AudioChannelOptions& change);
+
+  bool operator==(const AudioChannelOptions& o) const = default;
+
+  std::string ToString() const;
+
   // Audio receiver jitter buffer (NetEq) max capacity in number of packets.
   std::optional<int> audio_jitter_buffer_max_packets;
   // Audio receiver jitter buffer (NetEq) fast accelerate mode.

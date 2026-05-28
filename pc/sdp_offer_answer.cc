@@ -1729,13 +1729,13 @@ void SdpOfferAnswerHandler::Initialize(
   video_options_.screencast_min_bitrate_kbps =
       configuration.screencast_min_bitrate.value_or(100);
 
-  audio_options_.audio_jitter_buffer_max_packets =
+  audio_channel_options_.audio_jitter_buffer_max_packets =
       configuration.audio_jitter_buffer_max_packets;
 
-  audio_options_.audio_jitter_buffer_fast_accelerate =
+  audio_channel_options_.audio_jitter_buffer_fast_accelerate =
       configuration.audio_jitter_buffer_fast_accelerate;
 
-  audio_options_.audio_jitter_buffer_min_delay_ms =
+  audio_channel_options_.audio_jitter_buffer_min_delay_ms =
       configuration.audio_jitter_buffer_min_delay_ms;
 
   // Obtain a certificate from RTCConfiguration if any were provided (optional).
@@ -4478,9 +4478,10 @@ SdpOfferAnswerHandler::AssociateTransceiver(
       // TODO: bugs.webrtc.org/42222804 - Batch up the worker thread blocking
       // call that's embedded in the construction of the transceiver.
       transceiver = rtp_manager()->CreateAndAddTransceiver(
-          pc_->configuration()->media_config, audio_options_, video_options_,
-          pc_->GetCryptoOptions(), video_bitrate_allocator_factory_.get(),
-          media_desc->type(), nullptr, {}, send_encodings,
+          pc_->configuration()->media_config, audio_channel_options_,
+          video_options_, pc_->GetCryptoOptions(),
+          video_bitrate_allocator_factory_.get(), media_desc->type(), nullptr,
+          {}, send_encodings,
           /*header_extensions_to_negotiate=*/{}, simulcast_rejected,
           initial_simulcast_layers, sender_id, receiver_id);
       transceiver->internal()->set_direction(
@@ -4563,7 +4564,7 @@ void SdpOfferAnswerHandler::UpdateTransceiverChannel(
     if (!transceiver->internal()->HasChannel()) {
       transceiver->internal()->CreateChannel(
           content.mid(), pc_->call_ptr(), pc_->configuration()->media_config,
-          pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_options(),
+          pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_channel_options(),
           video_options(), video_bitrate_allocator_factory_.get(),
           [mid = content.mid(), this]() {
             RTC_DCHECK_RUN_ON(network_thread());
@@ -5904,7 +5905,7 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
       !rtp_manager()->GetAudioTransceiver()->internal()->HasChannel()) {
     rtp_manager()->GetAudioTransceiver()->internal()->CreateChannel(
         voice->mid(), pc_->call_ptr(), pc_->configuration()->media_config,
-        pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_options(),
+        pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_channel_options(),
         video_options(), video_bitrate_allocator_factory_.get(),
         [mid = voice->mid(), this]() {
           RTC_DCHECK_RUN_ON(network_thread());
@@ -5918,7 +5919,7 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
       !rtp_manager()->GetVideoTransceiver()->internal()->HasChannel()) {
     rtp_manager()->GetVideoTransceiver()->internal()->CreateChannel(
         video->mid(), pc_->call_ptr(), pc_->configuration()->media_config,
-        pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_options(),
+        pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_channel_options(),
         video_options(), video_bitrate_allocator_factory_.get(),
         [mid = video->mid(), this]() {
           RTC_DCHECK_RUN_ON(network_thread());

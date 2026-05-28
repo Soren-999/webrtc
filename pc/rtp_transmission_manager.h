@@ -102,7 +102,7 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
   CreateAndAddTransceiver(
       const MediaConfig& media_config,
-      const AudioOptions& audio_options,
+      const AudioChannelOptions& audio_options,
       const VideoOptions& video_options,
       const CryptoOptions& crypto_options,
       VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
@@ -206,7 +206,7 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   // Add a new audio or video track, creating transceiver if required.
   RTCErrorOr<scoped_refptr<RtpSenderInterface>> AddTrackUnifiedPlan(
       const MediaConfig& media_config,
-      const AudioOptions& audio_options,
+      const AudioChannelOptions& audio_options,
       const VideoOptions& video_options,
       const CryptoOptions& crypto_options,
       VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,

@@ -209,7 +209,7 @@ RtpTransmissionManager::AddTrackPlanB(
 RTCErrorOr<scoped_refptr<RtpSenderInterface>>
 RtpTransmissionManager::AddTrackUnifiedPlan(
     const MediaConfig& media_config,
-    const AudioOptions& audio_options,
+    const AudioChannelOptions& audio_options,
     const VideoOptions& video_options,
     const CryptoOptions& crypto_options,
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
@@ -267,7 +267,7 @@ RtpTransmissionManager::AddTrackUnifiedPlan(
 scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
 RtpTransmissionManager::CreateAndAddTransceiver(
     const MediaConfig& media_config,
-    const AudioOptions& audio_options,
+    const AudioChannelOptions& audio_options,
     const VideoOptions& video_options,
     const CryptoOptions& crypto_options,
     VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,

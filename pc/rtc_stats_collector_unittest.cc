@@ -3971,7 +3971,7 @@ TEST_P(RTCStatsCollectorTest,
       MediaType::AUDIO, "audioTrack", MediaStreamTrackInterface::kLive);
 
   auto fake_media_channel = std::make_unique<FakeVoiceMediaSendChannel>(
-      webrtc::AudioOptions(), pc_->network_thread());
+      webrtc::AudioChannelOptions(), pc_->network_thread());
 
   scoped_refptr<AudioRtpSender> sender = AudioRtpSender::Create(
       env_, pc_->signaling_thread(), pc_->worker_thread(), "sender_id",

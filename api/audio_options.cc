@@ -36,9 +36,6 @@ void SetFrom(std::optional<T>* s, const std::optional<T>& o) {
 
 }  // namespace
 
-AudioOptions::AudioOptions() = default;
-AudioOptions::~AudioOptions() = default;
-
 void AudioOptions::SetAll(const AudioOptions& change) {
   SetFrom(&echo_cancellation, change.echo_cancellation);
 #if defined(WEBRTC_IOS)
@@ -48,34 +45,6 @@ void AudioOptions::SetAll(const AudioOptions& change) {
   SetFrom(&noise_suppression, change.noise_suppression);
   SetFrom(&highpass_filter, change.highpass_filter);
   SetFrom(&stereo_swapping, change.stereo_swapping);
-  SetFrom(&audio_jitter_buffer_max_packets,
-          change.audio_jitter_buffer_max_packets);
-  SetFrom(&audio_jitter_buffer_fast_accelerate,
-          change.audio_jitter_buffer_fast_accelerate);
-  SetFrom(&audio_jitter_buffer_min_delay_ms,
-          change.audio_jitter_buffer_min_delay_ms);
-  SetFrom(&audio_network_adaptor, change.audio_network_adaptor);
-  SetFrom(&audio_network_adaptor_config, change.audio_network_adaptor_config);
-  SetFrom(&init_recording_on_send, change.init_recording_on_send);
-}
-
-bool AudioOptions::operator==(const AudioOptions& o) const {
-  return echo_cancellation == o.echo_cancellation &&
-#if defined(WEBRTC_IOS)
-         ios_force_software_aec_HACK == o.ios_force_software_aec_HACK &&
-#endif
-         auto_gain_control == o.auto_gain_control &&
-         noise_suppression == o.noise_suppression &&
-         highpass_filter == o.highpass_filter &&
-         stereo_swapping == o.stereo_swapping &&
-         audio_jitter_buffer_max_packets == o.audio_jitter_buffer_max_packets &&
-         audio_jitter_buffer_fast_accelerate ==
-             o.audio_jitter_buffer_fast_accelerate &&
-         audio_jitter_buffer_min_delay_ms ==
-             o.audio_jitter_buffer_min_delay_ms &&
-         audio_network_adaptor == o.audio_network_adaptor &&
-         audio_network_adaptor_config == o.audio_network_adaptor_config &&
-         init_recording_on_send == o.init_recording_on_send;
 }
 
 std::string AudioOptions::ToString() const {
@@ -90,6 +59,25 @@ std::string AudioOptions::ToString() const {
   ToStringIfSet(&result, "ns", noise_suppression);
   ToStringIfSet(&result, "hf", highpass_filter);
   ToStringIfSet(&result, "swap", stereo_swapping);
+  result << "}";
+  return result.Release();
+}
+
+void AudioChannelOptions::SetAll(const AudioChannelOptions& change) {
+  SetFrom(&audio_jitter_buffer_max_packets,
+          change.audio_jitter_buffer_max_packets);
+  SetFrom(&audio_jitter_buffer_fast_accelerate,
+          change.audio_jitter_buffer_fast_accelerate);
+  SetFrom(&audio_jitter_buffer_min_delay_ms,
+          change.audio_jitter_buffer_min_delay_ms);
+  SetFrom(&audio_network_adaptor, change.audio_network_adaptor);
+  SetFrom(&audio_network_adaptor_config, change.audio_network_adaptor_config);
+  SetFrom(&init_recording_on_send, change.init_recording_on_send);
+}
+
+std::string AudioChannelOptions::ToString() const {
+  StringBuilder result;
+  result << "AudioChannelOptions {";
   ToStringIfSet(&result, "audio_jitter_buffer_max_packets",
                 audio_jitter_buffer_max_packets);
   ToStringIfSet(&result, "audio_jitter_buffer_fast_accelerate",

@@ -909,7 +909,7 @@ struct SenderParameters : MediaChannelParameters {
 struct AudioSenderParameter : SenderParameters {
   AudioSenderParameter();
   ~AudioSenderParameter() override;
-  AudioOptions options;
+  AudioChannelOptions options;
 
  protected:
   std::map<std::string, std::string> ToStringMap() const override;
@@ -924,7 +924,7 @@ class VoiceMediaSendChannelInterface : public MediaSendChannelInterface {
   // Configure stream for sending.
   virtual bool SetAudioSend(uint32_t ssrc,
                             bool enable,
-                            const AudioOptions* options,
+                            const AudioChannelOptions* options,
                             AudioSource* source) = 0;
   // Returns if the telephone-event has been negotiated.
   virtual bool CanInsertDtmf() = 0;
@@ -943,7 +943,7 @@ class VoiceMediaSendChannelInterface : public MediaSendChannelInterface {
   GetStatsTask() = 0;
   virtual bool SenderNackEnabled() const = 0;
   virtual bool SenderNonSenderRttEnabled() const = 0;
-  virtual bool SetOptions(const AudioOptions& options) = 0;
+  virtual bool SetOptions(const AudioChannelOptions& options) = 0;
 };
 
 class VoiceMediaReceiveChannelInterface : public MediaReceiveChannelInterface {
@@ -976,7 +976,7 @@ class VoiceMediaReceiveChannelInterface : public MediaReceiveChannelInterface {
   virtual void SetRtcpMode(enum RtcpMode mode) = 0;
   virtual void SetReceiveNackEnabled(bool enabled) = 0;
   virtual void SetReceiveNonSenderRttEnabled(bool enabled) = 0;
-  virtual bool SetOptions(const AudioOptions& options) = 0;
+  virtual bool SetOptions(const AudioChannelOptions& options) = 0;
 };
 
 struct VideoSenderParameters : SenderParameters {

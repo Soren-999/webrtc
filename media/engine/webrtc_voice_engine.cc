@@ -129,6 +129,21 @@ const int kMaxTelephoneEventCode = 255;
 const int kMinPayloadType = 0;
 const int kMaxPayloadType = 127;
 
+AudioOptions CreateDefaultAudioOptions() {
+  AudioOptions options;
+  options.echo_cancellation = true;
+  options.auto_gain_control = true;
+#if defined(WEBRTC_IOS)
+  // On iOS, VPIO provides built-in NS.
+  options.noise_suppression = false;
+#else
+  options.noise_suppression = true;
+#endif
+  options.highpass_filter = true;
+  options.stereo_swapping = false;
+  return options;
+}
+
 class ProxySink : public AudioSinkInterface {
  public:
   explicit ProxySink(AudioSinkInterface* sink) : sink_(sink) {
@@ -195,7 +210,7 @@ bool VerifyUniquePayloadTypes(const std::vector<Codec>& codecs) {
 }
 
 std::optional<std::string> GetAudioNetworkAdaptorConfig(
-    const AudioOptions& options) {
+    const AudioChannelOptions& options) {
   if (options.audio_network_adaptor && *options.audio_network_adaptor &&
       options.audio_network_adaptor_config) {
     // Turn on audio network adaptor only when `options_.audio_network_adaptor`
@@ -485,7 +500,8 @@ WebRtcVoiceEngine::WebRtcVoiceEngine(
                               !payload_types_in_transport_trial_enabled_)),
       legacy_recv_codecs_(
           LegacyCollectCodecs(decoder_factory_->GetSupportedDecoders(),
-                              !payload_types_in_transport_trial_enabled_)) {
+                              !payload_types_in_transport_trial_enabled_)),
+      options_(CreateDefaultAudioOptions()) {
   RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::WebRtcVoiceEngine";
   RTC_CHECK(adm_);
   RTC_DCHECK(decoder_factory_);
@@ -530,23 +546,7 @@ void WebRtcVoiceEngine::Init() {
   adm_helpers::Init(adm());
 
   // Set default engine options.
-  {
-    AudioOptions options;
-    options.echo_cancellation = true;
-    options.auto_gain_control = true;
-#if defined(WEBRTC_IOS)
-    // On iOS, VPIO provides built-in NS.
-    options.noise_suppression = false;
-#else
-    options.noise_suppression = true;
-#endif
-    options.highpass_filter = true;
-    options.stereo_swapping = false;
-    options.audio_jitter_buffer_max_packets = 200;
-    options.audio_jitter_buffer_fast_accelerate = false;
-    options.audio_jitter_buffer_min_delay_ms = 0;
-    ApplyOptions(options);
-  }
+  ApplyOptions(options_);
 
   // Connect the ADM to our audio path. It's important to do this after applying
   // the configuration so that the audio callback receives calls with the
@@ -585,7 +585,7 @@ WebRtcVoiceEngine::CreateSendChannel(
     const Environment& env,
     Call* call,
     const MediaConfig& config,
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     const CryptoOptions& crypto_options,
     absl::AnyInvocable<void()> parameters_changed_callback) {
   return std::make_unique<WebRtcVoiceSendChannel>(
@@ -597,10 +597,16 @@ std::unique_ptr<VoiceMediaReceiveChannelInterface>
 WebRtcVoiceEngine::CreateReceiveChannel(const Environment& env,
                                         Call* call,
                                         const MediaConfig& config,
-                                        const AudioOptions& options,
+                                        const AudioChannelOptions& options,
                                         const CryptoOptions& crypto_options) {
   return std::make_unique<WebRtcVoiceReceiveChannel>(env, this, config, options,
                                                      crypto_options, call);
+}
+
+void WebRtcVoiceEngine::ApplyGlobalOptions(const AudioOptions& options) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  options_.SetAll(options);
+  ApplyOptions(options_);
 }
 
 void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
@@ -1263,7 +1269,7 @@ WebRtcVoiceSendChannel::WebRtcVoiceSendChannel(
     const Environment& env,
     WebRtcVoiceEngine* engine,
     const MediaConfig& config,
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     const CryptoOptions& crypto_options,
     Call* call,
     absl::AnyInvocable<void()> parameters_changed_callback)
@@ -1291,7 +1297,7 @@ WebRtcVoiceSendChannel::~WebRtcVoiceSendChannel() {
   }
 }
 
-bool WebRtcVoiceSendChannel::SetOptions(const AudioOptions& options) {
+bool WebRtcVoiceSendChannel::SetOptions(const AudioChannelOptions& options) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   RTC_LOG(LS_INFO) << "Setting voice channel options: " << options.ToString();
 
@@ -1299,7 +1305,6 @@ bool WebRtcVoiceSendChannel::SetOptions(const AudioOptions& options) {
   // on top.  This means there is no way to "clear" options such that
   // they go back to the engine default.
   options_.SetAll(options);
-  engine()->ApplyOptions(options_);
 
   std::optional<std::string> audio_network_adaptor_config =
       GetAudioNetworkAdaptorConfig(options_);
@@ -1563,7 +1568,6 @@ bool WebRtcVoiceSendChannel::SetSend(bool send) {
 
   // Apply channel specific options.
   if (send) {
-    engine()->ApplyOptions(options_);
 
     // Initialize the ADM for recording (this may take time on some platforms,
     // e.g. Android).
@@ -1588,7 +1592,7 @@ bool WebRtcVoiceSendChannel::SetSend(bool send) {
 
 bool WebRtcVoiceSendChannel::SetAudioSend(uint32_t ssrc,
                                           bool enable,
-                                          const AudioOptions* options,
+                                          const AudioChannelOptions* options,
                                           AudioSource* source) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   // TODO(solenberg): The state change should be fully rolled back if any one of
@@ -2156,7 +2160,7 @@ WebRtcVoiceReceiveChannel::WebRtcVoiceReceiveChannel(
     const Environment& env,
     WebRtcVoiceEngine* absl_nonnull engine,
     const MediaConfig& config,
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     const CryptoOptions& crypto_options,
     Call* absl_nonnull call)
     : MediaChannelUtil(call->network_thread(), config.enable_dscp),
@@ -2252,7 +2256,7 @@ RtpParameters WebRtcVoiceReceiveChannel::GetDefaultRtpReceiveParameters()
   return rtp_params;
 }
 
-bool WebRtcVoiceReceiveChannel::SetOptions(const AudioOptions& options) {
+bool WebRtcVoiceReceiveChannel::SetOptions(const AudioChannelOptions& options) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   RTC_LOG(LS_INFO) << "Setting voice channel options: " << options.ToString();
 
@@ -2260,7 +2264,6 @@ bool WebRtcVoiceReceiveChannel::SetOptions(const AudioOptions& options) {
   // on top.  This means there is no way to "clear" options such that
   // they go back to the engine default.
   options_.SetAll(options);
-  engine()->ApplyOptions(options_);
 
   // Check if any options changed that should apply to receive streams.
   if (options.audio_jitter_buffer_max_packets &&

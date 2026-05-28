@@ -293,10 +293,10 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
   ~WebRtcVoiceEngineTestFake() override { engine_->Terminate(); }
 
   bool SetupChannel() {
-    send_channel_ = engine_->CreateSendChannel(env_, &call_, MediaConfig(),
-                                               AudioOptions(), CryptoOptions());
+    send_channel_ = engine_->CreateSendChannel(
+        env_, &call_, MediaConfig(), AudioChannelOptions(), CryptoOptions());
     receive_channel_ = engine_->CreateReceiveChannel(
-        env_, &call_, MediaConfig(), AudioOptions(), CryptoOptions());
+        env_, &call_, MediaConfig(), AudioChannelOptions(), CryptoOptions());
     return true;
   }
 
@@ -399,7 +399,7 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
   void SetAudioSend(uint32_t ssrc,
                     bool enable,
                     AudioSource* source,
-                    const AudioOptions* options = nullptr) {
+                    const AudioChannelOptions* options = nullptr) {
     ASSERT_TRUE(send_channel_);
     if (!use_null_apm_) {
       EXPECT_CALL(*apm_, set_output_will_be_muted(!enable));
@@ -2638,7 +2638,7 @@ TEST_P(WebRtcVoiceEngineTestFake, AudioSendResetAudioNetworkAdaptor) {
   SetSenderParameters(send_parameters_);
   EXPECT_EQ(send_parameters_.options.audio_network_adaptor_config,
             GetAudioNetworkAdaptorConfig(kSsrcX));
-  AudioOptions options;
+  AudioChannelOptions options;
   options.audio_network_adaptor = false;
   SetAudioSend(kSsrcX, true, nullptr, &options);
   EXPECT_EQ(std::nullopt, GetAudioNetworkAdaptorConfig(kSsrcX));
@@ -2652,7 +2652,7 @@ TEST_P(WebRtcVoiceEngineTestFake, AudioNetworkAdaptorNotGetOverridden) {
   EXPECT_EQ(send_parameters_.options.audio_network_adaptor_config,
             GetAudioNetworkAdaptorConfig(kSsrcX));
   const int initial_num = call_.GetNumCreatedSendStreams();
-  AudioOptions options;
+  AudioChannelOptions options;
   options.audio_network_adaptor = std::nullopt;
   // Unvalued `options.audio_network_adaptor` should not reset audio network
   // adaptor.
@@ -3117,9 +3117,8 @@ TEST_P(WebRtcVoiceEngineTestFake, SetExtmapAllowMixedDisabledAsCallee) {
   TestExtmapAllowMixedCallee(/*extmap_allow_mixed=*/false);
 }
 
-TEST_P(WebRtcVoiceEngineTestFake, SetAudioOptions) {
+TEST_P(WebRtcVoiceEngineTestFake, SetGlobalAudioOptions) {
   EXPECT_TRUE(SetupSendStream());
-  EXPECT_TRUE(AddRecvStream(kSsrcY));
   EXPECT_CALL(*adm_, BuiltInAECIsAvailable())
       .Times(8)
       .WillRepeatedly(Return(false));
@@ -3130,66 +3129,61 @@ TEST_P(WebRtcVoiceEngineTestFake, SetAudioOptions) {
       .Times(2)
       .WillRepeatedly(Return(false));
 
-  EXPECT_EQ(200u, GetRecvStreamConfig(kSsrcY).jitter_buffer_max_packets);
-  EXPECT_FALSE(GetRecvStreamConfig(kSsrcY).jitter_buffer_fast_accelerate);
-
   // Nothing set in AudioOptions, so everything should be as default.
-  send_parameters_.options = AudioOptions();
-  SetSenderParameters(send_parameters_);
+  AudioOptions options;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/true);
     EXPECT_TRUE(IsHighPassFilterEnabled());
   }
-  EXPECT_EQ(200u, GetRecvStreamConfig(kSsrcY).jitter_buffer_max_packets);
-  EXPECT_FALSE(GetRecvStreamConfig(kSsrcY).jitter_buffer_fast_accelerate);
 
   // Turn echo cancellation off
-  send_parameters_.options.echo_cancellation = false;
-  SetSenderParameters(send_parameters_);
+  options.echo_cancellation = false;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/false);
   }
 
   // Turn echo cancellation back on, with settings, and make sure
   // nothing else changed.
-  send_parameters_.options.echo_cancellation = true;
-  SetSenderParameters(send_parameters_);
+  options.echo_cancellation = true;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/true);
   }
 
   // Turn off echo cancellation and delay agnostic aec.
-  send_parameters_.options.echo_cancellation = false;
-  SetSenderParameters(send_parameters_);
+  options.echo_cancellation = false;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/false);
   }
 
   // Restore AEC to be on to work with the following tests.
-  send_parameters_.options.echo_cancellation = true;
-  SetSenderParameters(send_parameters_);
+  options.echo_cancellation = true;
+  engine_->ApplyGlobalOptions(options);
 
   // Turn off AGC
-  send_parameters_.options.auto_gain_control = false;
-  SetSenderParameters(send_parameters_);
+  options.auto_gain_control = false;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/true);
     EXPECT_FALSE(apm_config_.gain_controller1.enabled);
   }
 
   // Turn AGC back on
-  send_parameters_.options.auto_gain_control = true;
-  SetSenderParameters(send_parameters_);
+  options.auto_gain_control = true;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/true);
     EXPECT_TRUE(apm_config_.gain_controller1.enabled);
   }
 
   // Turn off other options.
-  send_parameters_.options.noise_suppression = false;
-  send_parameters_.options.highpass_filter = false;
-  send_parameters_.options.stereo_swapping = true;
-  SetSenderParameters(send_parameters_);
+  options.noise_suppression = false;
+  options.highpass_filter = false;
+  options.stereo_swapping = true;
+  engine_->ApplyGlobalOptions(options);
   if (!use_null_apm_) {
     VerifyEchoCancellationSettings(/*enabled=*/true);
     EXPECT_FALSE(IsHighPassFilterEnabled());
@@ -3197,15 +3191,23 @@ TEST_P(WebRtcVoiceEngineTestFake, SetAudioOptions) {
     EXPECT_FALSE(apm_config_.noise_suppression.enabled);
     EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
   }
+}
 
-  // Set options again to ensure it has no impact.
-  SetSenderParameters(send_parameters_);
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    EXPECT_TRUE(apm_config_.gain_controller1.enabled);
-    EXPECT_FALSE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-  }
+TEST_P(WebRtcVoiceEngineTestFake, SetAudioChannelOptions) {
+  EXPECT_TRUE(SetupSendStream());
+  EXPECT_TRUE(AddRecvStream(kSsrcY));
+
+  EXPECT_EQ(200u, GetRecvStreamConfig(kSsrcY).jitter_buffer_max_packets);
+  EXPECT_FALSE(GetRecvStreamConfig(kSsrcY).jitter_buffer_fast_accelerate);
+
+  // Set jitter buffer receive options
+  AudioChannelOptions options;
+  options.audio_jitter_buffer_max_packets = 150;
+  options.audio_jitter_buffer_fast_accelerate = true;
+  EXPECT_TRUE(receive_channel_->SetOptions(options));
+
+  EXPECT_EQ(150u, GetRecvStreamConfig(kSsrcY).jitter_buffer_max_packets);
+  EXPECT_TRUE(GetRecvStreamConfig(kSsrcY).jitter_buffer_fast_accelerate);
 }
 
 TEST_P(WebRtcVoiceEngineTestFake, InitRecordingOnSend) {
@@ -3214,8 +3216,8 @@ TEST_P(WebRtcVoiceEngineTestFake, InitRecordingOnSend) {
   EXPECT_CALL(*adm_, InitRecording()).Times(1);
 
   std::unique_ptr<VoiceMediaSendChannelInterface> send_channel(
-      engine_->CreateSendChannel(env_, &call_, MediaConfig(), AudioOptions(),
-                                 CryptoOptions()));
+      engine_->CreateSendChannel(env_, &call_, MediaConfig(),
+                                 AudioChannelOptions(), CryptoOptions()));
 
   send_channel->SetSend(true);
 }
@@ -3225,7 +3227,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SkipInitRecordingOnSend) {
   EXPECT_CALL(*adm_, Recording()).Times(0);
   EXPECT_CALL(*adm_, InitRecording()).Times(0);
 
-  AudioOptions options;
+  AudioChannelOptions options;
   options.init_recording_on_send = false;
 
   std::unique_ptr<VoiceMediaSendChannelInterface> send_channel(
@@ -3235,134 +3237,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SkipInitRecordingOnSend) {
   send_channel->SetSend(true);
 }
 
-TEST_P(WebRtcVoiceEngineTestFake, SetOptionOverridesViaChannels) {
-  EXPECT_TRUE(SetupSendStream());
-  EXPECT_CALL(*adm_, BuiltInAECIsAvailable())
-      .Times(use_null_apm_ ? 4 : 8)
-      .WillRepeatedly(Return(false));
-  EXPECT_CALL(*adm_, BuiltInAGCIsAvailable())
-      .Times(use_null_apm_ ? 7 : 8)
-      .WillRepeatedly(Return(false));
-  EXPECT_CALL(*adm_, BuiltInNSIsAvailable())
-      .Times(use_null_apm_ ? 5 : 8)
-      .WillRepeatedly(Return(false));
-  EXPECT_CALL(*adm_, RecordingIsInitialized())
-      .Times(2)
-      .WillRepeatedly(Return(false));
 
-  EXPECT_CALL(*adm_, Recording()).Times(2).WillRepeatedly(Return(false));
-  EXPECT_CALL(*adm_, InitRecording()).Times(2).WillRepeatedly(Return(0));
-
-  std::unique_ptr<VoiceMediaSendChannelInterface> send_channel1(
-      engine_->CreateSendChannel(env_, &call_, MediaConfig(), AudioOptions(),
-                                 CryptoOptions()));
-  std::unique_ptr<VoiceMediaSendChannelInterface> send_channel2(
-      engine_->CreateSendChannel(env_, &call_, MediaConfig(), AudioOptions(),
-                                 CryptoOptions()));
-
-  // Have to add a stream to make SetSend work.
-  StreamParams stream1;
-  stream1.ssrcs.push_back(1);
-  send_channel1->AddSendStream(stream1);
-  StreamParams stream2;
-  stream2.ssrcs.push_back(2);
-  send_channel2->AddSendStream(stream2);
-
-  // AEC and AGC and NS
-  AudioSenderParameter parameters_options_all = send_parameters_;
-  parameters_options_all.options.echo_cancellation = true;
-  parameters_options_all.options.auto_gain_control = true;
-  parameters_options_all.options.noise_suppression = true;
-  EXPECT_TRUE(send_channel1->SetSenderParameters(parameters_options_all));
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    VerifyGainControlEnabledCorrectly();
-    EXPECT_TRUE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-    EXPECT_EQ(parameters_options_all.options,
-              SendImplFromPointer(send_channel1.get())->options());
-    EXPECT_TRUE(send_channel2->SetSenderParameters(parameters_options_all));
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    VerifyGainControlEnabledCorrectly();
-    EXPECT_EQ(parameters_options_all.options,
-              SendImplFromPointer(send_channel2.get())->options());
-  }
-
-  // unset NS
-  AudioSenderParameter parameters_options_no_ns = send_parameters_;
-  parameters_options_no_ns.options.noise_suppression = false;
-  EXPECT_TRUE(send_channel1->SetSenderParameters(parameters_options_no_ns));
-  AudioOptions expected_options = parameters_options_all.options;
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    EXPECT_FALSE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-    VerifyGainControlEnabledCorrectly();
-    expected_options.echo_cancellation = true;
-    expected_options.auto_gain_control = true;
-    expected_options.noise_suppression = false;
-    EXPECT_EQ(expected_options,
-              SendImplFromPointer(send_channel1.get())->options());
-  }
-
-  // unset AGC
-  AudioSenderParameter parameters_options_no_agc = send_parameters_;
-  parameters_options_no_agc.options.auto_gain_control = false;
-  EXPECT_TRUE(send_channel2->SetSenderParameters(parameters_options_no_agc));
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    EXPECT_FALSE(apm_config_.gain_controller1.enabled);
-    EXPECT_TRUE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-    expected_options.echo_cancellation = true;
-    expected_options.auto_gain_control = false;
-    expected_options.noise_suppression = true;
-    EXPECT_EQ(expected_options,
-              SendImplFromPointer(send_channel2.get())->options());
-  }
-
-  EXPECT_TRUE(send_channel_->SetSenderParameters(parameters_options_all));
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    VerifyGainControlEnabledCorrectly();
-    EXPECT_TRUE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-  }
-
-  send_channel1->SetSend(true);
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    VerifyGainControlEnabledCorrectly();
-    EXPECT_FALSE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-  }
-
-  send_channel2->SetSend(true);
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    EXPECT_FALSE(apm_config_.gain_controller1.enabled);
-    EXPECT_TRUE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-  }
-
-  // Make sure settings take effect while we are sending.
-  AudioSenderParameter parameters_options_no_agc_nor_ns = send_parameters_;
-  parameters_options_no_agc_nor_ns.options.auto_gain_control = false;
-  parameters_options_no_agc_nor_ns.options.noise_suppression = false;
-  EXPECT_TRUE(
-      send_channel2->SetSenderParameters(parameters_options_no_agc_nor_ns));
-  if (!use_null_apm_) {
-    VerifyEchoCancellationSettings(/*enabled=*/true);
-    EXPECT_FALSE(apm_config_.gain_controller1.enabled);
-    EXPECT_FALSE(apm_config_.noise_suppression.enabled);
-    EXPECT_EQ(apm_config_.noise_suppression.level, kDefaultNsLevel);
-    expected_options.echo_cancellation = true;
-    expected_options.auto_gain_control = false;
-    expected_options.noise_suppression = false;
-    EXPECT_EQ(expected_options,
-              SendImplFromPointer(send_channel2.get())->options());
-  }
-}
 
 // This test verifies DSCP settings are properly applied on voice media channel.
 TEST_P(WebRtcVoiceEngineTestFake, TestSetDscpOptions) {
@@ -3372,16 +3247,16 @@ TEST_P(WebRtcVoiceEngineTestFake, TestSetDscpOptions) {
   std::unique_ptr<VoiceMediaSendChannelInterface> channel;
   RtpParameters parameters;
 
-  channel = engine_->CreateSendChannel(env_, &call_, config, AudioOptions(),
-                                       CryptoOptions());
+  channel = engine_->CreateSendChannel(env_, &call_, config,
+                                       AudioChannelOptions(), CryptoOptions());
   channel->SetInterface(&network_interface);
   // Default value when DSCP is disabled should be DSCP_DEFAULT.
   EXPECT_EQ(DSCP_DEFAULT, network_interface.dscp());
   channel->SetInterface(nullptr);
 
   config.enable_dscp = true;
-  channel = engine_->CreateSendChannel(env_, &call_, config, AudioOptions(),
-                                       CryptoOptions());
+  channel = engine_->CreateSendChannel(env_, &call_, config,
+                                       AudioChannelOptions(), CryptoOptions());
   channel->SetInterface(&network_interface);
   EXPECT_EQ(DSCP_DEFAULT, network_interface.dscp());
 
@@ -3409,8 +3284,8 @@ TEST_P(WebRtcVoiceEngineTestFake, TestSetDscpOptions) {
   // Verify that setting the option to false resets the
   // DiffServCodePoint.
   config.enable_dscp = false;
-  channel = engine_->CreateSendChannel(env_, &call_, config, AudioOptions(),
-                                       CryptoOptions());
+  channel = engine_->CreateSendChannel(env_, &call_, config,
+                                       AudioChannelOptions(), CryptoOptions());
   channel->SetInterface(&network_interface);
   // Default value when DSCP is disabled should be DSCP_DEFAULT.
   EXPECT_EQ(DSCP_DEFAULT, network_interface.dscp());
@@ -3807,12 +3682,12 @@ TEST(WebRtcVoiceEngineTest, StartupShutdown) {
     AutoInitTerminate init_term(engine);
     std::unique_ptr<Call> call = Call::Create(CallConfig(env));
     std::unique_ptr<VoiceMediaSendChannelInterface> send_channel =
-        engine.CreateSendChannel(env, call.get(), MediaConfig(), AudioOptions(),
-                                 CryptoOptions());
+        engine.CreateSendChannel(env, call.get(), MediaConfig(),
+                                 AudioChannelOptions(), CryptoOptions());
     EXPECT_TRUE(send_channel);
     std::unique_ptr<VoiceMediaReceiveChannelInterface> receive_channel =
         engine.CreateReceiveChannel(env, call.get(), MediaConfig(),
-                                    AudioOptions(), CryptoOptions());
+                                    AudioChannelOptions(), CryptoOptions());
     EXPECT_TRUE(receive_channel);
   }
 }
@@ -3835,11 +3710,11 @@ TEST(WebRtcVoiceEngineTest, StartupShutdownWithExternalADM) {
       std::unique_ptr<Call> call = Call::Create(CallConfig(env));
       std::unique_ptr<VoiceMediaSendChannelInterface> send_channel =
           engine.CreateSendChannel(env, call.get(), MediaConfig(),
-                                   AudioOptions(), CryptoOptions());
+                                   AudioChannelOptions(), CryptoOptions());
       EXPECT_TRUE(send_channel);
       std::unique_ptr<VoiceMediaReceiveChannelInterface> receive_channel =
           engine.CreateReceiveChannel(env, call.get(), MediaConfig(),
-                                      AudioOptions(), CryptoOptions());
+                                      AudioChannelOptions(), CryptoOptions());
       EXPECT_TRUE(receive_channel);
     }
     // The engine/channel should have dropped their references.
@@ -3913,7 +3788,7 @@ TEST(WebRtcVoiceEngineTest, Has32Channels) {
     while (channels.size() < 32) {
       std::unique_ptr<VoiceMediaSendChannelInterface> channel =
           engine.CreateSendChannel(env, call.get(), MediaConfig(),
-                                   AudioOptions(), CryptoOptions());
+                                   AudioChannelOptions(), CryptoOptions());
       if (!channel)
         break;
       channels.emplace_back(std::move(channel));
@@ -3945,7 +3820,7 @@ TEST(WebRtcVoiceEngineTest, SetRecvCodecs) {
     AutoInitTerminate init_term(engine);
     std::unique_ptr<Call> call = Call::Create(CallConfig(env));
     WebRtcVoiceReceiveChannel channel(env, &engine, MediaConfig(),
-                                      AudioOptions(), CryptoOptions(),
+                                      AudioChannelOptions(), CryptoOptions(),
                                       call.get());
     AudioReceiverParameters parameters;
     parameters.codecs = ReceiveCodecsWithId(engine);
@@ -3971,8 +3846,9 @@ TEST(WebRtcVoiceEngineTest, SetRtpSendParametersMaxBitrate) {
     call_config.audio_state = AudioState::Create(config);
   }
   std::unique_ptr<Call> call = Call::Create(std::move(call_config));
-  WebRtcVoiceSendChannel channel(env, &engine, MediaConfig(), AudioOptions(),
-                                 CryptoOptions(), call.get());
+  WebRtcVoiceSendChannel channel(env, &engine, MediaConfig(),
+                                 AudioChannelOptions(), CryptoOptions(),
+                                 call.get());
   {
     AudioSenderParameter params;
     params.codecs.push_back(CreateAudioCodec(1, "opus", 48000, 2));

@@ -184,17 +184,6 @@ void CopyConstraintsIntoAudioOptions(const MediaConstraints* constraints,
                              &options->highpass_filter);
   ConstraintToOptional<bool>(constraints, MediaConstraints::kAudioMirroring,
                              &options->stereo_swapping);
-  ConstraintToOptional<std::string>(
-      constraints, MediaConstraints::kAudioNetworkAdaptorConfig,
-      &options->audio_network_adaptor_config);
-  // When `kAudioNetworkAdaptorConfig` is defined, it both means that audio
-  // network adaptor is desired, and provides the config string.
-  if (options->audio_network_adaptor_config) {
-    options->audio_network_adaptor = true;
-  }
-  ConstraintToOptional<bool>(constraints,
-                             MediaConstraints::kInitAudioRecordingOnSend,
-                             &options->init_recording_on_send);
 }
 
 bool CopyConstraintsIntoOfferAnswerOptions(

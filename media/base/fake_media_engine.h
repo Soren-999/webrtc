@@ -522,14 +522,14 @@ class FakeVoiceMediaReceiveChannel
     int event_code;
     int duration;
   };
-  FakeVoiceMediaReceiveChannel(const AudioOptions& options,
+  FakeVoiceMediaReceiveChannel(const AudioChannelOptions& options,
                                TaskQueueBase* network_thread);
   ~FakeVoiceMediaReceiveChannel() override;
 
   // Test methods
   const std::vector<Codec>& recv_codecs() const;
   const std::vector<DtmfInfo>& dtmf_info_queue() const;
-  const AudioOptions& options() const;
+  const AudioChannelOptions& options() const;
   int max_bps() const;
   bool HasSource(uint32_t ssrc) const;
 
@@ -593,13 +593,13 @@ class FakeVoiceMediaReceiveChannel
 
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetMaxSendBandwidth(int bps);
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioChannelOptions& options) override;
 
   std::vector<Codec> recv_codecs_;
   std::map<uint32_t, double> output_scalings_;
   std::map<uint32_t, int> output_delays_;
   std::vector<DtmfInfo> dtmf_info_queue_;
-  AudioOptions options_;
+  AudioChannelOptions options_;
   std::map<uint32_t, std::unique_ptr<VoiceChannelAudioSink>> local_sinks_;
   std::unique_ptr<AudioSinkInterface> sink_;
   int max_bps_;
@@ -615,13 +615,13 @@ class FakeVoiceMediaSendChannel
     int event_code;
     int duration;
   };
-  FakeVoiceMediaSendChannel(const AudioOptions& options,
+  FakeVoiceMediaSendChannel(const AudioChannelOptions& options,
                             TaskQueueBase* network_thread);
   ~FakeVoiceMediaSendChannel() override;
 
   const std::vector<Codec>& send_codecs() const;
   const std::vector<DtmfInfo>& dtmf_info_queue() const;
-  const AudioOptions& options() const;
+  const AudioChannelOptions& options() const;
   int max_bps() const;
   bool HasSource(uint32_t ssrc) const;
   bool GetOutputVolume(uint32_t ssrc, double* volume);
@@ -637,12 +637,12 @@ class FakeVoiceMediaSendChannel
   bool SetSend(bool send) override;
   bool SetAudioSend(uint32_t ssrc,
                     bool enable,
-                    const AudioOptions* options,
+                    const AudioChannelOptions* options,
                     AudioSource* source) override;
 
   bool CanInsertDtmf() override;
   bool InsertDtmf(uint32_t ssrc, int event_code, int duration) override;
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioChannelOptions& options) override;
 
   bool SenderNackEnabled() const override { return false; }
   bool SenderNonSenderRttEnabled() const override { return false; }
@@ -682,7 +682,7 @@ class FakeVoiceMediaSendChannel
   std::map<uint32_t, double> output_scalings_;
   std::map<uint32_t, int> output_delays_;
   std::vector<DtmfInfo> dtmf_info_queue_;
-  AudioOptions options_;
+  AudioChannelOptions options_;
   std::map<uint32_t, std::unique_ptr<VoiceChannelAudioSink>> local_sinks_;
   int max_bps_;
 };
@@ -825,7 +825,7 @@ class FakeVoiceEngine : public VoiceEngineInterface {
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options,
       absl::AnyInvocable<void()> parameters_changed_callback =
           nullptr) override;
@@ -833,7 +833,7 @@ class FakeVoiceEngine : public VoiceEngineInterface {
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options) override;
 
   // TODO(ossu): For proper testing, These should either individually settable
@@ -854,6 +854,7 @@ class FakeVoiceEngine : public VoiceEngineInterface {
   bool StartAecDump(FileWrapper file, int64_t max_size_bytes) override;
   void StopAecDump() override;
   std::optional<AudioDeviceModule::Stats> GetAudioDeviceStats() override;
+  void ApplyGlobalOptions(const AudioOptions& options) override;
   std::vector<RtpHeaderExtensionCapability> GetRtpHeaderExtensions(
       const FieldTrialsView* field_trials) const override;
   void SetRtpHeaderExtensions(
