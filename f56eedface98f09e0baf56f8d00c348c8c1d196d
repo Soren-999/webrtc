@@ -380,6 +380,30 @@
       },
       "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7de28d3_8f07754a",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:25:45Z",
+      "side": 1,
+      "message": "I added an update to the documentation in `api/peer_connection_interface.h` to make this clearer.",
+      "parentUuid": "ede13d15_8d900dec",
+      "range": {
+        "startLine": 185,
+        "startChar": 59,
+        "endLine": 186,
+        "endChar": 32
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
