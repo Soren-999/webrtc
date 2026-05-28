@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf987f13_3f3466c7",
+        "filename": "modules/audio_device/include/test_audio_device.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2026-05-28T19:21:15Z",
+      "side": 1,
+      "message": "I understood that we forgot to wrap `*(end - 1)` with `std::abs(...)`",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d28680d2_ae06407b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/include/test_audio_device.cc",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "        if (std::abs(*(end - 1)) \u003e kAmplitudeThreshold) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf0c2475465fcabb1d13423830ac5058c2ceebea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
