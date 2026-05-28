@@ -18,6 +18,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baa021f_d93bdf74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "I\u0027ve added a basic ascii diagram to the CL description. Maybe it\u0027s helpful - maybe not 😊\n\nSplitting AudioOptions into two distinct structs would have been ideal but, because AudioOptions is a public API (api/audio_options.h) heavily used by downstream projects, it\u0027s not feasible. It is how I started out with this CL though, but had to back out of it.\n\nBut, yes, AudioOptions historically coupled global processing parameters (AEC, AGC, NS) and channel-specific stream options (jitter buffer, ANA). Because the APM is a single shared engine-level component, calling ApplyOptions from the channel level caused channel-specific actions to leak and potentially overwrite global APM state.\n\nThis CL establishes a logical split: global options are stored at the engine level and configured once via ApplyGlobalOptions, while channel-specific options are handled at the channel level and no longer applied to the global engine options.",
+      "parentUuid": "2047cd38_8ba00f6d",
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52794a29_5c82030d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "```\n[Before Decoupling]\n+--------------------------------------------------------------+\n| AudioOptions (combined struct: AEC/AGC/NS + Jitter/ANA)      |\n+--------------------------------------------------------------+\n  /                                                    \\\n / (re-applied dynamically via engine()-\u003eApplyOptions)  \\\nv                                                        v\nWebRtcVoiceEngine (Global APM)                           VoiceSend/ReceiveChannel (Local Stream)\n- Global APM gets overwritten by local channel actions   - Channel options leak to global APM\n- Channels race/overwrite each other\u0027s global settings    - Terminate/Init resets all options\n\n\n[After Decoupling (This CL)]\n+-----------------------+                          +-----------------------+\n|  Global Options (APM) |                          |  Channel Options (ST) |\n|  - echo_cancellation  |                          |  - jitter_buffer      |\n|  - auto_gain_control  |                          |  - audio_network_adaptor|\n|  - noise_suppression  |                          +-----------------------+\n+-----------------------+                                      |\n           |                                                   | (applied locally)\n           v (ApplyGlobalOptions)                              v\n   WebRtcVoiceEngine (APM)                             VoiceSend/ReceiveChannel (Local)\n   - Stores inside global_options_                     - Never calls engine()-\u003eApplyOptions\n   - Preserved across Terminate/Init                   - No leakage or racing between streams\n```",
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07d66fc9_557d485b",
@@ -31,6 +66,30 @@
       "writtenOn": "2026-05-28T18:25:37Z",
       "side": 1,
       "message": "To me it is not clear how these are related to the global audio options.\n\nCan we document what is expected when these are specified together with the global audio options?",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a1cd44_779b9491",
+        "filename": "media/base/media_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "Done.\n\nThe behavior before this CL was that it was related to global options, but this CL changes it so that these per-channel options no longer overwrite the global options - they only apply to the channel.",
+      "parentUuid": "07d66fc9_557d485b",
       "range": {
         "startLine": 101,
         "startChar": 6,
@@ -66,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3130aebb_37edbd80",
+        "filename": "media/engine/fake_webrtc_call.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "These specific ones aren\u0027t related actually - just noticed this while doing earlier changes that have now been reverted, but since this is a \"fake\" test class I figured it wouldn\u0027t hurt to complete the implementation.\n\nI can revert this part if you prefer.",
+      "parentUuid": "ff0061b3_e3509766",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c18af959_a08ce0d0",
         "filename": "media/engine/webrtc_voice_engine.cc",
         "patchSetId": 10
@@ -77,6 +160,30 @@
       "writtenOn": "2026-05-28T18:25:37Z",
       "side": 1,
       "message": "As there is a mix between global and non-global options, I think it would be good to be as explicit as possible in the naming to distinguish between them.\n\nWould it be make sense here to rename options_ to global_options_ ?",
+      "range": {
+        "startLine": 609,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 10
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eeb1232_e08423c1",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "Done - renamed to global_options_",
+      "parentUuid": "c18af959_a08ce0d0",
       "range": {
         "startLine": 609,
         "startChar": 2,
@@ -110,6 +217,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e013e19_e67e62d2",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "Here, we do not want to call `engine()-\u003eApplyOptions(options_)` anymore. This is a case where per channel settings could overwrite the global state, so those duties have been moved to where the global config is applied.",
+      "parentUuid": "e0b035b6_35dd3e9b",
+      "range": {
+        "startLine": 1308,
+        "startChar": 2,
+        "endLine": 1308,
+        "endChar": 27
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17777cf9_498105b8",
@@ -123,6 +254,30 @@
       "writtenOn": "2026-05-28T18:25:37Z",
       "side": 1,
       "message": "I don\u0027t fully understand this change. Would we not want to call  \nengine()-\u003eApplyOptions(options_); \nif options_ are updated in the SetOptions call?",
+      "range": {
+        "startLine": 2266,
+        "startChar": 2,
+        "endLine": 2266,
+        "endChar": 27
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902fff09_5fbd531c",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "Same as before. Here, per receive channel options could overwrite global options if we do that (as well as compete with other channel\u0027s options).",
+      "parentUuid": "17777cf9_498105b8",
       "range": {
         "startLine": 2266,
         "startChar": 2,
@@ -158,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2f365d6_e64d3cb9",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "Good question - as you know, AEC is global.\n\nWith this CL, such settings have to be turned on/off via `ApplyGlobalOptions`.\n\nBefore this CL, that global state could be modified via the per-channel settings since they called `engine()-\u003eApplyOptions()` with the per-channel options. (I.e. if one channel had it off, another on, then the last one would win)",
+      "parentUuid": "0432e4f3_ed1336b9",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 64
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70f10d0d_97add44b",
         "filename": "pc/peer_connection_factory.cc",
         "patchSetId": 10
@@ -169,6 +348,30 @@
       "writtenOn": "2026-05-28T18:25:37Z",
       "side": 1,
       "message": "It seems like that with this CL, these options are elevated to become global audio options?\n\nIt would be good to document the CreateAudioSource method declaration in api/peer_connection_interface.h that this is the case.",
+      "range": {
+        "startLine": 185,
+        "startChar": 59,
+        "endLine": 186,
+        "endChar": 32
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede13d15_8d900dec",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 1,
+      "message": "this is not elevating them - this is connecting the global settings to the source that the settings are specified for. Note that this is the PeerConnectionFactory class.\n\nThe hierachy goes roughly like this:\n\nPeerConnectionFactory (global, )\n-\u003e PeerConnection (N, has a pointer to the Media Engine via the ConnectionContext)\n  -\u003e RtpTransceiver (N)\n    -\u003e Sender and receiver objects. (N)\n\nThe source is created via the factory and the audio options for the source match how the global media engine settings work today. In theory different sources could have different settings, but webrtc has a global media engine, so the audio sources are tied to the media engine.\n\nA factory however can have multiple peerconnections, peerconnections can have multiple transceivers and transceivers can have multiple channels (send and receive). Those channels then each have their own audio settings. Applying the settings in reverse from any of the channels, upwards and on the global object, is the pattern that this CL is removing.\n\nBeyond the reverse direction of applying the options, the previous architecture also places threading restrictions on the media engine and the channel objects, forcing the options to be applied in the same calling context/thread. Disconnecting these, allows channel objects to be constructed with their options applied without having to be in the context of the global object.",
+      "parentUuid": "70f10d0d_97add44b",
       "range": {
         "startLine": 185,
         "startChar": 59,

@@ -22,6 +22,30 @@
       },
       "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2f3042_e023adb0",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-28T21:24:10Z",
+      "side": 0,
+      "message": "Yes, this is intended. The stream-level options are already default-initialized within the stream/channel layer (specifically in `MediaConfig::Audio` and local fallbacks). Initializing them here was redundant because those options are channel-specific, not engine-level.",
+      "parentUuid": "a898e640_136d8508",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 547,
+        "endChar": 49
+      },
+      "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
