@@ -16,6 +16,24 @@
       "message": "trying to clean up a bit. None of these seem to be in use in Chrome.",
       "revId": "ec7efc7ec5ce305ca369f9d99a7c724c549dc22c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75048042_79e53a2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-28T12:22:32Z",
+      "side": 1,
+      "message": "probably not.\n\nbut note that `ABSL_DEPRECATE_AND_INLINE` no longer indicates that symbol is not used in chromium or WebRTC - in chromium that macro is patched not to mark symbol deprecated.\n\n(abseil uses the same macro to deprecate their api, and rolling abseil becomes hunt for still used symbols [in 3rd party] and undeprecating them, so I\u0027ve patch that macro instead)",
+      "parentUuid": "497b3ca2_b7950e44",
+      "revId": "ec7efc7ec5ce305ca369f9d99a7c724c549dc22c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
