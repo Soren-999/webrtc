@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497b3ca2_b7950e44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T12:18:08Z",
+      "side": 1,
+      "message": "trying to clean up a bit. None of these seem to be in use in Chrome.",
+      "revId": "ec7efc7ec5ce305ca369f9d99a7c724c549dc22c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
