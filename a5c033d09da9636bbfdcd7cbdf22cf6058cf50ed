@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254a81b7_a0f40557",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-28T08:51:50Z",
+      "side": 0,
+      "message": "why this code is absent in the new code?\n(setting audio/video options when `owned_send_channel_\u0027)",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 11
+      },
+      "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
