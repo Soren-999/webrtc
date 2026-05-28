@@ -166,7 +166,9 @@ DcSctpTransport::DcSctpTransport(
           [this](dcsctp::TimeoutID timeout_id) {
             socket_->HandleTimeout(timeout_id);
           }),
-      debug_name_(GetDebugName()) {
+      debug_name_(GetDebugName()),
+      port_elision_enabled_(
+          !env_.field_trials().IsDisabled("WebRTC-DataChannelPortElision")) {
   RTC_DCHECK_RUN_ON(network_thread_);
   ConnectTransportSignals();
 }
@@ -462,15 +464,24 @@ SendPacketStatus DcSctpTransport::SendPacketWithStatus(
   if (!transport_ || !transport_->writable())
     return SendPacketStatus::kError;
 
-  RTC_DLOG(LS_VERBOSE) << debug_name_ << "->SendPacket(length=" << data.size()
+  // Strip the source/destination port fields (first 4 bytes of the SCTP
+  // common header) when port elision is enabled. CRC validity is preserved
+  // because the peer will prepend the same 4 bytes on receive, recovering the
+  // byte-identical packet that dcsctp produced.
+  std::span<const uint8_t> wire = data;
+  if (port_elision_enabled_ && data.size() >= 4) {
+    wire = data.subspan(4);
+  }
+
+  RTC_DLOG(LS_VERBOSE) << debug_name_ << "->SendPacket(length=" << wire.size()
                        << ")";
 
   auto result =
-      transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
-                             data.size(), AsyncSocketPacketOptions(), 0);
+      transport_->SendPacket(reinterpret_cast<const char*>(wire.data()),
+                             wire.size(), AsyncSocketPacketOptions(), 0);
 
   if (result < 0) {
-    RTC_LOG(LS_WARNING) << debug_name_ << "->SendPacket(length=" << data.size()
+    RTC_LOG(LS_WARNING) << debug_name_ << "->SendPacket(length=" << wire.size()
                         << ") failed with error: " << transport_->GetError()
                         << ".";
 
@@ -751,9 +762,32 @@ void DcSctpTransport::OnTransportReadPacket(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->OnTransportReadPacket(), length="
                        << packet.payload().size();
-  if (socket_) {
-    socket_->ReceivePacket(packet.payload());
+  if (!socket_) {
+    return;
   }
+
+  if (port_elision_enabled_) {
+    // Reconstruct the source/destination ports that the peer stripped before
+    // sending. The peer wrote its `local_port` as the source and its
+    // `remote_port` as the destination; from our perspective those are our
+    // `remote_port` and `local_port` respectively. With these 4 bytes back in
+    // place the packet is byte-identical to what dcsctp generated on the
+    // peer, so the CRC32c that dcsctp included still validates.
+    const auto& opts = socket_->options();
+    const uint16_t src = static_cast<uint16_t>(opts.remote_port);
+    const uint16_t dst = static_cast<uint16_t>(opts.local_port);
+    std::vector<uint8_t> restored;
+    restored.reserve(packet.payload().size() + 4);
+    restored.push_back(static_cast<uint8_t>(src >> 8));
+    restored.push_back(static_cast<uint8_t>(src & 0xff));
+    restored.push_back(static_cast<uint8_t>(dst >> 8));
+    restored.push_back(static_cast<uint8_t>(dst & 0xff));
+    restored.insert(restored.end(), packet.payload().begin(),
+                    packet.payload().end());
+    socket_->ReceivePacket(restored);
+    return;
+  }
+  socket_->ReceivePacket(packet.payload());
 }
 
 void DcSctpTransport::MaybeConnectSocket() {

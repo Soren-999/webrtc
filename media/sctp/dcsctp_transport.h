@@ -152,6 +152,14 @@ class DcSctpTransport : public SctpTransportInternal,
   std::optional<std::vector<uint8_t>> local_init_;
   std::optional<std::vector<uint8_t>> remote_init_;
 
+  // Experimental: when true, the source/destination port fields (4 bytes) of
+  // the SCTP common header are stripped before handing the packet to DTLS,
+  // and reconstructed from `socket_->options()` before handing incoming
+  // packets to dcsctp. dcsctp itself is unaware. Both peers must agree (the
+  // negotiation is out of band via the field trial). Default on; disable with
+  // WebRTC-DataChannelPortElision/Disabled/.
+  const bool port_elision_enabled_;
+
   static dcsctp::DcSctpOptions CreateDcSctpOptions(
       const SctpOptions& options,
       const FieldTrialsView& field_trials);
