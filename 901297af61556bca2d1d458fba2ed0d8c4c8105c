@@ -16,6 +16,75 @@
       "message": "Updated path from relative to absolute GN path. Suprisingly it didnt cause for me any issue locally :/",
       "revId": "901297af61556bca2d1d458fba2ed0d8c4c8105c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e21e06d_91029e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T06:58:58Z",
+      "side": 1,
+      "message": "Looks good, just nittery.",
+      "revId": "901297af61556bca2d1d458fba2ed0d8c4c8105c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279f1102_aed4659d",
+        "filename": "modules/video_coding/sframe_packet_buffer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T06:58:58Z",
+      "side": 1,
+      "message": "Nit: Auto should be used sparingly. https://google.github.io/styleguide/cppguide.html#Type_deduction",
+      "fixSuggestions": [
+        {
+          "fixId": "2afaedfa_d7300060",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/sframe_packet_buffer.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  if (std::optional\u003cSFramePacketBuffer::AssembledFrame\u003e frame \u003d\n          FindFrame(seq_num)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "901297af61556bca2d1d458fba2ed0d8c4c8105c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64283fd9_cf9a88ed",
+        "filename": "modules/video_coding/sframe_packet_buffer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T06:58:58Z",
+      "side": 1,
+      "message": "Nit: I find these names readable, but an old-style programmer might find the values confusing - consider making \"IsStart\" have value 0 for kNotStart and 1 for kStart. Same for IsEnd. This should have no source code impact otherwise.",
+      "revId": "901297af61556bca2d1d458fba2ed0d8c4c8105c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
