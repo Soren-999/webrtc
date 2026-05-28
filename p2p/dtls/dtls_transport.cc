@@ -710,12 +710,22 @@ int DtlsTransportInternalImpl::SendPacket(
 
 void DtlsTransportInternalImpl::DisableDtlsInStun() {
   dtls_in_stun_ = false;
+  peer_supports_dtls_in_stun_ = false;
   if (ice_transport_) {
     ice_transport_->internal()->ResetDtlsStunPiggybackCallbacks();
   }
   if (downward_) {
     downward_->SetDtlsStunPiggybackController(nullptr);
   }
+}
+
+void DtlsTransportInternalImpl::MaybeStartDtlsInStun() {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  if (peer_supports_dtls_in_stun_) {
+    return;
+  }
+  peer_supports_dtls_in_stun_ = true;
+  MaybeStartDtls();
 }
 
 IceTransportInternal* DtlsTransportInternalImpl::ice_transport() {
@@ -903,6 +913,10 @@ void DtlsTransportInternalImpl::OnReadPacket(PacketTransportInternal* transport,
   RTC_DCHECK_RUN_ON(&thread_checker_);
   RTC_DCHECK(transport == ice_transport());
 
+  if (piggybacked) {
+    peer_supports_dtls_in_stun_ = true;
+  }
+
   if (!dtls_active_) {
     // Not doing DTLS.
     NotifyPacketReceived(packet);
@@ -1073,7 +1087,8 @@ void DtlsTransportInternalImpl::OnNetworkRouteChanged(
 void DtlsTransportInternalImpl::MaybeStartDtls() {
   //  When adding the DTLS handshake in STUN we want to call StartSSL even
   //  before the ICE transport is ready.
-  if (dtls_ && (ice_transport()->writable() || dtls_in_stun_)) {
+  if (dtls_ && (ice_transport()->writable() ||
+                (dtls_in_stun_ && peer_supports_dtls_in_stun_))) {
     ConfigureHandshakeTimeout();
 
     RTC_LOG(LS_INFO)
