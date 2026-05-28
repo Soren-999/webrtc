@@ -48,21 +48,29 @@ constexpr size_t kExpectedDescriptorCount = 4;
 */
 
 SctpPacket::Builder::Builder(VerificationTag verification_tag,
-                             const DcSctpOptions& options)
+                             const DcSctpOptions& options,
+                             bool elide_ports)
     : verification_tag_(verification_tag),
       source_port_(options.local_port),
       dest_port_(options.remote_port),
+      elide_ports_(elide_ports),
       max_packet_size_(RoundDownTo4(options.mtu)) {}
 
 SctpPacket::Builder& SctpPacket::Builder::Add(const Chunk& chunk) {
   if (out_.empty()) {
     out_.reserve(max_packet_size_);
-    out_.resize(SctpPacket::kHeaderSize);
-    BoundedByteWriter<kHeaderSize> buffer(out_);
-    buffer.Store16<0>(source_port_);
-    buffer.Store16<2>(dest_port_);
-    buffer.Store32<4>(*verification_tag_);
-    // Checksum is at offset 8 - written when calling Build(), if configured.
+    out_.resize(header_size());
+    if (elide_ports_) {
+      BoundedByteWriter<kElidedHeaderSize> buffer(out_);
+      buffer.Store32<0>(*verification_tag_);
+      // Checksum is at offset 4 - written when calling Build(), if configured.
+    } else {
+      BoundedByteWriter<kHeaderSize> buffer(out_);
+      buffer.Store16<0>(source_port_);
+      buffer.Store16<2>(dest_port_);
+      buffer.Store32<4>(*verification_tag_);
+      // Checksum is at offset 8 - written when calling Build(), if configured.
+    }
   }
   RTC_DCHECK(IsDivisibleBy4(out_.size()));
 
@@ -80,7 +88,7 @@ SctpPacket::Builder& SctpPacket::Builder::Add(const Chunk& chunk) {
 size_t SctpPacket::Builder::bytes_remaining() const {
   if (out_.empty()) {
     // The packet header (CommonHeader) hasn't been written yet:
-    return max_packet_size_ - kHeaderSize;
+    return max_packet_size_ - header_size();
   } else if (out_.size() > max_packet_size_) {
     RTC_DCHECK_NOTREACHED() << "Exceeded max size, data=" << out_.size()
                             << ", max_size=" << max_packet_size_;
@@ -95,7 +103,11 @@ std::vector<uint8_t> SctpPacket::Builder::Build(bool write_checksum) {
 
   if (!out.empty() && write_checksum) {
     uint32_t crc = GenerateCrc32C(out);
-    BoundedByteWriter<kHeaderSize>(out).Store32<8>(crc);
+    if (elide_ports_) {
+      BoundedByteWriter<kElidedHeaderSize>(out).Store32<4>(crc);
+    } else {
+      BoundedByteWriter<kHeaderSize>(out).Store32<8>(crc);
+    }
   }
 
   RTC_DCHECK(out.size() <= max_packet_size_)
@@ -106,20 +118,32 @@ std::vector<uint8_t> SctpPacket::Builder::Build(bool write_checksum) {
 }
 
 std::optional<SctpPacket> SctpPacket::Parse(std::span<const uint8_t> data,
-                                            const DcSctpOptions& options) {
-  if (data.size() < kHeaderSize + kChunkTlvHeaderSize ||
+                                            const DcSctpOptions& options,
+                                            bool elide_ports) {
+  const size_t header_size = elide_ports ? kElidedHeaderSize : kHeaderSize;
+  if (data.size() < header_size + kChunkTlvHeaderSize ||
       data.size() > kMaxUdpPacketSize) {
     RTC_DLOG(LS_WARNING) << "Invalid packet size";
     return std::nullopt;
   }
 
-  BoundedByteReader<kHeaderSize> reader(data);
-
   CommonHeader common_header;
-  common_header.source_port = reader.Load16<0>();
-  common_header.destination_port = reader.Load16<2>();
-  common_header.verification_tag = VerificationTag(reader.Load32<4>());
-  common_header.checksum = reader.Load32<8>();
+  if (elide_ports) {
+    BoundedByteReader<kElidedHeaderSize> reader(data);
+    // Ports were not transmitted; reconstruct from local options. Note the
+    // swap: the peer's source becomes our remote, and its destination is our
+    // local.
+    common_header.source_port = static_cast<uint16_t>(options.remote_port);
+    common_header.destination_port = static_cast<uint16_t>(options.local_port);
+    common_header.verification_tag = VerificationTag(reader.Load32<0>());
+    common_header.checksum = reader.Load32<4>();
+  } else {
+    BoundedByteReader<kHeaderSize> reader(data);
+    common_header.source_port = reader.Load16<0>();
+    common_header.destination_port = reader.Load16<2>();
+    common_header.verification_tag = VerificationTag(reader.Load32<4>());
+    common_header.checksum = reader.Load32<8>();
+  }
 
   // Create a copy of the packet, which will be held by this object.
   std::vector<uint8_t> data_copy =
@@ -136,7 +160,11 @@ std::optional<SctpPacket> SctpPacket::Parse(std::span<const uint8_t> data,
     // CRC32c checksum value for this association.
   } else {
     // Verify the checksum. The checksum field must be zero when that's done.
-    BoundedByteWriter<kHeaderSize>(data_copy).Store32<8>(0);
+    if (elide_ports) {
+      BoundedByteWriter<kElidedHeaderSize>(data_copy).Store32<4>(0);
+    } else {
+      BoundedByteWriter<kHeaderSize>(data_copy).Store32<8>(0);
+    }
     uint32_t calculated_checksum = GenerateCrc32C(data_copy);
     if (calculated_checksum != common_header.checksum) {
       RTC_DLOG(LS_WARNING) << webrtc::StringFormat(
@@ -146,8 +174,13 @@ std::optional<SctpPacket> SctpPacket::Parse(std::span<const uint8_t> data,
       return std::nullopt;
     }
     // Restore the checksum in the header.
-    BoundedByteWriter<kHeaderSize>(data_copy).Store32<8>(
-        common_header.checksum);
+    if (elide_ports) {
+      BoundedByteWriter<kElidedHeaderSize>(data_copy).Store32<4>(
+          common_header.checksum);
+    } else {
+      BoundedByteWriter<kHeaderSize>(data_copy).Store32<8>(
+          common_header.checksum);
+    }
   }
 
   // Validate and parse the chunk headers in the message.
@@ -162,7 +195,7 @@ std::optional<SctpPacket> SctpPacket::Parse(std::span<const uint8_t> data,
   std::vector<ChunkDescriptor> descriptors;
   descriptors.reserve(kExpectedDescriptorCount);
   std::span<const uint8_t> descriptor_data =
-      std::span<const uint8_t>(data_copy).subspan(kHeaderSize);
+      std::span<const uint8_t>(data_copy).subspan(header_size);
   while (!descriptor_data.empty()) {
     if (descriptor_data.size() < kChunkTlvHeaderSize) {
       RTC_DLOG(LS_WARNING) << "Too small chunk";

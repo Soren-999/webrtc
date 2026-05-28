@@ -75,7 +75,8 @@ class TransmissionControlBlock : public Context {
   }
   void ClearTxErrorCounter() override { tx_error_counter_.Clear(); }
   SctpPacket::Builder PacketBuilder() const override {
-    return SctpPacket::Builder(peer_verification_tag_, options_);
+    return SctpPacket::Builder(peer_verification_tag_, options_,
+                               /*elide_ports=*/ShouldElidePorts());
   }
   bool HasTooManyTxErrors() const override {
     return tx_error_counter_.IsExhausted();
@@ -83,6 +84,15 @@ class TransmissionControlBlock : public Context {
   void Send(SctpPacket::Builder& builder) override {
     packet_sender_.Send(builder,
                         /*write_checksum=*/!capabilities_.zero_checksum);
+  }
+
+  // Returns true when both peers have negotiated port elision AND this socket
+  // has reached the established state, meaning subsequent outgoing packets
+  // can safely omit the source/destination port fields. The COOKIE-ACK path
+  // bypasses this by constructing a non-eliding Builder explicitly, because
+  // the peer is still in COOKIE-ECHOED state when it arrives.
+  bool ShouldElidePorts() const {
+    return capabilities_.port_elision && is_connection_established_();
   }
 
   // Other accessors
@@ -136,7 +146,8 @@ class TransmissionControlBlock : public Context {
   // present, then only one packet will be sent, with this chunk as the first
   // chunk.
   void SendBufferedPackets(webrtc::Timestamp now) {
-    SctpPacket::Builder builder(peer_verification_tag_, options_);
+    SctpPacket::Builder builder(peer_verification_tag_, options_,
+                                /*elide_ports=*/ShouldElidePorts());
     SendBufferedPackets(builder, now);
   }
 

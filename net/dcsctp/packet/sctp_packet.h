@@ -35,7 +35,10 @@ struct CommonHeader {
 // Represents an immutable (received or to-be-sent) SCTP packet.
 class SctpPacket {
  public:
+  // RFC 9260 common header: src port + dst port + verification tag + checksum.
   static constexpr size_t kHeaderSize = 12;
+  // Experimental port-elided header: verification tag + checksum only.
+  static constexpr size_t kElidedHeaderSize = 8;
 
   struct ChunkDescriptor {
     ChunkDescriptor(uint8_t type, uint8_t flags, std::span<const uint8_t> data)
@@ -53,7 +56,9 @@ class SctpPacket {
   // Used for building SctpPacket, as those are immutable.
   class Builder {
    public:
-    Builder(VerificationTag verification_tag, const DcSctpOptions& options);
+    Builder(VerificationTag verification_tag,
+            const DcSctpOptions& options,
+            bool elide_ports = false);
 
     Builder(Builder&& other) = default;
     Builder& operator=(Builder&& other) = default;
@@ -74,19 +79,29 @@ class SctpPacket {
     // as the packet's checksum, instead of the crc32c value.
     std::vector<uint8_t> Build(bool write_checksum = true);
 
+    bool elide_ports() const { return elide_ports_; }
+
    private:
+    size_t header_size() const {
+      return elide_ports_ ? kElidedHeaderSize : kHeaderSize;
+    }
+
     VerificationTag verification_tag_;
     uint16_t source_port_;
     uint16_t dest_port_;
+    bool elide_ports_;
     // The maximum packet size is always even divisible by four, as chunks are
     // always padded to a size even divisible by four.
     size_t max_packet_size_;
     std::vector<uint8_t> out_;
   };
 
-  // Parses `data` as an SCTP packet and returns it if it validates.
+  // Parses `data` as an SCTP packet and returns it if it validates. If
+  // `elide_ports` is true, the input is expected to omit the source/dest port
+  // fields; they are reconstructed from `options.remote_port`/`local_port`.
   static std::optional<SctpPacket> Parse(std::span<const uint8_t> data,
-                                         const DcSctpOptions& options);
+                                         const DcSctpOptions& options,
+                                         bool elide_ports = false);
 
   // Returns the SCTP common header.
   const CommonHeader& common_header() const { return common_header_; }

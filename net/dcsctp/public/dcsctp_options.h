@@ -226,6 +226,14 @@ struct DcSctpOptions {
   ZeroChecksumAlternateErrorDetectionMethod
       zero_checksum_alternate_error_detection_method =
           ZeroChecksumAlternateErrorDetectionMethod::None();
+
+  // Experimental: advertise willingness to receive post-handshake SCTP
+  // packets with elided source/destination ports (saving 4 bytes per packet).
+  // Both peers must enable this for the capability to take effect. The
+  // receiver reconstructs the ports from `local_port` and `remote_port`,
+  // so those must match what the peer advertises in its corresponding
+  // `remote_port`/`local_port` fields.
+  bool enable_port_elision = false;
 };
 }  // namespace dcsctp
 

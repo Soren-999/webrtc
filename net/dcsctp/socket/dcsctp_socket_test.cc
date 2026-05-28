@@ -3246,6 +3246,92 @@ TEST_P(DcSctpSocketParametrizedTest, AllPacketsAfterConnectHaveZeroChecksum) {
   MaybeHandoverSocketAndSendMessage(a, std::move(z));
 }
 
+TEST_P(DcSctpSocketParametrizedTest, PortElisionMetricsAreSet) {
+  std::vector<std::pair<bool, bool>> combinations = {
+      {false, false}, {false, true}, {true, false}, {true, true}};
+  for (const auto& [a_enable, z_enable] : combinations) {
+    DcSctpOptions a_options = {.enable_port_elision = a_enable};
+    DcSctpOptions z_options = {.enable_port_elision = z_enable};
+
+    SocketUnderTest a("A", a_options);
+    auto z = std::make_unique<SocketUnderTest>("Z", z_options);
+
+    ConnectSockets(a, *z);
+    z = MaybeHandoverSocket(std::move(z));
+
+    EXPECT_EQ(a.socket.GetMetrics()->uses_port_elision, a_enable && z_enable);
+    EXPECT_EQ(z->socket.GetMetrics()->uses_port_elision, a_enable && z_enable);
+  }
+}
+
+TEST(DcSctpSocketTest, HandshakeChunksUseFullHeaderWithPortElision) {
+  DcSctpOptions options = {.enable_port_elision = true};
+  SocketUnderTest a("A", options);
+  SocketUnderTest z("Z", options);
+
+  a.socket.Connect();
+  std::vector<uint8_t> init = a.cb.ConsumeSentPacket();
+  EXPECT_TRUE(
+      SctpPacket::Parse(init, options, /*elide_ports=*/false).has_value());
+  z.socket.ReceivePacket(init);
+
+  std::vector<uint8_t> init_ack = z.cb.ConsumeSentPacket();
+  EXPECT_TRUE(
+      SctpPacket::Parse(init_ack, options, /*elide_ports=*/false).has_value());
+  a.socket.ReceivePacket(init_ack);
+
+  std::vector<uint8_t> cookie_echo = a.cb.ConsumeSentPacket();
+  EXPECT_TRUE(SctpPacket::Parse(cookie_echo, options, /*elide_ports=*/false)
+                  .has_value());
+  z.socket.ReceivePacket(cookie_echo);
+
+  std::vector<uint8_t> cookie_ack = z.cb.ConsumeSentPacket();
+  // COOKIE-ACK must use the full header even though the responder has
+  // transitioned to ESTABLISHED by this point, because the initiator is still
+  // in COOKIE-ECHOED state and would mis-parse an elided header.
+  EXPECT_TRUE(SctpPacket::Parse(cookie_ack, options, /*elide_ports=*/false)
+                  .has_value());
+}
+
+TEST(DcSctpSocketTest, DataAfterHandshakeUsesElidedHeader) {
+  DcSctpOptions options = {.enable_port_elision = true};
+  SocketUnderTest a("A", options);
+  SocketUnderTest z("Z", options);
+
+  ConnectSockets(a, z);
+
+  std::vector<uint8_t> payload(a.options.mtu - 100);
+  a.socket.Send(DcSctpMessage(StreamID(1), PPID(53), payload), {});
+
+  std::vector<uint8_t> data = a.cb.ConsumeSentPacket();
+  // Should parse only as the elided 8-byte header form.
+  EXPECT_TRUE(
+      SctpPacket::Parse(data, options, /*elide_ports=*/true).has_value());
+
+  // The peer must accept the elided packet.
+  z.socket.ReceivePacket(data);
+  std::optional<DcSctpMessage> received = z.cb.ConsumeReceivedMessage();
+  ASSERT_TRUE(received.has_value());
+  EXPECT_EQ(received->payload().size(), payload.size());
+}
+
+TEST(DcSctpSocketTest, DataAfterHandshakeKeepsFullHeaderWithoutNegotiation) {
+  // If only one side enables port elision, packets keep the standard header.
+  DcSctpOptions a_options = {.enable_port_elision = true};
+  DcSctpOptions z_options = {.enable_port_elision = false};
+  SocketUnderTest a("A", a_options);
+  SocketUnderTest z("Z", z_options);
+
+  ConnectSockets(a, z);
+
+  std::vector<uint8_t> payload(a.options.mtu - 100);
+  a.socket.Send(DcSctpMessage(StreamID(1), PPID(53), payload), {});
+
+  std::vector<uint8_t> data = a.cb.ConsumeSentPacket();
+  EXPECT_TRUE(
+      SctpPacket::Parse(data, a_options, /*elide_ports=*/false).has_value());
+}
+
 TEST(DcSctpSocketTest, HandlesForwardTsnOutOfOrderWithStreamResetting) {
   // This test ensures that receiving FORWARD-TSN and RECONFIG out of order is
   // handled correctly.

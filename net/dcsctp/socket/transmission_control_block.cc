@@ -325,6 +325,7 @@ void TransmissionControlBlock::AddHandoverState(
   state.capabilities.message_interleaving = capabilities_.message_interleaving;
   state.capabilities.reconfig = capabilities_.reconfig;
   state.capabilities.zero_checksum = capabilities_.zero_checksum;
+  state.capabilities.port_elision = capabilities_.port_elision;
   state.capabilities.negotiated_maximum_incoming_streams =
       capabilities_.negotiated_maximum_incoming_streams;
   state.capabilities.negotiated_maximum_outgoing_streams =

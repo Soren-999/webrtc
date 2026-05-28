@@ -46,6 +46,8 @@ std::vector<uint8_t> StateCookie::Serialize() {
   buffer.Store8<39>(capabilities_.zero_checksum);
   buffer.Store16<40>(capabilities_.negotiated_maximum_incoming_streams);
   buffer.Store16<42>(capabilities_.negotiated_maximum_outgoing_streams);
+  buffer.Store8<44>(capabilities_.port_elision);
+  // Bytes 45-47 are reserved padding to keep kCookieSize 4-byte aligned.
   return cookie;
 }
 
@@ -81,6 +83,7 @@ std::optional<StateCookie> StateCookie::Deserialize(
   capabilities.zero_checksum = buffer.Load8<39>() != 0;
   capabilities.negotiated_maximum_incoming_streams = buffer.Load16<40>();
   capabilities.negotiated_maximum_outgoing_streams = buffer.Load16<42>();
+  capabilities.port_elision = buffer.Load8<44>() != 0;
 
   return StateCookie(peer_tag, my_tag, peer_initial_tsn, my_initial_tsn, a_rwnd,
                      tie_tag, capabilities);

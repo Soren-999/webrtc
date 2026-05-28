@@ -261,6 +261,11 @@ struct Metrics {
   // by both peers.
   bool uses_zero_checksum = false;
 
+  // Experimental: indicates if SCTP-over-DTLS port elision (source/destination
+  // ports omitted from the post-handshake common header) has been negotiated
+  // by both peers.
+  bool uses_port_elision = false;
+
   // The number of negotiated incoming and outgoing streams, which is configured
   // locally as `DcSctpOptions::announced_maximum_incoming_streams` and
   // `DcSctpOptions::announced_maximum_outgoing_streams`, and which will be

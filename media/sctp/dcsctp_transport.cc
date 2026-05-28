@@ -790,6 +790,13 @@ dcsctp::DcSctpOptions DcSctpTransport::CreateDcSctpOptions(
   dcsctp_options.max_send_buffer_size = std::numeric_limits<size_t>::max();
   dcsctp_options.enable_message_interleaving =
       field_trials.IsEnabled("WebRTC-DataChannelMessageInterleaving");
+  // Experimental: advertise willingness to elide source/destination ports from
+  // the SCTP common header on post-handshake packets (saves 4 bytes/packet).
+  // Effective only when both peers advertise the parameter; safely falls back
+  // to the standard 12-byte header otherwise. Set
+  // WebRTC-DataChannelPortElision/Disabled/ to turn off.
+  dcsctp_options.enable_port_elision =
+      !field_trials.IsDisabled("WebRTC-DataChannelPortElision");
 
   return dcsctp_options;
 }

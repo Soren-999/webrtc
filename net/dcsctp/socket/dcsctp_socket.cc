@@ -58,6 +58,7 @@
 #include "net/dcsctp/packet/error_cause/user_initiated_abort_cause.h"
 #include "net/dcsctp/packet/parameter/forward_tsn_supported_parameter.h"
 #include "net/dcsctp/packet/parameter/parameter.h"
+#include "net/dcsctp/packet/parameter/port_elision_acceptable_parameter.h"
 #include "net/dcsctp/packet/parameter/state_cookie_parameter.h"
 #include "net/dcsctp/packet/parameter/supported_extensions_parameter.h"
 #include "net/dcsctp/packet/parameter/zero_checksum_acceptable_chunk_parameter.h"
@@ -132,6 +133,11 @@ Capabilities ComputeCapabilities(const DcSctpOptions& options,
     capabilities.zero_checksum = true;
   }
 
+  if (options.enable_port_elision &&
+      parameters.get<PortElisionAcceptableParameter>().has_value()) {
+    capabilities.port_elision = true;
+  }
+
   capabilities.negotiated_maximum_incoming_streams = std::min(
       options.announced_maximum_incoming_streams, peer_nbr_outbound_streams);
   capabilities.negotiated_maximum_outgoing_streams = std::min(
@@ -158,6 +164,9 @@ void AddCapabilityParameters(const DcSctpOptions& options,
                ZeroChecksumAlternateErrorDetectionMethod::None());
     builder.Add(ZeroChecksumAcceptableChunkParameter(
         options.zero_checksum_alternate_error_detection_method));
+  }
+  if (options.enable_port_elision) {
+    builder.Add(PortElisionAcceptableParameter());
   }
   builder.Add(SupportedExtensionsParameter(std::move(chunk_types)));
 }
@@ -400,6 +409,7 @@ void DcSctpSocket::CreateTransmissionControlBlock(
     TieTag tie_tag) {
   metrics_.uses_message_interleaving = capabilities.message_interleaving;
   metrics_.uses_zero_checksum = capabilities.zero_checksum;
+  metrics_.uses_port_elision = capabilities.port_elision;
   metrics_.negotiated_maximum_incoming_streams =
       capabilities.negotiated_maximum_incoming_streams;
   metrics_.negotiated_maximum_outgoing_streams =
@@ -431,6 +441,7 @@ void DcSctpSocket::RestoreFromState(const DcSctpSocketHandoverState& state) {
           state.capabilities.message_interleaving;
       capabilities.reconfig = state.capabilities.reconfig;
       capabilities.zero_checksum = state.capabilities.zero_checksum;
+      capabilities.port_elision = state.capabilities.port_elision;
       capabilities.negotiated_maximum_incoming_streams =
           state.capabilities.negotiated_maximum_incoming_streams;
       capabilities.negotiated_maximum_outgoing_streams =
@@ -848,7 +859,21 @@ void DcSctpSocket::ReceivePacket(std::span<const uint8_t> data) {
     packet_observer_->OnReceivedPacket(TimeMs(callbacks_.Now().ms()), data);
   }
 
-  std::optional<SctpPacket> packet = SctpPacket::Parse(data, options_);
+  // When port elision has been negotiated and we're past the handshake, the
+  // peer's data-plane packets omit the source/destination port fields. Try
+  // that format first; if the parse fails (which it will for retransmitted
+  // handshake chunks or any other full-header packet from the peer), fall
+  // back to the standard 12-byte header.
+  const bool try_elide_first = tcb_ != nullptr &&
+                               tcb_->capabilities().port_elision &&
+                               state_ == State::kEstablished;
+  std::optional<SctpPacket> packet;
+  if (try_elide_first) {
+    packet = SctpPacket::Parse(data, options_, /*elide_ports=*/true);
+  }
+  if (!packet.has_value()) {
+    packet = SctpPacket::Parse(data, options_, /*elide_ports=*/false);
+  }
   if (!packet.has_value()) {
     // https://tools.ietf.org/html/rfc4960#section-6.8
     // "The default procedure for handling invalid SCTP packets is to
@@ -890,7 +915,20 @@ void DcSctpSocket::ReceivePacket(std::span<const uint8_t> data) {
 }
 
 void DcSctpSocket::DebugPrintOutgoing(std::span<const uint8_t> payload) {
-  auto packet = SctpPacket::Parse(payload, options_);
+  // Outgoing packets are port-elided once port elision is negotiated and the
+  // socket has reached ESTABLISHED (mirrors the gating in TCB::PacketBuilder).
+  // Try that format first for debug parsing and fall back to the standard
+  // header for handshake packets (INIT/COOKIE-ECHO/COOKIE-ACK).
+  const bool may_be_elided = tcb_ != nullptr &&
+                             tcb_->capabilities().port_elision &&
+                             state_ == State::kEstablished;
+  std::optional<SctpPacket> packet;
+  if (may_be_elided) {
+    packet = SctpPacket::Parse(payload, options_, /*elide_ports=*/true);
+  }
+  if (!packet.has_value()) {
+    packet = SctpPacket::Parse(payload, options_, /*elide_ports=*/false);
+  }
   RTC_DCHECK(packet.has_value());
 
   for (const auto& desc : packet->descriptors()) {
@@ -1441,7 +1479,13 @@ void DcSctpSocket::HandleCookieEcho(
                                    MakeTieTag(callbacks_));
   }
 
-  SctpPacket::Builder b = tcb_->PacketBuilder();
+  // COOKIE-ACK must carry the full header even when port elision has been
+  // negotiated: the peer is still in COOKIE-ECHOED state and parses incoming
+  // packets with the standard 12-byte header. Subsequent packets (sent via
+  // tcb_->PacketBuilder()) honor the negotiated elision because by then the
+  // peer has transitioned to ESTABLISHED.
+  SctpPacket::Builder b(tcb_->peer_verification_tag(), options_,
+                        /*elide_ports=*/false);
   b.Add(CookieAckChunk());
 
   // https://tools.ietf.org/html/rfc4960#section-5.1

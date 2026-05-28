@@ -23,6 +23,10 @@ struct Capabilities {
   bool reconfig = false;
   // https://datatracker.ietf.org/doc/draft-ietf-tsvwg-sctp-zero-checksum/
   bool zero_checksum = false;
+  // Experimental: source/destination ports are elided from the SCTP common
+  // header on post-handshake packets. Both peers must advertise support in
+  // INIT/INIT-ACK via PortElisionAcceptableParameter.
+  bool port_elision = false;
   // Negotiated maximum incoming and outgoing stream count.
   uint16_t negotiated_maximum_incoming_streams = 0;
   uint16_t negotiated_maximum_outgoing_streams = 0;
