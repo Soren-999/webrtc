@@ -99,7 +99,7 @@ class FakeIceTransportFactory : public IceTransportFactory {
 class FakeVoiceMediaSendChannelForStats : public FakeVoiceMediaSendChannel {
  public:
   explicit FakeVoiceMediaSendChannelForStats(TaskQueueBase* network_thread)
-      : FakeVoiceMediaSendChannel(AudioOptions(), network_thread) {}
+      : FakeVoiceMediaSendChannel(AudioChannelOptions(), network_thread) {}
 
   void SetStats(const VoiceMediaInfo& voice_info) {
     send_stats_ = VoiceMediaSendInfo();
@@ -140,7 +140,7 @@ class FakeVoiceMediaReceiveChannelForStats
     : public FakeVoiceMediaReceiveChannel {
  public:
   explicit FakeVoiceMediaReceiveChannelForStats(TaskQueueBase* network_thread)
-      : FakeVoiceMediaReceiveChannel(AudioOptions(), network_thread) {}
+      : FakeVoiceMediaReceiveChannel(AudioChannelOptions(), network_thread) {}
 
   void SetStats(const VoiceMediaInfo& voice_info) {
     receive_stats_ = VoiceMediaReceiveInfo();

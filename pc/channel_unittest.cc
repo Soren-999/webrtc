@@ -125,7 +125,7 @@ class VoiceTraits : public Traits<webrtc::BaseChannel,
                                   webrtc::VoiceMediaReceiveChannelInterface,
                                   webrtc::AudioContentDescription,
                                   webrtc::VoiceMediaInfo,
-                                  webrtc::AudioOptions> {};
+                                  webrtc::AudioChannelOptions> {};
 
 class VideoTraits : public Traits<webrtc::BaseChannel,
                                   webrtc::FakeVideoMediaSendChannel,

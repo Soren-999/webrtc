@@ -98,7 +98,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options,
       absl::AnyInvocable<void()> parameters_changed_callback =
           nullptr) override;
@@ -107,7 +107,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options) override;
 
   const std::vector<Codec>& LegacySendCodecs() const override;
@@ -124,6 +124,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   // ignored. This allows us to selectively turn on and off different options
   // easily at any time.
   void ApplyOptions(const AudioOptions& options);
+  void ApplyGlobalOptions(const AudioOptions& options) override;
 
   AudioDeviceModule* adm();
   AudioProcessing* apm() const;
@@ -167,6 +168,7 @@ class WebRtcVoiceEngine final : public VoiceEngineInterface {
   const std::vector<Codec> legacy_send_codecs_;
   const std::vector<Codec> legacy_recv_codecs_;
   bool initialized_ RTC_GUARDED_BY(worker_thread_checker_) = false;
+  AudioOptions options_ RTC_GUARDED_BY(worker_thread_checker_);
 };
 
 class WebRtcVoiceSendChannel final : public MediaChannelUtil,
@@ -176,7 +178,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
       const Environment& env,
       WebRtcVoiceEngine* engine,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options,
       Call* call,
       absl::AnyInvocable<void()> parameters_changed_callback = nullptr);
@@ -211,7 +213,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
     return MediaChannelUtil::ExtmapAllowMixed();
   }
 
-  const AudioOptions& options() const { return options_; }
+  const AudioChannelOptions& options() const { return options_; }
 
   bool SetSenderParameters(const AudioSenderParameter& params) override;
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override;
@@ -221,9 +223,11 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
                                 const RtpParameters& parameters,
                                 SetParametersCallback callback) override;
   bool SetSend(bool send) override;
+  // TODO(tommi): Remove the `options` parameter. It is always set to nullptr
+  // in production and tests should use `SetSenderParameters` instead.
   bool SetAudioSend(uint32_t ssrc,
                     bool enable,
-                    const AudioOptions* options,
+                    const AudioChannelOptions* options,
                     AudioSource* source) override;
   bool AddSendStream(const StreamParams& sp) override;
   bool RemoveSendStream(uint32_t ssrc) override;
@@ -249,7 +253,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   bool GetStats(VoiceMediaSendInfo* info) override;
   absl::AnyInvocable<std::optional<VoiceMediaSendInfo>()> GetStatsTask()
       override;
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioChannelOptions& options) override;
 
   // Sets a frame transformer between encoder and packetizer, to transform
   // encoded frames before sending them out the network.
@@ -281,7 +285,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   std::vector<Codec> send_codecs_ RTC_GUARDED_BY(worker_thread_);
 
   int max_send_bitrate_bps_ RTC_GUARDED_BY(worker_thread_) = 0;
-  AudioOptions options_ RTC_GUARDED_BY(worker_thread_);
+  AudioChannelOptions options_ RTC_GUARDED_BY(worker_thread_);
   PayloadType dtmf_payload_type_ RTC_GUARDED_BY(worker_thread_);
   int dtmf_payload_freq_ RTC_GUARDED_BY(worker_thread_) = -1;
   bool send_ RTC_GUARDED_BY(worker_thread_) = false;
@@ -320,7 +324,7 @@ class WebRtcVoiceReceiveChannel final
   WebRtcVoiceReceiveChannel(const Environment& env,
                             WebRtcVoiceEngine* absl_nonnull engine,
                             const MediaConfig& config,
-                            const AudioOptions& options,
+                            const AudioChannelOptions& options,
                             const CryptoOptions& crypto_options,
                             Call* absl_nonnull call);
 
@@ -341,7 +345,7 @@ class WebRtcVoiceReceiveChannel final
     return this;
   }
 
-  const AudioOptions& options() const { return options_; }
+  const AudioChannelOptions& options() const { return options_; }
 
   void SetInterface(MediaChannelNetworkInterface* iface) override {
     RTC_DCHECK_RUN_ON(&network_thread_checker_);
@@ -405,7 +409,7 @@ class WebRtcVoiceReceiveChannel final
   void SetReceiveNonSenderRttEnabled(bool enabled) override;
 
  private:
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioChannelOptions& options) override;
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetLocalSource(uint32_t ssrc, AudioSource* source);
   bool MuteStream(uint32_t ssrc, bool mute);
@@ -432,7 +436,7 @@ class WebRtcVoiceReceiveChannel final
 
   std::map<int, SdpAudioFormat> decoder_map_ RTC_GUARDED_BY(worker_thread_);
 
-  AudioOptions options_ RTC_GUARDED_BY(worker_thread_);
+  AudioChannelOptions options_ RTC_GUARDED_BY(worker_thread_);
   bool recv_nack_enabled_ RTC_GUARDED_BY(worker_thread_) = false;
   enum RtcpMode recv_rtcp_mode_ RTC_GUARDED_BY(worker_thread_) =
       RtcpMode::kCompound;

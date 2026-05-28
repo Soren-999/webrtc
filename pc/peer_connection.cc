@@ -871,7 +871,7 @@ RTCErrorOr<scoped_refptr<RtpSenderInterface>> PeerConnection::AddTrack(
   RTCErrorOr<scoped_refptr<RtpSenderInterface>> sender_or_error;
   if (IsUnifiedPlan()) {
     sender_or_error = rtp_manager()->AddTrackUnifiedPlan(
-        configuration_.media_config, sdp_handler_->audio_options(),
+        configuration_.media_config, sdp_handler_->audio_channel_options(),
         sdp_handler_->video_options(), GetCryptoOptions(),
         sdp_handler_->video_bitrate_allocator_factory(), track, stream_ids,
         init_send_encodings);
@@ -1115,7 +1115,7 @@ PeerConnection::AddTransceiver(MediaType media_type,
                                ? track->id()
                                : CreateRandomUuid());
   auto transceiver = rtp_manager()->CreateAndAddTransceiver(
-      configuration_.media_config, sdp_handler_->audio_options(),
+      configuration_.media_config, sdp_handler_->audio_channel_options(),
       sdp_handler_->video_options(), configuration_.crypto_options,
       sdp_handler_->video_bitrate_allocator_factory(), media_type, track,
       init.stream_ids, parameters.encodings,

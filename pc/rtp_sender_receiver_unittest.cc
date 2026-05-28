@@ -133,12 +133,14 @@ class RtpSenderReceiverTest
     // Create the channels, discard the result; we get them later.
     // Fake media channels are owned by the media engine.
     voice_media_send_channel_ = media_engine_->voice().CreateSendChannel(
-        env_, &fake_call_, MediaConfig(), AudioOptions(), CryptoOptions());
+        env_, &fake_call_, MediaConfig(), AudioChannelOptions(),
+        CryptoOptions());
     video_media_send_channel_ = media_engine_->video().CreateSendChannel(
         env_, &fake_call_, MediaConfig(), VideoOptions(), CryptoOptions(),
         video_bitrate_allocator_factory_.get(), nullptr, nullptr);
     voice_media_receive_channel_ = media_engine_->voice().CreateReceiveChannel(
-        env_, &fake_call_, MediaConfig(), AudioOptions(), CryptoOptions());
+        env_, &fake_call_, MediaConfig(), AudioChannelOptions(),
+        CryptoOptions());
     video_media_receive_channel_ = media_engine_->video().CreateReceiveChannel(
         env_, &fake_call_, MediaConfig(), VideoOptions(), CryptoOptions());
 
@@ -647,18 +649,6 @@ TEST_F(RtpSenderReceiverTest, AddAndDestroyAudioRtpReceiverWithStreams) {
 TEST_F(RtpSenderReceiverTest, AddAndDestroyVideoRtpReceiverWithStreams) {
   CreateVideoRtpReceiver({local_stream_});
   DestroyVideoRtpReceiver();
-}
-
-// Test that the AudioRtpSender applies options from the local audio source.
-TEST_F(RtpSenderReceiverTest, LocalAudioSourceOptionsApplied) {
-  AudioOptions options;
-  options.echo_cancellation = true;
-  auto source = LocalAudioSource::Create(&options);
-  CreateAudioRtpSender(source);
-
-  EXPECT_EQ(true, voice_media_send_channel()->options().echo_cancellation);
-
-  DestroyAudioRtpSender();
 }
 
 // Test that the stream is muted when the track is disabled, and unmuted when

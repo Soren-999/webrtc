@@ -89,7 +89,7 @@ scoped_refptr<RtpTransceiver> CreateAudioTransceiverWithChannel(
     Call* call,
     ConnectionContext* context,
     CodecLookupHelper* codec_lookup_helper,
-    const AudioOptions& audio_options,
+    const AudioChannelOptions& audio_options,
     absl::AnyInvocable<RtpTransportInternal*() &&> transport_lookup = []() {
       return nullptr;
     }) {
@@ -125,14 +125,15 @@ scoped_refptr<RtpTransceiver> CreateVideoTransceiverWithChannel(
   auto transceiver = make_ref_counted<RtpTransceiver>(
       env, call, MediaConfig(), "sender", "receiver", MediaType::VIDEO, nullptr,
       std::vector<std::string>(), std::vector<RtpEncodingParameters>(), context,
-      codec_lookup_helper, nullptr, nullptr, AudioOptions(), video_options,
-      CryptoOptions(), nullptr, std::vector<RtpHeaderExtensionCapability>(),
-      false, std::vector<SimulcastLayer>(), [] {});
+      codec_lookup_helper, nullptr, nullptr, AudioChannelOptions(),
+      video_options, CryptoOptions(), nullptr,
+      std::vector<RtpHeaderExtensionCapability>(), false,
+      std::vector<SimulcastLayer>(), [] {});
 
   ScopedOperationsBatcher worker_tasks(context->worker_thread());
   ScopedOperationsBatcher network_tasks(context->network_thread());
   transceiver->CreateChannel("0", call, MediaConfig(), false, CryptoOptions(),
-                             AudioOptions(), video_options, nullptr,
+                             AudioChannelOptions(), video_options, nullptr,
                              std::move(transport_lookup), worker_tasks,
                              network_tasks);
 
@@ -313,7 +314,8 @@ TEST_F(RtpTransceiverTestWithFakeCall, TransportNameIsUpdated) {
   rtp_transport->SetRtpPacketTransport(fake_dtls.get());
 
   auto transceiver = CreateAudioTransceiverWithChannel(
-      env(), call_.get(), context(), codec_lookup_helper(), AudioOptions(),
+      env(), call_.get(), context(), codec_lookup_helper(),
+      AudioChannelOptions(),
       [&]() -> RtpTransportInternal* { return rtp_transport.get(); });
 
   EXPECT_TRUE(transceiver->HasChannel());
@@ -333,6 +335,42 @@ TEST_F(RtpTransceiverTestWithFakeCall, TransportNameIsUpdated) {
   EXPECT_EQ(transceiver->transport_name(), "yadt");
   transceiver->ClearChannel();
   EXPECT_FALSE(transceiver->transport_name().has_value());
+}
+
+TEST_F(RtpTransceiverTestWithFakeCall,
+       CreateChannelAppliesOptionsWhenOwnedChannelsNull) {
+  const std::string content_name("audio_mid");
+
+  // 1. Construct transceiver with NULL owned channels
+  auto transceiver = make_ref_counted<RtpTransceiver>(
+      env(), MediaType::AUDIO, context(), codec_lookup_helper(), nullptr);
+
+  // 2. Set up non-default AudioChannelOptions
+  AudioChannelOptions audio_options;
+  audio_options.audio_jitter_buffer_max_packets = 42;
+
+  ScopedOperationsBatcher worker_tasks(context()->worker_thread());
+  ScopedOperationsBatcher network_tasks(context()->network_thread());
+
+  // 3. Call CreateChannel
+  transceiver->CreateChannel(
+      content_name, call_.get(), MediaConfig(),
+      /*srtp_required=*/false, CryptoOptions(), audio_options, VideoOptions(),
+      nullptr, /*transport_lookup=*/[]() { return nullptr; }, worker_tasks,
+      network_tasks);
+
+  ASSERT_TRUE(worker_tasks.Run().ok());
+  ASSERT_TRUE(network_tasks.Run().ok());
+  ASSERT_TRUE(transceiver->HasChannel());
+
+  // 4. Retrieve receive channel and verify options are set
+  auto* receive_channel = static_cast<FakeVoiceMediaReceiveChannel*>(
+      transceiver->voice_media_receive_channel());
+  ASSERT_NE(receive_channel, nullptr);
+
+  EXPECT_EQ(receive_channel->options().audio_jitter_buffer_max_packets, 42);
+
+  transceiver->ClearChannel();
 }
 
 class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
@@ -1108,7 +1146,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
 
 TEST_F(RtpTransceiverTestWithFakeCall,
        SetChannelAppliesAudioOptionsToSendChannel) {
-  AudioOptions audio_options;
+  AudioChannelOptions audio_options;
   audio_options.audio_network_adaptor = true;
 
   auto transceiver = CreateAudioTransceiverWithChannel(
@@ -1136,7 +1174,8 @@ TEST_F(RtpTransceiverTestWithFakeCall, OnNetworkRouteChangedForwardsToChannel) {
   rtp_transport->SetRtpPacketTransport(fake_dtls.get());
 
   auto transceiver = CreateAudioTransceiverWithChannel(
-      env(), call_.get(), context(), codec_lookup_helper(), AudioOptions(),
+      env(), call_.get(), context(), codec_lookup_helper(),
+      AudioChannelOptions(),
       [&]() -> RtpTransportInternal* { return rtp_transport.get(); });
 
   ASSERT_TRUE(transceiver->HasChannel());
@@ -1239,7 +1278,8 @@ TEST_F(RtpTransceiverDoubleThreadTest,
                                          context()->network_thread());
 
   auto transceiver = CreateAudioTransceiverWithChannel(
-      env(), call.get(), context(), codec_lookup_helper(), AudioOptions(),
+      env(), call.get(), context(), codec_lookup_helper(),
+      AudioChannelOptions(),
       [&]() -> RtpTransportInternal* { return rtp_transport.get(); });
 
   ASSERT_TRUE(transceiver->HasChannel());

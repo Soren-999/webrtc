@@ -83,7 +83,7 @@ AudioSource* FakeVoiceMediaReceiveChannel::VoiceChannelAudioSink::source()
 }
 
 FakeVoiceMediaReceiveChannel::FakeVoiceMediaReceiveChannel(
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     TaskQueueBase* network_thread)
     : RtpReceiveChannelHelper<VoiceMediaReceiveChannelInterface>(
           network_thread),
@@ -99,7 +99,7 @@ const std::vector<FakeVoiceMediaReceiveChannel::DtmfInfo>&
 FakeVoiceMediaReceiveChannel::dtmf_info_queue() const {
   return dtmf_info_queue_;
 }
-const AudioOptions& FakeVoiceMediaReceiveChannel::options() const {
+const AudioChannelOptions& FakeVoiceMediaReceiveChannel::options() const {
   return options_;
 }
 int FakeVoiceMediaReceiveChannel::max_bps() const {
@@ -212,7 +212,8 @@ bool FakeVoiceMediaReceiveChannel::SetMaxSendBandwidth(int bps) {
   max_bps_ = bps;
   return true;
 }
-bool FakeVoiceMediaReceiveChannel::SetOptions(const AudioOptions& options) {
+bool FakeVoiceMediaReceiveChannel::SetOptions(
+    const AudioChannelOptions& options) {
   // Does a "merge" of current options and set options.
   options_.SetAll(options);
   return true;
@@ -248,7 +249,7 @@ AudioSource* FakeVoiceMediaSendChannel::VoiceChannelAudioSink::source() const {
 }
 
 FakeVoiceMediaSendChannel::FakeVoiceMediaSendChannel(
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     TaskQueueBase* network_thread)
     : RtpSendChannelHelper<VoiceMediaSendChannelInterface>(network_thread),
       max_bps_(-1) {
@@ -269,7 +270,7 @@ const std::vector<FakeVoiceMediaSendChannel::DtmfInfo>&
 FakeVoiceMediaSendChannel::dtmf_info_queue() const {
   return dtmf_info_queue_;
 }
-const AudioOptions& FakeVoiceMediaSendChannel::options() const {
+const AudioChannelOptions& FakeVoiceMediaSendChannel::options() const {
   return options_;
 }
 int FakeVoiceMediaSendChannel::max_bps() const {
@@ -289,7 +290,7 @@ bool FakeVoiceMediaSendChannel::SetSend(bool send) {
 }
 bool FakeVoiceMediaSendChannel::SetAudioSend(uint32_t ssrc,
                                              bool enable,
-                                             const AudioOptions* options,
+                                             const AudioChannelOptions* options,
                                              AudioSource* source) {
   if (!SetLocalSource(ssrc, source)) {
     return false;
@@ -354,7 +355,7 @@ bool FakeVoiceMediaSendChannel::SetMaxSendBandwidth(int bps) {
   max_bps_ = bps;
   return true;
 }
-bool FakeVoiceMediaSendChannel::SetOptions(const AudioOptions& options) {
+bool FakeVoiceMediaSendChannel::SetOptions(const AudioChannelOptions& options) {
   // Does a "merge" of current options and set options.
   options_.SetAll(options);
   return true;
@@ -615,6 +616,8 @@ void FakeVoiceEngine::Init() {}
 
 void FakeVoiceEngine::Terminate() {}
 
+void FakeVoiceEngine::ApplyGlobalOptions(const AudioOptions& options) {}
+
 scoped_refptr<AudioState> FakeVoiceEngine::GetAudioState() const {
   return scoped_refptr<AudioState>();
 }
@@ -623,7 +626,7 @@ FakeVoiceEngine::CreateSendChannel(
     const Environment& /*env*/,
     Call* call,
     const MediaConfig& /* config */,
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     const CryptoOptions& /* crypto_options */,
     absl::AnyInvocable<void()> /* parameters_changed_callback */) {
   std::unique_ptr<FakeVoiceMediaSendChannel> ch =
@@ -636,7 +639,7 @@ FakeVoiceEngine::CreateReceiveChannel(
     const Environment& /*env*/,
     Call* call,
     const MediaConfig& /* config */,
-    const AudioOptions& options,
+    const AudioChannelOptions& options,
     const CryptoOptions& /* crypto_options */) {
   std::unique_ptr<FakeVoiceMediaReceiveChannel> ch =
       std::make_unique<FakeVoiceMediaReceiveChannel>(options,

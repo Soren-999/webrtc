@@ -98,7 +98,7 @@ class VoiceChannelFactoryInterface {
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options,
       absl::AnyInvocable<void()> parameters_changed_callback = nullptr) = 0;
 
@@ -107,7 +107,7 @@ class VoiceChannelFactoryInterface {
   CreateReceiveChannel(const Environment& env,
                        Call* call,
                        const MediaConfig& config,
-                       const AudioOptions& options,
+                       const AudioChannelOptions& options,
                        const CryptoOptions& crypto_options) = 0;
 };
 
@@ -155,6 +155,8 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface,
   virtual void Init() = 0;
   // Stops the engine.
   virtual void Terminate() = 0;
+  // Applies global options (like APM settings) to the engine.
+  virtual void ApplyGlobalOptions(const AudioOptions& options) = 0;
 
   // TODO(solenberg): Remove once VoE API refactoring is done.
   virtual scoped_refptr<AudioState> GetAudioState() const = 0;
@@ -164,7 +166,7 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface,
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options,
       absl::AnyInvocable<void()> parameters_changed_callback =
           nullptr) override = 0;
@@ -173,7 +175,7 @@ class VoiceEngineInterface : public RtpHeaderExtensionQueryInterface,
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const AudioOptions& options,
+      const AudioChannelOptions& options,
       const CryptoOptions& crypto_options) override = 0;
 
   // Legacy: Retrieve list of supported codecs.
