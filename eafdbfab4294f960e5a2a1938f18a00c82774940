@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7e77d7_5a7e3e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-28T18:04:59Z",
+      "side": 1,
+      "message": "I like how cleaning up things like this got easier!\n\nMost remaining uses of `using webrtc::` shown by\n  git grep \"^using webrtc::\"\nare in webrtc::rtcp which made me wonder if it might make more sense to just merge that subnamespace?",
+      "revId": "eafdbfab4294f960e5a2a1938f18a00c82774940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
