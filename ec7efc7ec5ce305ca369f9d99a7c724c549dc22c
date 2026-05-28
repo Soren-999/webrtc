@@ -34,6 +34,41 @@
       "parentUuid": "497b3ca2_b7950e44",
       "revId": "ec7efc7ec5ce305ca369f9d99a7c724c549dc22c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f2ffe7_48c65763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T12:26:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ec7efc7ec5ce305ca369f9d99a7c724c549dc22c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20ef59a_62a836d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T12:26:36Z",
+      "side": 1,
+      "message": "Nice to know, and lets us deprecate symbols without worrying about Chrome as long as we can use that macro. My next CL on that thread is deleting them all and seeing what builds - but that has to wait until the google3 roller works again.",
+      "parentUuid": "75048042_79e53a2d",
+      "revId": "ec7efc7ec5ce305ca369f9d99a7c724c549dc22c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
