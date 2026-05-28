@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2463556b_22b9d002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5279
+      },
+      "writtenOn": "2026-05-28T08:00:52Z",
+      "side": 1,
+      "message": "This breaks Chromium\u0027s Linux/ASan builds due to link failures in the rate_tracker_rust_tests target: https://crbug.com/513478482\n\nEvan seems to be out. Mirko or Victor, can you take a look?",
+      "revId": "b2887131ee7872b53724e7b9e7d67aab7b18d9b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
