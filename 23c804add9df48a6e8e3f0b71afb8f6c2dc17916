@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "23c804add9df48a6e8e3f0b71afb8f6c2dc17916",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3165d86b_70ce2e35",
+        "filename": "modules/congestion_controller/scream/loss_estimator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-28T08:57:55Z",
+      "side": 1,
+      "message": "This description is structured differently from the one below [0, rtts_with_loss_before_backoff_] interval vs [0, 1] interval.",
+      "range": {
+        "startLine": 69,
+        "startChar": 33,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "23c804add9df48a6e8e3f0b71afb8f6c2dc17916",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089f1b5e_68b53375",
+        "filename": "modules/congestion_controller/scream/loss_estimator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-28T08:57:55Z",
+      "side": 1,
+      "message": "Going from per-packet loss rate to loss events per rtt assumes a particular packet rate. Let\u0027s include that assumption in the explanation.",
+      "range": {
+        "startLine": 78,
+        "startChar": 15,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "23c804add9df48a6e8e3f0b71afb8f6c2dc17916",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02af8c82_80822363",
+        "filename": "modules/congestion_controller/scream/loss_estimator.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-28T08:57:55Z",
+      "side": 1,
+      "message": "Maybe \"(counting a weighted sum of RTTs with loss minus RTTs without loss)\"?",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "23c804add9df48a6e8e3f0b71afb8f6c2dc17916",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48845970_70d85ee1",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-05-28T08:57:55Z",
+      "side": 1,
+      "message": "Possibly some slack here? I don\u0027t think it will make a difference with the default parameters above, but other parameters could have rounding errors that that give a small positive value instead of 0.",
+      "range": {
+        "startLine": 227,
+        "startChar": 17,
+        "endLine": 227,
+        "endChar": 47
+      },
+      "revId": "23c804add9df48a6e8e3f0b71afb8f6c2dc17916",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
