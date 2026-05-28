@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb788358_c8cdeb0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T21:43:23Z",
+      "side": 1,
+      "message": "Will this CL have any effect on how well (or badly) the JS API behavior conforms to the spec?\n\nAs we all know, the spec specifies echo cancellation on/off as a per-track setting; will these changes just make it easier to see from the code that it is not, or will they have a real effect?\n\n(At a principled level, I\u0027m heartily in favor of drawing a clear distinction between factory-wide settings and per-track settings, no matter which side each individual setting currently applies to....)",
+      "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
