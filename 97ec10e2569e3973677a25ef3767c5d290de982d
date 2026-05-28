@@ -16,6 +16,46 @@
       "message": "Swapping reviewers.",
       "revId": "97ec10e2569e3973677a25ef3767c5d290de982d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3640bac0_1d468e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:38:11Z",
+      "side": 1,
+      "message": "Thanks for this CL!\nlgtm but I think the code could be slightly further optimized.",
+      "revId": "97ec10e2569e3973677a25ef3767c5d290de982d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc776b99_a38eb934",
+        "filename": "modules/audio_processing/aec3/matched_filter_avx2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:38:11Z",
+      "side": 1,
+      "message": "Since partial_sums is explicitly aligned to 32 bytes, I guess we can safely use the aligned store _mm256_store_ps(partial_sums, s_inst_hadd_256); here instead of the unaligned version?",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "97ec10e2569e3973677a25ef3767c5d290de982d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
