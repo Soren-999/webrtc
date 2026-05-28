@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "af95ce0b_74f24ba3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T06:36:53Z",
+      "side": 1,
+      "message": "This looks like a layering violation. Demuxing DTLS/SCTP against SRTP (RFC 7983) should happen at a level where the RTP transport\u0027s OnReadPacket doesn\u0027t get triggered for SCTP packets.",
+      "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a53f80_831008de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T06:36:53Z",
+      "side": 1,
+      "message": "This change seems like a net improvement, but please add a TODO to say thta RFC 7983 demux should have prevented this from happening in the first place.",
+      "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92f25c02_db0e95b3",
@@ -14,6 +48,23 @@
       "writtenOn": "2026-05-28T06:18:57Z",
       "side": 1,
       "message": "after eliding the ports I saw this log which seemed strange:\npc/srtp_transport.cc:100] Failed to unprotect RTP packet: size\u003d88, seqnum\u003d34730, SSRC\u003d33554510, previous failure count: 0",
+      "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1360a108_410f0b7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-28T06:36:53Z",
+      "side": 1,
+      "message": "This is a good fix to a problem that shouldn\u0027t have been at this level in the first place. Let\u0027s do one more round of discussion before shipping.",
       "revId": "69e8d0580377b6acc9bd6c74cec6f2ad633674b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
