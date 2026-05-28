@@ -46,6 +46,30 @@
       },
       "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e98c2e5_e77dce51",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-28T09:32:46Z",
+      "side": 0,
+      "message": "Sorry, based on this answer I still do not understand why this part is missing (but I guess you mean that absence of this block is intended)\n\nDo you have a link to that other CL that ensures options are set?",
+      "parentUuid": "d85d5f0b_706b7e3c",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 11
+      },
+      "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
