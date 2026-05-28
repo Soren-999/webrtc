@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2047cd38_8ba00f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "Thanks for this CL!\nI added some initial comments/questions.\n\nIt could be due to that I don\u0027t know this code-behavior in sufficient detail but to me the role of the introduced global AudioOptions vs the preexisting (local?) AudioOptions is a bit unclear. Could you please explain the design for that a bit further?\n\nAnother thing I don\u0027t understand is the separation global audio options from  stream level parameters.\nAs AudioOptions is unchanged the separation is not super-strong (e.g., they are all still contained in the same struct).\nWithout properly knowing the details of this part of the code a naive suggestion would be to as an alternative split the AudioOptions struct into two structs, which are applied separately?",
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d66fc9_557d485b",
+        "filename": "media/base/media_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "To me it is not clear how these are related to the global audio options.\n\nCan we document what is expected when these are specified together with the global audio options?",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0061b3_e3509766",
+        "filename": "media/engine/fake_webrtc_call.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "Could you provide a bit more context to these changes? I don\u0027t understand how they are related to the application of the global audio options.",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18af959_a08ce0d0",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "As there is a mix between global and non-global options, I think it would be good to be as explicit as possible in the naming to distinguish between them.\n\nWould it be make sense here to rename options_ to global_options_ ?",
+      "range": {
+        "startLine": 609,
+        "startChar": 2,
+        "endLine": 609,
+        "endChar": 10
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b035b6_35dd3e9b",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "Same as below would we not want to call\nengine()-\u003eApplyOptions(options_);\nif options_ are updated in the SetOptions call?",
+      "range": {
+        "startLine": 1308,
+        "startChar": 2,
+        "endLine": 1308,
+        "endChar": 27
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17777cf9_498105b8",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this change. Would we not want to call  \nengine()-\u003eApplyOptions(options_); \nif options_ are updated in the SetOptions call?",
+      "range": {
+        "startLine": 2266,
+        "startChar": 2,
+        "endLine": 2266,
+        "endChar": 27
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0432e4f3_ed1336b9",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "Could we document this a bit more. To me it is not obvious what the difference is between Options and GlobalOptions.\n\nE.g., What happens if AEC is on in non-globaloptions but off in global settings?",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 64
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f10d0d_97add44b",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-28T18:25:37Z",
+      "side": 1,
+      "message": "It seems like that with this CL, these options are elevated to become global audio options?\n\nIt would be good to document the CreateAudioSource method declaration in api/peer_connection_interface.h that this is the case.",
+      "range": {
+        "startLine": 185,
+        "startChar": 59,
+        "endLine": 186,
+        "endChar": 32
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
