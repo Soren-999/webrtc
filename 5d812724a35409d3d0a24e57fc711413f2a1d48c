@@ -202,6 +202,24 @@
       "parentUuid": "aa462451_483b9747",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc0ca95_6369f3b3",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-28T11:30:10Z",
+      "side": 1,
+      "message": "This way MediaChannelUtil would need to store both - encrypter and decrypter, since it\u0027s shared between send and receive, right? Need to think about it.\nI\u0027m not against it to transfer ownership to MediaChannelUtil, the only things which concern me is that as stated before I think MediaChannel* might not be set on time, and how later propagate encrypter/decrypter down to media sending/receiving pipeline.\nIf we would like to go this path, i think there wouldnt be anything that would block transfering ownership of things like `FrameTransformer` from sender/receiver to MediaChannelUtils aswell, right?",
+      "parentUuid": "6302a9cc_7fc41618",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
