@@ -34,6 +34,41 @@
       "parentUuid": "a8c5cf37_b704b8d5",
       "revId": "8999656a88472c3ca032e671c987f70be9795a79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8fa4519_156221a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T05:56:51Z",
+      "side": 1,
+      "message": "If we have a draft and the will to pursue it for standardization, it\u0027s OK to implement (behind a field trial). We have many (too many!) features that are only documented in internet-drafts, adding another is no big deal.\n\nWhat we don\u0027t want is adding features to open source that are proprietary and undocumented.",
+      "parentUuid": "d284028b_b87b205e",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbdbf3c_97af6a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T05:56:51Z",
+      "side": 1,
+      "message": "Will review! (and compare to the draft)!",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
