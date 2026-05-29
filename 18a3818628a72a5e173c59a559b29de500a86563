@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5aaede0_496a8e3d",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T09:14:00Z",
+      "side": 1,
+      "message": "This one is a lot more boilerplaty to use, so my preference would be to remove this one.",
+      "parentUuid": "5dda8ab8_8f32df5e",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "170becb5_e75d689e",
         "filename": "api/video_codecs/video_encoder_builders.h",
         "patchSetId": 1
