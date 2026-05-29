@@ -22,36 +22,43 @@ TEST(RtpHeaderExtensionTest, RegisterByType) {
   RtpHeaderExtensionMap map;
   EXPECT_FALSE(map.IsRegistered(TransmissionOffset::kId));
 
-  EXPECT_TRUE(map.RegisterByType(3, TransmissionOffset::kId));
+  EXPECT_TRUE(map.RegisterByType(webrtc::RtpHeaderExtensionId(3),
+                                 TransmissionOffset::kId));
 
   EXPECT_TRUE(map.IsRegistered(TransmissionOffset::kId));
   EXPECT_EQ(RtpHeaderExtensionId(3), map.GetId(TransmissionOffset::kId));
-  EXPECT_EQ(TransmissionOffset::kId, map.GetType(3));
+  EXPECT_EQ(TransmissionOffset::kId,
+            map.GetType(webrtc::RtpHeaderExtensionId(3)));
 }
 
 TEST(RtpHeaderExtensionTest, RegisterByUri) {
   RtpHeaderExtensionMap map;
 
-  EXPECT_TRUE(map.RegisterByUri(3, TransmissionOffset::Uri()));
+  EXPECT_TRUE(map.RegisterByUri(webrtc::RtpHeaderExtensionId(3),
+                                TransmissionOffset::Uri()));
 
   EXPECT_TRUE(map.IsRegistered(TransmissionOffset::kId));
   EXPECT_EQ(RtpHeaderExtensionId(3), map.GetId(TransmissionOffset::kId));
-  EXPECT_EQ(TransmissionOffset::kId, map.GetType(3));
+  EXPECT_EQ(TransmissionOffset::kId,
+            map.GetType(webrtc::RtpHeaderExtensionId(3)));
 }
 
 TEST(RtpHeaderExtensionTest, RegisterWithTrait) {
   RtpHeaderExtensionMap map;
 
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
 
   EXPECT_TRUE(map.IsRegistered(TransmissionOffset::kId));
   EXPECT_EQ(RtpHeaderExtensionId(3), map.GetId(TransmissionOffset::kId));
-  EXPECT_EQ(TransmissionOffset::kId, map.GetType(3));
+  EXPECT_EQ(TransmissionOffset::kId,
+            map.GetType(webrtc::RtpHeaderExtensionId(3)));
 }
 
 TEST(RtpHeaderExtensionTest, RegisterDuringContruction) {
-  const std::vector<RtpExtension> config = {{TransmissionOffset::Uri(), 1},
-                                            {AbsoluteSendTime::Uri(), 3}};
+  const std::vector<RtpExtension> config = {
+      RtpExtension(TransmissionOffset::Uri(), webrtc::RtpHeaderExtensionId(1)),
+      RtpExtension(AbsoluteSendTime::Uri(), webrtc::RtpHeaderExtensionId(3))};
   const RtpHeaderExtensionMap map(config);
 
   EXPECT_EQ(RtpHeaderExtensionId(1), map.GetId(TransmissionOffset::kId));
@@ -61,22 +68,28 @@ TEST(RtpHeaderExtensionTest, RegisterDuringContruction) {
 TEST(RtpHeaderExtensionTest, RegisterTwoByteHeaderExtensions) {
   RtpHeaderExtensionMap map;
   // Two-byte header extension needed for id: [15-255].
-  EXPECT_TRUE(map.Register<TransmissionOffset>(18));
-  EXPECT_TRUE(map.Register<AbsoluteSendTime>(255));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(18)));
+  EXPECT_TRUE(
+      map.Register<AbsoluteSendTime>(webrtc::RtpHeaderExtensionId(255)));
 }
 
 TEST(RtpHeaderExtensionTest, RegisterIllegalArg) {
   RtpHeaderExtensionMap map;
   // Valid range for id: [1-255].
-  EXPECT_FALSE(map.Register<TransmissionOffset>(0));
-  EXPECT_FALSE(map.Register<TransmissionOffset>(256));
+  EXPECT_FALSE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(0)));
+  EXPECT_FALSE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(256)));
 }
 
 TEST(RtpHeaderExtensionTest, Idempotent) {
   RtpHeaderExtensionMap map;
 
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
 
   map.Deregister(TransmissionOffset::Uri());
   map.Deregister(TransmissionOffset::Uri());
@@ -84,33 +97,42 @@ TEST(RtpHeaderExtensionTest, Idempotent) {
 
 TEST(RtpHeaderExtensionTest, NonUniqueId) {
   RtpHeaderExtensionMap map;
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
 
-  EXPECT_FALSE(map.Register<AudioLevelExtension>(3));
-  EXPECT_TRUE(map.Register<AudioLevelExtension>(4));
+  EXPECT_FALSE(
+      map.Register<AudioLevelExtension>(webrtc::RtpHeaderExtensionId(3)));
+  EXPECT_TRUE(
+      map.Register<AudioLevelExtension>(webrtc::RtpHeaderExtensionId(4)));
 }
 
 TEST(RtpHeaderExtensionTest, GetType) {
   RtpHeaderExtensionMap map;
-  EXPECT_EQ(RtpHeaderExtensionMap::kInvalidType, map.GetType(3));
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
+  EXPECT_EQ(RtpHeaderExtensionMap::kInvalidType,
+            map.GetType(webrtc::RtpHeaderExtensionId(3)));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
 
-  EXPECT_EQ(TransmissionOffset::kId, map.GetType(3));
+  EXPECT_EQ(TransmissionOffset::kId,
+            map.GetType(webrtc::RtpHeaderExtensionId(3)));
 }
 
 TEST(RtpHeaderExtensionTest, GetId) {
   RtpHeaderExtensionMap map;
   EXPECT_EQ(RtpHeaderExtensionMap::kInvalidId,
             map.GetId(TransmissionOffset::kId));
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
 
   EXPECT_EQ(RtpHeaderExtensionId(3), map.GetId(TransmissionOffset::kId));
 }
 
 TEST(RtpHeaderExtensionTest, RemapFails) {
   RtpHeaderExtensionMap map;
-  EXPECT_TRUE(map.Register<TransmissionOffset>(3));
-  EXPECT_FALSE(map.Register<TransmissionOffset>(4));
+  EXPECT_TRUE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(3)));
+  EXPECT_FALSE(
+      map.Register<TransmissionOffset>(webrtc::RtpHeaderExtensionId(4)));
 }
 
 }  // namespace webrtc

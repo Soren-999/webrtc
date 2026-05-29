@@ -16,6 +16,7 @@
 
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_parameters.h"
 #include "api/test/create_frame_generator.h"
 #include "api/test/simulated_network.h"
@@ -110,8 +111,8 @@ class LogObserver {
 };
 }  // namespace
 
-static const int kTOFExtensionId = 4;
-static const int kASTExtensionId = 5;
+static constexpr RtpHeaderExtensionId kTOFExtensionId(4);
+static constexpr RtpHeaderExtensionId kASTExtensionId(5);
 
 class BitrateEstimatorTest : public test::CallTest {
  public:
