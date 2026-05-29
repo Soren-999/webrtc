@@ -16,6 +16,74 @@
       "message": "Should have realized deprecation went through too easily.",
       "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1aa13a_96343438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T11:32:42Z",
+      "side": 1,
+      "message": "This kind of change would should be good to split up:\nfirst update users (e.g. folder by folder), finally replace ABSL_DEPRECATE_AND_INLINE with added [[deprecated]] attribute.\n\n(I took a very quick look and found that some changes require additional attention)\n\nhttps://google.github.io/eng-practices/review/developer/small-cls.html#what-is-small\n“100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large, but it’s up to the judgment of your reviewer. The number of files that a change is spread across also affects its “size.” A 200-line change in one file might be okay, but spread across 50 files it would usually be too large.”",
+      "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40d1e82_0385d3d4",
+        "filename": "audio/channel_send_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T11:32:42Z",
+      "side": 1,
+      "message": "this code is already in webrtc namespace",
+      "range": {
+        "startLine": 232,
+        "startChar": 35,
+        "endLine": 232,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "676728e7_f61dfdec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send_unittest.cc",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "  extension_manager.RegisterByType(RtpHeaderExtensionId(1),\n"
+            },
+            {
+              "path": "audio/channel_send_unittest.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "  extension_manager.RegisterByType(RtpHeaderExtensionId(1),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
