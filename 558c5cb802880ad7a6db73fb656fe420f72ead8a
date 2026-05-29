@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e190f4_d32f323b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T06:43:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"beginnig\" is a possible misspelling of \"beginning\".\n\nTo bypass Spellchecker, ad...\n\n\"beginnig\" is a possible misspelling of \"beginning\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "558c5cb802880ad7a6db73fb656fe420f72ead8a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
