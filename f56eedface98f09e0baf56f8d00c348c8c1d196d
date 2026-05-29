@@ -147,6 +147,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29a524a_305ce457",
+        "filename": "media/engine/fake_webrtc_call.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-29T10:14:43Z",
+      "side": 1,
+      "message": "Ah, I see.\nFully fine with me to keep them.",
+      "parentUuid": "3130aebb_37edbd80",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 3
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c18af959_a08ce0d0",
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "Good question - as you know, AEC is global.\n\nWith this CL, such settings have to be turned on/off via `ApplyGlobalOptions`.\n\nBefore this CL, that global state could be modified via the per-channel settings since they called `engine()-\u003eApplyOptions()` with the per-channel options. (I.e. if one channel had it off, another on, then the last one would win)",
       "parentUuid": "0432e4f3_ed1336b9",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 64
+      },
+      "revId": "f56eedface98f09e0baf56f8d00c348c8c1d196d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a449df_16a05d63",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-29T10:14:43Z",
+      "side": 1,
+      "message": "Thanks for the context. Fully agree that this is a good change :-).",
+      "parentUuid": "a2f365d6_e64d3cb9",
       "range": {
         "startLine": 126,
         "startChar": 1,

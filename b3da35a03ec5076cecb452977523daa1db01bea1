@@ -51,6 +51,23 @@
       "message": "danil to cc as FYI since I mentioned in another CL that I was looking into the SetOption() method calls from within the transceiver.",
       "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f262198_2a0098cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-29T10:14:43Z",
+      "side": 1,
+      "message": "From what I can tell, the CL looks good (and is definitely well-motivated) and is a good step towards a more clear role of AudioOptions..\nIt is tricky to fully tell from the review whether there are any unexpected side-effects so I think it will be good to do some manual testing as well on top of what the unittests can guarantee.\n\nOne comment is that it would be good to document the AudioOptions struct (third_party/webrtc/api/audio_options.h) to clearly indicate which options are global options and which are channel options (basically, kind of the description that you have in the description of this CL.",
+      "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
