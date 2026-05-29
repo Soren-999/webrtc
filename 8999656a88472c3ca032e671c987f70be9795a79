@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a00854_3de436a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "Add:\n\n\n```suggestion\nthis path.\n\nThis implements the 2017 proposal in draft-martinsen-ice-tls-candidates-00.\n```",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a8c5cf37_b704b8d5",
@@ -67,6 +84,171 @@
       "writtenOn": "2026-05-29T05:56:51Z",
       "side": 1,
       "message": "Will review! (and compare to the draft)!",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aadd421_acf50c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "1) Where\u0027s the right place to put in the feature flag to disable this functionality by default?\n2) How are you going to test creating connections using this candidate type?\n(Creating a separate test-only port subclass for incoming TLS might be acceptable)\n\nOther review is quite high level. Adding danilchap as area lead for networking to follow up on the strategic impact of doing this.",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76046dc7_3154e1b0",
+        "filename": "api/candidate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "when only the content matters, I think passing a const* rather than a const std::unique_ptr is preferable.",
+      "fixSuggestions": [
+        {
+          "fixId": "02c8853e_b8d341fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/candidate.cc",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 370,
+                "endChar": 0
+              },
+              "replacement": "static bool AreFingerprintsEqual(const SSLFingerprint* a,\n                                 const SSLFingerprint* b) {\n"
+            },
+            {
+              "path": "api/candidate.cc",
+              "range": {
+                "startLine": 587,
+                "startChar": 0,
+                "endLine": 588,
+                "endChar": 0
+              },
+              "replacement": "         AreFingerprintsEqual(fingerprint_.get(), o.fingerprint_.get());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3830c24_081fc075",
+        "filename": "p2p/base/ice_transport_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "This removes the localnet protetion on port 80 too. Please rewrite.",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b9f797_7de90a70",
+        "filename": "p2p/base/tls_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "This seems like a suspicious design decision.",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebf7169_1b6fa753",
+        "filename": "p2p/base/tls_port.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "If so, how are you going to write tests for this?",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f00dd47_fc59be58",
+        "filename": "p2p/base/tls_port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "Why end the anonymous namespace here?",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67efc6dd_63ee0598",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T07:23:15Z",
+      "side": 1,
+      "message": "Reminder to update the UMA definitions in Chromium to cover this.",
+      "fixSuggestions": [
+        {
+          "fixId": "39fab1f2_195795c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      // Note: When adding new values to IceCandidatePairType, ensure the\n      // corresponding histograms in Chromium\u0027s histograms.xml are updated\n      // to cover the new maximum value.\n\n"
+            }
+          ]
+        }
+      ],
       "revId": "8999656a88472c3ca032e671c987f70be9795a79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
