@@ -1699,6 +1699,12 @@ SdpOfferAnswerHandler::SdpOfferAnswerHandler(
             configuration.audio_jitter_buffer_min_delay_ms;
         return options;
       }()),
+      video_options_([&configuration]() {
+        VideoOptions options;
+        options.screencast_min_bitrate_kbps =
+            configuration.screencast_min_bitrate.value_or(100);
+        return options;
+      }()),
       pt_suggester_(pc_->configuration()->bundle_policy, env_),
       weak_ptr_factory_(this) {
   operations_chain_->SetOnChainEmptyCallback(
@@ -1738,10 +1744,6 @@ void SdpOfferAnswerHandler::Initialize(
     CodecLookupHelper* codec_lookup_helper) {
   RTC_LOG_THREAD_BLOCK_COUNT();
   RTC_DCHECK_RUN_ON(signaling_thread());
-  // 100 kbps is used by default, but can be overriden by a non-standard
-  // RTCConfiguration value (not available on Web).
-  video_options_.screencast_min_bitrate_kbps =
-      configuration.screencast_min_bitrate.value_or(100);
 
   // Obtain a certificate from RTCConfiguration if any were provided (optional).
   scoped_refptr<RTCCertificate> certificate;
