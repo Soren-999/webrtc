@@ -16,6 +16,69 @@
       "message": "Adding Per since the intricacies of the denormal and assembly are a bit beyond my ken.",
       "revId": "5a7f76877b4b61885c75451e580399656ad2fce2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37caa240_5f77ffce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-29T11:45:34Z",
+      "side": 1,
+      "message": "Thanks for this CL!",
+      "revId": "5a7f76877b4b61885c75451e580399656ad2fce2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fb1e04_6ec767e1",
+        "filename": "rtc_base/denormal_disabler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-29T11:45:34Z",
+      "side": 1,
+      "message": "To ensure clang-cl (which defines both _MSC_VER and __clang__) maintains its current behavior and continues using the inline assembly below, let\u0027s guard this include so it only applies when Clang is not present. \n\nI think we should also be able to simplify the architecture checks since \u003cintrin.h\u003e covers both x86 and ARM64?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "5a7f76877b4b61885c75451e580399656ad2fce2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e34fc4_55ea984f",
+        "filename": "rtc_base/denormal_disabler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-05-29T11:45:34Z",
+      "side": 1,
+      "message": "Let\u0027s update this check to #if defined(_MSC_VER) \u0026\u0026 !defined(__clang__).\n\nClang on Windows (clang-cl) defines _MSC_VER for compatibility, but we want to ensure it continues using the legacy asm volatile path just like it did before this CL. We should apply this \u0026\u0026 !defined(__clang__) safeguard to the ARM64 MSVC check below as well.\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "5a7f76877b4b61885c75451e580399656ad2fce2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
