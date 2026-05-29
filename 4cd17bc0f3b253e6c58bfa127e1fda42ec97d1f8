@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4085afdb_e5618f23",
+        "filename": "call/adaptation/video_stream_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T12:56:06Z",
+      "side": 1,
+      "message": "Would be nice if there was a unified utility function for this (e.g. in /modules/video_coding/utility/simulcast_utility.h or something), but not necessary for this CL.",
+      "range": {
+        "startLine": 732,
+        "startChar": 8,
+        "endLine": 733,
+        "endChar": 57
+      },
+      "revId": "4cd17bc0f3b253e6c58bfa127e1fda42ec97d1f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
