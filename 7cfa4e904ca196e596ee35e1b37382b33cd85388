@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944ebb6b_29e02b22",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T12:46:03Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#explicit-vs-implicit-lambda-capture-clauses\n\n“if the lambda cannot escape the current scope (e.g. it runs inline), then the captured variables require no special attention. Using an explicit capture clause in that case is counter-productive because it reduces contrast between subtle code and trivial code (\"warning fatigue\").”",
+      "range": {
+        "startLine": 1702,
+        "startChar": 22,
+        "endLine": 1702,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bedd155_6d94e1ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1702,
+                "startChar": 0,
+                "endLine": 1703,
+                "endChar": 0
+              },
+              "replacement": "      video_options_([\u0026]() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7cfa4e904ca196e596ee35e1b37382b33cd85388",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
