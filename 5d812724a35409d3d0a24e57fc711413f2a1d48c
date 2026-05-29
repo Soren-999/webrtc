@@ -220,6 +220,24 @@
       "parentUuid": "6302a9cc_7fc41618",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dd0fe5_66417d52",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T09:23:13Z",
+      "side": 1,
+      "message": "No, the MediaChannelUtil is a base class for both these implementation classes, but it is not a shared object - send channels and receive channels are separate objects. If we were to store the encrypter and decrypter there (which I\u0027m not sure is the right thing), we would have an RTC_DCHECK that only one of them is set at any given time.\n\nIf we wanted to make the class hierarchy even deeper, we could introduce classes called MediaSendChannel and MediaReceiveChannel, or something like that, and put the stuff we need to have common for audio and video at that level. but I\u0027m not sure that\u0027s the right way either.",
+      "parentUuid": "9dc0ca95_6369f3b3",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
