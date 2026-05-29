@@ -16,6 +16,23 @@
       "message": "Mark PTAL",
       "revId": "6b8384b076c571aa5eb84e6b7c729f1ed9cd5bb9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455ce73f_6b4a572a",
+        "filename": "modules/desktop_capture/cropping_window_capturer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-05-29T17:49:00Z",
+      "side": 1,
+      "message": "This seems like a normal thing to happen (user moved window, etc.) so I would log this at INFO level.",
+      "revId": "6b8384b076c571aa5eb84e6b7c729f1ed9cd5bb9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
