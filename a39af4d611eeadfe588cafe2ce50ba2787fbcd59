@@ -16,6 +16,23 @@
       "message": "Go.",
       "revId": "a39af4d611eeadfe588cafe2ce50ba2787fbcd59",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d75bbdd_e764bcc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-05-29T09:33:12Z",
+      "side": 1,
+      "message": "Thank you @hta@webrtc.org and @philipel@webrtc.org for the review!\nMay I ask for pressing the Submit button? 😊",
+      "revId": "a39af4d611eeadfe588cafe2ce50ba2787fbcd59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
