@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c78db6d_3a18ce2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-29T08:56:57Z",
+      "side": 1,
+      "message": "Hey Danil, could you PTAL at this CL to see if you think it makes sense.\n\nIn a design doc I wrote a TODO to change these structs to classes with getters and setters (since they are part of a public API), which Erik has now done. But now that I see the result I feel like the explosion in boilerplate is kind of insane. Do you have any thoughts?",
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b048410c_e646de0f",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-29T08:56:57Z",
+      "side": 1,
+      "message": "For builders I think it\u0027s cleaner to not use a `Set` prefix.",
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dda8ab8_8f32df5e",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-29T08:56:57Z",
+      "side": 1,
+      "message": "Either keep this one and remove the other two or remove this one and keep the other two. I would suggest just keeping this one.",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170becb5_e75d689e",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-05-29T08:56:57Z",
+      "side": 1,
+      "message": "`MinResolution`/`MaxResolution`",
+      "range": {
+        "startLine": 240,
+        "startChar": 27,
+        "endLine": 240,
+        "endChar": 33
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
