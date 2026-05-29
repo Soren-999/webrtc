@@ -215,6 +215,7 @@ bool FakeVoiceMediaReceiveChannel::SetMaxSendBandwidth(int bps) {
 bool FakeVoiceMediaReceiveChannel::SetOptions(const AudioOptions& options) {
   // Does a "merge" of current options and set options.
   options_.SetAll(options);
+  num_set_options_calls_++;
   return true;
 }
 
@@ -357,6 +358,7 @@ bool FakeVoiceMediaSendChannel::SetMaxSendBandwidth(int bps) {
 bool FakeVoiceMediaSendChannel::SetOptions(const AudioOptions& options) {
   // Does a "merge" of current options and set options.
   options_.SetAll(options);
+  num_set_options_calls_++;
   return true;
 }
 bool FakeVoiceMediaSendChannel::SetLocalSource(uint32_t ssrc,
@@ -464,6 +466,7 @@ bool FakeVideoMediaSendChannel::SetSendCodecs(
 }
 bool FakeVideoMediaSendChannel::SetOptions(const VideoOptions& options) {
   options_ = options;
+  num_set_options_calls_++;
   return true;
 }
 
