@@ -15,6 +15,11 @@
 
 #include "rtc_base/strings/string_builder.h"
 
+// TODO: bugs.webrtc.org/42233827 - remove pragma when deprecated field
+// ios_force_software_aec_HACK is removed.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
 namespace webrtc {
 namespace {
 
@@ -103,3 +108,5 @@ std::string AudioOptions::ToString() const {
 }
 
 }  // namespace webrtc
+
+#pragma clang diagnostic pop
