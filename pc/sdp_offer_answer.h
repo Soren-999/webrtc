@@ -111,7 +111,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
     return video_bitrate_allocator_factory_.get();
   }
 
-  const AudioOptions& audio_options() { return audio_options_; }
+  const AudioOptions& audio_options() const { return audio_options_; }
   const VideoOptions& video_options() { return video_options_; }
 
   // Change signaling state to Closed, and perform appropriate actions.
@@ -239,9 +239,11 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   class LocalIceCredentialsToReplace;
 
   // Only called by the Create() function.
-  explicit SdpOfferAnswerHandler(const Environment& env,
-                                 PeerConnectionSdpMethods* pc,
-                                 ConnectionContext* context);
+  explicit SdpOfferAnswerHandler(
+      const Environment& env,
+      PeerConnectionSdpMethods* pc,
+      ConnectionContext* context,
+      const PeerConnectionInterface::RTCConfiguration& configuration);
   // Called from the `Create()` function. Can only be called
   // once. Modifies dependencies.
   void Initialize(
@@ -712,7 +714,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   std::string session_error_desc_ RTC_GUARDED_BY(signaling_thread());
 
   // Member variables for caching global options.
-  AudioOptions audio_options_ RTC_GUARDED_BY(signaling_thread());
+  const AudioOptions audio_options_;
   VideoOptions video_options_ RTC_GUARDED_BY(signaling_thread());
   std::vector<IceParameters> cached_pooled_ice_credentials_
       RTC_GUARDED_BY(signaling_thread());
