@@ -35,6 +35,246 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26879e6_bba86591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "I still find it beneficial to use classes over structs here, and welcome this change overall.\n\nThere are two parts I looked at:\nBuilders/boilerplate itself. Looks a lot, but all trivial.\nUsage of the accessors in the rest of the code - haven\u0027t changed much, so I\u0027m not worried there either.\n\nLooking through boilerplate code I see that it can be relatively easily evolved, and that is the main benefit of using it here.",
+      "parentUuid": "3c78db6d_3a18ce2b",
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8da9e09_e202ac19",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "can you remove this `// clang-format off` now ?",
+      "fixSuggestions": [
+        {
+          "fixId": "0c8c7e97_3fef4a04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef5dd8e_358269df",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "given this constant is not static anyway, consider making it non-const and changing it\u0027s type into std::vector\nthen you can just std::move here \n\n(same for kSupportedInputFormats too)",
+      "range": {
+        "startLine": 72,
+        "startChar": 30,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3e9fa33_3d082aed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cutility\u003e\n#include \u003cvector\u003e\n"
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cVideoFrameBuffer::Type\u003e supported_input_formats \u003d {\n"
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cRational\u003e supported_scaling_factors \u003d {\n"
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "          .SetScalingFactors(std::move(supported_scaling_factors))\n"
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "          .SetInputFormats(std::move(supported_input_formats))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877d6bc4_698997be",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "Interesting pattern, but I\u0027m worried that automated format would make this code less readable and thus error prone:\n\n```\n     .WithPerformance()\n     .SetEncodeOnCallingThread(true)\n     .SetMinMaxEffortLevel({kMinEffortLevel, kMaxEffortLevel})\n     .Build()\n     .Build();\n\n```\n\nan alternative pattern can be to have builder function that takes setter as argument.\n```\nCapabilitiesBuilder\u0026 WithPerformance(FunctionView\u003cvoid(Performance\u0026)\u003e f) {\n  Performance p;\n  f(p);\n  capabilities_.set_performance(p);\n  return *this;\n}\n```\n(or, with \u0027Capabilities befriending CapabilitiesBuilder:\n```\nCapabilitiesBuilder\u0026 WithPerformance(FunctionView\u003cvoid(Performance\u0026)\u003e f) {\n  f(capabilities_.performance_);\n  return *this;\n```\n\nResponsible user then would write\n```\n.WithPerformance([\u0026](Performance\u0026 p) {\n  p.set_encode_on_calling_thread(true);\n  p.set_min_max_effort_level({kMin, kMax);\n})\n.Build()\n```\nwhile less responsible would use auto (which still would work):\n```\n.WithPerformance([\u0026](auto\u0026 p) {\n  p.set_encode_on_calling_thread(true);\n  p.set_min_max_effort_level({kMin, kMax);\n})\n.Build()\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "305163fc_77eb8ec2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "      .WithPerformance([\u0026](VideoEncoderFactoryInterface::Capabilities::Performance\u0026 p) {\n        p.SetEncodeOnCallingThread(true);\n        p.SetMinMaxEffortLevel({kMinEffortLevel, kMaxEffortLevel});\n      })\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc50356_3954b8a3",
+        "filename": "api/video_codecs/simple_encoder_wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "I guess here you can continue use FrameEncodeSettings without builder, and set it\u0027s properties one by one with new \u0027set_\u003c...\u003e\u0027 functions.\n\n```\nFrameEncodeSettings\u0026 settings \u003d encode_settings.emplace_back();\nsettings.set_rate_options(VideoEncoderInterface::FrameEncodeSettings::Cqp{\n        .target_qp \u003d target_qp_});\nsettings.set_spatial_id(config.SpatialId());\n...",
+      "fixSuggestions": [
+        {
+          "fixId": "990f4185_7b082f45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/simple_encoder_wrapper.cc",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "    FrameEncodeSettings\u0026 settings \u003d encode_settings.emplace_back();\n    settings.set_rate_options(\n        VideoEncoderInterface::FrameEncodeSettings::Cqp{.target_qp \u003d target_qp_});\n    settings.set_spatial_id(config.SpatialId());\n    settings.set_temporal_id(config.TemporalId());\n    settings.set_resolution(ScaleResolutionForSpatialLayer(input_resolution, s));\n"
+            },
+            {
+              "path": "api/video_codecs/simple_encoder_wrapper.cc",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "    settings.set_frame_type(reference_buffers.empty() ? FrameType::kKeyframe\n                                                      : FrameType::kDeltaFrame);\n    settings.set_reference_buffers(std::move(reference_buffers));\n    settings.set_update_buffer(update_buffer);\n"
+            },
+            {
+              "path": "api/video_codecs/simple_encoder_wrapper.cc",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "    settings.set_frame_output(std::move(out));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b048410c_e646de0f",
@@ -125,6 +365,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90ea57e5_ecfe053b",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "Personally I do not see an issue keeping both if they are both already useful.\n(if not, keep the one that is currently helpful, and postpone adding another one until needed)",
+      "parentUuid": "5dda8ab8_8f32df5e",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "170becb5_e75d689e",
         "filename": "api/video_codecs/video_encoder_builders.h",
         "patchSetId": 1
@@ -142,6 +406,186 @@
         "endLine": 240,
         "endChar": 33
       },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03abe45_b93e6c76",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "because you are grabbing \u0027this\u0027 pointer, consider deleting copy constructor and assignment operator.",
+      "fixSuggestions": [
+        {
+          "fixId": "c2c166b1_64def41e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_builders.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  CapabilitiesBuilder(const CapabilitiesBuilder\u0026) \u003d delete;\n  CapabilitiesBuilder\u0026 operator\u003d(const CapabilitiesBuilder\u0026) \u003d delete;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d45dab1_7533d01d",
+        "filename": "api/video_codecs/video_encoder_factory_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "This opens opportunity to remove std::pair from the interface.\nIn a follow up this may become something like\n\n```\nint min_effort_level() const;\nint max_effort_level() const;\nvoid set_min_max_effort_level(int min_effort, int max_effort);\n```",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2eaa8c_8295e853",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "consider marking all three constructors `constexpr` because they can.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 74
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5abc2ff_a8618bdc",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Copy_Constructors\n\n“a move-only class should explicitly declare the move operations”\n“Explicitly declaring or deleting all four copy/move operations is permitted, but not required”",
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0183d669_4f035b83",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "consdier returning `std::span\u003cconst int\u003e` instead of const reference to std::vector.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e74aea5f_dfc52d64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_interface.h",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "    std::span\u003cconst int\u003e reference_buffers() const {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5f7b8a_7a721c16",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T10:04:52Z",
+      "side": 1,
+      "message": "might be more robust to take std::span\u003cconst int\u003e for these kind of parameters.\n\n(also note that tests still can use initializer_list, when setter take std::span, it just would need an extra \u0027{}\u0027:\n\n`...set_reference_buffers({{1, 2}});`",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94ee4af3_dae75d27",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_interface.h",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "    void set_reference_buffers(std::span\u003cconst int\u003e refs) {\n      reference_buffers_.assign(refs.begin(), refs.end());\n"
+            }
+          ]
+        }
+      ],
       "revId": "18a3818628a72a5e173c59a559b29de500a86563",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
