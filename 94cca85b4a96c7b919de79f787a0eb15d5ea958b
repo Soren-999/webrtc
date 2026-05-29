@@ -71,6 +71,24 @@
       ],
       "revId": "94cca85b4a96c7b919de79f787a0eb15d5ea958b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f6cab7_9ff8471f",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-29T15:56:01Z",
+      "side": 1,
+      "message": "Done - but that caused the +1 to disappear 😊",
+      "parentUuid": "e3b7491c_cfe914a7",
+      "revId": "94cca85b4a96c7b919de79f787a0eb15d5ea958b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
