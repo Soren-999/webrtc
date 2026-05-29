@@ -222,6 +222,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "53c2b7e7_4043e604",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "That seems like a fair compromise. Done.",
+      "parentUuid": "877d6bc4_698997be",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "afc50356_3954b8a3",
         "filename": "api/video_codecs/simple_encoder_wrapper.cc",
         "patchSetId": 1
@@ -288,6 +312,24 @@
       "writtenOn": "2026-05-29T08:56:57Z",
       "side": 1,
       "message": "For builders I think it\u0027s cleaner to not use a `Set` prefix.",
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92e5dfb_f6a03f55",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b048410c_e646de0f",
       "revId": "18a3818628a72a5e173c59a559b29de500a86563",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -387,6 +429,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab32705e_e9803729",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Moving on without this for now.",
+      "parentUuid": "90ea57e5_ecfe053b",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170becb5_e75d689e",
@@ -400,6 +466,30 @@
       "writtenOn": "2026-05-29T08:56:57Z",
       "side": 1,
       "message": "`MinResolution`/`MaxResolution`",
+      "range": {
+        "startLine": 240,
+        "startChar": 27,
+        "endLine": 240,
+        "endChar": 33
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57549e5a_b5daf6ae",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170becb5_e75d689e",
       "range": {
         "startLine": 240,
         "startChar": 27,
@@ -447,6 +537,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c4afcfba_4b04377a",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "No longer the case.",
+      "parentUuid": "f03abe45_b93e6c76",
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5d45dab1_7533d01d",
         "filename": "api/video_codecs/video_encoder_factory_interface.h",
         "patchSetId": 1
@@ -470,6 +578,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4d24a254_60fd08a2",
+        "filename": "api/video_codecs/video_encoder_factory_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Good idea. We only have one implementation so far, so let\u0027s updates things now before it becomes too much a chore.",
+      "parentUuid": "5d45dab1_7533d01d",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9f2eaa8c_8295e853",
         "filename": "api/video_codecs/video_encoder_interface.h",
         "patchSetId": 1
@@ -481,6 +613,30 @@
       "writtenOn": "2026-05-29T10:04:52Z",
       "side": 1,
       "message": "consider marking all three constructors `constexpr` because they can.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 74
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfef413_48cea78c",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9f2eaa8c_8295e853",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -551,6 +707,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be24fd29_0aa9be3e",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "0183d669_4f035b83",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0a5f7b8a_7a721c16",
         "filename": "api/video_codecs/video_encoder_interface.h",
         "patchSetId": 1
@@ -586,6 +766,30 @@
           ]
         }
       ],
+      "revId": "18a3818628a72a5e173c59a559b29de500a86563",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0798b3_78d4e1a3",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-05-29T14:58:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0a5f7b8a_7a721c16",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 5
+      },
       "revId": "18a3818628a72a5e173c59a559b29de500a86563",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
