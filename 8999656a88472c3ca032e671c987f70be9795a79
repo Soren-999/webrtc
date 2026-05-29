@@ -169,6 +169,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b380e50_98f1dad1",
+        "filename": "p2p/base/p2p_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-05-29T12:04:18Z",
+      "side": 1,
+      "message": "I think you also need a PRFLX_TLS priority. PRFLX_TCP happens if you connect from a local ip to a server in the cloud and the xor-mapped-address in the response does not match the local one. Whether that makes sense at all is a different question... \n\nFor TCP that is easy to see by blocking UDP and connecting to google meet.",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29b9f797_7de90a70",
         "filename": "p2p/base/tls_port.cc",
         "patchSetId": 4
