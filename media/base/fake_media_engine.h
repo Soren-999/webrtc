@@ -532,6 +532,7 @@ class FakeVoiceMediaReceiveChannel
   const AudioOptions& options() const;
   int max_bps() const;
   bool HasSource(uint32_t ssrc) const;
+  int num_set_options_calls() const { return num_set_options_calls_; }
 
   // Overrides
   VideoMediaReceiveChannelInterface* AsVideoReceiveChannel() override {
@@ -603,6 +604,7 @@ class FakeVoiceMediaReceiveChannel
   std::map<uint32_t, std::unique_ptr<VoiceChannelAudioSink>> local_sinks_;
   std::unique_ptr<AudioSinkInterface> sink_;
   int max_bps_;
+  int num_set_options_calls_ = 0;
   webrtc::RtcpMode recv_rtcp_mode_ = RtcpMode::kCompound;
 };
 
@@ -624,6 +626,7 @@ class FakeVoiceMediaSendChannel
   const AudioOptions& options() const;
   int max_bps() const;
   bool HasSource(uint32_t ssrc) const;
+  int num_set_options_calls() const { return num_set_options_calls_; }
   bool GetOutputVolume(uint32_t ssrc, double* volume);
 
   // Overrides
@@ -685,6 +688,7 @@ class FakeVoiceMediaSendChannel
   AudioOptions options_;
   std::map<uint32_t, std::unique_ptr<VoiceChannelAudioSink>> local_sinks_;
   int max_bps_;
+  int num_set_options_calls_ = 0;
 };
 
 // A helper function to compare the FakeVoiceMediaChannel::DtmfInfo.
@@ -789,6 +793,7 @@ class FakeVideoMediaSendChannel
                     VideoSourceInterface<VideoFrame>* source) override;
 
   bool HasSource(uint32_t ssrc) const;
+  int num_set_options_calls() const { return num_set_options_calls_; }
 
   void FillBitrateInfo(BandwidthEstimationInfo* bwe_info) override;
 
@@ -812,6 +817,7 @@ class FakeVideoMediaSendChannel
   std::map<uint32_t, VideoSourceInterface<VideoFrame>*> sources_;
   VideoOptions options_;
   int max_bps_;
+  int num_set_options_calls_ = 0;
 };
 
 class FakeVoiceEngine : public VoiceEngineInterface {
