@@ -33,6 +33,23 @@
       "message": "RTC_LOG_RTCERROR seems a bit redundant - what about `LOG_RTCERROR`?\n\nLonger term I hope we can get rid of the macro fwiw",
       "revId": "716d511bbd16179e114cae423fa4bfc0ce244c62",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ac8486_a02bbbf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-29T08:10:49Z",
+      "side": 1,
+      "message": "`RTC_LOG_ERROR` is also an option",
+      "revId": "716d511bbd16179e114cae423fa4bfc0ce244c62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
