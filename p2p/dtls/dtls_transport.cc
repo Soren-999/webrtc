@@ -510,11 +510,6 @@ std::unique_ptr<SSLCertChain> DtlsTransportInternalImpl::GetRemoteSSLCertChain()
   return dtls_->GetPeerSSLCertChain();
 }
 
-bool DtlsTransportInternalImpl::ExportSrtpKeyingMaterial(
-    ZeroOnFreeBuffer<uint8_t>& keying_material) {
-  return dtls_ ? dtls_->ExportSrtpKeyingMaterial(keying_material) : false;
-}
-
 bool DtlsTransportInternalImpl::AppendSrtpKeyingMaterial(
     ZeroOnFreeBuffer<uint8_t>& keying_material) {
   return dtls_ ? dtls_->AppendSrtpKeyingMaterial(keying_material) : false;

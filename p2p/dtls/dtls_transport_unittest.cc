@@ -494,10 +494,7 @@ class FakeSSLStreamAdapter : public SSLStreamAdapter {
   bool GetSslVersionBytes(int* version) const override {
     return impl_->GetSslVersionBytes(version);
   }
-  [[deprecated]] bool ExportSrtpKeyingMaterial(
-      ZeroOnFreeBuffer<uint8_t>& keying_material) override {
-    return impl_->ExportSrtpKeyingMaterial(keying_material);
-  }
+
   bool AppendSrtpKeyingMaterial(
       ZeroOnFreeBuffer<uint8_t>& keying_material) override {
     return impl_->AppendSrtpKeyingMaterial(keying_material);

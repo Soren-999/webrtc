@@ -250,13 +250,7 @@ class FakeDtlsTransport : public DtlsTransportInternal {
     }
     return std::make_unique<SSLCertChain>(remote_cert_->Clone());
   }
-  bool ExportSrtpKeyingMaterial(
-      ZeroOnFreeBuffer<uint8_t>& keying_material) override {
-    if (do_dtls_) {
-      std::memset(keying_material.data(), 0xff, keying_material.size());
-    }
-    return do_dtls_;
-  }
+
   bool AppendSrtpKeyingMaterial(
       ZeroOnFreeBuffer<uint8_t>& keying_material) override {
     if (do_dtls_) {
