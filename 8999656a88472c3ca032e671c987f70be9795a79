@@ -105,6 +105,64 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6f9f2d_7bb27d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T13:02:39Z",
+      "side": 1,
+      "message": "This a good change to keep as reference for the full feature and how it would integrate with webrtc, in particular this a good change to attach overall design comments too.\n\nhowever for submitting the code it would be better to split this change into small chunks, and polish in chunk individually.\n\nhttps://google.github.io/eng-practices/review/developer/small-cls.html#what-is-small\n“The CL makes a minimal change that addresses just one thing. This is usually just one part of a feature, rather than a whole feature at once.”\n\n\n(I\u0027m still reading into TLS and ICE to understand this feature and how it is planned to be integrated with WebRTC)",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1088998_5d01d7d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T13:02:39Z",
+      "side": 1,
+      "message": "Can you please add link to that draft to the linked webrtc issue, so that it would be easier to discover this draft later.",
+      "parentUuid": "c8fa4519_156221a7",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2715ae_2a26303e",
+        "filename": "api/candidate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T13:02:39Z",
+      "side": 1,
+      "message": "do you want \u0027backwards compatibility\u0027 for a new feature?",
+      "range": {
+        "startLine": 105,
+        "startChar": 51,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76046dc7_3154e1b0",
@@ -146,6 +204,29 @@
           ]
         }
       ],
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94638e8f_00e612b8",
+        "filename": "api/candidate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-05-29T13:02:39Z",
+      "side": 1,
+      "message": "To get equality, assignment, etc, \"for free\"\nit might be better to store fingerprint as std::optional rather than as unique_ptr\n(it doesn\u0027t look that large)\n\nhttps://abseil.io/tips/123",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 34
+      },
       "revId": "8999656a88472c3ca032e671c987f70be9795a79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
