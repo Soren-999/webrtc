@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b39073_3fe9b9ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T15:02:15Z",
+      "side": 1,
+      "message": "One suggested improvement.",
+      "revId": "94cca85b4a96c7b919de79f787a0eb15d5ea958b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b7491c_cfe914a7",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-05-29T15:02:15Z",
+      "side": 1,
+      "message": "Given that PeerConnectionSdpMethods has the configuration() function, you don\u0027t need to pass this argument. One less thing to keep straight.",
+      "fixSuggestions": [
+        {
+          "fixId": "95cdf54c_91799851",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1682,
+                "startChar": 0,
+                "endLine": 1684,
+                "endChar": 0
+              },
+              "replacement": "    ConnectionContext* context)\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        const auto\u0026 configuration \u003d *pc_-\u003econfiguration();\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1724,
+                "startChar": 0,
+                "endLine": 1726,
+                "endChar": 0
+              },
+              "replacement": "  auto handler \u003d\n      absl::WrapUnique(new SdpOfferAnswerHandler(env, pc, context));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "94cca85b4a96c7b919de79f787a0eb15d5ea958b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
