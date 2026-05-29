@@ -40,6 +40,30 @@
       ],
       "revId": "7cfa4e904ca196e596ee35e1b37382b33cd85388",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6a839a_a540cf67",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-29T22:03:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944ebb6b_29e02b22",
+      "range": {
+        "startLine": 1702,
+        "startChar": 22,
+        "endLine": 1702,
+        "endChar": 36
+      },
+      "revId": "7cfa4e904ca196e596ee35e1b37382b33cd85388",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
