@@ -16,6 +16,24 @@
       "message": "Is there a spec (draft or RFC) for this candidate type?",
       "revId": "8999656a88472c3ca032e671c987f70be9795a79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d284028b_b87b205e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2026-05-29T05:32:16Z",
+      "side": 1,
+      "message": "Draft created long time ago by Cisco folks: https://datatracker.ietf.org/doc/html/draft-martinsen-ice-tls-candidates-00\nHowever it never got standarized. If it should be standarized and approved by IETF first, then please ignore this CL.",
+      "parentUuid": "a8c5cf37_b704b8d5",
+      "revId": "8999656a88472c3ca032e671c987f70be9795a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
