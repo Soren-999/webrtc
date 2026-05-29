@@ -69,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9a7fdc_624a00e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2026-05-29T16:34:25Z",
+      "side": 1,
+      "message": "I like `RTC_LOG_ERROR` better. Changed to `RTC_LOG_RTCERROR` due to the suggestion in the bug thread. Let me revert it to the original.",
+      "parentUuid": "09ac8486_a02bbbf5",
+      "revId": "716d511bbd16179e114cae423fa4bfc0ce244c62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b887f5_0c6945d3",
