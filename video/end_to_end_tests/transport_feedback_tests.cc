@@ -52,9 +52,7 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kTransportSequenceNumberExtensionId = 1,
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
 }  // namespace
 
 TEST(TransportFeedbackMultiStreamTest, AssignsTransportSequenceNumbers) {

@@ -37,9 +37,7 @@ namespace {
 
 using FrameEncryptionEndToEndTest = test::CallTest;
 
-enum : int {  // The first valid value is 1.
-  kGenericDescriptorExtensionId = 1,
-};
+static constexpr RtpHeaderExtensionId kGenericDescriptorExtensionId(1);
 
 class DecryptedFrameObserver : public test::EndToEndTest,
                                public VideoSinkInterface<VideoFrame> {

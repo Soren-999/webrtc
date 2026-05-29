@@ -88,8 +88,8 @@ class TransportSequenceNumberFeedbackGeneneratorTest : public ::testing::Test {
                       Timestamp arrival_time,
                       std::optional<uint32_t> abs_send_time = std::nullopt) {
     RtpHeaderExtensionMap map;
-    map.Register<TransportSequenceNumber>(1);
-    map.Register<AbsoluteSendTime>(2);
+    map.Register<TransportSequenceNumber>(webrtc::RtpHeaderExtensionId(1));
+    map.Register<AbsoluteSendTime>(webrtc::RtpHeaderExtensionId(2));
     RtpPacketReceived packet(&map, arrival_time);
     packet.SetSsrc(kMediaSsrc);
     packet.SetExtension<TransportSequenceNumber>(seq);
@@ -104,7 +104,7 @@ class TransportSequenceNumberFeedbackGeneneratorTest : public ::testing::Test {
       Timestamp arrival_time,
       std::optional<FeedbackRequest> feedback_request = std::nullopt) {
     RtpHeaderExtensionMap map;
-    map.Register<TransportSequenceNumberV2>(1);
+    map.Register<TransportSequenceNumberV2>(webrtc::RtpHeaderExtensionId(1));
     RtpPacketReceived packet(&map, arrival_time);
     packet.SetSsrc(kMediaSsrc);
     packet.SetExtension<TransportSequenceNumberV2>(seq, feedback_request);

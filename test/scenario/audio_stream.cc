@@ -43,10 +43,8 @@
 namespace webrtc {
 namespace test {
 namespace {
-enum : int {  // The first valid value is 1.
-  kTransportSequenceNumberExtensionId = 1,
-  kAbsSendTimeExtensionId
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
+static constexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(2);
 
 std::optional<std::string> CreateAdaptationString(
     AudioStreamConfig::NetworkAdaptation config) {
@@ -89,12 +87,12 @@ std::vector<RtpExtension> GetAudioRtpExtensions(
     const AudioStreamConfig& config) {
   std::vector<RtpExtension> extensions;
   if (config.stream.in_bandwidth_estimation) {
-    extensions.push_back({RtpExtension::kTransportSequenceNumberUri,
-                          kTransportSequenceNumberExtensionId});
+    extensions.push_back(RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                                      kTransportSequenceNumberExtensionId));
   }
   if (config.stream.abs_send_time) {
     extensions.push_back(
-        {RtpExtension::kAbsSendTimeUri, kAbsSendTimeExtensionId});
+        RtpExtension(RtpExtension::kAbsSendTimeUri, kAbsSendTimeExtensionId));
   }
   return extensions;
 }

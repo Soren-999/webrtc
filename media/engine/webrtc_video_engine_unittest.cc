@@ -630,8 +630,8 @@ TEST_F(WebRtcVideoEngineTest, CVOSetHeaderExtensionBeforeCapturer) {
   const int id = 1;
   VideoSenderParameters parameters;
   parameters.codecs.push_back(GetEngineCodec("VP8"));
-  parameters.extensions.push_back(
-      RtpExtension(RtpExtension::kVideoRotationUri, id));
+  parameters.extensions.push_back(RtpExtension(
+      RtpExtension::kVideoRotationUri, webrtc::RtpHeaderExtensionId(id)));
   EXPECT_TRUE(send_channel->SetSenderParameters(parameters));
 
   EXPECT_CALL(
@@ -664,8 +664,8 @@ TEST_F(WebRtcVideoEngineTest, CVOSetHeaderExtensionBeforeAddSendStream) {
   const int id = 1;
   VideoSenderParameters parameters;
   parameters.codecs.push_back(GetEngineCodec("VP8"));
-  parameters.extensions.push_back(
-      RtpExtension(RtpExtension::kVideoRotationUri, id));
+  parameters.extensions.push_back(RtpExtension(
+      RtpExtension::kVideoRotationUri, webrtc::RtpHeaderExtensionId(id)));
   EXPECT_TRUE(send_channel->SetSenderParameters(parameters));
   EXPECT_TRUE(send_channel->AddSendStream(StreamParams::CreateLegacy(kSsrc)));
 
@@ -700,8 +700,8 @@ TEST_F(WebRtcVideoEngineTest, CVOSetHeaderExtensionAfterCapturer) {
   VideoSenderParameters parameters;
   parameters.codecs.push_back(GetEngineCodec("VP8"));
   parameters.codecs.push_back(GetEngineCodec("VP9"));
-  parameters.extensions.push_back(
-      RtpExtension(RtpExtension::kVideoRotationUri, id));
+  parameters.extensions.push_back(RtpExtension(
+      RtpExtension::kVideoRotationUri, webrtc::RtpHeaderExtensionId(id)));
   // Also remove the first codec to trigger a codec change as well.
   parameters.codecs.erase(parameters.codecs.begin());
   EXPECT_CALL(
@@ -2973,13 +2973,14 @@ class WebRtcVideoChannelTest : public WebRtcVideoEngineTest {
     // Enable extension.
     const int id = 1;
     VideoReceiverParameters parameters = recv_parameters_;
-    parameters.extensions.push_back(RtpExtension(ext_uri, id));
+    parameters.extensions.push_back(
+        RtpExtension(ext_uri, webrtc::RtpHeaderExtensionId(id)));
     EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
 
     AddRecvStream(StreamParams::CreateLegacy(123));
     EXPECT_THAT(
         receive_channel_->GetRtpReceiverParameters(123).header_extensions,
-        ElementsAre(RtpExtension(ext_uri, id)));
+        ElementsAre(RtpExtension(ext_uri, webrtc::RtpHeaderExtensionId(id))));
 
     // Verify call with same set of extensions returns true.
     EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
@@ -3306,8 +3307,9 @@ TEST_F(WebRtcVideoChannelTest, DisableFrameInstrumentationByDefault) {
 TEST_F(WebRtcVideoChannelTest,
        EnableFrameInstrumentationWhenEncryptedExtensionIsPresent) {
   VideoSenderParameters parameters = send_parameters_;
-  parameters.extensions.push_back(RtpExtension(
-      RtpExtension::kCorruptionDetectionUri, /*id=*/1, /*encrypt=*/true));
+  parameters.extensions.push_back(
+      RtpExtension(RtpExtension::kCorruptionDetectionUri,
+                   webrtc::RtpHeaderExtensionId(1), /*encrypt=*/true));
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
 
   FakeVideoSendStream* send_stream =
@@ -3319,8 +3321,9 @@ TEST_F(WebRtcVideoChannelTest,
 TEST_F(WebRtcVideoChannelTest,
        DisableFrameInstrumentationWhenNoEncryptedExtensionIsPresent) {
   VideoSenderParameters parameters = send_parameters_;
-  parameters.extensions.push_back(RtpExtension(
-      RtpExtension::kCorruptionDetectionUri, /*id=*/1, /*encrypt=*/false));
+  parameters.extensions.push_back(
+      RtpExtension(RtpExtension::kCorruptionDetectionUri,
+                   webrtc::RtpHeaderExtensionId(1), /*encrypt=*/false));
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
 
   FakeVideoSendStream* send_stream =
@@ -3404,8 +3407,8 @@ TEST_F(WebRtcVideoChannelTest,
 
 TEST_F(WebRtcVideoChannelTest, OnPacketReceivedIdentifiesExtensions) {
   VideoReceiverParameters parameters = recv_parameters_;
-  parameters.extensions.push_back(
-      RtpExtension(RtpExtension::kVideoRotationUri, /*id=*/1));
+  parameters.extensions.push_back(RtpExtension(
+      RtpExtension::kVideoRotationUri, webrtc::RtpHeaderExtensionId(1)));
   ASSERT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   time_controller_.AdvanceTime(TimeDelta::Zero());
   RtpHeaderExtensionMap extension_map(parameters.extensions);

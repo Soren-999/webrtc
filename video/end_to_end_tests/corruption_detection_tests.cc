@@ -33,7 +33,7 @@ namespace webrtc {
 namespace {
 RtpExtension GetCorruptionExtension() {
   return RtpExtension(RtpExtension::kCorruptionDetectionUri,
-                      /*extension_id=*/1,
+                      webrtc::RtpHeaderExtensionId(1),
                       /*encrypt=*/true);
 }
 }  // namespace

@@ -110,8 +110,8 @@ class LogObserver {
 };
 }  // namespace
 
-static const int kTOFExtensionId = 4;
-static const int kASTExtensionId = 5;
+static constexpr RtpHeaderExtensionId kTOFExtensionId(4);
+static constexpr RtpHeaderExtensionId kASTExtensionId(5);
 
 class BitrateEstimatorTest : public test::CallTest {
  public:

@@ -34,7 +34,7 @@ template <typename ExtensionType,
           typename ExtensionValue = ExtensionType::value_type>
 RtpPacketReceived CreateRtpPacketReceivedWithExtension(ExtensionValue value) {
   RtpHeaderExtensionMap extensions;
-  extensions.Register<ExtensionType>(5);
+  extensions.Register<ExtensionType>(RtpHeaderExtensionId(5));
   RtpPacketReceived packet(&extensions);
   RTC_CHECK(packet.SetExtension<ExtensionType>(value))
       << "Unable to set extension.";

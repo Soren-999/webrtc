@@ -106,7 +106,8 @@ bool ParseArgsAndSetupRtpReader(
     return false;
   }
 
-  rtp_header_extensions.RegisterByType(ExtensionId(), extension);
+  rtp_header_extensions.RegisterByType(
+      webrtc::RtpHeaderExtensionId(ExtensionId()), extension);
 
   return true;
 }

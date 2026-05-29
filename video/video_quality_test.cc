@@ -99,14 +99,11 @@
 namespace webrtc {
 
 namespace {
-enum : int {  // The first valid value is 1.
-  kAbsSendTimeExtensionId = 1,
-  kGenericFrameDescriptorExtensionId00,
-  kGenericFrameDescriptorExtensionId01,
-  kTransportSequenceNumberExtensionId,
-  kVideoContentTypeExtensionId,
-  kVideoTimingExtensionId,
-};
+static constexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(1);
+static constexpr RtpHeaderExtensionId kGenericFrameDescriptorExtensionId00(2);
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(4);
+static constexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(5);
+static constexpr RtpHeaderExtensionId kVideoTimingExtensionId(6);
 
 constexpr char kSyncGroup[] = "av_sync";
 constexpr int kOpusMinBitrateBps = 6000;
@@ -450,8 +447,9 @@ VideoQualityTest::VideoQualityTest(InjectionComponents injection_components)
       RtpExtension(RtpExtension::kAbsSendTimeUri, kAbsSendTimeExtensionId));
   RegisterRtpExtension(RtpExtension(RtpExtension::kGenericFrameDescriptorUri00,
                                     kGenericFrameDescriptorExtensionId00));
-  RegisterRtpExtension(RtpExtension(RtpExtension::kDependencyDescriptorUri,
-                                    kRtpExtensionDependencyDescriptor));
+  RegisterRtpExtension(RtpExtension(
+      RtpExtension::kDependencyDescriptorUri,
+      webrtc::RtpHeaderExtensionId(kRtpExtensionDependencyDescriptor)));
   RegisterRtpExtension(RtpExtension(RtpExtension::kVideoContentTypeUri,
                                     kVideoContentTypeExtensionId));
   RegisterRtpExtension(
@@ -790,7 +788,7 @@ void VideoQualityTest::SetupVideo(Transport* send_transport,
     if (params_.call.dependency_descriptor) {
       video_send_configs_[video_idx].rtp.extensions.emplace_back(
           RtpExtension::kDependencyDescriptorUri,
-          kRtpExtensionDependencyDescriptor);
+          webrtc::RtpHeaderExtensionId(kRtpExtensionDependencyDescriptor));
     }
 
     video_send_configs_[video_idx].rtp.extensions.emplace_back(

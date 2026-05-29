@@ -239,7 +239,7 @@ void RemoteBitrateEstimatorTest::IncomingPacket(uint32_t ssrc,
                                                 uint32_t rtp_timestamp,
                                                 uint32_t absolute_send_time) {
   RtpHeaderExtensionMap extensions;
-  extensions.Register<AbsoluteSendTime>(1);
+  extensions.Register<AbsoluteSendTime>(webrtc::RtpHeaderExtensionId(1));
   RtpPacketReceived rtp_packet(&extensions);
   rtp_packet.SetSsrc(ssrc);
   rtp_packet.SetTimestamp(rtp_timestamp);

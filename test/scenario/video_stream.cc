@@ -69,12 +69,10 @@
 namespace webrtc {
 namespace test {
 namespace {
-enum : int {  // The first valid value is 1.
-  kTransportSequenceNumberExtensionId = 1,
-  kAbsSendTimeExtensionId,
-  kVideoContentTypeExtensionId,
-  kVideoRotationRtpExtensionId,
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
+static constexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(2);
+static constexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(3);
+static constexpr RtpHeaderExtensionId kVideoRotationRtpExtensionId(4);
 
 uint8_t CodecTypeToPayloadType(VideoCodecType codec_type) {
   switch (codec_type) {

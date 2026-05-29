@@ -34,7 +34,8 @@ class NetEqRtpDumpInput : public NetEqInput {
                     std::optional<uint32_t> ssrc_filter)
       : source_(RtpFileSource::Create(file_name, ssrc_filter)) {
     for (const auto& ext_pair : hdr_ext_map) {
-      source_->RegisterRtpHeaderExtension(ext_pair.second, ext_pair.first);
+      source_->RegisterRtpHeaderExtension(
+          ext_pair.second, webrtc::RtpHeaderExtensionId(ext_pair.first));
     }
     packet_ = source_->NextPacket();
   }

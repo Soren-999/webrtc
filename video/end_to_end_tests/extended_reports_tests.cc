@@ -38,10 +38,7 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kColorSpaceExtensionId = 1,
-  kTransportSequenceNumberExtensionId,
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(2);
 }  // namespace
 
 class ExtendedReportsEndToEndTest : public test::CallTest {

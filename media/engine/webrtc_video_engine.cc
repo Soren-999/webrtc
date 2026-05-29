@@ -880,30 +880,36 @@ WebRtcVideoEngine::GetRtpHeaderExtensions(
         RtpExtension::kVideoTimingUri, RtpExtension::kColorSpaceUri,
         RtpExtension::kMidUri, RtpExtension::kRidUri,
         RtpExtension::kRepairedRidUri}) {
-    result.emplace_back(uri, id++, RtpTransceiverDirection::kSendRecv);
+    result.emplace_back(uri, RtpHeaderExtensionId(id++),
+                        RtpTransceiverDirection::kSendRecv);
   }
-  result.emplace_back(RtpExtension::kCorruptionDetectionUri, id++,
-                      /*preferred_encrypt=*/true,
-                      RtpTransceiverDirection::kStopped);
+  result.emplace_back(
+      RtpExtension::kCorruptionDetectionUri, RtpHeaderExtensionId(id++),
+      /*preferred_encrypt=*/true, RtpTransceiverDirection::kStopped);
   for (const auto& uri : {RtpExtension::kAbsoluteCaptureTimeUri}) {
-    result.emplace_back(uri, id, RtpTransceiverDirection::kStopped);
+    result.emplace_back(uri, RtpHeaderExtensionId(id),
+                        RtpTransceiverDirection::kStopped);
   }
-  result.emplace_back(RtpExtension::kGenericFrameDescriptorUri00, id,
+  result.emplace_back(RtpExtension::kGenericFrameDescriptorUri00,
+                      RtpHeaderExtensionId(id),
                       trials.IsEnabled("WebRTC-GenericDescriptorAdvertised")
                           ? RtpTransceiverDirection::kSendRecv
                           : RtpTransceiverDirection::kStopped);
-  result.emplace_back(RtpExtension::kDependencyDescriptorUri, id,
+  result.emplace_back(RtpExtension::kDependencyDescriptorUri,
+                      RtpHeaderExtensionId(id),
                       trials.IsEnabled("WebRTC-DependencyDescriptorAdvertised")
                           ? RtpTransceiverDirection::kSendRecv
                           : RtpTransceiverDirection::kStopped);
-  result.emplace_back(RtpExtension::kVideoLayersAllocationUri, id,
+  result.emplace_back(RtpExtension::kVideoLayersAllocationUri,
+                      RtpHeaderExtensionId(id),
                       trials.IsEnabled("WebRTC-VideoLayersAllocationAdvertised")
                           ? RtpTransceiverDirection::kSendRecv
                           : RtpTransceiverDirection::kStopped);
 
   // VideoFrameTrackingId is a test-only extension.
   if (trials.IsEnabled("WebRTC-VideoFrameTrackingIdAdvertised")) {
-    result.emplace_back(RtpExtension::kVideoFrameTrackingIdUri, id,
+    result.emplace_back(RtpExtension::kVideoFrameTrackingIdUri,
+                        RtpHeaderExtensionId(id),
                         RtpTransceiverDirection::kSendRecv);
   }
   return result;

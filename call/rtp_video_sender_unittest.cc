@@ -97,8 +97,8 @@ constexpr int16_t kInitialPictureId2 = 44;
 constexpr int16_t kInitialTl0PicIdx1 = 99;
 constexpr int16_t kInitialTl0PicIdx2 = 199;
 constexpr int64_t kRetransmitWindowSizeMs = 500;
-constexpr int kTransportsSequenceExtensionId = 7;
-constexpr int kDependencyDescriptorExtensionId = 8;
+constexpr RtpHeaderExtensionId kTransportsSequenceExtensionId(7);
+constexpr RtpHeaderExtensionId kDependencyDescriptorExtensionId(8);
 
 class MockRtcpIntraFrameObserver : public RtcpIntraFrameObserver {
  public:

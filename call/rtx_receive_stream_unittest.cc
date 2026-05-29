@@ -193,7 +193,8 @@ TEST(RtxReceiveStreamTest, CopiesRtpHeaderExtensions) {
   Environment env = CreateTestEnvironment();
   RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpHeaderExtensionMap extension_map;
-  extension_map.RegisterByType(3, kRtpExtensionVideoRotation);
+  extension_map.RegisterByType(webrtc::RtpHeaderExtensionId(3),
+                               kRtpExtensionVideoRotation);
   RtpPacketReceived rtx_packet(&extension_map);
   EXPECT_TRUE(rtx_packet.Parse(std::span<const uint8_t>(kRtxPacketWithCVO)));
 

@@ -47,7 +47,8 @@ class RtpFileSource : public PacketSource {
   RtpFileSource& operator=(const RtpFileSource&) = delete;
 
   // Registers an RTP header extension and binds it to `id`.
-  virtual bool RegisterRtpHeaderExtension(RTPExtensionType type, uint8_t id);
+  virtual bool RegisterRtpHeaderExtension(RTPExtensionType type,
+                                          RtpHeaderExtensionId id);
 
   std::unique_ptr<RtpPacketReceived> NextPacket() override;
 

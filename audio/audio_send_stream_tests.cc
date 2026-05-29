@@ -32,10 +32,8 @@ namespace webrtc {
 namespace test {
 namespace {
 
-enum : int {  // The first valid value is 1.
-  kAudioLevelExtensionId = 1,
-  kTransportSequenceNumberExtensionId,
-};
+static constexpr RtpHeaderExtensionId kAudioLevelExtensionId(1);
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(2);
 
 class AudioSendTest : public SendTest {
  public:

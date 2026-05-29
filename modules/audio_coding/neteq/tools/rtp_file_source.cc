@@ -49,7 +49,7 @@ bool RtpFileSource::ValidPcap(absl::string_view file_name) {
 RtpFileSource::~RtpFileSource() {}
 
 bool RtpFileSource::RegisterRtpHeaderExtension(RTPExtensionType type,
-                                               uint8_t id) {
+                                               RtpHeaderExtensionId id) {
   return rtp_header_extension_map_.RegisterByType(id, type);
 }
 

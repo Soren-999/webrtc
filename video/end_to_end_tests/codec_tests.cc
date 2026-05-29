@@ -39,10 +39,8 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kColorSpaceExtensionId = 1,
-  kVideoRotationExtensionId,
-};
+static constexpr RtpHeaderExtensionId kColorSpaceExtensionId(1);
+static constexpr RtpHeaderExtensionId kVideoRotationExtensionId(2);
 }  // namespace
 
 class CodecEndToEndTest : public test::CallTest {

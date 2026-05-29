@@ -37,10 +37,8 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kTransportSequenceNumberExtensionId = 1,
-  kVideoContentTypeExtensionId,
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
+static constexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(2);
 }  // namespace
 
 class HistogramTest : public test::CallTest {

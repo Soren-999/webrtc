@@ -63,7 +63,7 @@ TEST(ReceiveSideCongestionControllerTest, SendsRembWithAbsSendTime) {
                                              remb_sender.AsStdFunction());
 
   RtpHeaderExtensionMap extensions;
-  extensions.Register<AbsoluteSendTime>(1);
+  extensions.Register<AbsoluteSendTime>(webrtc::RtpHeaderExtensionId(1));
   RtpPacketReceived packet(&extensions);
   packet.SetSsrc(0x11eb21c);
   packet.ReserveExtension<AbsoluteSendTime>();
@@ -191,7 +191,7 @@ TEST(ReceiveSideCongestionControllerTest,
   EXPECT_CALL(remb_sender, Call).Times(0);
 
   RtpHeaderExtensionMap extensions;
-  extensions.Register<TransportSequenceNumber>(1);
+  extensions.Register<TransportSequenceNumber>(webrtc::RtpHeaderExtensionId(1));
   RtpPacketReceived packet(&extensions);
   packet.set_arrival_time(clock.CurrentTime());
   packet.SetExtension<TransportSequenceNumber>(123);

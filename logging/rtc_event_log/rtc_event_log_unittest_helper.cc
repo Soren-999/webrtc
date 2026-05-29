@@ -668,27 +668,29 @@ RtpHeaderExtensionMap EventGenerator::NewRtpHeaderExtensionMap(
 
   if (not_excluded(AudioLevelExtension::kId) &&
       (configure_all || prng_.Rand<bool>())) {
-    extension_map.Register<AudioLevelExtension>(id[0]);
+    extension_map.Register<AudioLevelExtension>(RtpHeaderExtensionId(id[0]));
   }
   if (not_excluded(TransmissionOffset::kId) &&
       (configure_all || prng_.Rand<bool>())) {
-    extension_map.Register<TransmissionOffset>(id[1]);
+    extension_map.Register<TransmissionOffset>(RtpHeaderExtensionId(id[1]));
   }
   if (not_excluded(AbsoluteSendTime::kId) &&
       (configure_all || prng_.Rand<bool>())) {
-    extension_map.Register<AbsoluteSendTime>(id[2]);
+    extension_map.Register<AbsoluteSendTime>(RtpHeaderExtensionId(id[2]));
   }
   if (not_excluded(VideoOrientation::kId) &&
       (configure_all || prng_.Rand<bool>())) {
-    extension_map.Register<VideoOrientation>(id[3]);
+    extension_map.Register<VideoOrientation>(RtpHeaderExtensionId(id[3]));
   }
   if (not_excluded(TransportSequenceNumber::kId) &&
       (configure_all || prng_.Rand<bool>())) {
-    extension_map.Register<TransportSequenceNumber>(id[4]);
+    extension_map.Register<TransportSequenceNumber>(
+        RtpHeaderExtensionId(id[4]));
   }
   if (not_excluded(RtpDependencyDescriptorExtension::kId) &&
       (configure_all || prng_.Rand<bool>())) {
-    extension_map.Register<RtpDependencyDescriptorExtension>(id[5]);
+    extension_map.Register<RtpDependencyDescriptorExtension>(
+        RtpHeaderExtensionId(id[5]));
   }
 
   return extension_map;
@@ -724,7 +726,7 @@ EventGenerator::NewAudioSendStreamConfig(
   for (size_t i = 0; i < kMaxNumExtensions; i++) {
     RtpHeaderExtensionId id = extensions.GetId(kExtensions[i].type);
     if (id != RtpHeaderExtensionMap::kInvalidId) {
-      config->rtp_extensions.emplace_back(kExtensions[i].name, id.value());
+      config->rtp_extensions.emplace_back(kExtensions[i].name, id);
     }
   }
   return Create<RtcEventAudioSendStreamConfig>(std::move(config));
@@ -750,7 +752,7 @@ EventGenerator::NewVideoReceiveStreamConfig(
   for (size_t i = 0; i < kMaxNumExtensions; i++) {
     RtpHeaderExtensionId id = extensions.GetId(kExtensions[i].type);
     if (id != RtpHeaderExtensionMap::kInvalidId) {
-      config->rtp_extensions.emplace_back(kExtensions[i].name, id.value());
+      config->rtp_extensions.emplace_back(kExtensions[i].name, id);
     }
   }
   return Create<RtcEventVideoReceiveStreamConfig>(std::move(config));
@@ -770,7 +772,7 @@ EventGenerator::NewVideoSendStreamConfig(
   for (size_t i = 0; i < kMaxNumExtensions; i++) {
     RtpHeaderExtensionId id = extensions.GetId(kExtensions[i].type);
     if (id != RtpHeaderExtensionMap::kInvalidId) {
-      config->rtp_extensions.emplace_back(kExtensions[i].name, id.value());
+      config->rtp_extensions.emplace_back(kExtensions[i].name, id);
     }
   }
   return Create<RtcEventVideoSendStreamConfig>(std::move(config));

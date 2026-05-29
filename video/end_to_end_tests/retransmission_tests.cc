@@ -50,9 +50,7 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kVideoRotationExtensionId = 1,
-};
+static constexpr RtpHeaderExtensionId kVideoRotationExtensionId(1);
 }  // namespace
 
 class RetransmissionEndToEndTest : public test::CallTest {

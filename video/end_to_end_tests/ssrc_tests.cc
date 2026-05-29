@@ -41,8 +41,8 @@ namespace webrtc {
 class SsrcEndToEndTest : public test::CallTest {
  public:
   SsrcEndToEndTest() {
-    RegisterRtpExtension(
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1));
+    RegisterRtpExtension(RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                                      webrtc::RtpHeaderExtensionId(1)));
   }
 
  protected:

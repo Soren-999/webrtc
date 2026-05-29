@@ -598,7 +598,8 @@ class RtpReplayer final {
       std::pair<std::string, std::string> ext = absl::StrSplit(extension, ':');
       if (auto it = kKnownExtensions.find(ext.first);
           it != kKnownExtensions.end()) {
-        res.RegisterByUri(std::stoi(ext.second), it->second);
+        res.RegisterByUri(webrtc::RtpHeaderExtensionId(std::stoi(ext.second)),
+                          it->second);
       } else {
         RTC_DCHECK_NOTREACHED() << "Unknown extension \"" << ext.first << "\"";
       }

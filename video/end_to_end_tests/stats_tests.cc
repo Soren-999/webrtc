@@ -60,9 +60,7 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kVideoContentTypeExtensionId = 1,
-};
+static constexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(1);
 }  // namespace
 
 class StatsEndToEndTest : public test::CallTest {
@@ -392,7 +390,7 @@ TEST_F(StatsEndToEndTest, GetStats) {
 }
 
 TEST_F(StatsEndToEndTest, TimingFramesAreReported) {
-  static const int kExtensionId = 5;
+  static constexpr RtpHeaderExtensionId kExtensionId(5);
   RegisterRtpExtension(
       RtpExtension(RtpExtension::kVideoTimingUri, kExtensionId));
 

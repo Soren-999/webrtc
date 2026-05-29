@@ -57,12 +57,10 @@ constexpr uint16_t kStartSequenceNumber = 33;
 constexpr uint32_t kSsrc = 725242;
 constexpr uint32_t kRtxSsrc = 12345;
 constexpr uint32_t kFlexFecSsrc = 23456;
-enum : int {
-  kTransportSequenceNumberExtensionId = 1,
-  kAbsoluteSendTimeExtensionId,
-  kTransmissionOffsetExtensionId,
-  kVideoTimingExtensionId,
-};
+constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
+constexpr RtpHeaderExtensionId kAbsoluteSendTimeExtensionId(2);
+constexpr RtpHeaderExtensionId kTransmissionOffsetExtensionId(3);
+constexpr RtpHeaderExtensionId kVideoTimingExtensionId(4);
 
 class MockSendPacketObserver : public SendPacketObserver {
  public:

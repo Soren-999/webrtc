@@ -66,7 +66,7 @@ class PacketBuilder {
 
   template <typename T, typename... Args>
   PacketBuilder& WithExtension(int id, const Args&... args) {
-    extension_manager_.Register<T>(id);
+    extension_manager_.Register<T>(RtpHeaderExtensionId(id));
     packet_to_send_.IdentifyExtensions(extension_manager_);
     packet_to_send_.SetExtension<T>(std::forward<const Args>(args)...);
     return *this;

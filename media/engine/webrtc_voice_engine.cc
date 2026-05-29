@@ -760,10 +760,12 @@ WebRtcVoiceEngine::GetRtpHeaderExtensions(
   for (const auto& uri :
        {RtpExtension::kAudioLevelUri, RtpExtension::kAbsSendTimeUri,
         RtpExtension::kTransportSequenceNumberUri, RtpExtension::kMidUri}) {
-    result.emplace_back(uri, id++, RtpTransceiverDirection::kSendRecv);
+    result.emplace_back(uri, RtpHeaderExtensionId(id++),
+                        RtpTransceiverDirection::kSendRecv);
   }
   for (const auto& uri : {RtpExtension::kAbsoluteCaptureTimeUri}) {
-    result.emplace_back(uri, id, RtpTransceiverDirection::kStopped);
+    result.emplace_back(uri, RtpHeaderExtensionId(id),
+                        RtpTransceiverDirection::kStopped);
   }
   return result;
 }

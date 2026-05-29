@@ -177,7 +177,7 @@ TEST_F(PeerConnectionFieldTrialTest, MAYBE_InjectDependencyDescriptor) {
   }
 
   rtp_header_extensions1.emplace_back(RtpExtension::kDependencyDescriptorUri,
-                                      insert_id);
+                                      RtpHeaderExtensionId(insert_id));
   media_description1->set_rtp_header_extensions(rtp_header_extensions1);
 
   caller->SetLocalDescription(offer->Clone());

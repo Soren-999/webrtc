@@ -57,7 +57,8 @@ constexpr int kProbeMinBytes = 1000;
 class PacketRouterTest : public ::testing::Test {
  public:
   PacketRouterTest() {
-    extension_manager.Register<TransportSequenceNumber>(/*id=*/1);
+    extension_manager.Register<TransportSequenceNumber>(
+        webrtc::RtpHeaderExtensionId(1));
   }
 
  protected:

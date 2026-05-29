@@ -101,8 +101,9 @@ enum : int {  // The first valid value is 1.
 class CallPerfTest : public test::CallTest {
  public:
   CallPerfTest() {
-    RegisterRtpExtension(RtpExtension(RtpExtension::kTransportSequenceNumberUri,
-                                      kTransportSequenceNumberExtensionId));
+    RegisterRtpExtension(RtpExtension(
+        RtpExtension::kTransportSequenceNumberUri,
+        webrtc::RtpHeaderExtensionId(kTransportSequenceNumberExtensionId)));
   }
 
  protected:
