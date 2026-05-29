@@ -16,6 +16,24 @@
       "message": "Will this CL have any effect on how well (or badly) the JS API behavior conforms to the spec?\n\nAs we all know, the spec specifies echo cancellation on/off as a per-track setting; will these changes just make it easier to see from the code that it is not, or will they have a real effect?\n\n(At a principled level, I\u0027m heartily in favor of drawing a clear distinction between factory-wide settings and per-track settings, no matter which side each individual setting currently applies to....)",
       "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f65941_25e3f1fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-29T07:28:27Z",
+      "side": 1,
+      "message": "It doesn\u0027t change the behavior but it brings the webrtc code more in-line with the JS API spec.\n\nI added a comment to the now-deleted `SetOptionOverridesViaChannels` test to give an example of where there is a real change as far as the internals of webrtc goes. But unless there is a bug out there where e.g. the aec gets turned off/on unexpectedly while applying receiver or sender parameters, the CL does not change the externally observable behavior.",
+      "parentUuid": "eb788358_c8cdeb0f",
+      "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
