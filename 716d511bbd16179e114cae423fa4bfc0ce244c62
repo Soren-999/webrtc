@@ -110,6 +110,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92683e7_5181c641",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2026-05-29T16:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9b887f5_0c6945d3",
+      "range": {
+        "startLine": 1658,
+        "startChar": 0,
+        "endLine": 1658,
+        "endChar": 0
+      },
+      "revId": "716d511bbd16179e114cae423fa4bfc0ce244c62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4bdf322_28edaee6",
@@ -123,6 +147,30 @@
       "writtenOn": "2026-05-29T08:13:16Z",
       "side": 1,
       "message": "NIT: Missing closing quote for `payload_type\u003d\u0027`. Consider adding it before the period in the next line: `\u003c\u003c \\\"\u0027. All codecs must share the same type, \\\"`",
+      "range": {
+        "startLine": 1819,
+        "startChar": 0,
+        "endLine": 1819,
+        "endChar": 0
+      },
+      "revId": "716d511bbd16179e114cae423fa4bfc0ce244c62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfa2ee8_80e731be",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2026-05-29T16:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4bdf322_28edaee6",
       "range": {
         "startLine": 1819,
         "startChar": 0,
