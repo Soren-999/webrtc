@@ -34,6 +34,23 @@
       "parentUuid": "eb788358_c8cdeb0f",
       "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5df0d4_7c9ec72c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-05-29T07:29:30Z",
+      "side": 1,
+      "message": "danil to cc as FYI since I mentioned in another CL that I was looking into the SetOption() method calls from within the transceiver.",
+      "revId": "b3da35a03ec5076cecb452977523daa1db01bea1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
