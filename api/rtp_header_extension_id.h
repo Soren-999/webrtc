@@ -48,7 +48,6 @@ class RtpHeaderExtensionId
     // RTC_DCHECK_LE(id, kMaxId.value());
   }
   // TODO: bugs.webrtc.org/514817938 - RTC_DCHECK(id is valid).
-  constexpr operator int() const& { return value(); }  // NOLINT: explicit
 
   // Returns true for an extension id that is set and is in the legal range.
   constexpr bool Valid() const {
