@@ -253,7 +253,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   bool GetStats(VoiceMediaSendInfo* info) override;
   absl::AnyInvocable<std::optional<VoiceMediaSendInfo>()> GetStatsTask()
       override;
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioOptions& options);
 
   // Sets a frame transformer between encoder and packetizer, to transform
   // encoded frames before sending them out the network.
@@ -409,7 +409,6 @@ class WebRtcVoiceReceiveChannel final
   void SetReceiveNonSenderRttEnabled(bool enabled) override;
 
  private:
-  bool SetOptions(const AudioOptions& options) override;
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetLocalSource(uint32_t ssrc, AudioSource* source);
   bool MuteStream(uint32_t ssrc, bool mute);
@@ -436,7 +435,7 @@ class WebRtcVoiceReceiveChannel final
 
   std::map<int, SdpAudioFormat> decoder_map_ RTC_GUARDED_BY(worker_thread_);
 
-  AudioOptions options_ RTC_GUARDED_BY(worker_thread_);
+  const AudioOptions options_;
   bool recv_nack_enabled_ RTC_GUARDED_BY(worker_thread_) = false;
   enum RtcpMode recv_rtcp_mode_ RTC_GUARDED_BY(worker_thread_) =
       RtcpMode::kCompound;

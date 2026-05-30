@@ -230,7 +230,6 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   void OnReadyToSend(bool ready) override;
   void OnNetworkRouteChanged(absl::string_view transport_name,
                              const NetworkRoute& network_route) override;
-  bool SetOptions(const VideoOptions& options) override;
 
   // Set a frame encryptor to a particular ssrc that will intercept all
   // outgoing video frames and attempt to encrypt them and forward the result
@@ -345,8 +344,6 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
     void SetEncoderSelector(
         scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>
             encoder_selector);
-
-    void SetOptions(const VideoOptions& options);
 
     void SetSend(bool send);
 
@@ -479,7 +476,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   // comment in WebRtcVideoChannel::ChangedReceiverParameters.
   BitrateConstraints bitrate_config_ RTC_GUARDED_BY(worker_thread_);
   VideoSenderParameters send_params_ RTC_GUARDED_BY(worker_thread_);
-  VideoOptions default_send_options_ RTC_GUARDED_BY(worker_thread_);
+  const VideoOptions default_send_options_;
   int64_t last_send_stats_log_ms_ RTC_GUARDED_BY(worker_thread_);
   // Per peer connection crypto options that last for the lifetime of the peer
   // connection.
@@ -504,7 +501,6 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   WebRtcVideoReceiveChannel(const Environment& env,
                             Call* absl_nonnull call,
                             const MediaConfig& config,
-                            const VideoOptions& options,
                             const CryptoOptions& crypto_options,
                             VideoDecoderFactory* absl_nullable decoder_factory);
   ~WebRtcVideoReceiveChannel() override;
