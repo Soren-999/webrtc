@@ -172,8 +172,21 @@ bool DesktopFrame::FrameDataIsBlack() const {
 }
 
 void DesktopFrame::SetFrameDataToBlack() {
-  const uint8_t kBlackPixelValue = 0x00;
-  memset(data(), kBlackPixelValue, stride() * size().height());
+  RTC_DCHECK(data());
+  if (pixel_format() == FOURCC_I420 || pixel_format() == FOURCC_YV12 ||
+      pixel_format() == FOURCC_YU12 || pixel_format() == FOURCC_IYUV) {
+    const int width = size().width();
+    const int height = size().height();
+    uint8_t* y_plane = data();
+    uint8_t* u_plane = y_plane + width * height;
+    uint8_t* v_plane = u_plane + (width / 2) * (height / 2);
+    memset(y_plane, 0x00, width * height);
+    memset(u_plane, 0x80, (width / 2) * (height / 2));
+    memset(v_plane, 0x80, (width / 2) * (height / 2));
+  } else {
+    const uint8_t kBlackPixelValue = 0x00;
+    memset(data(), kBlackPixelValue, stride() * size().height());
+  }
 }
 
 BasicDesktopFrame::BasicDesktopFrame(DesktopSize size)

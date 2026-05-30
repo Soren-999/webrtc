@@ -14,6 +14,7 @@
 #include <cstring>
 #include <memory>
 #include <optional>
+#include <span>
 
 #include "api/array_view.h"
 #include "modules/desktop_capture/desktop_geometry.h"
@@ -381,6 +382,39 @@ TEST(DesktopFrameTest, CopyIntersectingPixelsUncontainedRectsScaled) {
        .expected_overlap_rect = DesktopRect::MakeXYWH(0, 0, 0, 0)}};
 
   RunTests(tests);
+}
+
+TEST(DesktopFrameTest, SetFrameDataToBlackI420) {
+  const int width = 10;
+  const int height = 10;
+  auto frame = std::make_unique<BasicDesktopFrame>(DesktopSize(width, height),
+                                                   FOURCC_I420);
+
+  // Fill the frame with dummy non-black data (e.g. 0xff)
+  memset(frame->data(), 0xff, frame->stride() * frame->size().height());
+
+  frame->SetFrameDataToBlack();
+
+  // Verify it is YUV black (Y=0, U=128, V=128) using standard C++20 spans.
+  std::span<const uint8_t> full_span(
+      frame->data(),
+      static_cast<size_t>(frame->stride() * frame->size().height()));
+
+  const size_t y_size = static_cast<size_t>(width * height);
+  const size_t uv_size = static_cast<size_t>((width / 2) * (height / 2));
+
+  std::span<const uint8_t> y_plane = full_span.subspan(0u, y_size);
+  std::span<const uint8_t> u_plane = full_span.subspan(y_size, uv_size);
+  std::span<const uint8_t> v_plane =
+      full_span.subspan(y_size + uv_size, uv_size);
+
+  for (size_t i = 0; i < y_size; ++i) {
+    EXPECT_EQ(y_plane[i], 0x00);
+  }
+  for (size_t i = 0; i < uv_size; ++i) {
+    EXPECT_EQ(u_plane[i], 0x80);
+    EXPECT_EQ(v_plane[i], 0x80);
+  }
 }
 
 }  // namespace webrtc
