@@ -406,23 +406,22 @@ DataChannelController::CreateDataChannel(absl::string_view label,
     config.id = sid->stream_id_int();
   }
 
-  scoped_refptr<SctpDataChannel> channel = SctpDataChannel::Create(
-      weak_factory_.GetWeakPtr(), label, data_channel_transport_ != nullptr,
-      config, signaling_safety_.flag(), signaling_thread(), network_thread());
-  RTC_DCHECK(channel);
-
   // If we have an id already, notify the transport.
   if (sid.has_value()) {
-    RTCError error = AddSctpDataStream(
+    err = AddSctpDataStream(
         *sid, config.priority.value_or(PriorityValue(Priority::kLow)));
-    if (!error.ok()) {
-      return error;
+    if (!err.ok()) {
+      sid_allocator_.ReleaseSid(*sid);
+      return err;
     }
   }
+
+  scoped_refptr<SctpDataChannel> channel = SctpDataChannel::Create(
+      weak_factory_.GetWeakPtr(), label, data_channel_transport_ != nullptr,
+      config, max_message_size_, signaling_safety_.flag(), signaling_thread(),
+      network_thread());
+
   sctp_data_channels_n_.push_back(channel);
-  if (max_message_size_.has_value()) {
-    channel->OnMaxMessageSize(*max_message_size_);
-  }
   return channel;
 }
 
