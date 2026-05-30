@@ -593,7 +593,7 @@ class FakeVoiceMediaReceiveChannel
 
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetMaxSendBandwidth(int bps);
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioOptions& options);
 
   std::vector<Codec> recv_codecs_;
   std::map<uint32_t, double> output_scalings_;
@@ -642,7 +642,7 @@ class FakeVoiceMediaSendChannel
 
   bool CanInsertDtmf() override;
   bool InsertDtmf(uint32_t ssrc, int event_code, int duration) override;
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioOptions& options);
 
   bool SenderNackEnabled() const override { return false; }
   bool SenderNonSenderRttEnabled() const override { return false; }
@@ -802,7 +802,7 @@ class FakeVideoMediaSendChannel
   bool GetStats(VideoMediaSendInfo* info) override;
   absl::AnyInvocable<std::optional<VideoMediaSendInfo>()> GetStatsTask()
       override;
-  bool SetOptions(const VideoOptions& options) override;
+  bool SetOptions(const VideoOptions& options);
 
  private:
   bool SetSendCodecs(const std::vector<Codec>& codecs);
