@@ -390,6 +390,11 @@ void DatagramConnectionInternal::OnDtlsPacket(CopyOnWriteBuffer packet,
 }
 
 void DatagramConnectionInternal::OnSentPacket(const SentPacketInfo& sent_info) {
+  // Ignore internal transport packets (e.g. DTLS handshakes, session tickets,
+  // STUN connectivity checks) which are sent with the default packet ID of -1.
+  if (sent_info.packet_id == -1) {
+    return;
+  }
   Observer::SendOutcome outcome{};
   outcome.id = sent_info.packet_id;
   outcome.status = Observer::SendOutcome::Status::kSuccess;
