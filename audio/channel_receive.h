@@ -33,6 +33,7 @@
 #include "api/neteq/neteq_factory.h"
 #include "api/rtp_headers.h"
 #include "api/scoped_refptr.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/transport/rtp/rtp_source.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -164,6 +165,8 @@ class ChannelReceiveInterface : public RtpPacketSinkInterface {
   virtual void SetFrameDecryptor(
       scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) = 0;
 
+  void DisconnectFromNetworkThread() override = 0;
+
   virtual uint32_t remote_ssrc() const = 0;
 };
 
@@ -181,7 +184,8 @@ std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(
     scoped_refptr<FrameDecryptorInterface> frame_decryptor,
     const webrtc::CryptoOptions& crypto_options,
     scoped_refptr<FrameTransformerInterface> frame_transformer,
-    PacketRouter* absl_nonnull packet_router);
+    PacketRouter* absl_nonnull packet_router,
+    TaskQueueBase* absl_nonnull network_thread);
 
 }  // namespace voe
 }  // namespace webrtc

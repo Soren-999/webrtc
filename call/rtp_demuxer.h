@@ -176,6 +176,8 @@ class RtpDemuxer {
   // Returns the set of SSRCs associated with a sink.
   flat_set<uint32_t> GetSsrcsForSink(const RtpPacketSinkInterface* sink) const;
 
+  RtpPacketSinkInterface* GetSinkBySsrc(uint32_t ssrc) const;
+
   // Runs the demux algorithm on the given packet and returns the sink that
   // should receive the packet.
   // Will record any SSRC<->ID associations along the way.
