@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e883c58_8449220d",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-06-01T12:02:02Z",
+      "side": 1,
+      "message": "Note that DEPS file can also exist inside the tree (e.g. https://source.chromium.org/chromium/chromium/src/+/main:media/webrtc/DEPS).\n\nIf this needs to be the root\u0027s DEPS file we might want to check for the existence of a specific content, like https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/DEPS;l\u003d3;drc\u003da4c627ea456656743d41ab93ab2ba1e373cfb3d4.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "6819338f2b54d46f7c28126cc95f11820ca5e1ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
