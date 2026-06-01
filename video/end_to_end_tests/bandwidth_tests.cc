@@ -15,6 +15,7 @@
 
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_headers.h"
 #include "api/rtp_parameters.h"
 #include "api/task_queue/task_queue_base.h"
@@ -47,10 +48,8 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kAbsSendTimeExtensionId = 1,
-  kTransportSequenceNumberId,
-};
+static constexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(1);
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberId(2);
 }  // namespace
 
 class BandwidthEndToEndTest : public test::CallTest {

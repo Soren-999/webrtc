@@ -64,26 +64,13 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
-
+namespace webrtc {
 namespace {
 
 using ::testing::AllOf;
 using ::testing::ElementsAre;
 using ::testing::Field;
 using ::testing::HasSubstr;
-using ::webrtc::CreateTestFieldTrials;
-using ::webrtc::DtlsTransportInternal;
-using ::webrtc::FakeVoiceMediaReceiveChannel;
-using ::webrtc::FakeVoiceMediaSendChannel;
-using ::webrtc::FieldTrials;
-using ::webrtc::RidDescription;
-using ::webrtc::RidDirection;
-using ::webrtc::RTCError;
-using ::webrtc::RtpExtension;
-using ::webrtc::RtpTransceiverDirection;
-using ::webrtc::SdpType;
-using ::webrtc::StreamParams;
-using ::webrtc::Thread;
 
 const webrtc::Codec kPcmuCodec = webrtc::CreateAudioCodec(0, "PCMU", 8000, 1);
 const webrtc::Codec kPcmaCodec = webrtc::CreateAudioCodec(8, "PCMA", 8000, 1);
@@ -651,11 +638,12 @@ class ChannelTest : public ::testing::Test {
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &remote);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1),
-        RtpExtension(RtpExtension::kVideoRotationUri, 2),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(1)),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(2)),
     });
     remote.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kVideoRotationUri, 2),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(2)),
     });
 
     CreateChannels(0, 0);
@@ -663,15 +651,15 @@ class ChannelTest : public ::testing::Test {
     ASSERT_TRUE(channel1_->SetRemoteContent(&remote, SdpType::kAnswer).ok());
 
     EXPECT_THAT(media_receive_channel1_impl()->recv_extensions(),
-                ElementsAre(AllOf(Field("id", &RtpExtension::id,
-                                        webrtc::RtpHeaderExtensionId(2)),
-                                  Field("uri", &RtpExtension::uri,
-                                        RtpExtension::kVideoRotationUri))));
+                ElementsAre(AllOf(
+                    Field("id", &RtpExtension::id, RtpHeaderExtensionId(2)),
+                    Field("uri", &RtpExtension::uri,
+                          RtpExtension::kVideoRotationUri))));
     EXPECT_THAT(media_send_channel1_impl()->send_extensions(),
-                ElementsAre(AllOf(Field("id", &RtpExtension::id,
-                                        webrtc::RtpHeaderExtensionId(2)),
-                                  Field("uri", &RtpExtension::uri,
-                                        RtpExtension::kVideoRotationUri))));
+                ElementsAre(AllOf(
+                    Field("id", &RtpExtension::id, RtpHeaderExtensionId(2)),
+                    Field("uri", &RtpExtension::uri,
+                          RtpExtension::kVideoRotationUri))));
   }
   void TestRemovesExtensionNotPresentInLocalAnswer() {
     typename T::Content local;
@@ -679,11 +667,12 @@ class ChannelTest : public ::testing::Test {
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &remote);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kVideoRotationUri, 1),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(1)),
     });
     remote.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 2),
-        RtpExtension(RtpExtension::kVideoRotationUri, 1),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(2)),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(1)),
     });
 
     CreateChannels(0, 0);
@@ -691,23 +680,24 @@ class ChannelTest : public ::testing::Test {
     ASSERT_TRUE(channel1_->SetLocalContent(&local, SdpType::kAnswer).ok());
 
     EXPECT_THAT(media_receive_channel1_impl()->recv_extensions(),
-                ElementsAre(AllOf(Field("id", &RtpExtension::id,
-                                        webrtc::RtpHeaderExtensionId(1)),
-                                  Field("uri", &RtpExtension::uri,
-                                        RtpExtension::kVideoRotationUri))));
+                ElementsAre(AllOf(
+                    Field("id", &RtpExtension::id, RtpHeaderExtensionId(1)),
+                    Field("uri", &RtpExtension::uri,
+                          RtpExtension::kVideoRotationUri))));
     EXPECT_THAT(media_send_channel1_impl()->send_extensions(),
-                ElementsAre(AllOf(Field("id", &RtpExtension::id,
-                                        webrtc::RtpHeaderExtensionId(1)),
-                                  Field("uri", &RtpExtension::uri,
-                                        RtpExtension::kVideoRotationUri))));
+                ElementsAre(AllOf(
+                    Field("id", &RtpExtension::id, RtpHeaderExtensionId(1)),
+                    Field("uri", &RtpExtension::uri,
+                          RtpExtension::kVideoRotationUri))));
   }
 
   void TestDuplicateRtpHeaderExtensionIds() {
     typename T::Content local;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1),
-        RtpExtension(RtpExtension::kVideoRotationUri, 1),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(1)),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(1)),
     });
 
     CreateChannels(0, 0);
@@ -720,7 +710,8 @@ class ChannelTest : public ::testing::Test {
     typename T::Content local;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 256),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(256)),
     });
 
     CreateChannels(0, 0);
@@ -733,7 +724,8 @@ class ChannelTest : public ::testing::Test {
     typename T::Content local;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 0),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(0)),
     });
 
     CreateChannels(0, 0);
@@ -746,7 +738,8 @@ class ChannelTest : public ::testing::Test {
     typename T::Content local;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(1)),
     });
 
     CreateChannels(0, 0);
@@ -755,7 +748,7 @@ class ChannelTest : public ::testing::Test {
     typename T::Content local_updated;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local_updated);
     local_updated.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kVideoRotationUri, 1),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(1)),
     });
     RTCError error =
         channel1_->SetLocalContent(&local_updated, SdpType::kOffer);
@@ -767,7 +760,8 @@ class ChannelTest : public ::testing::Test {
     typename T::Content local;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local);
     local.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kTransportSequenceNumberUri, 1),
+        RtpExtension(RtpExtension::kTransportSequenceNumberUri,
+                     RtpHeaderExtensionId(1)),
     });
 
     CreateChannels(0, 0);
@@ -781,7 +775,7 @@ class ChannelTest : public ::testing::Test {
     typename T::Content local_updated;
     CreateContent(/*flags=*/0, kPcmuCodec, kH264Codec, &local_updated);
     local_updated.set_rtp_header_extensions({
-        RtpExtension(RtpExtension::kVideoRotationUri, 1),
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(1)),
     });
     RTCError error =
         channel1_->SetLocalContent(&local_updated, SdpType::kOffer);
@@ -2936,3 +2930,4 @@ TEST_F(VideoChannelDoubleThreadTest, SocketOptionsMergedOnSetTransport) {
 }
 
 }  // namespace
+}  // namespace webrtc

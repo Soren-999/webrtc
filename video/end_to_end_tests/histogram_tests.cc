@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "api/environment/environment.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_parameters.h"
 #include "api/test/video/function_video_encoder_factory.h"
 #include "api/units/timestamp.h"
@@ -37,10 +38,8 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kTransportSequenceNumberExtensionId = 1,
-  kVideoContentTypeExtensionId,
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
+static constexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(2);
 }  // namespace
 
 class HistogramTest : public test::CallTest {

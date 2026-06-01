@@ -18,6 +18,7 @@
 
 #include "api/call/transport.h"
 #include "api/environment/environment.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_parameters.h"
 #include "api/test/simulated_network.h"
 #include "api/transport/bitrate_settings.h"
@@ -52,9 +53,7 @@
 
 namespace webrtc {
 namespace {
-enum : int {  // The first valid value is 1.
-  kTransportSequenceNumberExtensionId = 1,
-};
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);
 }  // namespace
 
 TEST(TransportFeedbackMultiStreamTest, AssignsTransportSequenceNumbers) {
