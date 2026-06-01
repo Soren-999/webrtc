@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3f492d_737545fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T10:24:41Z",
+      "side": 1,
+      "message": "Minimizing the changes from previous behavior, and documenting what we\u0027re currently doing.",
+      "revId": "76677bb1b2c8d73cf75017ea4482322351bdaf03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
