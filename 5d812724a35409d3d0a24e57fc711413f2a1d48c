@@ -238,6 +238,24 @@
       "parentUuid": "9dc0ca95_6369f3b3",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbb4fde_941fcd9e",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-01T13:51:08Z",
+      "side": 1,
+      "message": "Thanks for laying out the options. I agree `MediaChannelUtil` (or a deeper send/receive split) is conceptually a nice place to commonalize this between audio and video.\n\nMy concern is the propagation step. Once the encrypter/decrypter sits on `MediaChannelUtil`, we still have to push it down through several layers to reach the leaves that actually use it (`RTPSenderVideo`, `RtpVideoStreamReceiver2`, and the audio counterparts) — and those layers aren\u0027t reachable from `MediaChannelUtil` today, so we\u0027d need to add some way to get there. That opens a new set of questions about how to forward it down generically without reintroducing per-channel-type plumbing along the way, and the answer probably depends on what else (FrameTransformer, possibly more) we\u0027d want to commonalize the same way. Designing it now for SFrame alone risks landing something we\u0027ll want to redo once the full picture is clearer. On top of that, every other related object today is wired through the per-direction concrete channels as you suggested — keeping SFrame on that same path for now would stay consistent with the surrounding code.\n\nI\u0027d prefer to:\n\n  1. For this CL, keep storage and propagation in the per-direction concrete media implementations (`WebRtcVideoSendChannel` / `WebRtcVideoReceiveChannel`, and the audio equivalents). That keeps the SFrame encrypter/decrypter on the same lifetime path as everything else those classes own — consistent with how the surrounding code already works, no special-casing.\n  2. Revisit hoisting it into `MediaChannelUtil` (or a `MediaSendChannel`/`MediaReceiveChannel` split, or holder mixins) as a follow-up, once we know which other pieces want to ride the same rail. At that point we can design the propagation mechanism once and migrate everyone together.\n\nDoes that sound reasonable?",
+      "parentUuid": "d4dd0fe5_66417d52",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
