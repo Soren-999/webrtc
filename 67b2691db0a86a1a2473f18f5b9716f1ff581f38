@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c29288_5be715c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-06-01T05:45:05Z",
+      "side": 1,
+      "message": "It looks like the build failures on the trybots were not related to this cherry-picked CL. @henrik.lundin@webrtc.org Could you please try to land this CL again?\n\n```\n[9132/9481] CXX obj/modules/video_coding/video_coding_unittests/h264_encoder_impl_unittest.o\n../../third_party/llvm-build/Release+Asserts/bin/clang++ -MMD -MF obj/modules/video_coding/video_coding_unittests/h264_encoder_impl_unittest.o...(too long)\n../../modules/video_coding/codecs/h264/h264_encoder_impl_unittest.cc:85:3: error: unknown type name \u0027MockEncodedImageCallback\u0027; did you mean \u0027EncodedImageCallback\u0027?\n   85 |   MockEncodedImageCallback callback;\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~\n      |   EncodedImageCallback\n../../api/video_codecs/video_encoder.h:40:18: note: \u0027EncodedImageCallback\u0027 declared here\n   40 | class RTC_EXPORT EncodedImageCallback {\n      |                  ^\n../../modules/video_coding/codecs/h264/h264_encoder_impl_unittest.cc:85:28: error: variable type \u0027EncodedImageCallback\u0027 is an abstract class\n   85 |   MockEncodedImageCallback callback;\n      |                            ^\n...The message was too long...\n```",
+      "revId": "67b2691db0a86a1a2473f18f5b9716f1ff581f38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
