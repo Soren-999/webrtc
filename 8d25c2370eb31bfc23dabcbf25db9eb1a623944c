@@ -98,6 +98,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f7f0134f_3d92e279",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f492f5_e0782134",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27469942_7f278700",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f492f5_e0782134",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e0b5001e_d88409be",
         "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
         "patchSetId": 4
@@ -183,6 +231,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86079384_3b554070",
+        "filename": "api/video_codecs/video_encoder_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef272cb_9ff0e183",
+      "range": {
+        "startLine": 180,
+        "startChar": 13,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88c08df_fcade22a",
+        "filename": "api/video_codecs/video_encoder_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef272cb_9ff0e183",
+      "range": {
+        "startLine": 180,
+        "startChar": 13,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a003d3b_c2b02e95",
@@ -254,6 +350,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f66d80_be9b2295",
+        "filename": "api/video_codecs/video_encoder_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a003d3b_c2b02e95",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 12
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcfd3cf_82572ec2",
+        "filename": "api/video_codecs/video_encoder_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a003d3b_c2b02e95",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 12
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5bb1319_9d059b17",
@@ -285,6 +429,42 @@
           ]
         }
       ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94db70f_6621d9af",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bb1319_9d059b17",
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8b55f0_e5c644df",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done. I\u0027m keeping it in the new separate `FrameEncoderSettingsBuilderForTest` though, to make the unit test call sites cleaner.",
+      "parentUuid": "a5bb1319_9d059b17",
       "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -402,6 +582,54 @@
           ]
         }
       ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46c161f_caa580d3",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00172704_46e4ca62",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3d2944_c3c83dc6",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-01T14:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00172704_46e4ca62",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 14
+      },
       "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
