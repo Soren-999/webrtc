@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c945b6_c426139b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T19:00:37Z",
+      "side": 1,
+      "message": "Probably a good idea from a \"this is going to be reverted\" perspective. Only realistic way of doing it is to first make the breaking change, then fixing all the errors, then reverting the actual breaking change.\nThis CL is just missing that last change.",
+      "parentUuid": "2f1aa13a_96343438",
+      "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f40d1e82_0385d3d4",
@@ -82,6 +100,30 @@
           ]
         }
       ],
+      "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a9c378_1f484f32",
+        "filename": "audio/channel_send_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T19:00:37Z",
+      "side": 1,
+      "message": "Thought I\u0027d gotten gemini to take them all out, but apparently not :-( fixed.",
+      "parentUuid": "f40d1e82_0385d3d4",
+      "range": {
+        "startLine": 232,
+        "startChar": 35,
+        "endLine": 232,
+        "endChar": 43
+      },
       "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

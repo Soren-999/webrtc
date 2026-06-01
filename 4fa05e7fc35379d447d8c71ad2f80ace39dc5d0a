@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36776353_15f9ed43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T19:00:37Z",
+      "side": 1,
+      "message": "This should be the version that makes all the necessary changes (and passes all the bots) without breaking anything.",
+      "revId": "4fa05e7fc35379d447d8c71ad2f80ace39dc5d0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
