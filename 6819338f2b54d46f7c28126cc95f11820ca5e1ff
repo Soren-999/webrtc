@@ -22,6 +22,30 @@
       },
       "revId": "6819338f2b54d46f7c28126cc95f11820ca5e1ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ebac02_5b7c3648",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:44:37Z",
+      "side": 1,
+      "message": "Would checking for both a DEPS file and a .git directory be more robust?",
+      "parentUuid": "6e883c58_8449220d",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "6819338f2b54d46f7c28126cc95f11820ca5e1ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
