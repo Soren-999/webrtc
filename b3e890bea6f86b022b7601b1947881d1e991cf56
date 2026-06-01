@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e92b57b_f2e9a370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2026-06-01T08:34:49Z",
+      "side": 1,
+      "message": "Ah, nice, thanks for the fix!",
+      "revId": "b3e890bea6f86b022b7601b1947881d1e991cf56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b4fa25_47657686",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2026-06-01T08:34:49Z",
+      "side": 1,
+      "message": "Can we test this in datagram_connection_unittest.cc?\nCoverage says we do hit this return, but apparently we don\u0027t have anything that EXPECTs this behaviour.",
+      "fixSuggestions": [
+        {
+          "fixId": "fcb7311b_4d5f6eb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/datagram_connection_internal.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    RTC_LOG(LS_VERBOSE) \u003c\u003c \"Ignoring SentPacketInfo with packet_id \u003d\u003d -1\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3e890bea6f86b022b7601b1947881d1e991cf56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
