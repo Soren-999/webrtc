@@ -16,6 +16,435 @@
       "message": "Done a bunch of changes. ptal!",
       "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79e75f9_11aa5045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "few more suggestions",
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f492f5_e0782134",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "change the type if of this variable to std::vector too, so that you can just move here",
+      "range": {
+        "startLine": 86,
+        "startChar": 17,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89d992cc_773a2894",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cVideoFrameBuffer::Type\u003e supported_input_formats \u003d {\n"
+            },
+            {
+              "path": "api/video_codecs/libaom_av1_encoder_factory.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "            i.set_input_formats(std::move(supported_input_formats));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b5001e_d88409be",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "if you wish you can save one line and reduce a bit of repeation with\n`using enum`\n```suggestion\n            using enum VideoEncoderFactoryInterface::RateControlMode;\n            b.set_rc_modes({kCbr, kCqp});\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 71
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d150c78_2343d71d",
+        "filename": "api/video_codecs/libaom_av1_encoder_factory_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "I wonder if all setters and \u0027Build\u0027 could be marked constexpr....\nWith modern c++ it might be possible.\n\nchanging \u0027constexpr\u0027 to \u0027const\u0027 in this scenario looks discouraged, but allowed.\nSame time it requires more attention from a reader.\n\nhttps://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables\n\n“Any non-local static storage duration variable that is not so marked (constexpr or constinit) should be presumed to have dynamic initialization, and reviewed very carefully.”\n\n“Dynamic initialization of nonlocal variables is discouraged, and in general it is forbidden. However, we do permit it if no aspect of the program depends on the sequencing of this initialization with respect to all other initializations.”",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 5
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef272cb_9ff0e183",
+        "filename": "api/video_codecs/video_encoder_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "explicit cast shouldn\u0027t be needed",
+      "range": {
+        "startLine": 180,
+        "startChar": 13,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c33e0cf8_ac307ce1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_builders.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "      return eo.bitstream;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a003d3b_c2b02e95",
+        "filename": "api/video_codecs/video_encoder_builders.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "drop \u0027webrtc::\u0027 in this file too",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "338c8614_afac0fa5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_builders.cc",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "    FunctionView\u003cvoid(\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_builders.cc",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "    FunctionView\u003cvoid(\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_builders.cc",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 322,
+                "endChar": 0
+              },
+              "replacement": "    FunctionView\u003cvoid(\n        VideoEncoderFactoryInterface::Capabilities::BitrateControl\u0026)\u003e f) {\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_builders.cc",
+              "range": {
+                "startLine": 330,
+                "startChar": 0,
+                "endLine": 332,
+                "endChar": 0
+              },
+              "replacement": "    FunctionView\u003cvoid(\n        VideoEncoderFactoryInterface::Capabilities::Performance\u0026)\u003e f) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bb1319_9d059b17",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Implicit_Conversions\n\n“Do not define implicit conversions. Use the explicit keyword for conversion operators and single-argument constructors.”",
+      "fixSuggestions": [
+        {
+          "fixId": "328eb1c0_3e85efb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_builders.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  explicit operator VideoEncoderInterface::FrameEncodeSettings();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d584a999_b0baaa6d",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "to prevent prod usage you may use inheritance:\nsomething_for_test.h\n```\nclass TestFrameEncodeSettingsBuilder : public FrameEncodeSettingsBuilder {\n public:\n  TestFrameEncodeSettingsBuilder\u0026 S(int spatial_id) { SpatialId(spatial_id); return *this; }\n  ...\n};\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 65
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7aa995_0d8451dd",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "to make api a bit easier to read it might be helpful to add private alias for this name:\n\n```\nclass PredictionConstraintsBuilder {\n private:\n  using PredictionConstraints \u003d VideoEncoderFactoryInterface::Capabilities::PredictionConstraints;\n\n public:\n   PredictionConstraintsBuilder\u0026 BufferSpaceType(PredictionConstraints::BufferSpaceType value);\n   ...\n\n   PredictionConstraints Build();\n\n private:\n  PredictionConstraints constraints_;\n};   \n```\n\nAnother option could be to nest \u0027Builder\u0027 types in the types they build:\n```\n// video_encoder.h\nclass PredictionConstraints {\n public:\n  class Builder;\n   \n  ... all the normal stuff;\n};\n\n// video_encoder_builder.h\n\nclass PredictionConstraints::Builder {\n...\n};\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 71
+      },
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00172704_46e4ca62",
+        "filename": "api/video_codecs/video_encoder_builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "drop `webrtc::`",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "44f2c211_6e264edc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_builders.h",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "      FunctionView\u003cvoid(\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_builders.h",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "      FunctionView\u003cvoid(\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_builders.h",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "      FunctionView\u003c\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_builders.h",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "      FunctionView\u003c\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b647fa98_9187c458",
+        "filename": "api/video_codecs/video_encoder_factory_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-01T11:19:47Z",
+      "side": 1,
+      "message": "I suspect\n`.min_qp()` would be easier to read than `.qp_range().first`",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72f80a22_a1f33211",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_factory_interface.h",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "      int min_qp() const { return qp_range_.first; }\n      int max_qp() const { return qp_range_.second; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d25c2370eb31bfc23dabcbf25db9eb1a623944c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
