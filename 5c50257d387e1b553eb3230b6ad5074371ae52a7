@@ -16,6 +16,23 @@
       "message": "Breaking change but doable I think.",
       "revId": "5c50257d387e1b553eb3230b6ad5074371ae52a7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9597660d_e0f0a5c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-01T11:20:20Z",
+      "side": 1,
+      "message": "WPT should still pass and once this is landed we can make them less lenient.",
+      "revId": "5c50257d387e1b553eb3230b6ad5074371ae52a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
