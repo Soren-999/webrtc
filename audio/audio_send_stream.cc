@@ -449,6 +449,7 @@ webrtc::AudioSendStream::Stats AudioSendStream::GetStats(
   stats.packets_sent = channel_stats.packets_sent;
   stats.packets_sent_with_ect1 = channel_stats.packets_sent_with_ect1;
   stats.total_packet_send_delay = channel_stats.total_packet_send_delay;
+  stats.total_encode_time = channel_stats.total_encode_time;
   stats.retransmitted_packets_sent = channel_stats.retransmitted_packets_sent;
   // RTT isn't known until a RTCP report is received. Until then, VoiceEngine
   // returns 0 to indicate an error value.

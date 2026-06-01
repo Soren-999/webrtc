@@ -523,6 +523,8 @@ struct VoiceSenderInfo : public MediaSenderInfo {
   // https://w3c.github.io/webrtc-stats/#dom-rtcmediastreamtrackstats-totalaudioenergy
   double total_input_energy = 0.0;
   double total_input_duration = 0.0;
+  // https://w3c.github.io/webrtc-stats/#dom-rtcoutboundrtpstreamstats-totalencodetime
+  TimeDelta total_encode_time = TimeDelta::Zero();
   ANAStats ana_statistics;
   AudioProcessingStats apm_statistics;
 };

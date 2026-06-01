@@ -773,6 +773,8 @@ CreateOutboundRTPStreamStatsFromVoiceSenderInfo(
   outbound_audio->transport_id = transport_id;
   outbound_audio->mid = mid;
   outbound_audio->kind = "audio";
+  outbound_audio->total_encode_time =
+      voice_sender_info.total_encode_time.seconds<double>();
   if (voice_sender_info.target_bitrate.has_value()) {
     outbound_audio->target_bitrate = voice_sender_info.target_bitrate->bps();
   }

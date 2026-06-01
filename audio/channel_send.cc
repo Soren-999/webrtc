@@ -222,12 +222,12 @@ class ChannelSend : public ChannelSendInterface,
 
   // Reports actual bitrate used (vs allocated).
   std::optional<DataRate> GetUsedRate() const override {
-    MutexLock lock(&bitrate_accountant_mutex_);
+    MutexLock lock(&encoder_accounting_mutex_);
     return bitrate_accountant_.GetUsedRate();
   }
 
   void RegisterPacketOverhead(int packet_byte_overhead) override {
-    MutexLock lock(&bitrate_accountant_mutex_);
+    MutexLock lock(&encoder_accounting_mutex_);
     bitrate_accountant_.RegisterPacketOverhead(packet_byte_overhead);
   }
 
@@ -323,9 +323,12 @@ class ChannelSend : public ChannelSendInterface,
 
   SdpAudioFormat encoder_format_;
 
-  mutable Mutex bitrate_accountant_mutex_;
+  mutable Mutex encoder_accounting_mutex_;
   AudioBitrateAccountant bitrate_accountant_
-      RTC_GUARDED_BY(bitrate_accountant_mutex_);
+      RTC_GUARDED_BY(encoder_accounting_mutex_);
+  // Accumulated time spent encoding audio.
+  TimeDelta total_encode_time_ RTC_GUARDED_BY(encoder_accounting_mutex_) =
+      TimeDelta::Zero();
 
   std::vector<uint32_t> csrcs_ RTC_GUARDED_BY(encoder_queue_checker_);
 };
@@ -839,6 +842,11 @@ ChannelSendStatistics ChannelSend::GetRTCPStatistics() const {
   stats.report_block_datas = rtp_rtcp_->GetLatestReportBlockData();
 
   {
+    MutexLock lock(&encoder_accounting_mutex_);
+    stats.total_encode_time = total_encode_time_;
+  }
+
+  {
     MutexLock lock(&rtcp_counter_mutex_);
     stats.nacks_received = rtcp_packet_type_counter_.nack_packets;
   }
@@ -927,13 +935,20 @@ void ChannelSend::ProcessAndEncodeAudio(
         // encoding is done and payload is ready for packetization and
         // transmission. Otherwise, it will return without invoking the
         // callback.
+        // Measure the time spent encoding the audio. Add10MsData() buffers
+        // 10 ms chunks and synchronously runs the encoder once enough data has
+        // been accumulated; account for every successful call, which includes
+        // frames the encoder suppressed for DTX/CN.
+        Timestamp encode_start_time = env_.clock().CurrentTime();
         int32_t encoded_bytes = audio_coding_->Add10MsData(*audio_frame);
-        MutexLock lock(&bitrate_accountant_mutex_);
+        TimeDelta encode_time = env_.clock().CurrentTime() - encode_start_time;
+        MutexLock lock(&encoder_accounting_mutex_);
         if (encoded_bytes < 0) {
           RTC_DLOG(LS_ERROR) << "ACM::Add10MsData() failed.";
           bitrate_accountant_.Reset();
           return;
         }
+        total_encode_time_ += encode_time;
         bitrate_accountant_.UpdateBpsEstimate(DataSize::Bytes(encoded_bytes),
                                               TimeDelta::Millis(10));
       });

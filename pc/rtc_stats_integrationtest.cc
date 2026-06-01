@@ -881,7 +881,8 @@ class RTCStatsReportVerifier {
     } else {
       verifier.TestAttributeIsUndefined(outbound_stream.frames_encoded);
       verifier.TestAttributeIsUndefined(outbound_stream.key_frames_encoded);
-      verifier.TestAttributeIsUndefined(outbound_stream.total_encode_time);
+      verifier.TestAttributeIsNonNegative<double>(
+          outbound_stream.total_encode_time);
       verifier.TestAttributeIsUndefined(
           outbound_stream.total_encoded_bytes_target);
       verifier.TestAttributeIsUndefined(
