@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25d6027_e70ce9a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-01T09:31:49Z",
+      "side": 1,
+      "message": "more tests added but the approval got lost",
+      "revId": "ea383b81802f66e88fdab910fc9c98fedd7ca37a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
