@@ -54,6 +54,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0832a0fc_c81f4f21",
+        "filename": "modules/sframe/sframe_decrypter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:55:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "456816db_dae1871a",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f6f1bd_c73c6b85",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "The main reason I split SframeMediaDecrypterInterface (and the encrypter\ncounterpart) out was testability — having it as a pure-virtual type lets\ntests plug in a fake/stub decrypter (and gmock it) without constructing\nthe concrete SframeDecrypter, which pulls in the full crypto impl.\n\nAgreed the ABI-stability rationale doesn\u0027t apply here since it\u0027s not in\napi/. The reason I kept the middle interface separate rather than folding\nit into the public SframeDecrypterInterface in api/ is that Decrypt() and\nGetMaxPlaintextByteSize() are internal media-pipeline operations — I\ndidn\u0027t want to surface them on the public key-management interface. The\nestablished mock pattern in the codebase also goes through a dedicated\ninterface above the production class (MockFrameEncryptor /\nMockFrameDecryptor on FrameEncryptorInterface / FrameDecryptorInterface,\nMockRtpSender, MockRtpRtcpInterface, MockTransport, etc.), so this\nfollowed that.\n\nIf you have a preferred shape for keeping the fakes working without the\nmiddle interface (e.g. a separate mock type that doesn\u0027t go through the\nproduction class), happy to go that route.",
       "parentUuid": "283df443_c43ad0ff",
+      "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42547982_4818cf2e",
+        "filename": "modules/sframe/sframe_media_decrypter_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:55:55Z",
+      "side": 1,
+      "message": "OK, \"make the interfaces testable\" is another reasonable argument for virtual functions.",
+      "parentUuid": "3c2f9068_55d1a612",
       "revId": "37392b838a5188da4c752115a7031195d03c3c0c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

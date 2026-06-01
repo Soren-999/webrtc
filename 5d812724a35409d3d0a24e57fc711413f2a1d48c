@@ -123,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7281fac2_0da8d10b",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:55:55Z",
+      "side": 1,
+      "message": "That one has been merged, so marking this one resolved. You should rebase this CL.",
+      "parentUuid": "2d43a363_20c44964",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a441f76_df86ce2b",
@@ -254,6 +272,24 @@
       "side": 1,
       "message": "Thanks for laying out the options. I agree `MediaChannelUtil` (or a deeper send/receive split) is conceptually a nice place to commonalize this between audio and video.\n\nMy concern is the propagation step. Once the encrypter/decrypter sits on `MediaChannelUtil`, we still have to push it down through several layers to reach the leaves that actually use it (`RTPSenderVideo`, `RtpVideoStreamReceiver2`, and the audio counterparts) — and those layers aren\u0027t reachable from `MediaChannelUtil` today, so we\u0027d need to add some way to get there. That opens a new set of questions about how to forward it down generically without reintroducing per-channel-type plumbing along the way, and the answer probably depends on what else (FrameTransformer, possibly more) we\u0027d want to commonalize the same way. Designing it now for SFrame alone risks landing something we\u0027ll want to redo once the full picture is clearer. On top of that, every other related object today is wired through the per-direction concrete channels as you suggested — keeping SFrame on that same path for now would stay consistent with the surrounding code.\n\nI\u0027d prefer to:\n\n  1. For this CL, keep storage and propagation in the per-direction concrete media implementations (`WebRtcVideoSendChannel` / `WebRtcVideoReceiveChannel`, and the audio equivalents). That keeps the SFrame encrypter/decrypter on the same lifetime path as everything else those classes own — consistent with how the surrounding code already works, no special-casing.\n  2. Revisit hoisting it into `MediaChannelUtil` (or a `MediaSendChannel`/`MediaReceiveChannel` split, or holder mixins) as a follow-up, once we know which other pieces want to ride the same rail. At that point we can design the propagation mechanism once and migrate everyone together.\n\nDoes that sound reasonable?",
       "parentUuid": "d4dd0fe5_66417d52",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3206a76e_4b51110a",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:55:55Z",
+      "side": 1,
+      "message": "This (refactoring the dependencies) looks like a long term project that @tommi@webrtc.org will have to shepherd.\nAdding him as a reviewer here for context. If you\u0027re OK with doing everything twice (once for audio and one for video), I suppose it\u0027s workable.",
+      "parentUuid": "cdbb4fde_941fcd9e",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

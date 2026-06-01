@@ -16,6 +16,23 @@
       "message": "ownership commentary...",
       "revId": "08c46c84bb3e81845157afe75a0a9e24b25ec3ab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3d970d_fcb67528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:55:55Z",
+      "side": 1,
+      "message": "More discussion about shape and future plan. Roping in Tommi on the reviewer list for architectural advice.",
+      "revId": "08c46c84bb3e81845157afe75a0a9e24b25ec3ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
