@@ -30,6 +30,7 @@
 #include "api/field_trials.h"
 #include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_headers.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
@@ -138,14 +139,12 @@ class VideoSendStreamPeer {
 }  // namespace test
 
 namespace {
-enum : int {  // The first valid value is 1.
-  kAbsSendTimeExtensionId = 1,
-  kTimestampOffsetExtensionId,
-  kTransportSequenceNumberExtensionId,
-  kVideoContentTypeExtensionId,
-  kVideoRotationExtensionId,
-  kVideoTimingExtensionId,
-};
+static constexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(1);
+static constexpr RtpHeaderExtensionId kTimestampOffsetExtensionId(2);
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(3);
+static constexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(4);
+static constexpr RtpHeaderExtensionId kVideoRotationExtensionId(5);
+static constexpr RtpHeaderExtensionId kVideoTimingExtensionId(6);
 
 // Readability convenience enum for `WaitBitrateChanged()`.
 enum class WaitUntil : bool { kZero = false, kNonZero = true };
@@ -366,7 +365,8 @@ TEST_F(VideoSendStreamTest, SupportsTransmissionTimeOffset) {
 }
 
 TEST_F(VideoSendStreamTest, SupportsTransportWideSequenceNumbers) {
-  static const uint8_t kExtensionId = kTransportSequenceNumberExtensionId;
+  static constexpr RtpHeaderExtensionId kExtensionId =
+      kTransportSequenceNumberExtensionId;
   class TransportWideSequenceNumberObserver : public test::SendTest {
    public:
     TransportWideSequenceNumberObserver()
@@ -1658,7 +1658,8 @@ TEST_F(VideoSendStreamTest, MinTransmitBitrateRespectsRemb) {
 TEST_F(VideoSendStreamTest, ChangingNetworkRoute) {
   static const int kStartBitrateBps = 300000;
   static const int kNewMaxBitrateBps = 1234567;
-  static const uint8_t kExtensionId = kTransportSequenceNumberExtensionId;
+  static constexpr RtpHeaderExtensionId kExtensionId =
+      kTransportSequenceNumberExtensionId;
   class ChangingNetworkRouteTest : public test::EndToEndTest {
    public:
     explicit ChangingNetworkRouteTest(TaskQueueBase* task_queue)
@@ -3591,7 +3592,7 @@ void VideoSendStreamTest::TestRequestSourceRotateVideo(
   GetVideoSendConfig()->rtp.extensions.clear();
   if (support_orientation_ext) {
     GetVideoSendConfig()->rtp.extensions.push_back(
-        RtpExtension(RtpExtension::kVideoRotationUri, 1));
+        RtpExtension(RtpExtension::kVideoRotationUri, RtpHeaderExtensionId(1)));
   }
 
   CreateVideoStreams();
@@ -3768,7 +3769,7 @@ class PacingFactorObserver : public test::SendTest {
       // Want send side, not present by default, so add it.
       send_config->rtp.extensions.emplace_back(
           RtpExtension::kTransportSequenceNumberUri,
-          unique_id_generator.GenerateNumber());
+          RtpHeaderExtensionId(unique_id_generator.GenerateNumber()));
     }
 
     // ALR only enabled for screenshare.
