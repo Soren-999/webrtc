@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be16490_ab20b19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-01T20:57:50Z",
+      "side": 1,
+      "message": "Jetski still requires supervision to do these right, but getting there.",
+      "revId": "7d34ef59a47ba4d169604542ceb0881b70704029",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
