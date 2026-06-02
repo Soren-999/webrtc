@@ -261,7 +261,7 @@ TypedCodecVendor::TypedCodecVendor(const MediaEngineInterface* absl_nonnull
                                    const FieldTrialsView& trials) {
   RTC_DCHECK(media_engine != nullptr);
 
-  if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+  if (!trials.IsDisabled("WebRTC-PayloadTypesInTransport")) {
     if (type == MediaType::AUDIO) {
       configurations_ =
           AudioCodecConfigurationsFromFactory(media_engine->voice(), is_sender);

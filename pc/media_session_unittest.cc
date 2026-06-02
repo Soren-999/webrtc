@@ -133,7 +133,7 @@ class CodecLookupHelperForTesting : public CodecLookupHelper {
         std::vector<Codec>(receive.begin(), receive.end()));
     media_engine_.SetVideoSendCodecs(
         std::vector<Codec>(send.begin(), send.end()));
-    if (field_trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    if (!field_trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
       RegisterExpectations(kVideoMid, send);
       RegisterExpectations(kVideoMid, receive);
     }
@@ -147,7 +147,7 @@ class CodecLookupHelperForTesting : public CodecLookupHelper {
         std::vector<Codec>(send.begin(), send.end()));
     media_engine_.SetAudioRecvCodecs(
         std::vector<Codec>(receive.begin(), receive.end()));
-    if (field_trials_.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    if (!field_trials_.IsDisabled("WebRTC-PayloadTypesInTransport")) {
       RegisterExpectations(kAudioMid, send);
       RegisterExpectations(kAudioMid, receive);
     }
