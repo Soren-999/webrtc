@@ -16,6 +16,57 @@
       "message": "We seem to have uncovered a somewhat odd current behavior. Let\u0027s not change it in this thread.",
       "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63757386_ea56498b",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-02T10:17:06Z",
+      "side": 1,
+      "message": "unintentional whitespace changes in this file??",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c11925_051d3548",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-02T10:17:06Z",
+      "side": 1,
+      "message": "is this something that is specific to the setup on your machine? if so, might be better to not accidentally affect other setups (keep it local)",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04eed8fe_7cbd3da9",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-02T10:17:06Z",
+      "side": 1,
+      "message": "unintentional changes?",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
