@@ -137,6 +137,10 @@ class RtpVideoStreamReceiver2 : public LossNotificationSender,
 
   void FrameDecoded(int64_t seq_num);
 
+  // Resets the reference finder state to recover from stale GOP tracking
+  // after prolonged decode stalls (e.g. post-congestion).
+  void ResetReferenceFinder();
+
   void SignalNetworkState(NetworkState state);
 
   // Returns number of different frames seen.
