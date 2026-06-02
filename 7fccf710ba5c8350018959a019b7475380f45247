@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e30e9d5_a6a34c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T11:40:21Z",
+      "side": 1,
+      "message": "Thanks!\nAlso extended a few more anonymous namespaces to end-of-file.",
+      "revId": "7fccf710ba5c8350018959a019b7475380f45247",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
