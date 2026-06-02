@@ -62,6 +62,8 @@
 #include "media/base/media_engine.h"
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "modules/sframe/sframe_media_decrypter_interface.h"
+#include "modules/sframe/sframe_media_encrypter_interface.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
@@ -238,6 +240,10 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   void SetFrameEncryptor(
       uint32_t ssrc,
       scoped_refptr<FrameEncryptorInterface> frame_encryptor) override;
+
+  void SetSframeEncrypter(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaEncrypterInterface> sframe_encrypter) override;
 
   // note: The encoder_selector object must remain valid for the lifetime of the
   // MediaChannel, unless replaced.
@@ -555,6 +561,10 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   void SetFrameDecryptor(
       uint32_t ssrc,
       scoped_refptr<FrameDecryptorInterface> frame_decryptor) override;
+
+  void SetSframeDecrypter(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaDecrypterInterface> sframe_decrypter) override;
   void SetRecordableEncodedFrameCallback(
       uint32_t ssrc,
       std::function<void(const RecordableEncodedFrame&)> callback) override;
