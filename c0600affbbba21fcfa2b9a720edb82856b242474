@@ -60,6 +60,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d332e775_8762f4c0",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-02T21:40:05Z",
+      "side": 1,
+      "message": "Can this be a span?",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c32081b_3372c73c",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-02T21:40:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf4f4dfe_629de9e1",
         "filename": "modules/desktop_capture/desktop_frame.cc",
         "patchSetId": 2
@@ -83,6 +117,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a234f736_9c02834b",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-02T21:40:05Z",
+      "side": 1,
+      "message": "Optional: spanify",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606a4e89_306ba0f7",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-02T21:40:05Z",
+      "side": 1,
+      "message": "spanify",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba8f290_92228c73",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-02T21:40:05Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1790b46f_698dadac",
         "filename": "modules/desktop_capture/desktop_frame.cc",
         "patchSetId": 2
@@ -94,6 +179,30 @@
       "writtenOn": "2026-06-02T20:10:58Z",
       "side": 1,
       "message": "I\u0027m pretty sure there\u0027s a version of std::fill that takes std::spans which might be more readable and more easily portable if base::span ever gets brought down here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 79
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6319d5d9_80d8b119",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-02T21:40:05Z",
+      "side": 1,
+      "message": "std::span should work just fine",
+      "parentUuid": "1790b46f_698dadac",
       "range": {
         "startLine": 220,
         "startChar": 1,
