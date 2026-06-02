@@ -1318,7 +1318,7 @@ CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
                                               rtx_enabled,
                                               trials)),
       payload_types_in_transport_(
-          trials.IsEnabled("WebRTC-PayloadTypesInTransport")),
+          !trials.IsDisabled("WebRTC-PayloadTypesInTransport")),
       video_send_codecs_(InitTypedCodecVendor(media_engine,
                                               MediaType::VIDEO,
                                               /*is_sender=*/true,
