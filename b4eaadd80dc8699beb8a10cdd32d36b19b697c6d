@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9b9d0c_50d12b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T20:54:41Z",
+      "side": 1,
+      "message": "Thanks - but rebasing lost your vote :-(",
+      "revId": "b4eaadd80dc8699beb8a10cdd32d36b19b697c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
