@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b228af79_675688cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T08:58:16Z",
+      "side": 1,
+      "message": "There are additional benefits of splitting large change in smaller chunks\nsmall cls \"Reviewed more quickly.\"\n\"Reviewed more thoroughly.\"\n\nonce small cls is reviewed it could be submitted, and there is no longer need to review the same changes during next pass after comments from previous pass (in different files) are addressed.",
+      "parentUuid": "92c945b6_c426139b",
+      "revId": "90a97c58eff152d8dc844d952d524aaed79ec537",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f40d1e82_0385d3d4",
