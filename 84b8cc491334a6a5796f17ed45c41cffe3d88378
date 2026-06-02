@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef489f7f_cfcd1d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T10:26:52Z",
+      "side": 1,
+      "message": "Thanks! Not bothering with the whitespace changes; that file is a scratchpad.",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63757386_ea56498b",
@@ -31,6 +48,24 @@
       "writtenOn": "2026-06-02T10:17:06Z",
       "side": 1,
       "message": "unintentional whitespace changes in this file??",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62f1958_eb72f291",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T10:26:52Z",
+      "side": 1,
+      "message": "Gemini is not good about preserving whitespace. it moved stuff around.",
+      "parentUuid": "63757386_ea56498b",
       "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27190bce_9a05cdbd",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T10:26:52Z",
+      "side": 1,
+      "message": "Turned out to be a more widespread problem underlying the need for this. https://webrtc-review.git.corp.google.com/c/src/+/477720 is likely to be the fix.",
+      "parentUuid": "b3c11925_051d3548",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04eed8fe_7cbd3da9",
@@ -65,6 +118,24 @@
       "writtenOn": "2026-06-02T10:17:06Z",
       "side": 1,
       "message": "unintentional changes?",
+      "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85775815_9965e8f4",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T10:26:52Z",
+      "side": 1,
+      "message": "Reflow again. I am looking forward to reenabling auto-formatting of .md files.",
+      "parentUuid": "04eed8fe_7cbd3da9",
       "revId": "84b8cc491334a6a5796f17ed45c41cffe3d88378",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
