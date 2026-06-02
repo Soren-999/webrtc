@@ -16,6 +16,23 @@
       "message": "can you run the internal bot please?",
       "revId": "23fd162d7d8c66b4457868c1d212e6deb8fb3845",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae35f33a_6bee0960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T22:09:01Z",
+      "side": 1,
+      "message": "Internal bots passed.",
+      "revId": "23fd162d7d8c66b4457868c1d212e6deb8fb3845",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
