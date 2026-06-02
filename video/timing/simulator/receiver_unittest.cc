@@ -21,7 +21,8 @@
 #include "video/timing/simulator/rtp_packet_simulator.h"
 #include "video/timing/simulator/test/simulated_time_test_fixture.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 constexpr uint8_t kRtxPayloadType = 97;
@@ -120,4 +121,6 @@ TEST_F(ReceiverTest, ReceivesRtxPacket) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

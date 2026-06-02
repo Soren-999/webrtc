@@ -15,7 +15,8 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 
-namespace webrtc::test {
+namespace webrtc {
+namespace test {
 namespace {
 
 using ::testing::Each;
@@ -72,4 +73,6 @@ TEST(FuzzDataHelperTest, ReadsZerosWhenNoDataLeft) {
 }
 
 }  // namespace
-}  // namespace webrtc::test
+}  // namespace test
+
+}  // namespace webrtc

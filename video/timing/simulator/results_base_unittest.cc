@@ -14,7 +14,8 @@
 
 #include "test/gtest.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 struct TestStream {
@@ -45,4 +46,6 @@ TEST(ResultsBaseTest, IsNotEmptyOnSomeNonEmptyStream) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

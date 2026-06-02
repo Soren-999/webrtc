@@ -29,7 +29,8 @@
 #include "video/timing/simulator/test/matchers.h"
 #include "video/timing/simulator/test/simulated_time_test_fixture.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 constexpr uint8_t kPayloadType = 96;
@@ -327,4 +328,6 @@ TEST_F(AssemblerTest, AssemblesKeyframeAndDeltaFramesWithReorderedPacket) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

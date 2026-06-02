@@ -24,7 +24,8 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 constexpr int kBaseRtpHeaderSize = 12;
@@ -166,4 +167,6 @@ TEST(RtpPacketSimulatorTest, SimulatesRtxOsnWhenLogged) {
 
 }  // namespace
 
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

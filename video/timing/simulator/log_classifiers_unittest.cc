@@ -18,7 +18,8 @@
 #include "test/gtest.h"
 #include "video/timing/simulator/test/parsed_rtc_event_log_builder.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 constexpr uint32_t kSsrc = 123;
@@ -88,4 +89,6 @@ TEST(GetRtxOsnLoggingStatusTest, TwoPacketsWithRtxOsnIskAllRtxOsnLogged) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc
