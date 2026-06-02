@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c95cf7_31d22343",
+        "filename": "modules/desktop_capture/cropping_window_capturer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T22:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4edc9e_fdf3d45d",
+      "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5bedc7_8d960b31",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-06-02T21:36:03Z",
       "side": 1,
       "message": "ditto",
+      "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2493e33_2549d851",
+        "filename": "modules/desktop_capture/cropping_window_capturer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T22:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f5bedc7_8d960b31",
       "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "I could factor out an `EnsureScreenCapturer` to make it a little cleaner, but I spent quite a bit of time trying to figure out a better solution for precomputing the boolean given the \"dependency\" on the call order. At the end, I decided that I did not want to do a massive rewrite to make it cleaner or impose more work into every `GetWindowRectInVritualScreen` to remove that dependency given that if we had bandwidth to invest here, I think we\u0027d probably want to try removing this class from use instead. Calling it in this if block was my compromise, and further `GetWindowRectInVirtualScreen` *does* technically do some work, albeit likely largely trivial, that I think if we can avoid doing every frame would be nice.",
       "parentUuid": "5ac0d5b4_018b9c5b",
+      "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50f459f_abfd0f96",
+        "filename": "modules/desktop_capture/cropping_window_capturer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T22:07:29Z",
+      "side": 1,
+      "message": "Created `EnsureScreenCapturer` and moved the comment around some.",
+      "parentUuid": "a5fc530a_d24675b0",
       "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
