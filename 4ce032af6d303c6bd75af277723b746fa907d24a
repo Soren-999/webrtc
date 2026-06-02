@@ -16,6 +16,47 @@
       "message": "Thanks!",
       "revId": "4ce032af6d303c6bd75af277723b746fa907d24a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4773832_14b8d43c",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T14:37:19Z",
+      "side": 1,
+      "message": "this comment is probably redundant now (but it still correct)",
+      "range": {
+        "startLine": 426,
+        "startChar": 29,
+        "endLine": 426,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "51f3009c_5d72e123",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/rtp_video_stream_receiver2_unittest.cc",
+              "range": {
+                "startLine": 425,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "    extension_map.Register\u003cCorruptionDetectionExtension\u003e(RtpHeaderExtensionId(1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ce032af6d303c6bd75af277723b746fa907d24a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
