@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d39e7a_20e5f87c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-02T07:01:42Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "ab6c353037f2db0a816f01d3100fabf3e0306560",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3c4968_c30a6f1b",
+        "filename": "call/call.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-02T07:01:42Z",
+      "side": 1,
+      "message": "Should we move this instantiation into `VideoReceiveStream2` itself?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 5,
+        "endLine": 1055,
+        "endChar": 47
+      },
+      "revId": "ab6c353037f2db0a816f01d3100fabf3e0306560",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fd2373_008fd4f5",
+        "filename": "modules/video_coding/timing/timing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-02T07:01:42Z",
+      "side": 1,
+      "message": "Do we need this default value? Vs. just setting it at every call site I mean (which seems to be the case?)",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6771f5e7_19bbcdee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/timing/timing.h",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "            TimeDelta render_delay);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab6c353037f2db0a816f01d3100fabf3e0306560",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
