@@ -16,6 +16,166 @@
       "message": "PTAL.",
       "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732abfc7_d42ad80e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T20:10:58Z",
+      "side": 1,
+      "message": "Mostly LGTM, a few suggested cleanups/simplifications",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c833c59_26669931",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T20:10:58Z",
+      "side": 1,
+      "message": "Consider putting these in an anonymous namespace at the top of the file.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4f4dfe_629de9e1",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T20:10:58Z",
+      "side": 1,
+      "message": "Could make std::spans and then use std::span::all_of.\n\n```suggestion\n    std::span\u003cconst uint8_t\u003e y_plane(data(), y_size);\n    std::span\u003cconst uint8_t\u003e uv_plane(data() + y_size, uv_size);\n    return std::ranges::all_of(y_plane, [](const uint8_t y_val) { return y_val \u003d\u003d kBlackPixelValue; }) \u0026\u0026 std::ranges::all_of(uv_plane, [](const uint8_t uv_val) { return uv_val \u003d\u003d kColorUvBlack; });\n```",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1790b46f_698dadac",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T20:10:58Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure there\u0027s a version of std::fill that takes std::spans which might be more readable and more easily portable if base::span ever gets brought down here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 79
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977f88c9_9112ef19",
+        "filename": "modules/desktop_capture/desktop_frame_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T20:10:58Z",
+      "side": 1,
+      "message": "NIT: You could just make this one array, since you go from y-\u003ey+uv and then y+uv-\u003ey+uv+uv., it\u0027s the same as just iterating y-\u003ey+uv+uv. I know that\u0027s not proper for the format, but for the purposes of a UT, should be fine?",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 412,
+        "endChar": 51
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5289d699_7f10ee54",
+        "filename": "modules/desktop_capture/desktop_frame_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-02T20:10:58Z",
+      "side": 1,
+      "message": "NIT: Could also use std::ranges::all_of here as well with EXPECT_TRUE.",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85df2e71_1193ffb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/desktop_frame_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cranges\u003e\n"
+            },
+            {
+              "path": "modules/desktop_capture/desktop_frame_unittest.cc",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 421,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_TRUE(std::ranges::all_of(y_plane, [](uint8_t pixel) { return pixel \u003d\u003d 0x00; }));\n  EXPECT_TRUE(std::ranges::all_of(u_plane, [](uint8_t pixel) { return pixel \u003d\u003d 0x80; }));\n  EXPECT_TRUE(std::ranges::all_of(v_plane, [](uint8_t pixel) { return pixel \u003d\u003d 0x80; }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
