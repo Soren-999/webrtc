@@ -115,11 +115,13 @@ class EventLogAnalyzer {
 
   void CreateFractionLossGraph(Plot* plot) const;
 
-  void CreateTotalIncomingBitrateGraph(Plot* plot) const;
+  void CreateTotalIncomingBitrateGraph(Plot* plot,
+                                       bool include_overhead = true) const;
   void CreateTotalOutgoingBitrateGraph(Plot* plot,
                                        bool show_detector_state = false,
                                        bool show_alr_state = false,
-                                       bool show_link_capacity = false) const;
+                                       bool show_link_capacity = false,
+                                       bool include_overhead = true) const;
 
   void CreateStreamBitrateGraph(PacketDirection direction, Plot* plot) const;
   void CreateBitrateAllocationGraph(PacketDirection direction,
