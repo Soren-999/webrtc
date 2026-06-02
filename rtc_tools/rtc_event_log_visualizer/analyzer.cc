@@ -398,18 +398,22 @@ void EventLogAnalyzer::CreateFractionLossGraph(Plot* plot) const {
   webrtc::CreateFractionLossGraph(parsed_log_, config_, plot);
 }
 
-void EventLogAnalyzer::CreateTotalIncomingBitrateGraph(Plot* plot) const {
-  webrtc::CreateTotalIncomingBitrateGraph(parsed_log_, config_, plot);
+void EventLogAnalyzer::CreateTotalIncomingBitrateGraph(
+    Plot* plot,
+    bool include_overhead) const {
+  webrtc::CreateTotalIncomingBitrateGraph(parsed_log_, config_, plot,
+                                          include_overhead);
 }
 
 void EventLogAnalyzer::CreateTotalOutgoingBitrateGraph(
     Plot* plot,
     bool show_detector_state,
     bool show_alr_state,
-    bool show_link_capacity) const {
+    bool show_link_capacity,
+    bool include_overhead) const {
   webrtc::CreateTotalOutgoingBitrateGraph(parsed_log_, config_, plot,
                                           show_detector_state, show_alr_state,
-                                          show_link_capacity);
+                                          show_link_capacity, include_overhead);
 }
 
 void EventLogAnalyzer::CreateGoogCcSimulationGraph(Plot* plot) const {
