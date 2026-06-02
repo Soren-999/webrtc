@@ -310,6 +310,24 @@
       "parentUuid": "cdbb4fde_941fcd9e",
       "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394d6374_6f79f8cb",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-02T09:39:55Z",
+      "side": 1,
+      "message": "I\u0027m ok with doing it twice. I think it shouldnt be that much work, but will give us a good insight what will be necessary for future if there will a plan how to move things that could be commonalized to MediaChannelUtils",
+      "parentUuid": "3206a76e_4b51110a",
+      "revId": "5d812724a35409d3d0a24e57fc711413f2a1d48c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
