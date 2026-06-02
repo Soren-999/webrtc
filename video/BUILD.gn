@@ -1850,6 +1850,7 @@ if (rtc_include_tests) {
       "../api:bitrate_allocation",
       "../api:field_trials",
       "../api:field_trials_view",
+      "../api:rtp_header_extension_id",
       "../api:rtp_parameters",
       "../api/environment:environment_factory",
       "../api/rtc_event_log",
