@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f9f44b_6ff321e6",
+        "filename": "audio/audio_send_stream_tests.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T11:58:08Z",
+      "side": 1,
+      "message": "static is redundant here",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8c1192a5_eae99f45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/audio_send_stream_tests.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kAudioLevelExtensionId(1);\nconstexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faabfac5ea8a19bdac421c545cba7ff206d816d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0b708a_38e5921e",
+        "filename": "test/scenario/audio_stream.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T11:58:08Z",
+      "side": 1,
+      "message": "here static is redundant",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d35f04b0_085c9c1d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/scenario/audio_stream.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);\nconstexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faabfac5ea8a19bdac421c545cba7ff206d816d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b05f470_e2948404",
+        "filename": "test/scenario/video_stream.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T11:58:08Z",
+      "side": 1,
+      "message": "here static is redundant",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7386c156_32465506",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/scenario/video_stream.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(1);\nconstexpr RtpHeaderExtensionId kAbsSendTimeExtensionId(2);\nconstexpr RtpHeaderExtensionId kVideoContentTypeExtensionId(3);\nconstexpr RtpHeaderExtensionId kVideoRotationRtpExtensionId(4);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faabfac5ea8a19bdac421c545cba7ff206d816d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
