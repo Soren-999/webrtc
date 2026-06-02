@@ -21,7 +21,8 @@
 #include "test/gtest.h"
 #include "video/timing/simulator/frame_base.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 using ::testing::ElementsAre;
@@ -174,4 +175,6 @@ TEST(StreamBaseTest, InterAssembledTimeMs) {
       ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(34.333))));
 }
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

@@ -23,7 +23,8 @@
 #include "video/timing/simulator/frame_base.h"
 #include "video/timing/simulator/test/parsed_rtc_event_log_from_resources.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 using ::testing::AllOf;
@@ -205,4 +206,6 @@ TEST(DecodabilitySimulatorTest, VideoRecvVp8Lossy) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

@@ -17,7 +17,8 @@
 #include "api/units/timestamp.h"
 #include "test/gtest.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 constexpr int64_t kMicrosPerMillis = 1000;
@@ -109,4 +110,6 @@ TEST(FrameBaseTest, SortingTemplatesCompile) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

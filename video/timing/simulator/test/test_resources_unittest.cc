@@ -16,7 +16,8 @@
 #include "video/timing/simulator/log_classifiers.h"
 #include "video/timing/simulator/test/parsed_rtc_event_log_from_resources.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 // The tests in this file verify that the test resources logs have the expected
@@ -74,4 +75,6 @@ TEST(TestResourcesTest, VideoRecvSequentialJoinVp8Vp9Av1IsUnset) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

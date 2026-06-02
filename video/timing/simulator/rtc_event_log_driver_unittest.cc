@@ -24,7 +24,8 @@
 #include "video/timing/simulator/rtp_packet_simulator.h"
 #include "video/timing/simulator/test/parsed_rtc_event_log_builder.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 using ::testing::Eq;
@@ -273,4 +274,6 @@ TEST_F(RtcEventLogDriverTest,
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc

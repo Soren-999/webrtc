@@ -24,7 +24,8 @@
 #include "video/timing/simulator/test/matchers.h"
 #include "video/timing/simulator/test/simulated_time_test_fixture.h"
 
-namespace webrtc::video_timing_simulator {
+namespace webrtc {
+namespace video_timing_simulator {
 namespace {
 
 using ::testing::Eq;
@@ -271,4 +272,6 @@ TEST_F(DecodabilityTrackerTest, SkipsOverReorderedTl2B) {
 }
 
 }  // namespace
-}  // namespace webrtc::video_timing_simulator
+}  // namespace video_timing_simulator
+
+}  // namespace webrtc
