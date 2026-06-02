@@ -11,32 +11,23 @@
 #ifndef RTC_BASE_SOCKET_SERVER_H_
 #define RTC_BASE_SOCKET_SERVER_H_
 
-#include <memory>
-
 #include "api/units/time_delta.h"
-#include "rtc_base/event.h"
 #include "rtc_base/socket_factory.h"
 
 namespace webrtc {
 
+// Needs to be forward declared because there's a circular dependency between
+// SocketServer and Thread.
 class NetworkBinderInterface;
 class Thread;
-class ThreadManager;
 
-// Needs to be forward declared because there's a circular dependency between
-// NetworkMonitor and Thread.
-// TODO(deadbeef): Fix this.
-
-// Provides the ability to wait for activity on a set of sockets.  The Thread
+// Provides the ability to wait for activity on a set of sockets. The Thread
 // class provides a nice wrapper on a socket server.
 //
 // The server is also a socket factory.  The sockets it creates will be
 // notified of asynchronous I/O from this server's Wait method.
 class SocketServer : public SocketFactory {
  public:
-  static constexpr TimeDelta kForever = Event::kForever;
-
-  static std::unique_ptr<SocketServer> CreateDefault();
   // When the socket server is installed into a Thread, this function is called
   // to allow the socket server to use the thread's message queue for any
   // messaging that it might need to perform. It is also called with a null
@@ -45,7 +36,7 @@ class SocketServer : public SocketFactory {
 
   // Sleeps until:
   //  1) `max_wait_duration` has elapsed (unless `max_wait_duration` ==
-  //  `kForever`)
+  //  `TimeDelta::PlusInfinity()`)
   // 2) WakeUp() is called
   // While sleeping, I/O is performed if process_io is true.
   virtual bool Wait(TimeDelta max_wait_duration, bool process_io) = 0;

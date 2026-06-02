@@ -463,7 +463,7 @@ absl::AnyInvocable<void() &&> Thread::Get(int cmsWait) {
 
     {
       // Wait and multiplex in the meantime
-      if (!ss_->Wait(cmsNext == kForever ? SocketServer::kForever
+      if (!ss_->Wait(cmsNext == kForever ? TimeDelta::PlusInfinity()
                                          : TimeDelta::Millis(cmsNext),
                      /*process_io=*/true))
         return nullptr;
