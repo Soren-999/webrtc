@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06894950_c541725f",
+        "filename": "modules/rtp_rtcp/source/rtp_header_extension_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T12:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89934fc_69dac604",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "cd8a263f73d3f2792e25cf9fef380341e7418883",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "91a599b1_c33ae13c",
         "filename": "modules/rtp_rtcp/source/rtp_header_extension_map_unittest.cc",
         "patchSetId": 1
@@ -55,6 +79,24 @@
       "writtenOn": "2026-06-02T12:08:00Z",
       "side": 1,
       "message": "does this still work, or the job to validate id range was moved into RtpHeaderExtensionId type?",
+      "revId": "cd8a263f73d3f2792e25cf9fef380341e7418883",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb35d0b7_b648af61",
+        "filename": "modules/rtp_rtcp/source/rtp_header_extension_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T12:20:35Z",
+      "side": 1,
+      "message": "It\u0027s one of the places that will have to change once RtpHeaderExtensionId constructor enforces its range restriction (and why I didn\u0027t try to land enforcement in the same CL); it will have to be EXPECT_DEATH if I just start CHECKing.",
+      "parentUuid": "91a599b1_c33ae13c",
       "revId": "cd8a263f73d3f2792e25cf9fef380341e7418883",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
