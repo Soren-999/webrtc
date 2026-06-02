@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "api/rtp_header_extension_id.h"
 #include "api/rtp_headers.h"
 #include "api/rtp_parameters.h"
 #include "call/audio_receive_stream.h"
@@ -32,10 +33,8 @@ namespace webrtc {
 namespace test {
 namespace {
 
-enum : int {  // The first valid value is 1.
-  kAudioLevelExtensionId = 1,
-  kTransportSequenceNumberExtensionId,
-};
+static constexpr RtpHeaderExtensionId kAudioLevelExtensionId(1);
+static constexpr RtpHeaderExtensionId kTransportSequenceNumberExtensionId(2);
 
 class AudioSendTest : public SendTest {
  public:
