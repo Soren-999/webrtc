@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54010814_5af32ff0",
+        "filename": "rtc_base/crypto_random.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T08:31:06Z",
+      "side": 0,
+      "message": "looks promising!",
+      "revId": "98ad243de280a108391b716c649721d208cca0ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
