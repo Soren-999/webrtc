@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89934fc_69dac604",
+        "filename": "modules/rtp_rtcp/source/rtp_header_extension_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T12:08:00Z",
+      "side": 1,
+      "message": "would prefer to keep implicit constructor here because constructed type is already mentioned in this statement.\n\n(How many times \u0027rtp extension\u0027 is repeated in this statement? )",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c0bf772_2de307ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_header_extension_map_unittest.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "      {TransmissionOffset::Uri(), RtpHeaderExtensionId(1)},\n      {AbsoluteSendTime::Uri(), RtpHeaderExtensionId(3)}};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cd8a263f73d3f2792e25cf9fef380341e7418883",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a599b1_c33ae13c",
+        "filename": "modules/rtp_rtcp/source/rtp_header_extension_map_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-02T12:08:00Z",
+      "side": 1,
+      "message": "does this still work, or the job to validate id range was moved into RtpHeaderExtensionId type?",
+      "revId": "cd8a263f73d3f2792e25cf9fef380341e7418883",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
