@@ -221,9 +221,9 @@ VideoReceiveStream2::VideoReceiveStream2(
     Call* call,
     int num_cpu_cores,
     PacketRouter* packet_router,
+    std::unique_ptr<VCMTiming> timing,
     VideoReceiveStreamInterface::Config config,
     CallStats* call_stats,
-    std::unique_ptr<VCMTiming> timing,
     NackPeriodicProcessor* nack_periodic_processor,
     DecodeSynchronizer* decode_sync)
     : env_(env),
@@ -296,8 +296,6 @@ VideoReceiveStream2::VideoReceiveStream2(
         << ") for different decoders.";
     decoder_payload_types.insert(decoder.payload_type);
   }
-
-  timing_->set_render_delay(TimeDelta::Millis(config_.render_delay_ms));
 
   if (!config_.rtp.rtx_associated_payload_types.empty()) {
     rtx_receive_stream_ = std::make_unique<RtxReceiveStream>(

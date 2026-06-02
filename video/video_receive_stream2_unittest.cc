@@ -270,9 +270,9 @@ class VideoReceiveStream2Test : public ::testing::TestWithParam<bool> {
     }
     timing_ = new VCMTiming(&env_.clock(), env_.field_trials());
     video_receive_stream_ = std::make_unique<internal::VideoReceiveStream2>(
-        env_, &fake_call_, kDefaultNumCpuCores, &packet_router_, config_.Copy(),
-        &call_stats_, absl::WrapUnique(timing_), &nack_periodic_processor_,
-        UseMetronome() ? &decode_sync_ : nullptr);
+        env_, &fake_call_, kDefaultNumCpuCores, &packet_router_,
+        absl::WrapUnique(timing_), config_.Copy(), &call_stats_,
+        &nack_periodic_processor_, UseMetronome() ? &decode_sync_ : nullptr);
     video_receive_stream_->RegisterWithTransport(
         &rtp_stream_receiver_controller_);
     if (state)

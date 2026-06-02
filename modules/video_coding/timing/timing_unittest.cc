@@ -208,11 +208,9 @@ TEST(VCMTimingTest, InitialVideoDelayTimings) {
 TEST(VCMTimingTest, GetTimings) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(33);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, /*render_delay=*/TimeDelta::Millis(7));
 
   // Setup.
-  TimeDelta render_delay = TimeDelta::Millis(11);
-  timing.set_render_delay(render_delay);
   TimeDelta min_playout_delay = TimeDelta::Millis(50);
   TimeDelta max_playout_delay = TimeDelta::Millis(500);
   timing.set_playout_delay({min_playout_delay, max_playout_delay});
@@ -236,7 +234,7 @@ TEST(VCMTimingTest, GetTimings) {
   EXPECT_GT(timings.num_decoded_frames, 0u);
   EXPECT_EQ(timings.minimum_delay, minimum_delay);
   EXPECT_EQ(timings.estimated_max_decode_time, kDecodeTime);
-  EXPECT_EQ(timings.render_delay, render_delay);
+  EXPECT_EQ(timings.render_delay, TimeDelta::Millis(7));
   EXPECT_EQ(timings.min_playout_delay, min_playout_delay);
   EXPECT_EQ(timings.max_playout_delay, max_playout_delay);
   EXPECT_EQ(timings.stats_target_delay, minimum_delay);
@@ -247,9 +245,8 @@ TEST(VCMTimingTest, GetTimings) {
 TEST(VCMTimingTest, Reset) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(Timestamp::Millis(33));
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, /*render_delay=*/TimeDelta::Millis(7));
 
-  timing.set_render_delay(TimeDelta::Millis(11));
   TimeDelta min_playout_delay = TimeDelta::Millis(50);
   TimeDelta max_playout_delay = TimeDelta::Millis(500);
   timing.set_playout_delay({min_playout_delay, max_playout_delay});
@@ -366,9 +363,8 @@ TEST(VCMTimingTest, RenderTimeRespectsMaxPlayoutDelay) {
 TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLate) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  timing.set_render_delay(kRenderDelay);
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
@@ -386,9 +382,8 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLate) {
 TEST(VCMTimingTest, CapsCurrentDelayIncreaseToTarget) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  timing.set_render_delay(kRenderDelay);
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
@@ -406,9 +401,8 @@ TEST(VCMTimingTest, CapsCurrentDelayIncreaseToTarget) {
 TEST(VCMTimingTest, KeepsCurrentDelayWhenFrameIsEarly) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  timing.set_render_delay(kRenderDelay);
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
@@ -426,9 +420,8 @@ TEST(VCMTimingTest, KeepsCurrentDelayWhenFrameIsEarly) {
 TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  timing.set_render_delay(kRenderDelay);
   UpdateDecodeTimer(timing, clock, kDecodeTime);
 
   // Current delay is initialized to minimum delay.
@@ -448,9 +441,8 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
 TEST(VCMTimingTest, DecreasesCurrentDelayToTarget) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  timing.set_render_delay(kRenderDelay);
 
   // Current delay should be increased to target for late frame.
   timing.UpdateCurrentDelay(clock.CurrentTime(),
@@ -471,9 +463,8 @@ TEST(VCMTimingTest, DecreasesCurrentDelayToTarget) {
 TEST(VCMTimingTest, MinPlayoutDelayUpdatesTargetDelay) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
-  VCMTiming timing(&clock, field_trials);
+  VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  timing.set_render_delay(kRenderDelay);
 
   const TimeDelta kMinPlayout =
       kMinimumDelay + kRenderDelay + TimeDelta::Millis(50);

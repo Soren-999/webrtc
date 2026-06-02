@@ -116,9 +116,9 @@ class VideoReceiveStream2
                       Call* call,
                       int num_cpu_cores,
                       PacketRouter* packet_router,
+                      std::unique_ptr<VCMTiming> timing,
                       VideoReceiveStreamInterface::Config config,
                       CallStats* call_stats,
-                      std::unique_ptr<VCMTiming> timing,
                       NackPeriodicProcessor* nack_periodic_processor,
                       DecodeSynchronizer* decode_sync);
   // Destruction happens on the worker thread. Prior to destruction the caller

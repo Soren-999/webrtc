@@ -1048,9 +1048,11 @@ webrtc::VideoReceiveStreamInterface* Call::CreateVideoReceiveStream(
   // API has adapted to the new Metronome interface.
   VideoReceiveStream2* receive_stream = new VideoReceiveStream2(
       env_, this, num_cpu_cores_, transport_send_->packet_router(),
-      std::move(configuration), call_stats_.get(),
-      std::make_unique<VCMTiming>(&env_.clock(), env_.field_trials()),
-      &nack_periodic_processor_, decode_sync_.get());
+      std::make_unique<VCMTiming>(
+          &env_.clock(), env_.field_trials(),
+          TimeDelta::Millis(configuration.render_delay_ms)),
+      std::move(configuration), call_stats_.get(), &nack_periodic_processor_,
+      decode_sync_.get());
   // TODO(bugs.webrtc.org/11993): Set this up asynchronously on the network
   // thread.
   receive_stream->RegisterWithTransport(&video_receiver_controller_);
