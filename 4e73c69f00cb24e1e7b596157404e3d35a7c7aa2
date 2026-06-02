@@ -35,6 +35,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e352ee_8071b63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T12:13:16Z",
+      "side": 1,
+      "message": "With realizing that the tiebreaker actually doesn\u0027t matter for these tests, this looks OK.",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0d387c_15d064c8",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T12:13:16Z",
+      "side": 1,
+      "message": "Add a reference to RFC 8445 section 7.3.1.1?\nThe whole struct from ice_username_fragment on down could use an RFC 8445 reference.",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d42d50e_88d47880",
