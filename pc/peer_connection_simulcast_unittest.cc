@@ -172,7 +172,7 @@ TEST_F(PeerConnectionSimulcastTests, CanCreateTransceiverWithRid) {
   auto pc = CreatePeerConnectionWrapper();
   auto layers = CreateLayers({"f"}, true);
   auto transceiver = AddTransceiver(pc.get(), layers);
-  ASSERT_TRUE(transceiver);
+  ASSERT_FALSE(transceiver);
   auto parameters = transceiver->sender()->GetParameters();
   // Single RID should be removed.
   EXPECT_THAT(parameters.encodings,
