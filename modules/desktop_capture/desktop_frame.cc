@@ -167,6 +167,30 @@ bool DesktopFrame::FrameDataIsBlack() const {
   if (size().is_empty())
     return false;
 
+  if (pixel_format() == FOURCC_I420 || pixel_format() == FOURCC_YV12 ||
+      pixel_format() == FOURCC_YU12 || pixel_format() == FOURCC_IYUV) {
+    static constexpr uint8_t kColorUvBlack = 0x80;
+    static constexpr uint8_t kBlackPixelValue = 0x00;
+    const int width = size().width();
+    const int height = size().height();
+    const int half_width = (width + 1) / 2;
+    const int half_height = (height + 1) / 2;
+    const int y_size = width * height;
+    const int uv_size = half_width * half_height * 2;
+    const uint8_t* y_plane = data();
+    const uint8_t* uv_plane = y_plane + y_size;
+
+    for (int i = 0; i < y_size; ++i) {
+      if (y_plane[i] != kBlackPixelValue)
+        return false;
+    }
+    for (int i = 0; i < uv_size; ++i) {
+      if (uv_plane[i] != kColorUvBlack)
+        return false;
+    }
+    return true;
+  }
+
   uint32_t* pixel = reinterpret_cast<uint32_t*>(data());
   for (int i = 0; i < size().width() * size().height(); ++i) {
     if (*pixel++)
@@ -177,8 +201,27 @@ bool DesktopFrame::FrameDataIsBlack() const {
 
 void DesktopFrame::SetFrameDataToBlack() {
   RTC_DCHECK(data());
-  const uint8_t kBlackPixelValue = 0x00;
-  memset(data(), kBlackPixelValue, stride() * size().height());
+  static constexpr uint8_t kBlackPixelValue = 0x00;
+  if (pixel_format() == FOURCC_I420 || pixel_format() == FOURCC_YV12 ||
+      pixel_format() == FOURCC_YU12 || pixel_format() == FOURCC_IYUV) {
+    static constexpr uint8_t kColorUvBlack = 0x80;
+    const int width = size().width();
+    const int height = size().height();
+    const int half_width = (width + 1) / 2;
+    const int half_height = (height + 1) / 2;
+    const int y_size = width * height;
+    const int uv_size = half_width * half_height * 2;
+    uint8_t* y_plane = data();
+    uint8_t* uv_plane = y_plane + y_size;
+
+    // For YUV formats, the Y plane is black at 0x00, and U/V planes are
+    // black at 128 (0x80). We can combine the U and V fills since they are
+    // contiguous and both use 0x80.
+    std::fill(y_plane, y_plane + y_size, kBlackPixelValue);
+    std::fill(uv_plane, uv_plane + uv_size, kColorUvBlack);
+  } else {
+    std::fill(data(), data() + (stride() * size().height()), kBlackPixelValue);
+  }
 }
 
 BasicDesktopFrame::BasicDesktopFrame(DesktopSize size)
