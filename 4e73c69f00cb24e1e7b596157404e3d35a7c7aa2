@@ -50,6 +50,24 @@
       "message": "This will create 2 ports with the same tiebreaker value. That seems ... odd.",
       "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8e0c62_8e00af8f",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-02T11:42:27Z",
+      "side": 1,
+      "message": "It is odd (same for a ton of other tests) but the tiebreaker only gets used when there is a role conflict, i.e. both sides think they are controlling. We don\u0027t get into  Port::MaybeIceRoleConflict.\n\nWe have a TestIceRoleConflict below but it only asserts that a role conflict happens, does not test *how* it gets resolved.",
+      "parentUuid": "5d42d50e_88d47880",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
