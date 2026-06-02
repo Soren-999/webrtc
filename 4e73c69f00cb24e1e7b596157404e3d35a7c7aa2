@@ -69,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f439e095_91b2a686",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-02T12:24:51Z",
+      "side": 1,
+      "message": "added the old one since 8445 requires ice2 as ice-option. Didn\u0027t find a good explanation of ice-ufrag/ice-pwd that was linkable, the attribute definition was not quite it.",
+      "parentUuid": "9f0d387c_15d064c8",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d42d50e_88d47880",
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "It is odd (same for a ton of other tests) but the tiebreaker only gets used when there is a role conflict, i.e. both sides think they are controlling. We don\u0027t get into  Port::MaybeIceRoleConflict.\n\nWe have a TestIceRoleConflict below but it only asserts that a role conflict happens, does not test *how* it gets resolved.",
       "parentUuid": "5d42d50e_88d47880",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eda6816_8a036ce4",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-02T12:24:51Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "5e8e0c62_8e00af8f",
       "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
