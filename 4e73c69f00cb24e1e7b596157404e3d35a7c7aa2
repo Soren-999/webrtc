@@ -16,6 +16,40 @@
       "message": "third attempt to do this the way it should have been done back in the day...",
       "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eaa012_37a487a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T11:23:01Z",
+      "side": 1,
+      "message": "Worried about this one, since it creates scenarios where 2 ports have the same tiebreaker value (only), while field asusmption is (I think) that these are random numbers, so the chance of them colliding is small. WDYT it will do?",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d42d50e_88d47880",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-02T11:23:01Z",
+      "side": 1,
+      "message": "This will create 2 ports with the same tiebreaker value. That seems ... odd.",
+      "revId": "4e73c69f00cb24e1e7b596157404e3d35a7c7aa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
