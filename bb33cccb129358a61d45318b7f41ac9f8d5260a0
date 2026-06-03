@@ -33,6 +33,23 @@
       "message": "LGTM for LTS merge",
       "revId": "bb33cccb129358a61d45318b7f41ac9f8d5260a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357f1d96_55b7b81d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-06-03T08:30:11Z",
+      "side": 1,
+      "message": "This should be OK to merge to M144 but adding tommi@ to be 100% sure.",
+      "revId": "bb33cccb129358a61d45318b7f41ac9f8d5260a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
