@@ -44,6 +44,7 @@ namespace webrtc {
 
 using ::testing::HasSubstr;
 using ::testing::IsEmpty;
+using ::testing::IsNull;
 using ::testing::Not;
 using ::testing::NotNull;
 using ::testing::Values;
@@ -258,6 +259,23 @@ TEST_P(PeerConnectionDataChannelTest,
   EXPECT_FALSE(data_content->rejected);
   EXPECT_TRUE(
       answer->description()->GetTransportInfoByName(data_content->mid()));
+}
+
+TEST_P(PeerConnectionDataChannelTest,
+       SctpDtlsTransportAttachedOnLocalDescription) {
+  auto offerer = CreatePeerConnectionWithDataChannel();
+  auto answerer = CreatePeerConnection();
+
+  ASSERT_TRUE(answerer->SetRemoteDescription(offerer->CreateOffer()));
+
+  auto sctp_transport = answerer->pc()->GetSctpTransport();
+  ASSERT_TRUE(sctp_transport);
+  EXPECT_THAT(sctp_transport->Information().dtls_transport(), IsNull());
+
+  ASSERT_TRUE(answerer->CreateAnswerAndSetAsLocal());
+
+  // answerer.sctp.transport is attached once the local answer is applied.
+  EXPECT_THAT(sctp_transport->Information().dtls_transport(), NotNull());
 }
 
 TEST_P(PeerConnectionDataChannelTest, SctpPortPropagatedFromSdpToTransport) {
