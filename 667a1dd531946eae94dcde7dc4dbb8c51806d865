@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10789438_110fda19",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T09:29:23Z",
+      "side": 1,
+      "message": "no, logged would be better. Do we have that?",
+      "parentUuid": "d493b748_2aeca4fc",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 49
+      },
+      "revId": "667a1dd531946eae94dcde7dc4dbb8c51806d865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30d5c08a_8e76254c",
         "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2026-06-02T10:31:49Z",
       "side": 1,
       "message": "It would be better to use the packet processor:\n```\n  webrtc::RtcEventProcessor event_processor;\n  for (const auto\u0026 stream : parsed_log.incoming_rtp_packets_by_ssrc()) {\n    event_processor.AddEvents(stream.incoming_packets, handle_rtp);\n  }\n  event_processor.AddEvents(parsed_log.incoming_rtcp_packets(), handle_rtcp);\n  event_processor.AddEvents(parsed_log.route_change_events(), handle_route_change);\n\n  event_processor.ProcessEventsInOrder();\n```\nAs a side effect,`packets_in_order` could be a vector with Timestamp included in PacketSizeAndType.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 75
+      },
+      "revId": "667a1dd531946eae94dcde7dc4dbb8c51806d865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1587494_fa67519b",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T09:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d5c08a_8e76254c",
       "range": {
         "startLine": 380,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664e5b01_5a28bf12",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T09:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db1fc49d_ff0b9ecd",
+      "range": {
+        "startLine": 457,
+        "startChar": 50,
+        "endLine": 457,
+        "endChar": 70
+      },
+      "revId": "667a1dd531946eae94dcde7dc4dbb8c51806d865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9ece84_c0f6ee12",
@@ -110,6 +182,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f05cfcc_78f0b9fb",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T09:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9ece84_c0f6ee12",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 78
+      },
+      "revId": "667a1dd531946eae94dcde7dc4dbb8c51806d865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "752499ef_bf5d1260",
@@ -123,6 +219,30 @@
       "writtenOn": "2026-06-02T10:31:49Z",
       "side": 1,
       "message": "I would prefer this in the timeseries labels instead of the title. (It\u0027s unclear whether overhead is included in BWE)",
+      "range": {
+        "startLine": 698,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 71
+      },
+      "revId": "667a1dd531946eae94dcde7dc4dbb8c51806d865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae976e4_d08731fb",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T09:29:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752499ef_bf5d1260",
       "range": {
         "startLine": 698,
         "startChar": 0,
