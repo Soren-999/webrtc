@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfa4da5_8accca78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-03T05:57:58Z",
+      "side": 1,
+      "message": "Hey @hta@webrtc.org, shall i split this CL into two? First introducing sframe encrypter/decrypter, and the other doing a wiring things up?\nOriginally i though that doing it in one would be good, because it will give insight how it\u0027s going to be initialized, which will give more context to reviewer. But maybe it\u0027s better to keep this CL as reference, and create new one with just encrypter/decrypter, and once it will be closed, update this one to do wiring?",
+      "revId": "66437ead110e6f59a9049887ef8d2f56e89c7b6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
