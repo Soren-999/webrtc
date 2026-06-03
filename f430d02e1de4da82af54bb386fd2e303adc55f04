@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abaa75d_9414567a",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T08:56:29Z",
+      "side": 1,
+      "message": "given such method is mentioned on clang-format helper page, I prefer to keep comment empty.\n\nhttp://go/clang-format#opt-out-for-specific-regions-of-code\n“insert empty comments at the end of the lines in this example to force line breaks”",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b12c3d60_c6908602",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  [[deprecated]] ABSL_REFACTOR_INLINE  //\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aafa033_3340c093",
+        "filename": "api/rtp_parameters.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T08:56:29Z",
+      "side": 1,
+      "message": "why do you need to convert id to integer before comparing it?\nRtpHeaderExtensionId supports comparing directly.",
+      "range": {
+        "startLine": 363,
+        "startChar": 52,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
