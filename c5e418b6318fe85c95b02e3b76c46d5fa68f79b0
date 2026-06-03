@@ -63,6 +63,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfc87a1_fd5c9b33",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T12:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03b660e_97e362d3",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86bb5158_7dd5dc1b",
@@ -76,6 +94,24 @@
       "writtenOn": "2026-06-03T11:39:34Z",
       "side": 1,
       "message": "where limit \u002720\u0027 comes from?\n\nif this is not a pure refactoring, I would recommend adding reviewer who is familiar with audio-specific changes.",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3ded80_c42ea2f9",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T12:50:25Z",
+      "side": 1,
+      "message": "Found that this is copied from  WebRtcVoiceReceiveChannel::SetOptions",
+      "parentUuid": "86bb5158_7dd5dc1b",
       "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
