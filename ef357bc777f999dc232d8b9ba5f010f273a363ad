@@ -33,6 +33,23 @@
       "message": "asumaneev@ could you PTAL? thank you.",
       "revId": "ef357bc777f999dc232d8b9ba5f010f273a363ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227a6492_7644f843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4876239
+      },
+      "writtenOn": "2026-06-03T16:59:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ef357bc777f999dc232d8b9ba5f010f273a363ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
