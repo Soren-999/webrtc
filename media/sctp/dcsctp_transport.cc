@@ -464,6 +464,8 @@ SendPacketStatus DcSctpTransport::SendPacketWithStatus(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->SendPacket(length=" << data.size()
                        << ")";
+  RTC_LOG(LS_ERROR) << "SNAPTRACE " << debug_name_
+                    << " SEND len=" << data.size();
 
   auto result =
       transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
@@ -752,6 +754,8 @@ void DcSctpTransport::OnTransportReadPacket(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->OnTransportReadPacket(), length="
                        << packet.payload().size();
+  RTC_LOG(LS_ERROR) << debug_name_ << "->OnTransportReadPacket(), length="
+                    << packet.payload().size() << " socket=" << !!socket_;
   if (socket_) {
     socket_->ReceivePacket(packet.payload());
   }

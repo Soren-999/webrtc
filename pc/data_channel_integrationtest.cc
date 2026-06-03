@@ -117,6 +117,19 @@ class DataChannelIntegrationTestUnifiedPlan
       : PeerConnectionIntegrationBaseTest(SdpSemantics::kUnifiedPlan) {}
 };
 
+// Fixture for tests of draft-hancke-tsvwg-snap, which carries the SCTP-init
+// cookie in the SDP (a=sctp-init) and is gated behind the WebRTC-Sctp-Snap
+// field trial.
+class DataChannelIntegrationTestWithSctpSnap
+    : public PeerConnectionIntegrationBaseTest {
+ protected:
+  DataChannelIntegrationTestWithSctpSnap()
+      : PeerConnectionIntegrationBaseTest(SdpSemantics::kUnifiedPlan) {
+    // Must be set before the PeerConnectionWrappers are created.
+    SetFieldTrials("WebRTC-Sctp-Snap/Enabled/");
+  }
+};
+
 void MakeOfferHaveActiveDtlsRole(
     std::unique_ptr<SessionDescriptionInterface>& desc) {
   auto& transport_infos = desc->description()->transport_infos();
@@ -940,6 +953,78 @@ TEST_P(DataChannelIntegrationTest, AddSctpDataChannelInSubsequentOffer) {
       WaitUntil([&] { return caller()->data_observer()->last_message(); },
                 Eq(data)),
       IsRtcOk());
+}
+
+// Negotiate an audio/video connection, then add a data channel in a second
+// offer that carries an sctp-init (draft-hancke-tsvwg-snap). The offerer NEVER
+// applies the remote answer -- it is captured and dropped. The answerer, having
+// received the offer's sctp-init, brings up its SCTP association and starts
+// sending datachannel packets toward the offerer before the offerer has learned
+// from the answer that snap was accepted. This is an exploratory test to
+// observe what the offerer does with those early-arriving packets while it is
+// still stuck in have-local-offer.
+TEST_F(DataChannelIntegrationTestWithSctpSnap,
+       PacketsArriveBeforeRemoteAnswerThatIsNeverApplied) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+
+  // Phase 1: establish an audio/video connection (no data channel yet).
+  caller()->AddAudioVideoTracks();
+  callee()->AddAudioVideoTracks();
+  caller()->CreateAndSetAndSignalOffer();
+  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+              IsRtcOk());
+  MediaExpectations media_expectations;
+  media_expectations.ExpectBidirectionalAudioAndVideo();
+  ASSERT_TRUE(ExpectNewFrames(media_expectations));
+
+  // Phase 2: add a data channel and send an offer with an sctp-init, but
+  // capture the answer and never apply it on the caller. The callee also
+  // creates its own data channel, so that once its SCTP association is
+  // established (out of band, from the sctp-init) it has a DATA_CHANNEL_OPEN to
+  // actually transmit toward the caller before the caller has applied the
+  // answer.
+  caller()->CreateDataChannel();
+  callee()->CreateDataChannel();
+  std::string captured_answer;
+  caller()->SetReceivedSdpMunger(
+      [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        EXPECT_TRUE(sdp->ToString(&captured_answer));
+        // Drop the answer so it is never applied to the caller.
+        sdp = nullptr;
+      });
+  caller()->CreateAndSetAndSignalOffer();
+
+  // The caller never applies the remote answer, so it stays in have-local-offer
+  // while the callee has reached the stable state and started its SCTP
+  // association toward the caller.
+  EXPECT_FALSE(captured_answer.empty());
+  EXPECT_EQ(caller()->pc()->signaling_state(),
+            PeerConnectionInterface::kHaveLocalOffer);
+
+  auto caller_sctp = caller()->pc()->GetSctpTransport();
+  RTC_LOG(LS_INFO) << "snap: caller signaling_state="
+                   << caller()->pc()->signaling_state()
+                   << " has_sctp_transport=" << (caller_sctp != nullptr)
+                   << " caller_dc_state=" << caller()->data_channel()->state();
+  if (caller_sctp) {
+    RTC_LOG(LS_INFO) << "snap: caller sctp transport state="
+                     << static_cast<int>(caller_sctp->Information().state());
+  }
+
+  // Observe whether the caller's data channel ever opens purely from packets
+  // received from the callee, without the remote answer ever being applied.
+  // On the current branch SCTP is only started once both the local and remote
+  // descriptions carry an SCTP section, so this is expected to time out; it
+  // documents the behavior the snap "sctp-transport-later" work intends to fix.
+  EXPECT_THAT(
+      WaitUntil([&] { return caller()->data_observer()->IsOpen(); }, IsTrue()),
+      IsRtcOk());
+
+  // Regardless of the above, the caller must never have silently applied the
+  // dropped answer.
+  EXPECT_EQ(caller()->pc()->signaling_state(),
+            PeerConnectionInterface::kHaveLocalOffer);
 }
 
 // Set up a connection initially just using SCTP data channels, later
