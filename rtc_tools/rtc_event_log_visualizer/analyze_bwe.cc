@@ -39,7 +39,9 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
+#include "logging/rtc_event_log/events/rtc_event_route_change.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "logging/rtc_event_log/rtc_event_processor.h"
 #include "modules/congestion_controller/goog_cc/acknowledged_bitrate_estimator_interface.h"
 #include "modules/congestion_controller/include/receive_side_congestion_controller.h"
 #include "modules/congestion_controller/rtp/transport_feedback_adapter.h"
@@ -343,45 +345,96 @@ void CreateFractionLossGraph(const ParsedRtcEventLog& parsed_log,
   plot->SetTitle("Outgoing packet loss (as reported by BWE)");
 }
 
-// Plot the total bandwidth used by all RTP streams.
 void CreateTotalIncomingBitrateGraph(const ParsedRtcEventLog& parsed_log,
                                      const AnalyzerConfig& config,
-                                     Plot* plot) {
-  // TODO(terelius): This could be provided by the parser.
-  std::multimap<Timestamp, size_t> packets_in_order;
+                                     Plot* plot,
+                                     bool include_overhead) {
+  struct PacketSizeAndType {
+    Timestamp timestamp;
+    size_t size;
+    bool is_rtp;
+  };
+
+  std::vector<PacketSizeAndType> packets_in_order;
+
+  uint32_t current_overhead = include_overhead ? 38 : 0;
+
+  auto handle_rtp = [&](const LoggedRtpPacketIncoming& packet) {
+    size_t packet_size = packet.rtp.total_length + current_overhead;
+    packets_in_order.push_back(
+        PacketSizeAndType{packet.rtp.log_time(), packet_size, /*is_rtp=*/true});
+  };
+
+  auto handle_rtcp = [&](const LoggedRtcpPacketIncoming& packet) {
+    size_t packet_size = packet.rtcp.raw_data.size() + current_overhead;
+    packets_in_order.push_back(
+        PacketSizeAndType{packet.log_time(), packet_size, /*is_rtp=*/false});
+  };
+
+  auto handle_route_change = [&](const LoggedRouteChangeEvent& route_change) {
+    if (include_overhead) {
+      current_overhead = route_change.overhead;
+    }
+  };
+
+  webrtc::RtcEventProcessor event_processor;
   for (const auto& stream : parsed_log.incoming_rtp_packets_by_ssrc()) {
-    for (const LoggedRtpPacketIncoming& packet : stream.incoming_packets)
-      packets_in_order.insert(
-          std::make_pair(packet.rtp.log_time(), packet.rtp.total_length));
+    event_processor.AddEvents(stream.incoming_packets, handle_rtp);
   }
+  event_processor.AddEvents(parsed_log.incoming_rtcp_packets(), handle_rtcp);
+  if (include_overhead) {
+    event_processor.AddEvents(parsed_log.route_change_events(),
+                              handle_route_change);
+  }
+
+  event_processor.ProcessEventsInOrder();
 
   auto window_begin = packets_in_order.begin();
   auto window_end = packets_in_order.begin();
-  size_t bytes_in_window = 0;
+  size_t rtp_bytes_in_window = 0;
+  size_t rtcp_bytes_in_window = 0;
 
   if (!packets_in_order.empty()) {
-    // Calculate a moving average of the bitrate and store in a TimeSeries.
-    TimeSeries bitrate_series("Bitrate", LineStyle::kLine);
+    TimeSeries bitrate_series(
+        include_overhead ? "RTP Bitrate (including overhead)" : "RTP Bitrate",
+        LineStyle::kLine);
+    TimeSeries rtcp_bitrate_series(
+        include_overhead ? "RTCP Bitrate (including overhead)" : "RTCP Bitrate",
+        LineStyle::kLine);
     for (Timestamp time = config.begin_time_;
          time < config.end_time_ + config.step_; time += config.step_) {
-      while (window_end != packets_in_order.end() && window_end->first < time) {
-        bytes_in_window += window_end->second;
+      while (window_end != packets_in_order.end() &&
+             window_end->timestamp < time) {
+        if (window_end->is_rtp) {
+          rtp_bytes_in_window += window_end->size;
+        } else {
+          rtcp_bytes_in_window += window_end->size;
+        }
         ++window_end;
       }
       while (window_begin != packets_in_order.end() &&
-             window_begin->first < time - config.window_duration_) {
-        RTC_DCHECK_LE(window_begin->second, bytes_in_window);
-        bytes_in_window -= window_begin->second;
+             window_begin->timestamp < time - config.window_duration_) {
+        if (window_begin->is_rtp) {
+          RTC_DCHECK_LE(window_begin->size, rtp_bytes_in_window);
+          rtp_bytes_in_window -= window_begin->size;
+        } else {
+          RTC_DCHECK_LE(window_begin->size, rtcp_bytes_in_window);
+          rtcp_bytes_in_window -= window_begin->size;
+        }
         ++window_begin;
       }
       float window_duration_in_seconds =
           static_cast<float>(config.window_duration_.us()) /
           kNumMicrosecsPerSec;
       float x = config.GetCallTimeSec(time);
-      float y = bytes_in_window * 8 / window_duration_in_seconds / 1000;
-      bitrate_series.points.emplace_back(x, y);
+      float rtp_y = rtp_bytes_in_window * 8 / window_duration_in_seconds / 1000;
+      bitrate_series.points.emplace_back(x, rtp_y);
+      float rtcp_y =
+          rtcp_bytes_in_window * 8 / window_duration_in_seconds / 1000;
+      rtcp_bitrate_series.points.emplace_back(x, rtcp_y);
     }
     plot->AppendTimeSeries(std::move(bitrate_series));
+    plot->AppendTimeSeries(std::move(rtcp_bitrate_series));
   }
 
   // Overlay the outgoing REMB over incoming bitrate.
@@ -396,51 +449,102 @@ void CreateTotalIncomingBitrateGraph(const ParsedRtcEventLog& parsed_log,
   plot->SetXAxis(config.CallBeginTimeSec(), config.CallEndTimeSec(), "Time (s)",
                  kLeftMargin, kRightMargin);
   plot->SetSuggestedYAxis(0, 1, "Bitrate (kbps)", kBottomMargin, kTopMargin);
-  plot->SetTitle("Incoming RTP bitrate");
+  plot->SetTitle("Incoming RTP/RTCP bitrate");
 }
 
-// Plot the total bandwidth used by all RTP streams.
 void CreateTotalOutgoingBitrateGraph(const ParsedRtcEventLog& parsed_log,
                                      const AnalyzerConfig& config,
                                      Plot* plot,
                                      bool show_detector_state,
                                      bool show_alr_state,
-                                     bool show_link_capacity) {
-  // TODO(terelius): This could be provided by the parser.
-  std::multimap<Timestamp, size_t> packets_in_order;
+                                     bool show_link_capacity,
+                                     bool include_overhead) {
+  struct PacketSizeAndType {
+    Timestamp timestamp;
+    size_t size;
+    bool is_rtp;
+  };
+
+  std::vector<PacketSizeAndType> packets_in_order;
+
+  uint32_t current_overhead = include_overhead ? 38 : 0;
+
+  auto handle_rtp = [&](const LoggedRtpPacketOutgoing& packet) {
+    size_t packet_size = packet.rtp.total_length + current_overhead;
+    packets_in_order.push_back(
+        PacketSizeAndType{packet.rtp.log_time(), packet_size, /*is_rtp=*/true});
+  };
+
+  auto handle_rtcp = [&](const LoggedRtcpPacketOutgoing& packet) {
+    size_t packet_size = packet.rtcp.raw_data.size() + current_overhead;
+    packets_in_order.push_back(
+        PacketSizeAndType{packet.log_time(), packet_size, /*is_rtp=*/false});
+  };
+
+  auto handle_route_change = [&](const LoggedRouteChangeEvent& route_change) {
+    if (include_overhead) {
+      current_overhead = route_change.overhead;
+    }
+  };
+
+  webrtc::RtcEventProcessor event_processor;
   for (const auto& stream : parsed_log.outgoing_rtp_packets_by_ssrc()) {
-    for (const LoggedRtpPacketOutgoing& packet : stream.outgoing_packets)
-      packets_in_order.insert(
-          std::make_pair(packet.rtp.log_time(), packet.rtp.total_length));
+    event_processor.AddEvents(stream.outgoing_packets, handle_rtp);
   }
+  event_processor.AddEvents(parsed_log.outgoing_rtcp_packets(), handle_rtcp);
+  if (include_overhead) {
+    event_processor.AddEvents(parsed_log.route_change_events(),
+                              handle_route_change);
+  }
+
+  event_processor.ProcessEventsInOrder();
 
   auto window_begin = packets_in_order.begin();
   auto window_end = packets_in_order.begin();
-  size_t bytes_in_window = 0;
+  size_t rtp_bytes_in_window = 0;
+  size_t rtcp_bytes_in_window = 0;
 
   if (!packets_in_order.empty()) {
-    // Calculate a moving average of the bitrate and store in a TimeSeries.
-    TimeSeries bitrate_series("Bitrate", LineStyle::kLine);
+    TimeSeries bitrate_series(
+        include_overhead ? "RTP Bitrate (including overhead)" : "RTP Bitrate",
+        LineStyle::kLine);
+    TimeSeries rtcp_bitrate_series(
+        include_overhead ? "RTCP Bitrate (including overhead)" : "RTCP Bitrate",
+        LineStyle::kLine);
     for (Timestamp time = config.begin_time_;
          time < config.end_time_ + config.step_; time += config.step_) {
-      while (window_end != packets_in_order.end() && window_end->first < time) {
-        bytes_in_window += window_end->second;
+      while (window_end != packets_in_order.end() &&
+             window_end->timestamp < time) {
+        if (window_end->is_rtp) {
+          rtp_bytes_in_window += window_end->size;
+        } else {
+          rtcp_bytes_in_window += window_end->size;
+        }
         ++window_end;
       }
       while (window_begin != packets_in_order.end() &&
-             window_begin->first < time - config.window_duration_) {
-        RTC_DCHECK_LE(window_begin->second, bytes_in_window);
-        bytes_in_window -= window_begin->second;
+             window_begin->timestamp < time - config.window_duration_) {
+        if (window_begin->is_rtp) {
+          RTC_DCHECK_LE(window_begin->size, rtp_bytes_in_window);
+          rtp_bytes_in_window -= window_begin->size;
+        } else {
+          RTC_DCHECK_LE(window_begin->size, rtcp_bytes_in_window);
+          rtcp_bytes_in_window -= window_begin->size;
+        }
         ++window_begin;
       }
       float window_duration_in_seconds =
           static_cast<float>(config.window_duration_.us()) /
           kNumMicrosecsPerSec;
       float x = config.GetCallTimeSec(time);
-      float y = bytes_in_window * 8 / window_duration_in_seconds / 1000;
-      bitrate_series.points.emplace_back(x, y);
+      float rtp_y = rtp_bytes_in_window * 8 / window_duration_in_seconds / 1000;
+      bitrate_series.points.emplace_back(x, rtp_y);
+      float rtcp_y =
+          rtcp_bytes_in_window * 8 / window_duration_in_seconds / 1000;
+      rtcp_bitrate_series.points.emplace_back(x, rtcp_y);
     }
     plot->AppendTimeSeries(std::move(bitrate_series));
+    plot->AppendTimeSeries(std::move(rtcp_bitrate_series));
   }
 
   // Overlay the send-side bandwidth estimate over the outgoing bitrate.
@@ -597,7 +701,7 @@ void CreateTotalOutgoingBitrateGraph(const ParsedRtcEventLog& parsed_log,
   plot->SetXAxis(config.CallBeginTimeSec(), config.CallEndTimeSec(), "Time (s)",
                  kLeftMargin, kRightMargin);
   plot->SetSuggestedYAxis(0, 1, "Bitrate (kbps)", kBottomMargin, kTopMargin);
-  plot->SetTitle("Outgoing RTP bitrate");
+  plot->SetTitle("Outgoing RTP/RTCP bitrate");
 }
 
 void CreateGoogCcSimulationGraph(const ParsedRtcEventLog& parsed_log,
