@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb62399_02d5ecbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T16:55:14Z",
+      "side": 1,
+      "message": "I added \"No-try: true\" to the description in order to ignore the current, unrelated, trybot failures. However, that means that my `+1` doesn\u0027t count.",
+      "revId": "ef357bc777f999dc232d8b9ba5f010f273a363ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
