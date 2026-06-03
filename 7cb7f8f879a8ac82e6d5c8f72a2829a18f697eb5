@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148680f1_bcdc8716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T11:17:17Z",
+      "side": 1,
+      "message": "Had to fix something (rolled back a change), so lost the bit again.",
+      "revId": "7cb7f8f879a8ac82e6d5c8f72a2829a18f697eb5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
