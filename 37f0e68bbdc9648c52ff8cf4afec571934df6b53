@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a38505a7_e8f93b02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T11:49:40Z",
+      "side": 1,
+      "message": "According to gemini, \u003d\u003d and !\u003d aren\u0027t auto-generated when we have a non-default \u003c\u003d\u003e operator, so we have to keep \u003d\u003d. But !\u003d can go.",
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa2570e6_a60e92e4",
         "filename": "rtc_base/strong_alias.h",
         "patchSetId": 1
@@ -38,6 +55,30 @@
           ]
         }
       ],
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140077b2_419daf82",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T11:49:40Z",
+      "side": 1,
+      "message": "Doesn\u0027t compile the unit tests, unfortunately. \u003ddefault requires that the underlying operator be constexpr also.",
+      "parentUuid": "aa2570e6_a60e92e4",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
       "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -83,6 +124,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e113bd_1a8abbbf",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T11:49:40Z",
+      "side": 1,
+      "message": "You need to write that skill for \"consider these totw numbers\" review!",
+      "parentUuid": "5272bc1b_8a34853f",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8882f514_0940d7d5",
@@ -120,6 +185,30 @@
           ]
         }
       ],
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bae278_83c652d1",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T11:49:40Z",
+      "side": 1,
+      "message": "... there are unit tests for strongalias that cause this to error out because they have a \u003c\u003d\u003e operator that is not defined as constexpr.",
+      "parentUuid": "8882f514_0940d7d5",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 60,
+        "endChar": 3
+      },
       "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
