@@ -1,0 +1,127 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2570e6_a60e92e4",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:19:27Z",
+      "side": 1,
+      "message": "while looking into comparison, consider defaulting operator\u003d\u003d too (and removing operator!\u003d)\n\nTo align with c++20 new features.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a36db7f7_9f2167fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/strong_alias.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "  constexpr bool operator\u003d\u003d(const StrongAlias\u0026 other) const \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5272bc1b_8a34853f",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:19:27Z",
+      "side": 1,
+      "message": "As I understand http://go/totw/226\nusing \u0027auto\u0027 for operator\u003c\u003d\u003e is natural and doesn\u0027t need extra comment.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79bf50f7_3a3fdc96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/strong_alias.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8882f514_0940d7d5",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:19:27Z",
+      "side": 1,
+      "message": "\u003d default;\n\nhttp://go/totw/226\n\n“If we have arranged the ordering of our type to be equivalent to the lexicographic ordering on its constituent fields, we can declare operator\u003c\u003d\u003e as \u003d default to ask the compiler to implement it for us.”",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0fe38231_9306f45b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/strong_alias.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  constexpr auto operator\u003c\u003d\u003e(const StrongAlias\u0026 other) const \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
