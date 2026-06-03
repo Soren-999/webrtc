@@ -112,6 +112,9 @@ class DcSctpTransport : public SctpTransportInternal,
   void OnDtlsTransportState(DtlsTransportInternal* transport,
                             DtlsTransportState);
   void MaybeConnectSocket();
+  // draft-hancke-tsvwg-snap: feeds any packets that were received and buffered
+  // before the socket existed into the now-created socket.
+  void FlushEarlyReceivedPackets();
 
   Thread* const network_thread_;
   DtlsTransportInternal* const transport_;
@@ -151,6 +154,16 @@ class DcSctpTransport : public SctpTransportInternal,
 
   std::optional<std::vector<uint8_t>> local_init_;
   std::optional<std::vector<uint8_t>> remote_init_;
+
+  // draft-hancke-tsvwg-snap: with snap the answerer can start sending
+  // datachannel packets as soon as it has processed the offer, which may be
+  // before the offerer has applied the answer and created its SCTP socket.
+  // Buffer those early packets here and replay them once the socket exists so
+  // they are not dropped (and the offerer does not need to wait for the
+  // answerer to retransmit).
+  static constexpr size_t kMaxEarlyReceivedPackets = 32;
+  std::vector<CopyOnWriteBuffer> early_received_packets_
+      RTC_GUARDED_BY(network_thread_);
 
   static dcsctp::DcSctpOptions CreateDcSctpOptions(
       const SctpOptions& options,

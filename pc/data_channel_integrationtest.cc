@@ -117,6 +117,19 @@ class DataChannelIntegrationTestUnifiedPlan
       : PeerConnectionIntegrationBaseTest(SdpSemantics::kUnifiedPlan) {}
 };
 
+// Fixture for tests of draft-hancke-tsvwg-snap, which carries the SCTP-init
+// cookie in the SDP (a=sctp-init) and is gated behind the WebRTC-Sctp-Snap
+// field trial.
+class DataChannelIntegrationTestWithSctpSnap
+    : public PeerConnectionIntegrationBaseTest {
+ protected:
+  DataChannelIntegrationTestWithSctpSnap()
+      : PeerConnectionIntegrationBaseTest(SdpSemantics::kUnifiedPlan) {
+    // Must be set before the PeerConnectionWrappers are created.
+    SetFieldTrials("WebRTC-Sctp-Snap/Enabled/");
+  }
+};
+
 void MakeOfferHaveActiveDtlsRole(
     std::unique_ptr<SessionDescriptionInterface>& desc) {
   auto& transport_infos = desc->description()->transport_infos();
@@ -938,6 +951,110 @@ TEST_P(DataChannelIntegrationTest, AddSctpDataChannelInSubsequentOffer) {
   callee()->data_channel()->Send(DataBuffer(data));
   EXPECT_THAT(
       WaitUntil([&] { return caller()->data_observer()->last_message(); },
+                Eq(data)),
+      IsRtcOk());
+}
+
+// Negotiate an audio/video connection, then add a data channel in a second
+// offer that carries an sctp-init (draft-hancke-tsvwg-snap). The offerer delays
+// applying the remote answer. The answerer, having received the offer's
+// sctp-init, brings up its SCTP association and starts sending datachannel
+// packets toward the offerer before the offerer has applied the answer. Because
+// the offerer has no SCTP socket yet, those early packets are buffered by its
+// transport. Once the answer is applied, the socket is created, the buffered
+// packets are replayed, and the channels open -- without the answerer having to
+// retransmit after the answer.
+TEST_F(DataChannelIntegrationTestWithSctpSnap,
+       EarlyDataChannelPacketsAreBufferedUntilAnswerApplied) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+
+  // Phase 1: establish an audio/video connection (no data channel yet).
+  caller()->AddAudioVideoTracks();
+  callee()->AddAudioVideoTracks();
+  caller()->CreateAndSetAndSignalOffer();
+  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+              IsRtcOk());
+  MediaExpectations media_expectations;
+  media_expectations.ExpectBidirectionalAudioAndVideo();
+  ASSERT_TRUE(ExpectNewFrames(media_expectations));
+
+  // Phase 2: add a data channel and send an offer with an sctp-init, but
+  // capture the answer and never apply it on the caller. The callee also
+  // creates its own data channel, so that once its SCTP association is
+  // established (out of band, from the sctp-init) it has a DATA_CHANNEL_OPEN to
+  // actually transmit toward the caller before the caller has applied the
+  // answer.
+  caller()->CreateDataChannel();
+  callee()->CreateDataChannel();
+  std::string captured_answer;
+  caller()->SetReceivedSdpMunger(
+      [&](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        EXPECT_TRUE(sdp->ToString(&captured_answer));
+        // Drop the answer so it is never applied to the caller.
+        sdp = nullptr;
+      });
+  caller()->CreateAndSetAndSignalOffer();
+
+  // The caller has not applied the remote answer, so it stays in
+  // have-local-offer.
+  EXPECT_FALSE(captured_answer.empty());
+  EXPECT_EQ(caller()->pc()->signaling_state(),
+            PeerConnectionInterface::kHaveLocalOffer);
+
+  // Wait until the callee has established its SCTP association (out of band,
+  // from the sctp-inits) so that it has started sending its DATA_CHANNEL_OPEN
+  // toward the caller. These packets reach the caller before it has applied the
+  // answer and are buffered by its transport.
+  ASSERT_THAT(WaitUntil(
+                  [&] {
+                    auto transport = callee()->pc()->GetSctpTransport();
+                    return transport && transport->Information().state() ==
+                                            SctpTransportState::kConnected;
+                  },
+                  IsTrue()),
+              IsRtcOk());
+
+  // The caller's own data channel cannot have opened yet: it has not applied
+  // the answer and has no SCTP socket.
+  EXPECT_FALSE(caller()->data_observer()->IsOpen());
+
+  // Now apply the previously-captured answer. This creates the caller's SCTP
+  // socket, which connects out of band (using both sctp-inits) and replays the
+  // buffered packets -- so the callee's data channel is delivered without the
+  // callee having to retransmit after the answer was applied.
+  caller()->SetReceivedSdpMunger(nullptr);
+  caller()->ReceiveSdpMessage(SdpType::kAnswer, captured_answer);
+  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+              IsRtcOk());
+
+  // The caller receives the callee's data channel (from the buffered, replayed
+  // DATA_CHANNEL_OPEN), so both ends now have two channels and all of them
+  // open.
+  ASSERT_THAT(WaitUntil([&] { return caller()->data_channels().size(); },
+                        Eq(size_t{2})),
+              IsRtcOk());
+  for (const auto& observer : caller()->data_observers()) {
+    EXPECT_THAT(WaitUntil([&] { return observer->IsOpen(); }, IsTrue()),
+                IsRtcOk());
+  }
+  for (const auto& observer : callee()->data_observers()) {
+    EXPECT_THAT(WaitUntil([&] { return observer->IsOpen(); }, IsTrue()),
+                IsRtcOk());
+  }
+
+  // Data flows in both directions on the respective locally-created channels.
+  // data_channels()[0] is each peer's own channel; data_observers()[1] is the
+  // observer of the channel received from the other peer.
+  std::string data = "hello world";
+  caller()->data_channels()[0]->Send(DataBuffer(data));
+  EXPECT_THAT(
+      WaitUntil([&] { return callee()->data_observers()[1]->last_message(); },
+                Eq(data)),
+      IsRtcOk());
+  callee()->data_channels()[0]->Send(DataBuffer(data));
+  EXPECT_THAT(
+      WaitUntil([&] { return caller()->data_observers()[1]->last_message(); },
                 Eq(data)),
       IsRtcOk());
 }

@@ -464,6 +464,8 @@ SendPacketStatus DcSctpTransport::SendPacketWithStatus(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->SendPacket(length=" << data.size()
                        << ")";
+  RTC_LOG(LS_ERROR) << "SNAPTRACE " << debug_name_
+                    << " SEND len=" << data.size();
 
   auto result =
       transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
@@ -752,8 +754,42 @@ void DcSctpTransport::OnTransportReadPacket(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->OnTransportReadPacket(), length="
                        << packet.payload().size();
+  RTC_LOG(LS_ERROR) << debug_name_ << "->OnTransportReadPacket(), length="
+                    << packet.payload().size() << " socket=" << !!socket_;
   if (socket_) {
     socket_->ReceivePacket(packet.payload());
+    return;
+  }
+
+  // draft-hancke-tsvwg-snap: the socket does not exist yet (e.g. the offerer
+  // received the answerer's early datachannel packets before applying the
+  // answer). Buffer the packet and replay it once the socket is created,
+  // instead of dropping it.
+  if (early_received_packets_.size() >= kMaxEarlyReceivedPackets) {
+    // Bound the buffer by evicting the oldest packet. SCTP is reliable, so an
+    // evicted early packet will be retransmitted by the peer; keeping the most
+    // recent packets avoids unbounded growth while still making progress once
+    // the socket is created.
+    early_received_packets_.erase(early_received_packets_.begin());
+  }
+  early_received_packets_.emplace_back(packet.payload().data(),
+                                       packet.payload().size());
+  RTC_LOG(LS_ERROR) << debug_name_ << " buffered early packet ("
+                    << early_received_packets_.size() << ")";
+}
+
+void DcSctpTransport::FlushEarlyReceivedPackets() {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  if (early_received_packets_.empty() || !socket_) {
+    return;
+  }
+  RTC_LOG(LS_ERROR) << debug_name_ << " flushing "
+                    << early_received_packets_.size() << " early packet(s)";
+  std::vector<CopyOnWriteBuffer> packets = std::move(early_received_packets_);
+  early_received_packets_.clear();
+  for (const CopyOnWriteBuffer& packet : packets) {
+    socket_->ReceivePacket(
+        std::span<const uint8_t>(packet.data(), packet.size()));
   }
 }
 
@@ -767,9 +803,12 @@ void DcSctpTransport::MaybeConnectSocket() {
   if (transport_ && transport_->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
     if (!(local_init_.has_value() && remote_init_.has_value())) {
-      return socket_->Connect();
+      socket_->Connect();
+    } else {
+      socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
     }
-    socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
+    // Replay any datachannel packets that arrived before the socket existed.
+    FlushEarlyReceivedPackets();
   }
 }
 
