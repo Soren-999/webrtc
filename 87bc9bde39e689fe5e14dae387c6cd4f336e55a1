@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71d538c_7b086af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T10:25:02Z",
+      "side": 1,
+      "message": "It turns out that .git is a file in a worktree, but a directory in a repo. Checking for both.",
+      "revId": "87bc9bde39e689fe5e14dae387c6cd4f336e55a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
