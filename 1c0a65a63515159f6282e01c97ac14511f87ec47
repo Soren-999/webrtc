@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a432659_f3cd54d7",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-06-03T12:42:32Z",
+      "side": 1,
+      "message": "I think you could remove this. LoggedRouteChangeEvents  are only added to the processor if include_overhead is true.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b159c339_3885450e",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-06-03T12:42:32Z",
+      "side": 1,
+      "message": "Call these at the end of CreateTotalIncomingBitrateGraph and CreateTotalOutgoingBitrateGraph, after all timeseries have been added.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 77
+      },
+      "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e11c680_ff7cff55",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-06-03T12:42:32Z",
+      "side": 1,
+      "message": "Remove, this is called below.",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 46
+      },
+      "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
