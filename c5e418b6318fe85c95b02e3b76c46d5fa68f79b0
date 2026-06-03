@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e895a631_b7af8490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T12:53:21Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "9bfcb2d7_a793a655",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e03b660e_97e362d3",
@@ -81,6 +99,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11776aff_06cb8b62",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T12:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03b660e_97e362d3",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86bb5158_7dd5dc1b",
@@ -112,6 +148,41 @@
       "side": 1,
       "message": "Found that this is copied from  WebRtcVoiceReceiveChannel::SetOptions",
       "parentUuid": "86bb5158_7dd5dc1b",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e71545e_b3a38eb8",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T12:53:21Z",
+      "side": 1,
+      "message": "thanks - yes exactly 😊 I was just adding a note about it",
+      "parentUuid": "86bb5158_7dd5dc1b",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e6c143_6ae00274",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T12:53:21Z",
+      "side": 1,
+      "message": "Here is the code that is being moved to the constructor and the magic 20 value. In this CL I\u0027m making sure that the constructor performs the necessary steps without needing an additional call to SetOptions.",
       "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
