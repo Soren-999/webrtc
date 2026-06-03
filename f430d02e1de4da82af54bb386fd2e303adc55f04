@@ -66,6 +66,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2902cb7d_2e0835c6",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:49:18Z",
+      "side": 1,
+      "message": "me neither.\nThere is b/207668465 duped into b/276978750 asking clang-format to format attributes nicer, but it doesn\u0027t have much attention",
+      "parentUuid": "eae4448a_a1b39a90",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 73
+      },
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aafa033_3340c093",
@@ -103,6 +127,30 @@
       "side": 1,
       "message": "It seems that std::tie is looking for the spaceship operator and finding the deprecated conversion to int before it looks for the \u003c operator.\nAdded comment.\nI\u0027ll make another CL simplifying StrongAlias by defining spaceship.",
       "parentUuid": "0aafa033_3340c093",
+      "range": {
+        "startLine": 363,
+        "startChar": 52,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a27e637_0d73f0a8",
+        "filename": "api/rtp_parameters.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:49:18Z",
+      "side": 1,
+      "message": "I wonder if it would still work with conversion removed, would it then fallback to using operator\u003c ?\n\n(but sure it consider implicit conversion before discarding it as deprecated due to deprecation generate warnings rather than errors.... I find this scenario to be  yet another reason not to treat usage of deprecated symbols as errors.)\n\nbtw, do you want to land spaceship operator first, or you do not want to be blocked by it?",
+      "parentUuid": "e5d208f2_54855084",
       "range": {
         "startLine": 363,
         "startChar": 52,
