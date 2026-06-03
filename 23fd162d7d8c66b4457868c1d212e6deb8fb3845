@@ -33,6 +33,23 @@
       "message": "Internal bots passed.",
       "revId": "23fd162d7d8c66b4457868c1d212e6deb8fb3845",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15c7c5e_a3b51166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-03T04:29:48Z",
+      "side": 1,
+      "message": "tiebreaker should be const, can be after downstream deps are gone ;-)",
+      "revId": "23fd162d7d8c66b4457868c1d212e6deb8fb3845",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
