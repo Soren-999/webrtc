@@ -67,6 +67,24 @@
       "message": "LGTM for LTS merge.",
       "revId": "bb33cccb129358a61d45318b7f41ac9f8d5260a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ee0869_df05a077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4766774
+      },
+      "writtenOn": "2026-06-03T16:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357f1d96_55b7b81d",
+      "revId": "bb33cccb129358a61d45318b7f41ac9f8d5260a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
