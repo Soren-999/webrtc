@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfcb2d7_a793a655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:39:34Z",
+      "side": 1,
+      "message": "fast 1st view, need to look deeper into this change.",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03b660e_97e362d3",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:39:34Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Test container emptiness with boolean functions like std::optional\u003cT\u003e::has_value() (especially if the contained type is implicitly convertible to bool)”",
+      "fixSuggestions": [
+        {
+          "fixId": "94cf0ef0_858f00c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2182,
+                "startChar": 0,
+                "endLine": 2183,
+                "endChar": 0
+              },
+              "replacement": "  if (options.audio_jitter_buffer_max_packets.has_value()) {\n"
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2186,
+                "startChar": 0,
+                "endLine": 2187,
+                "endChar": 0
+              },
+              "replacement": "  if (options.audio_jitter_buffer_fast_accelerate.has_value()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86bb5158_7dd5dc1b",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:39:34Z",
+      "side": 1,
+      "message": "where limit \u002720\u0027 comes from?\n\nif this is not a pure refactoring, I would recommend adding reviewer who is familiar with audio-specific changes.",
+      "revId": "c5e418b6318fe85c95b02e3b76c46d5fa68f79b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
