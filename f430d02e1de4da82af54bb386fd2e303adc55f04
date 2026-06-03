@@ -159,6 +159,30 @@
       },
       "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc02f3e_05ddab80",
+        "filename": "api/rtp_parameters.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T11:52:02Z",
+      "side": 1,
+      "message": "The more independence we have of CLs, the better.",
+      "parentUuid": "2a27e637_0d73f0a8",
+      "range": {
+        "startLine": 363,
+        "startChar": 52,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
