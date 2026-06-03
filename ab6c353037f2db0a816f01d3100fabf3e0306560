@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4ee098_bf4bbd3e",
+        "filename": "call/call.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2026-06-03T09:46:17Z",
+      "side": 1,
+      "message": "VCMTiming is used in VideoReceiveStream2 tests so have not moved the instantiation.",
+      "parentUuid": "6a3c4968_c30a6f1b",
+      "range": {
+        "startLine": 1054,
+        "startChar": 5,
+        "endLine": 1055,
+        "endChar": 47
+      },
+      "revId": "ab6c353037f2db0a816f01d3100fabf3e0306560",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fd2373_008fd4f5",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "ab6c353037f2db0a816f01d3100fabf3e0306560",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200b8518_2315c5df",
+        "filename": "modules/video_coding/timing/timing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2026-06-03T09:46:17Z",
+      "side": 1,
+      "message": "Removed the default and updated the tests.",
+      "parentUuid": "93fd2373_008fd4f5",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 75
+      },
       "revId": "ab6c353037f2db0a816f01d3100fabf3e0306560",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
