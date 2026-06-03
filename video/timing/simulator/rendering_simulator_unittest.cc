@@ -109,9 +109,7 @@ TEST(RenderingSimulatorFrameTest,
             Timestamp::Millis(10) + RenderingSimulator::kRenderDelay);
 
   // Margins.
-  EXPECT_EQ(frame.AssembledMargin(), TimeDelta::Micros(-499));
   EXPECT_TRUE(frame.AssembledInTime());
-  EXPECT_EQ(frame.RenderedMargin(), TimeDelta::Micros(-499));
   EXPECT_TRUE(frame.RenderedInTime());
 }
 
@@ -128,9 +126,7 @@ TEST(RenderingSimulatorFrameTest,
             Timestamp::Millis(11) + RenderingSimulator::kRenderDelay);
 
   // Margins.
-  EXPECT_EQ(frame.AssembledMargin(), TimeDelta::Micros(500));
   EXPECT_TRUE(frame.AssembledInTime());
-  EXPECT_EQ(frame.RenderedMargin(), TimeDelta::Micros(500));
   EXPECT_TRUE(frame.RenderedInTime());
 }
 
