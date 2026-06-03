@@ -45,7 +45,6 @@ SctpTransport::SctpTransport(std::unique_ptr<SctpTransportInternal> internal,
       dtls_transport_(dtls_transport) {
   RTC_DCHECK(internal_sctp_transport_.get());
   RTC_DCHECK(internal_sctp_transport_->dtls_transport());
-  RTC_DCHECK(dtls_transport_.get());
 
   internal_sctp_transport_->dtls_transport()->SubscribeDtlsTransportState(
       this, [this](DtlsTransportInternal* transport, DtlsTransportState state) {
@@ -157,6 +156,14 @@ std::optional<SSLRole> SctpTransport::DtlsRole() {
 scoped_refptr<DtlsTransportInterface> SctpTransport::dtls_transport() const {
   RTC_DCHECK_RUN_ON(owner_thread_);
   return dtls_transport_;
+}
+
+void SctpTransport::SetDtlsTransport(
+    scoped_refptr<DtlsTransport> dtls_transport) {
+  RTC_DCHECK_RUN_ON(owner_thread_);
+  dtls_transport_ = dtls_transport;
+  info_ = SctpTransportInformation(info_.state(), dtls_transport_,
+                                   info_.MaxMessageSize(), info_.MaxChannels());
 }
 
 // Internal functions

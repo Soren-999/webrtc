@@ -65,6 +65,9 @@ class SctpTransport : public SctpTransportInterface,
 
   // Internal functions
   void Clear();
+  // Attaches the DtlsTransport that backs this SCTP transport after the
+  // local description has been set.
+  void SetDtlsTransport(scoped_refptr<DtlsTransport> dtls_transport);
   // Initialize the webrtc::SctpTransport. This must be called from
   // the signaling thread.
   bool Start(const SctpOptions& options);
