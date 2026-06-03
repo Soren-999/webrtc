@@ -357,9 +357,7 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
   void SetExtmapAllowMixed(bool extmap_allow_mixed) override {
     return MediaChannelUtil::SetExtmapAllowMixed(extmap_allow_mixed);
   }
-  bool ExtmapAllowMixed() const override {
-    return MediaChannelUtil::ExtmapAllowMixed();
-  }
+  bool ExtmapAllowMixed() const { return MediaChannelUtil::ExtmapAllowMixed(); }
 
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override {
     auto parameters_iterator = rtp_send_parameters_.find(ssrc);
@@ -566,7 +564,7 @@ class FakeVoiceMediaReceiveChannel
   void SetDefaultRawAudioSink(
       std::unique_ptr<AudioSinkInterface> sink) override;
 
-  webrtc::RtcpMode RtcpMode() const override { return recv_rtcp_mode_; }
+  webrtc::RtcpMode RtcpMode() const { return recv_rtcp_mode_; }
   void SetRtcpMode(webrtc::RtcpMode mode) override { recv_rtcp_mode_ = mode; }
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
   void SetReceiveNackEnabled(bool /* enabled */) override {}
@@ -593,7 +591,7 @@ class FakeVoiceMediaReceiveChannel
 
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetMaxSendBandwidth(int bps);
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioOptions& options);
 
   std::vector<Codec> recv_codecs_;
   std::map<uint32_t, double> output_scalings_;
@@ -642,13 +640,10 @@ class FakeVoiceMediaSendChannel
 
   bool CanInsertDtmf() override;
   bool InsertDtmf(uint32_t ssrc, int event_code, int duration) override;
-  bool SetOptions(const AudioOptions& options) override;
+  bool SetOptions(const AudioOptions& options);
 
   bool SenderNackEnabled() const override { return false; }
   bool SenderNonSenderRttEnabled() const override { return false; }
-  void SetReceiveNackEnabled(bool /* enabled */) {}
-  void SetReceiveNonSenderRttEnabled(bool /* enabled */) {}
-  bool SendCodecHasNack() const override { return false; }
   std::optional<Codec> GetSendCodec() const override;
 
   bool GetStats(VoiceMediaSendInfo* stats) override;
@@ -775,7 +770,6 @@ class FakeVideoMediaSendChannel
   MediaType media_type() const override { return MediaType::VIDEO; }
 
   const std::vector<Codec>& send_codecs() const;
-  const std::vector<Codec>& codecs() const;
   const VideoOptions& options() const;
   const std::map<uint32_t, VideoSinkInterface<VideoFrame>*>& sinks() const;
   int max_bps() const;
@@ -798,11 +792,10 @@ class FakeVideoMediaSendChannel
       absl::AnyInvocable<void(const std::set<uint32_t>&)> /* callback */)
       override {}
 
-  bool SendCodecHasNack() const override { return false; }
   bool GetStats(VideoMediaSendInfo* info) override;
   absl::AnyInvocable<std::optional<VideoMediaSendInfo>()> GetStatsTask()
       override;
-  bool SetOptions(const VideoOptions& options) override;
+  bool SetOptions(const VideoOptions& options);
 
  private:
   bool SetSendCodecs(const std::vector<Codec>& codecs);
