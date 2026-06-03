@@ -53,17 +53,10 @@ class StrongAlias {
   constexpr bool operator!=(const StrongAlias& other) const {
     return value_ != other.value_;
   }
-  constexpr bool operator<(const StrongAlias& other) const {
-    return value_ < other.value_;
-  }
-  constexpr bool operator<=(const StrongAlias& other) const {
-    return value_ <= other.value_;
-  }
-  constexpr bool operator>(const StrongAlias& other) const {
-    return value_ > other.value_;
-  }
-  constexpr bool operator>=(const StrongAlias& other) const {
-    return value_ >= other.value_;
+  // This operator returns "auto" so that the return type of the spaceship
+  // operator is inherited from the underlying type.
+  constexpr auto operator<=>(const StrongAlias& other) const {
+    return value_ <=> other.value_;
   }
 
  protected:
