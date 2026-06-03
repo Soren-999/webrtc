@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e282280b_23f25def",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T08:35:35Z",
+      "side": 1,
+      "message": "Note that having thousands of RTCP packets per second indicates a huge failure that is going undetected - RTCP packets are supposed to be relatively rate limited.\n\nStill, just do this.",
+      "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a9d98fe_3238a3e5",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "From a user perspective, can we stop the bleeding please?",
       "parentUuid": "7a9d98fe_3238a3e5",
+      "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44491cc_be1336a7",
+        "filename": "pc/srtp_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T08:35:35Z",
+      "side": 1,
+      "message": "Given that this exactly replicates the one for UnprotectRtp, yes. (That\u0027s the one I was remembering.)",
+      "parentUuid": "4e8a89e6_9a892f3d",
       "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
