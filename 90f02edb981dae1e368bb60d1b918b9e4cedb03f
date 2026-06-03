@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea7403f_c3deb1a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4766774
+      },
+      "writtenOn": "2026-06-03T16:51:06Z",
+      "side": 1,
+      "message": "thanks. Can someone submit to CQ again (I have no permissions). Thank you.",
+      "revId": "90f02edb981dae1e368bb60d1b918b9e4cedb03f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
