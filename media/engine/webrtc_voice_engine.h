@@ -62,6 +62,7 @@
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -353,6 +354,8 @@ class WebRtcVoiceReceiveChannel final
           : network_thread_safety_->SetNotAlive();
     MediaChannelUtil::SetInterface(iface);
   }
+  void SetReceiveSsrcs_n(const flat_set<uint32_t>& ssrcs) override;
+  void ClearReceiveSinks_n(std::optional<std::vector<uint32_t>> ssrcs) override;
   bool SetReceiverParameters(const AudioReceiverParameters& params) override;
   RtpParameters GetRtpReceiverParameters(uint32_t ssrc) const override;
   RtpParameters GetDefaultRtpReceiveParameters() const override;
@@ -421,6 +424,8 @@ class WebRtcVoiceReceiveChannel final
   // can not be demuxed. Returns true if a default receive stream has been
   // created.
   bool MaybeCreateDefaultReceiveStream(const RtpPacketReceived& packet);
+  void CreateDefaultReceiveStream_w(const RtpPacketReceived& packet,
+                                    std::optional<uint32_t> evicted_ssrc);
   // Check if 'ssrc' is an unsignaled stream, and if so mark it as not being
   // unsignaled anymore (i.e. it is now removed, or signaled), and return true.
   bool MaybeDeregisterUnsignaledRecvStream(uint32_t ssrc);
@@ -431,6 +436,9 @@ class WebRtcVoiceReceiveChannel final
   ScopedTaskSafety task_safety_;
   scoped_refptr<PendingTaskSafetyFlag> network_thread_safety_;
   SequenceChecker network_thread_checker_{SequenceChecker::kDetached};
+  flat_set<uint32_t> ssrcs_n_ RTC_GUARDED_BY(network_thread_checker_);
+  std::vector<uint32_t> unsignaled_recv_ssrcs_n_
+      RTC_GUARDED_BY(network_thread_checker_);
 
   WebRtcVoiceEngine* const engine_ = nullptr;
 
