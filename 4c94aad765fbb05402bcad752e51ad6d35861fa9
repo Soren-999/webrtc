@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b859ed30_41da00d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T15:57:50Z",
+      "side": 1,
+      "message": "Tried to migrate downstream from the deprecated constructor, but non-deprecated one requires \u0027Thread\u0027 instead of \u0027TaskQueue\u0027 for no good reason.",
+      "revId": "4c94aad765fbb05402bcad752e51ad6d35861fa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
