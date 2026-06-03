@@ -5586,18 +5586,30 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
       }
     }
   }
-  // Need complete offer/answer with an SCTP m= section before starting SCTP,
-  // according to https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp-19
-  if (pc_->sctp_mid() && local_description() && remote_description()) {
+  // Normally a complete offer/answer with an SCTP m= section is required before
+  // starting SCTP (https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp-19).
+  // With draft-hancke-tsvwg-snap the offerer carries its own sctp-init in the
+  // offer, which lets it bring up its SCTP transport at SetLocalDescription
+  // time -- before the answer arrives -- so it can receive the answerer's early
+  // datachannel packets instead of dropping them.
+  if (pc_->sctp_mid() && local_description()) {
     auto local_sctp_description =
         GetFirstSctpDataContentDescription(local_description()->description());
-    auto remote_sctp_description =
-        GetFirstSctpDataContentDescription(remote_description()->description());
-    if (local_sctp_description && remote_sctp_description) {
+    const SctpDataContentDescription* remote_sctp_description = nullptr;
+    if (remote_description()) {
+      remote_sctp_description = GetFirstSctpDataContentDescription(
+          remote_description()->description());
+    }
+    const bool have_local_snap_init =
+        local_sctp_description && local_sctp_description->sctp_init();
+    if (local_sctp_description &&
+        (remote_sctp_description || have_local_snap_init)) {
       int max_message_size;
-      // A remote max message size of zero means "any size supported".
-      // We configure the connection with our own max message size.
-      if (remote_sctp_description->max_message_size() == 0) {
+      // A remote max message size of zero (or no remote description yet) means
+      // "any size supported". We configure the connection with our own max
+      // message size.
+      if (!remote_sctp_description ||
+          remote_sctp_description->max_message_size() == 0) {
         max_message_size = local_sctp_description->max_message_size();
       } else {
         max_message_size =
@@ -5606,11 +5618,15 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
       }
       RTCError error = pc_->StartSctpTransport(
           {.local_port = local_sctp_description->port(),
-           .remote_port = remote_sctp_description->port(),
+           .remote_port = remote_sctp_description
+                              ? remote_sctp_description->port()
+                              : local_sctp_description->port(),
            .max_message_size = max_message_size,
            .max_sctp_streams = max_sctp_streams_,
            .local_init = local_sctp_description->sctp_init(),
-           .remote_init = remote_sctp_description->sctp_init()});
+           .remote_init = remote_sctp_description
+                              ? remote_sctp_description->sctp_init()
+                              : std::nullopt});
       if (!error.ok()) {
         return error;
       }

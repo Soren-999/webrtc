@@ -76,6 +76,7 @@ class DcSctpSocket : public DcSctpSocketInterface {
       std::function<uint32_t(uint32_t low, uint32_t high)> get_random_uint32);
   bool ConnectWithConnectionToken(std::span<const uint8_t> my_data,
                                   std::span<const uint8_t> peer_data) override;
+  bool ConnectWithLocalToken(std::span<const uint8_t> my_data) override;
 
   void RestoreFromState(const DcSctpSocketHandoverState& state) override;
   void Shutdown() override;
@@ -207,6 +208,10 @@ class DcSctpSocket : public DcSctpSocketInterface {
                    const SctpPacket::ChunkDescriptor& descriptor);
   // Common handler for DATA and I-DATA chunks.
   void HandleDataCommon(AnyDataChunk& chunk);
+  // draft-hancke-tsvwg-snap: if the socket was armed for half-open receive (via
+  // ConnectWithLocalToken), completes the association using `peer_initial_tsn`
+  // taken from the first received DATA/I-DATA chunk.
+  void MaybeCompleteHalfOpenReceive(TSN peer_initial_tsn);
   // Handles incoming INIT chunks.
   void HandleInit(const CommonHeader& header,
                   const SctpPacket::ChunkDescriptor& descriptor);
@@ -284,6 +289,12 @@ class DcSctpSocket : public DcSctpSocketInterface {
   ConnectParameters connect_params_;
   // The socket state.
   State state_ = State::kClosed;
+  // draft-hancke-tsvwg-snap: true while the socket has been armed with only its
+  // own connection token (ConnectWithLocalToken) and is waiting for the peer's
+  // first DATA chunk to complete the association.
+  bool half_open_receive_ = false;
+  // Capabilities derived from our own token while armed for half-open receive.
+  Capabilities half_open_capabilities_;
   // If the connection is established, contains a transmission control block.
   std::unique_ptr<TransmissionControlBlock> tcb_;
 };

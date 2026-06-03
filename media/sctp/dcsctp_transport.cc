@@ -464,6 +464,8 @@ SendPacketStatus DcSctpTransport::SendPacketWithStatus(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->SendPacket(length=" << data.size()
                        << ")";
+  RTC_LOG(LS_ERROR) << "SNAPTRACE " << debug_name_
+                    << " SEND len=" << data.size();
 
   auto result =
       transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
@@ -752,6 +754,8 @@ void DcSctpTransport::OnTransportReadPacket(
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->OnTransportReadPacket(), length="
                        << packet.payload().size();
+  RTC_LOG(LS_ERROR) << debug_name_ << "->OnTransportReadPacket(), length="
+                    << packet.payload().size() << " socket=" << !!socket_;
   if (socket_) {
     socket_->ReceivePacket(packet.payload());
   }
@@ -766,10 +770,17 @@ void DcSctpTransport::MaybeConnectSocket() {
                   : "UNSET");
   if (transport_ && transport_->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
-    if (!(local_init_.has_value() && remote_init_.has_value())) {
-      return socket_->Connect();
+    if (local_init_.has_value() && remote_init_.has_value()) {
+      // draft-hancke-tsvwg-snap: both tokens known, establish out of band.
+      socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
+    } else if (local_init_.has_value()) {
+      // draft-hancke-tsvwg-snap: we (the offerer) only have our own token so
+      // far. Arm the socket to receive the peer's early datachannel packets;
+      // it completes once the answer (or the peer's first DATA) arrives.
+      socket_->ConnectWithLocalToken(*local_init_);
+    } else {
+      socket_->Connect();
     }
-    socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
   }
 }
 

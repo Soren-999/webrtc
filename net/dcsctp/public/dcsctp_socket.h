@@ -561,6 +561,17 @@ class DcSctpSocketInterface {
     return false;
   }
 
+  // draft-hancke-tsvwg-snap: arms the socket to receive on an association using
+  // only our own connection token (`my_data`), before the peer's token is
+  // known. The socket adopts the verification tag from `my_data` so that
+  // packets the peer sends to it are accepted, and completes the association
+  // (latching the peer's initial TSN) when the first DATA chunk arrives. The
+  // send side stays inert until the peer's token is supplied. Returns `true`
+  // if the local token was parsed and the socket was armed.
+  virtual bool ConnectWithLocalToken(std::span<const uint8_t> my_data) {
+    return false;
+  }
+
   // Puts this socket to the state in which the original socket was when its
   // `DcSctpSocketHandoverState` was captured by `GetHandoverStateAndClose`.
   // `RestoreFromState` is allowed only on the closed socket.

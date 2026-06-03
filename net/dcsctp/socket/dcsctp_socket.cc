@@ -390,6 +390,68 @@ bool DcSctpSocket::ConnectWithConnectionToken(
   return true;
 }
 
+bool DcSctpSocket::ConnectWithLocalToken(std::span<const uint8_t> my_data) {
+  CallbackDeferrer::ScopedDeferrer deferrer(callbacks_);
+
+  if (state_ != State::kClosed) {
+    RTC_DLOG(LS_WARNING) << log_prefix()
+                         << "Called ConnectWithLocalToken on a socket that is "
+                            "not closed";
+    return false;
+  }
+
+  std::optional<InitChunk> my_init = InitChunk::Parse(my_data);
+  if (!my_init.has_value()) {
+    return false;
+  }
+
+  // Adopt the verification tag and initial TSN that we advertised in our own
+  // sctp-init, so that packets the peer addresses to us are accepted. The
+  // peer's token (verification tag, initial TSN, a_rwnd) is not known yet; it
+  // either arrives later in the answer's sctp-init or, for the receive side,
+  // is latched from the peer's first DATA chunk in
+  // MaybeCompleteHalfOpenReceive.
+  connect_params_.verification_tag = my_init->initiate_tag();
+  connect_params_.initial_tsn = my_init->initial_tsn();
+  connect_params_.is_out_of_bands_connect = true;
+  half_open_capabilities_ = ComputeCapabilities(
+      options_, my_init->nbr_outbound_streams(), my_init->nbr_inbound_streams(),
+      my_init->parameters());
+  half_open_receive_ = true;
+  SetState(State::kCookieWait, "ConnectWithLocalToken called");
+
+  RTC_DLOG(LS_INFO) << log_prefix()
+                    << webrtc::StringFormat(
+                           "Armed for half-open receive. "
+                           "my_verification_tag=%08x, my_initial_tsn=%u",
+                           *connect_params_.verification_tag,
+                           *connect_params_.initial_tsn);
+
+  RTC_DCHECK(IsConsistent());
+  return true;
+}
+
+void DcSctpSocket::MaybeCompleteHalfOpenReceive(TSN peer_initial_tsn) {
+  if (!half_open_receive_ || tcb_ != nullptr) {
+    return;
+  }
+
+  // The peer's verification tag and a_rwnd remain unknown until its sctp-init
+  // arrives, so the send side stays inert (peer tag 0) for now. The peer's
+  // initial TSN is taken from its first DATA chunk so that the receive side can
+  // deliver in order.
+  CreateTransmissionControlBlock(
+      half_open_capabilities_, connect_params_.verification_tag,
+      connect_params_.initial_tsn, /*peer_verification_tag=*/VerificationTag(0),
+      peer_initial_tsn, /*a_rwnd=*/options_.max_receiver_window_buffer_size,
+      MakeTieTag(callbacks_));
+
+  half_open_receive_ = false;
+  connect_params_.is_out_of_bands_connect = false;
+  SetState(State::kEstablished, "Half-open receive completed from first DATA");
+  callbacks_.OnConnected();
+}
+
 void DcSctpSocket::CreateTransmissionControlBlock(
     const Capabilities& capabilities,
     VerificationTag my_verification_tag,
@@ -729,7 +791,9 @@ void DcSctpSocket::MaybeSendResetStreamsRequest() {
 bool DcSctpSocket::ValidatePacket(const SctpPacket& packet) {
   const CommonHeader& header = packet.common_header();
   VerificationTag my_verification_tag =
-      tcb_ != nullptr ? tcb_->my_verification_tag() : VerificationTag(0);
+      tcb_ != nullptr      ? tcb_->my_verification_tag()
+      : half_open_receive_ ? connect_params_.verification_tag
+                           : VerificationTag(0);
 
   if (header.verification_tag == VerificationTag(0)) {
     if (packet.descriptors().size() == 1 &&
@@ -1116,16 +1180,22 @@ void DcSctpSocket::ReportFailedToParseChunk(int chunk_type) {
 void DcSctpSocket::HandleData(const CommonHeader& /* header */,
                               const SctpPacket::ChunkDescriptor& descriptor) {
   std::optional<DataChunk> chunk = DataChunk::Parse(descriptor.data);
-  if (ValidateParseSuccess(chunk) && ValidateHasTCB()) {
-    HandleDataCommon(*chunk);
+  if (ValidateParseSuccess(chunk)) {
+    MaybeCompleteHalfOpenReceive(chunk->tsn());
+    if (ValidateHasTCB()) {
+      HandleDataCommon(*chunk);
+    }
   }
 }
 
 void DcSctpSocket::HandleIData(const CommonHeader& /* header */,
                                const SctpPacket::ChunkDescriptor& descriptor) {
   std::optional<IDataChunk> chunk = IDataChunk::Parse(descriptor.data);
-  if (ValidateParseSuccess(chunk) && ValidateHasTCB()) {
-    HandleDataCommon(*chunk);
+  if (ValidateParseSuccess(chunk)) {
+    MaybeCompleteHalfOpenReceive(chunk->tsn());
+    if (ValidateHasTCB()) {
+      HandleDataCommon(*chunk);
+    }
   }
 }
 
