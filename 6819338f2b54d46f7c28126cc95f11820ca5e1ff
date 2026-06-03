@@ -46,6 +46,30 @@
       },
       "revId": "6819338f2b54d46f7c28126cc95f11820ca5e1ff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43932366_3550041d",
+        "filename": "tools_webrtc/autoroller/roll_deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-06-03T08:28:46Z",
+      "side": 1,
+      "message": "Yes, that would be enough.\n\nTo be 200% right, if on the level above there is a .gclient file that is for sure the root. But DEPS + .git should be enough.",
+      "parentUuid": "c4ebac02_5b7c3648",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "6819338f2b54d46f7c28126cc95f11820ca5e1ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
