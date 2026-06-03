@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae4448a_a1b39a90",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T10:56:29Z",
+      "side": 1,
+      "message": "Done. Still don\u0027t understand why git cl format insists on breaking constexpr out on its own line....",
+      "parentUuid": "4abaa75d_9414567a",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 73
+      },
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aafa033_3340c093",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-06-03T08:56:29Z",
       "side": 1,
       "message": "why do you need to convert id to integer before comparing it?\nRtpHeaderExtensionId supports comparing directly.",
+      "range": {
+        "startLine": 363,
+        "startChar": 52,
+        "endLine": 363,
+        "endChar": 60
+      },
+      "revId": "f430d02e1de4da82af54bb386fd2e303adc55f04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d208f2_54855084",
+        "filename": "api/rtp_parameters.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T10:56:29Z",
+      "side": 1,
+      "message": "It seems that std::tie is looking for the spaceship operator and finding the deprecated conversion to int before it looks for the \u003c operator.\nAdded comment.\nI\u0027ll make another CL simplifying StrongAlias by defining spaceship.",
+      "parentUuid": "0aafa033_3340c093",
       "range": {
         "startLine": 363,
         "startChar": 52,
