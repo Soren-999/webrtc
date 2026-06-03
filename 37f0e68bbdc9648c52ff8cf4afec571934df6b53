@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2320f10b_6722258a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:58:00Z",
+      "side": 1,
+      "message": "yes, that is recommended practice:\nhave operator\u003d\u003d, and operator \u003c\u003d\u003e, but rely other comparison operators would be generated from these two.",
+      "parentUuid": "a38505a7_e8f93b02",
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa2570e6_a60e92e4",
         "filename": "rtc_base/strong_alias.h",
         "patchSetId": 1
@@ -138,6 +156,30 @@
       "side": 1,
       "message": "You need to write that skill for \"consider these totw numbers\" review!",
       "parentUuid": "5272bc1b_8a34853f",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "37f0e68bbdc9648c52ff8cf4afec571934df6b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3554550_3398927d",
+        "filename": "rtc_base/strong_alias.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-03T11:58:00Z",
+      "side": 1,
+      "message": "what I do is a bit more complex than that: I look at the code that doesn\u0027t feel right, then I search if there is a totw or style guide, or another centralized recomendation not to do so. When I find one, I put the quote.\n\nWhen I do not, I think again. If I find my opinion strongish, I put optional comment \u0027personally I prefer...\u0027. If not, I choose not to comment.",
+      "parentUuid": "e9e113bd_1a8abbbf",
       "range": {
         "startLine": 56,
         "startChar": 0,
