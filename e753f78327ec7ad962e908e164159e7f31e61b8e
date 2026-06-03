@@ -22,6 +22,54 @@
       },
       "revId": "e753f78327ec7ad962e908e164159e7f31e61b8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc05714f_22a710e3",
+        "filename": "test/pc/e2e/analyzer/video/dvqa/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-03T11:42:06Z",
+      "side": 1,
+      "message": "let\u0027s make these libs visible within the current package",
+      "parentUuid": "159ae638_571da5f0",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "e753f78327ec7ad962e908e164159e7f31e61b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cd4f99_9431e320",
+        "filename": "test/pc/e2e/analyzer/video/dvqa/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-03T11:42:06Z",
+      "side": 1,
+      "message": "added the local",
+      "parentUuid": "159ae638_571da5f0",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "e753f78327ec7ad962e908e164159e7f31e61b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
