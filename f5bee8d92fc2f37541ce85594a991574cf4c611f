@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d62d312_68a9eb57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T10:05:52Z",
+      "side": 1,
+      "message": "description needs formatting.\n\nBut is this description true or just something that was generated while writing the code?",
+      "revId": "f5bee8d92fc2f37541ce85594a991574cf4c611f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "78534d48_9f13314c",
@@ -14,6 +31,41 @@
       "writtenOn": "2026-06-03T04:03:55Z",
       "side": 1,
       "message": "The important part of this CL is adding BUNDLE support to the fake PT suggester so that tests that aren\u0027t the default \"everything bundled\" can pass.",
+      "revId": "f5bee8d92fc2f37541ce85594a991574cf4c611f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bc648d_35052c96",
+        "filename": "call/fake_payload_type_suggester.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T10:05:52Z",
+      "side": 1,
+      "message": "full type",
+      "fixSuggestions": [
+        {
+          "fixId": "6f1e2bba_32110350",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/fake_payload_type_suggester.h",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    for (const std::vector\u003cstd::string\u003e\u0026 group : bundle_groups_) {\n"
+            }
+          ]
+        }
+      ],
       "revId": "f5bee8d92fc2f37541ce85594a991574cf4c611f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
