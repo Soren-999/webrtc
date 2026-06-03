@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6000bb0_85b5cc07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T06:05:57Z",
+      "side": 1,
+      "message": "I did see a CL like this once before, but somehow it didn\u0027t get landed (I think).",
+      "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a9d98fe_3238a3e5",
+        "filename": "pc/srtp_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-03T06:05:57Z",
+      "side": 1,
+      "message": "I\u0027d rather do exponential backoff here, and reset the backoff on decryption success - if debugging, we\u0027d like to distinguish between the case of the occasional bad packet, the case of a connection going bad (out of sync keys?), and the case of flip-flopping (which may happen if there\u0027s unbounded packet duplication).",
+      "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
