@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c13342f_7ced942e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-03T13:46:20Z",
+      "side": 1,
+      "message": "ugh... rebase gone wrong... I\u0027ll ping back when fixed.",
+      "revId": "d5012a949f2dae63c1256e95071bb87bf842c383",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
