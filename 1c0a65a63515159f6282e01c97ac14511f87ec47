@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63aab50_508d5efd",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T14:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a432659_f3cd54d7",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 27
+      },
+      "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b159c339_3885450e",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520a8b00_796da98a",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T14:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b159c339_3885450e",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 77
+      },
+      "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e11c680_ff7cff55",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-06-03T12:42:32Z",
       "side": 1,
       "message": "Remove, this is called below.",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 46
+      },
+      "revId": "1c0a65a63515159f6282e01c97ac14511f87ec47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5649aeb1_f5572e08",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T14:45:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e11c680_ff7cff55",
       "range": {
         "startLine": 487,
         "startChar": 0,

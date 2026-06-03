@@ -89,6 +89,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e48ae3e_1902d17a",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-03T14:45:18Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "b01b5302_bc78f12d",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 49
+      },
+      "revId": "667a1dd531946eae94dcde7dc4dbb8c51806d865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30d5c08a_8e76254c",
