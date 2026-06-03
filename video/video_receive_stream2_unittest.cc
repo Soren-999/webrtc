@@ -319,7 +319,10 @@ TEST_P(VideoReceiveStream2Test, CreateFrameFromH264FmtpSpropAndIdr) {
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   RtpPacketReceived parsed_packet;
   ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
-  rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
+  RtpPacketSinkInterface* sink =
+      rtp_stream_receiver_controller_.ResolveSink(parsed_packet);
+  ASSERT_TRUE(sink != nullptr);
+  sink->OnRtpPacket(parsed_packet);
   EXPECT_CALL(mock_decoder_, Release());
 
   time_controller_.AdvanceTime(TimeDelta::Zero());
@@ -496,7 +499,10 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreation) {
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   RtpPacketReceived parsed_packet;
   ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
-  rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
+  RtpPacketSinkInterface* sink =
+      rtp_stream_receiver_controller_.ResolveSink(parsed_packet);
+  ASSERT_TRUE(sink != nullptr);
+  sink->OnRtpPacket(parsed_packet);
   EXPECT_CALL(mock_decoder_, Release);
 
   // Make sure the decoder thread had a chance to run.
@@ -529,7 +535,10 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   RtpPacketReceived parsed_packet;
   ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
-  rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
+  RtpPacketSinkInterface* sink =
+      rtp_stream_receiver_controller_.ResolveSink(parsed_packet);
+  ASSERT_TRUE(sink != nullptr);
+  sink->OnRtpPacket(parsed_packet);
   // H264 decoder is released after receiving the AV1 packet.
   EXPECT_CALL(mock_decoder_, Release).Times(0);
 
@@ -558,7 +567,9 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
   EXPECT_CALL(mock_decoder_, RegisterDecodeCompleteCallback);
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   ASSERT_TRUE(parsed_packet.Parse(av1_rtppacket.data(), av1_rtppacket.size()));
-  rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
+  sink = rtp_stream_receiver_controller_.ResolveSink(parsed_packet);
+  ASSERT_TRUE(sink != nullptr);
+  sink->OnRtpPacket(parsed_packet);
 
   // Make sure the decoder thread had a chance to run.
   time_controller_.AdvanceTime(TimeDelta::Millis(100));
@@ -580,7 +591,9 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
   EXPECT_CALL(mock_decoder_, RegisterDecodeCompleteCallback);
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
-  rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
+  sink = rtp_stream_receiver_controller_.ResolveSink(parsed_packet);
+  ASSERT_TRUE(sink != nullptr);
+  sink->OnRtpPacket(parsed_packet);
 
   // Make sure the decoder thread had a chance to run.
   time_controller_.AdvanceTime(TimeDelta::Millis(100));
