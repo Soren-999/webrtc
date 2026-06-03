@@ -33,6 +33,24 @@
       "message": "I\u0027d rather do exponential backoff here, and reset the backoff on decryption success - if debugging, we\u0027d like to distinguish between the case of the occasional bad packet, the case of a connection going bad (out of sync keys?), and the case of flip-flopping (which may happen if there\u0027s unbounded packet duplication).",
       "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8a89e6_9a892f3d",
+        "filename": "pc/srtp_transport.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5593
+      },
+      "writtenOn": "2026-06-03T06:39:19Z",
+      "side": 1,
+      "message": "From a user perspective, can we stop the bleeding please?",
+      "parentUuid": "7a9d98fe_3238a3e5",
+      "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
