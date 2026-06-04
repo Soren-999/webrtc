@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5076d4c6_3c04356c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T06:26:27Z",
+      "side": 1,
+      "message": "It seems like this previously has been solved by SDP munging. https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/sdp_munging_detector.cc;drc\u003db49ce6f9adf6e7151b06168880212578150f57e4;l\u003d199",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "6db2988eca6b483ed75cc0c41054bcf32e805e45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "84d15683_b64b6ec6",
@@ -14,6 +37,69 @@
       "writtenOn": "2026-06-03T09:47:47Z",
       "side": 1,
       "message": "Per - can you take a look as well?",
+      "revId": "6db2988eca6b483ed75cc0c41054bcf32e805e45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f7ccc1_dd9d7516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T06:26:27Z",
+      "side": 1,
+      "message": "Looks good  - but a test or two would be nice. \n\nIt looks like someone have previously solved this by SDP munging. @hta@webrtc.org do you know if RRTR  is disabled in this case by purpose?",
+      "revId": "6db2988eca6b483ed75cc0c41054bcf32e805e45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234546bd_0a283e7a",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3995,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T06:26:27Z",
+      "side": 1,
+      "message": "Can you please add a integration test for this that verify RTT on receive only streams? rtc_stats_integrationtest.cc is probably the right place",
+      "range": {
+        "startLine": 3995,
+        "startChar": 47,
+        "endLine": 3995,
+        "endChar": 78
+      },
+      "revId": "6db2988eca6b483ed75cc0c41054bcf32e805e45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4690cd4b_31f8c2b2",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T06:26:27Z",
+      "side": 1,
+      "message": "I dont understand the last sentence. Maybe just remove?",
+      "range": {
+        "startLine": 704,
+        "startChar": 17,
+        "endLine": 705,
+        "endChar": 43
+      },
       "revId": "6db2988eca6b483ed75cc0c41054bcf32e805e45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
