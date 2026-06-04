@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a46b23cf_2b8df48c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-04T11:46:54Z",
+      "side": 1,
+      "message": "```suggestion\nBug: webrtc:42226139\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "e55eff3951942b6bba4f85f2342fc6e2cf427e66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d325fbd1_1bbe8517",
         "filename": "unsafe_buffers_paths.txt",
         "patchSetId": 2
