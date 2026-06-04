@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8287f3fd_90dd9acc",
+        "filename": "media/base/fake_media_engine.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:14:45Z",
+      "side": 1,
+      "message": "Gemini claims that the spec should be changed:\n\nGo with decryptor (with an \"-or\").\n\nWhile both decrypter and decryptor are technically correct in the English language, decryptor is the overwhelming favorite in software engineering, cryptography, and computer science.\n\nHere is why, along with a few rules of thumb for your codebase:\n\n1. Industry Precedent\nMajor tech frameworks have already established \"-or\" as the standard. For example, Microsoft’s .NET framework explicitly uses the methods CreateEncryptor() and CreateDecryptor(). Following industry precedent makes your code feel more intuitive to other developers.\n\n2. The \"Object vs. Person\" Convention\nIn technical naming conventions, the \"-or\" suffix is frequently used for automated software agents, hardware devices, or specialized system components (e.g., processor, compressor, descriptor, incubator).\n\nConversely, \"-er\" often implies a person performing the action (like a hacker acting as a codebreaker or decrypter), though there are obvious exceptions like computer and printer.",
+      "parentUuid": "2a0a0bf9_c06216f0",
+      "range": {
+        "startLine": 227,
+        "startChar": 40,
+        "endLine": 227,
+        "endChar": 69
+      },
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36543772_2ec185f1",
         "filename": "media/engine/webrtc_video_engine.h",
         "patchSetId": 9
