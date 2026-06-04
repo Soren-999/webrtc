@@ -44,7 +44,11 @@ class TransportSequenceNumberFeedbackGenenerator
   ~TransportSequenceNumberFeedbackGenenerator() override;
 
   void OnReceivedPacket(const RtpPacketReceived& packet) override;
-  void OnSendBandwidthEstimateChanged(DataRate estimate) override;
+
+  void OnSendBandwidthEstimateChanged(
+      DataRate estimate,
+      bool is_bandwidth_limited,
+      std::optional<DataSize> transport_overhead) override;
 
   TimeDelta Process(Timestamp now) override;
 
