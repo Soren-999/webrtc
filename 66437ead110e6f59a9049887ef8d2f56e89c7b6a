@@ -50,6 +50,23 @@
       "message": "On the naming thing.... I\u0027ll file a bug on the spec.",
       "revId": "66437ead110e6f59a9049887ef8d2f56e89c7b6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70359d31_d67718dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:18:23Z",
+      "side": 1,
+      "message": "Filed https://github.com/w3c/webrtc-encoded-transform/issues/311\n\n409 entries in the codebase for \"decryptor\", 35 for \"decrypter\", all of those seem to be in Sframe.",
+      "revId": "66437ead110e6f59a9049887ef8d2f56e89c7b6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
