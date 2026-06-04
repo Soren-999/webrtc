@@ -38,7 +38,6 @@ using ::testing::Eq;
 using ::testing::Field;
 using ::testing::Gt;
 using ::testing::HasSubstr;
-using ::testing::IsTrue;
 using ::testing::Ne;
 using ::testing::Not;
 
@@ -232,13 +231,10 @@ TEST_F(PeerConnectionPrAnswerSwitchTest, SendMediaNoDataChannel) {
         SetSdpType(sdp, SdpType::kPrAnswer);
       });
   caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return caller()->pc()->signaling_state() ==
-                           PeerConnectionInterface::kHaveRemotePrAnswer;
-                  },
-                  IsTrue()),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil([&] {
+    return caller()->pc()->signaling_state() ==
+           PeerConnectionInterface::kHaveRemotePrAnswer;
+  }));
   WaitConnected(/* prAnswer= */ true, caller(), callee());
   MediaExpectations media_expectations;
   media_expectations.CalleeExpectsSomeAudio();
@@ -246,9 +242,7 @@ TEST_F(PeerConnectionPrAnswerSwitchTest, SendMediaNoDataChannel) {
   ASSERT_TRUE(ExpectNewFrames(media_expectations));
   // Send original offer to second callee and wait for settlement.
   second_callee->ReceiveSdpMessage(SdpType::kOffer, saved_offer);
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->SignalingStateStable(); }, IsTrue()),
-      IsRtcOk());
+  EXPECT_TRUE(WaitUntil([&] { return caller()->SignalingStateStable(); }));
   WaitConnected(/* prAnswer= */ false, caller(), second_callee.get());
   ASSERT_FALSE(HasFailure());
 }
@@ -270,13 +264,10 @@ TEST_F(PeerConnectionPrAnswerSwitchTest, MediaWithCcfbFirstThenTwcc) {
         SetSdpType(sdp, SdpType::kPrAnswer);
       });
   caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return caller()->pc()->signaling_state() ==
-                           PeerConnectionInterface::kHaveRemotePrAnswer;
-                  },
-                  IsTrue()),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil([&] {
+    return caller()->pc()->signaling_state() ==
+           PeerConnectionInterface::kHaveRemotePrAnswer;
+  }));
   WaitConnected(/* prAnswer= */ true, caller(), callee());
   MediaExpectations media_expectations;
   media_expectations.CalleeExpectsSomeAudio();
@@ -297,9 +288,7 @@ TEST_F(PeerConnectionPrAnswerSwitchTest, MediaWithCcfbFirstThenTwcc) {
   // The final answer does TWCC and send audio and video.
   second_callee->AddAudioVideoTracks();
   second_callee->ReceiveSdpMessage(SdpType::kOffer, saved_offer);
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->SignalingStateStable(); }, IsTrue()),
-      IsRtcOk());
+  EXPECT_TRUE(WaitUntil([&] { return caller()->SignalingStateStable(); }));
   WaitConnected(/* prAnswer= */ false, caller(), second_callee.get());
   ASSERT_FALSE(HasFailure());
 

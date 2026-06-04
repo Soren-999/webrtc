@@ -2248,20 +2248,19 @@ class TurnPortIPAddressTypeMetricsTest
 TEST_P(TurnPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
   metrics::Reset();
 
-  SetDnsResolverExpectations(
-      [](MockAsyncDnsResolver* resolver,
-         MockAsyncDnsResolverResult* resolver_result) {
-        EXPECT_CALL(*resolver, Start(SocketAddress("localhost", 5000),
-                                     /*family=*/AF_INET, _))
-            .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                         absl::AnyInvocable<void()> callback) { callback(); });
-        EXPECT_CALL(*resolver, result)
-            .WillRepeatedly(ReturnPointee(resolver_result));
-        EXPECT_CALL(*resolver_result, GetError).WillRepeatedly(Return(0));
-        EXPECT_CALL(*resolver_result, GetResolvedAddress(AF_INET, _))
-            .WillOnce(DoAll(SetArgPointee<1>(SocketAddress("127.0.0.1", 5000)),
-                            Return(true)));
-      });
+  SetDnsResolverExpectations([](MockAsyncDnsResolver* resolver,
+                                MockAsyncDnsResolverResult* resolver_result) {
+    EXPECT_CALL(*resolver, Start(SocketAddress("localhost", 5000),
+                                 /*family=*/AF_INET, _))
+        .WillOnce([](const SocketAddress& /* addr */, int /* family */,
+                     absl::AnyInvocable<void()> callback) { callback(); });
+    EXPECT_CALL(*resolver, result)
+        .WillRepeatedly(ReturnPointee(resolver_result));
+    EXPECT_CALL(*resolver_result, GetError).WillRepeatedly(Return(0));
+    EXPECT_CALL(*resolver_result, GetResolvedAddress(AF_INET, _))
+        .WillOnce(DoAll(SetArgPointee<1>(SocketAddress("127.0.0.1", 5000)),
+                        Return(true)));
+  });
 
   ProtocolAddress server_address({GetParam().address, 5000}, PROTO_UDP);
   SocketAddress local_address = server_address.address.family() == AF_INET6
@@ -2270,8 +2269,7 @@ TEST_P(TurnPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
   CreateTurnPort(local_address, kTurnUsername, kTurnPassword, server_address);
   turn_port_->PrepareAddress();
 
-  ASSERT_THAT(WaitUntil([&] { return turn_port_->HasRequests(); }, IsTrue()),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil([&] { return turn_port_->HasRequests(); }));
 
   auto samples =
       metrics::Samples("WebRTC.PeerConnection.Turn.ServerAddressType");
