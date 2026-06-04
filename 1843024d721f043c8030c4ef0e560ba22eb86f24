@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0fff65_bb7bd977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T15:17:13Z",
+      "side": 1,
+      "message": "hrm... we could gate it on alwaysNegotiateDataChannels but writing that into the spec ...\n\nI do think the race is rare in practice but it is real.",
+      "parentUuid": "c15824df_fb9e3795",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77891fda_1efdf76d",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-06-04T13:26:57Z",
       "side": 1,
       "message": "You can use the short form of WaitUntil.",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97d9f53_ff7e1a44",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T15:17:13Z",
+      "side": 1,
+      "message": "Done. Also good follow-up opportunity, you asked for it ;-)",
+      "parentUuid": "77891fda_1efdf76d",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -89,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71058827_0eb5ba73",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T15:17:13Z",
+      "side": 1,
+      "message": "it is a convenient way to wait for data to flow which requires a DTLS handshake.",
+      "parentUuid": "10cea4ff_0ce9c79f",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27557096_c4b7c708",
         "filename": "pc/data_channel_integrationtest.cc",
         "patchSetId": 7
@@ -100,6 +154,24 @@
       "writtenOn": "2026-06-04T13:26:57Z",
       "side": 1,
       "message": "what error is this EXPECT checking for?",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66273a9d_73009e45",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T15:17:13Z",
+      "side": 1,
+      "message": "desc-\u003eToString returns a boolean. Not important and asserted via the later Not(Isempty()).",
+      "parentUuid": "27557096_c4b7c708",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -149,6 +221,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472b7ebd_6ed021a3",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T15:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6a0168_ab395329",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ed8a55_6c5abded",
@@ -162,6 +252,24 @@
       "writtenOn": "2026-06-04T13:26:57Z",
       "side": 1,
       "message": "Add a test for what happens if there\u0027s too much buffered data?",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6c9acc_c7b2115e",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T15:17:13Z",
+      "side": 1,
+      "message": "Tricky one... in the end this is resend behavior.",
+      "parentUuid": "25ed8a55_6c5abded",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
