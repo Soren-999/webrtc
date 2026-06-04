@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce5df5a_346ba770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T14:09:56Z",
+      "side": 1,
+      "message": "And now hopefully the actual change ... if nothing downstream triggers.",
+      "revId": "9bab231a33112ec7d3d4cabcac8d4bbb1f474277",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
