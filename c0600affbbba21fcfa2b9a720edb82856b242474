@@ -58,6 +58,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6e498f_cc37a885",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c833c59_26669931",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467dff46_31a2f5a9",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c833c59_26669931",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d332e775_8762f4c0",
@@ -75,6 +123,42 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78c2adc_757016e4",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d332e775_8762f4c0",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0db8221_1a86ea81",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Absolutely. Thank you for the reminder. This should all be spanified.",
+      "parentUuid": "d332e775_8762f4c0",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c32081b_3372c73c",
@@ -88,6 +172,42 @@
       "writtenOn": "2026-06-02T21:40:05Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c985d789_0894d1f7",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c32081b_3372c73c",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a0c651_dc191287",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c32081b_3372c73c",
       "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -115,6 +235,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d7b47a_e3f27462",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4f4dfe_629de9e1",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2654138_a57201f1",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4f4dfe_629de9e1",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a234f736_9c02834b",
@@ -128,6 +296,42 @@
       "writtenOn": "2026-06-02T21:40:05Z",
       "side": 1,
       "message": "Optional: spanify",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6781ac22_cde9bc32",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a234f736_9c02834b",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4155e5_6d26f56f",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a234f736_9c02834b",
       "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -149,6 +353,42 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2162b9c0_23fe7d46",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606a4e89_306ba0f7",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf61cb9_c0a1e563",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606a4e89_306ba0f7",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba8f290_92228c73",
@@ -162,6 +402,42 @@
       "writtenOn": "2026-06-02T21:40:05Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccb357a_67849614",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba8f290_92228c73",
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ba8948_af05ea5e",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba8f290_92228c73",
       "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -213,6 +489,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7dd66e_1a9cdc29",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6319d5d9_80d8b119",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 79
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544d2183_dd0d8d7c",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6319d5d9_80d8b119",
+      "range": {
+        "startLine": 220,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 79
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "977f88c9_9112ef19",
@@ -226,6 +550,30 @@
       "writtenOn": "2026-06-02T20:10:58Z",
       "side": 1,
       "message": "NIT: You could just make this one array, since you go from y-\u003ey+uv and then y+uv-\u003ey+uv+uv., it\u0027s the same as just iterating y-\u003ey+uv+uv. I know that\u0027s not proper for the format, but for the purposes of a UT, should be fine?",
+      "range": {
+        "startLine": 410,
+        "startChar": 1,
+        "endLine": 412,
+        "endChar": 51
+      },
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368d526f_6be89daa",
+        "filename": "modules/desktop_capture/desktop_frame_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977f88c9_9112ef19",
       "range": {
         "startLine": 410,
         "startChar": 1,
@@ -283,6 +631,30 @@
           ]
         }
       ],
+      "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210132fa_ee973e80",
+        "filename": "modules/desktop_capture/desktop_frame_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 4292251
+      },
+      "writtenOn": "2026-06-04T18:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5289d699_7f10ee54",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 3
+      },
       "revId": "c0600affbbba21fcfa2b9a720edb82856b242474",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
