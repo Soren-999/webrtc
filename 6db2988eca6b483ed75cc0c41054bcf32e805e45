@@ -58,6 +58,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caea42c7_0a53e1ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T10:07:40Z",
+      "side": 1,
+      "message": "Wait - shouldnt a proper fix involve changing the WebRTC offer/answer to include a\u003drtcp-xr:rcvr-rtt. Then a receive only tranciever can use RRTR if it is negotiated regardless of if it send the offer or answer as long as the remote indicated support.",
+      "revId": "6db2988eca6b483ed75cc0c41054bcf32e805e45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "234546bd_0a283e7a",
