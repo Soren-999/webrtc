@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab868455_842ae35b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4876239
+      },
+      "writtenOn": "2026-06-04T09:39:06Z",
+      "side": 1,
+      "message": "Please add prefix:\n\n[M144-LTS]",
+      "revId": "094ba5e30746d2c989edd890010b29212dcecfcb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0202c9_c901c633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4876239
+      },
+      "writtenOn": "2026-06-04T09:39:06Z",
+      "side": 1,
+      "message": "LGTM from LTS sheriff",
+      "revId": "094ba5e30746d2c989edd890010b29212dcecfcb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
