@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8309fd_1ed7d3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:07:23Z",
+      "side": 1,
+      "message": "The reason for the noparent was a couple of cases where people had added stats without bothering to even propose them in the standards process. Not sure if\nthis won\u0027t happen again unless we add some friction.\n\nSee detailed comment.",
+      "revId": "a7a12a51a8a57beeb8dcdce1740eab344aa8411a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237fea8a_9a562efe",
+        "filename": "api/stats/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:07:23Z",
+      "side": 1,
+      "message": "Is it possible to say something like \"set noparent\" and \"include ../OWNERS for\noverrides only, or should we just leave a warning?\n\n```suggestion\n# Note: specs for stats are in https://w3c.github.io/webrtc-stats/ and\n# https://w3c.github.io/webrtc-provisional-stats/. Any change to stats\n# should land there first, before being proposed here. Review by one of\n# the listed owners is strongly recommended.\nhbos@webrtc.org\n```",
+      "revId": "a7a12a51a8a57beeb8dcdce1740eab344aa8411a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
