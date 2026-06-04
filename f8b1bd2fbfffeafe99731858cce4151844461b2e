@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a214a20_c1858bef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-04T08:32:38Z",
+      "side": 1,
+      "message": "the worker thread is going away and generally the packets are meant to be processed on the network thread.\n\nHowever, for sframe we may not necessarily be tied to that if there are efficiency reasons for e.g. encrypting in a different context. But based on the media pipeline alone, the worker thread shouldn\u0027t be chosen by default.",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad44c84d_984957ae",
+        "filename": "media/base/fake_media_engine.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-04T08:32:38Z",
+      "side": 1,
+      "message": "Given that `FrameDecryptorInterface` exists, I wonder if we should stick to \"decryptor\" (\u0027o\u0027 not \u0027e\u0027) for consistency.",
+      "range": {
+        "startLine": 227,
+        "startChar": 40,
+        "endLine": 227,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "365e5764_8398e29b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/fake_media_engine.h",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "  void SetSframeDecryptor(uint32_t /* ssrc */,\n                          scoped_refptr\u003cSframeMediaDecryptorInterface\u003e\n                          /* sframe_decryptor */) override {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36543772_2ec185f1",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-04T08:32:38Z",
+      "side": 1,
+      "message": "would it be possible or even preferable to inject the encrypter at an earlier stage? Adding yet-another-setter places restrictions on the implementation so unless there\u0027s a clear need to change the decryptor at runtime, it would be preferable to require it be supplied at construction time.\n\nAn alternative to consider might also be to consider SetVideoSend and VideoOptions - or possibly SenderParameters?. Yet another might be if a callback (possibly involving a factory) model that kicks in during negotiation and/or transceiver setup might be appropriate.\n\nWith a setter, there tends to be a specific window during which the call must be issued, if that is what we end up with, it would be good to document that window/conditions.",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11969956_b6a28339",
+        "filename": "modules/sframe/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-04T08:32:38Z",
+      "side": 1,
+      "message": "2026",
+      "fixSuggestions": [
+        {
+          "fixId": "04cf08c3_810c2d7f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/BUILD.gn",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "# Copyright 2024 The WebRTC project authors. All Rights Reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
