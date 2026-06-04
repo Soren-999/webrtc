@@ -33,7 +33,7 @@ TEST(NullSocketServerTest, WaitAndSet) {
   const bool process_io = true;
   bool wait_result = false;
   run_loop.PostTask([&] {
-    wait_result = ss.Wait(SocketServer::kForever, process_io);
+    wait_result = ss.Wait(TimeDelta::PlusInfinity(), process_io);
     run_loop.Quit();
   });
   run_loop.RunFor(TimeDelta::Seconds(5));
