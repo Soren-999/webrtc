@@ -139,6 +139,24 @@
       "parentUuid": "a5fc530a_d24675b0",
       "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70eff250_2102e641",
+        "filename": "modules/desktop_capture/cropping_window_capturer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-06-04T18:19:21Z",
+      "side": 1,
+      "message": "This is better, thanks.  Understand the unwillingness to rewrite something we can hopefully stop using soon.",
+      "parentUuid": "a50f459f_abfd0f96",
+      "revId": "1ce44446cf4b9798fa58094825c98d1e47394511",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
