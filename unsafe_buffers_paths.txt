@@ -617,7 +617,7 @@
 -rtc_tools/video_replay.cc
 -stats/rtc_stats_report_unittest.cc
 -stats/rtc_stats_unittest.cc
--stats/rtcstats_objects.cc
+-api/stats/rtcstats_objects.cc
 -stats/test/rtc_test_stats.cc
 -test/call_test.cc
 -test/direct_transport.cc
