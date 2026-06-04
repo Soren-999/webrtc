@@ -751,13 +751,25 @@ void DcSctpTransport::OnTransportReadPacket(
   }
 
   RTC_DLOG(LS_VERBOSE) << debug_name_ << "->OnTransportReadPacket(), length="
-                       << packet.payload().size();
+                       << packet.payload().size() << " socket=" << !!socket_;
   if (socket_) {
     socket_->ReceivePacket(packet.payload());
+    return;
   }
+
+  // Buffering packets is only required in an edge case of SNAP.
+  if (!local_init_) {
+    return;
+  }
+  if (early_received_packets_.size() >= kMaxEarlyReceivedPackets) {
+    early_received_packets_.erase(early_received_packets_.begin());
+  }
+  early_received_packets_.emplace_back(packet.payload().data(),
+                                       packet.payload().size());
 }
 
 void DcSctpTransport::MaybeConnectSocket() {
+  RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DLOG(LS_VERBOSE)
       << debug_name_ << "->MaybeConnectSocket(), writable="
       << (transport_ ? std::to_string(transport_->writable()) : "UNSET")
@@ -767,9 +779,17 @@ void DcSctpTransport::MaybeConnectSocket() {
   if (transport_ && transport_->writable() && socket_ &&
       socket_->state() == dcsctp::SocketState::kClosed) {
     if (!(local_init_.has_value() && remote_init_.has_value())) {
-      return socket_->Connect();
+      socket_->Connect();
+    } else {
+      socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
+      // Replay any datachannel packets that arrived before the socket existed.
+      std::vector<webrtc::Buffer> packets = std::move(early_received_packets_);
+      early_received_packets_.clear();
+      for (const webrtc::Buffer& packet : packets) {
+        socket_->ReceivePacket(
+            std::span<const uint8_t>(packet.data(), packet.size()));
+      }
     }
-    socket_->ConnectWithConnectionToken(*local_init_, *remote_init_);
   }
 }
 
