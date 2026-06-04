@@ -87,6 +87,24 @@
       "message": "Is it possible to say something like \"set noparent\" and \"include ../OWNERS for\noverrides only, or should we just leave a warning?\n\n```suggestion\n# Note: specs for stats are in https://w3c.github.io/webrtc-stats/ and\n# https://w3c.github.io/webrtc-provisional-stats/. Any change to stats\n# should land there first, before being proposed here. Review by one of\n# the listed owners is strongly recommended.\nhbos@webrtc.org\n```",
       "revId": "a7a12a51a8a57beeb8dcdce1740eab344aa8411a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa95f13_134f703a",
+        "filename": "api/stats/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-04T14:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237fea8a_9a562efe",
+      "revId": "a7a12a51a8a57beeb8dcdce1740eab344aa8411a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
