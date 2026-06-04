@@ -1,0 +1,162 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1de0572_770733c6",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T10:47:48Z",
+      "side": 1,
+      "message": "Suggest True if WebRTC is actively sending near estimated link capacity (not in ALR).",
+      "range": {
+        "startLine": 278,
+        "startChar": 17,
+        "endLine": 278,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5efe7e15_40392168",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/network_types.h",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  // True if WebRTC is actively sending near estimated link capacity (not in\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a7e047_c197e6be",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T10:47:48Z",
+      "side": 1,
+      "message": "suggest rename is_bandwidth_limited",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5bc51fd8_1b0f29cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/network_types.h",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "  bool is_bandwidth_limited \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c392051_88462f69",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T10:47:48Z",
+      "side": 1,
+      "message": "change default value to true since both GoogCC and Scream start as not in alr.",
+      "fixSuggestions": [
+        {
+          "fixId": "ad1108e8_de9a5bc2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/network_types.h",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "  bool is_bwe_limited \u003d true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38ce336_c0eb9058",
+        "filename": "modules/congestion_controller/goog_cc/goog_cc_network_control_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T10:47:48Z",
+      "side": 1,
+      "message": "remove (void) cast",
+      "range": {
+        "startLine": 1041,
+        "startChar": 3,
+        "endLine": 1041,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cd6c507_d0954a58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/goog_cc/goog_cc_network_control_unittest.cc",
+              "range": {
+                "startLine": 1041,
+                "startChar": 0,
+                "endLine": 1042,
+                "endChar": 0
+              },
+              "replacement": "  controller-\u003eOnSentPacket(sent_packet);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
