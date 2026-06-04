@@ -16,6 +16,23 @@
       "message": "the 2026 broom is better than the one we used in previous years.\n\nThere are some things which I believe are pointers, should I try to assert them as NotNull?",
       "revId": "8a7f59fe3a3a566b35894c3c2824890690643a9a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e0b75f_872ad5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-04T19:10:30Z",
+      "side": 1,
+      "message": "You asked for it!",
+      "revId": "8a7f59fe3a3a566b35894c3c2824890690643a9a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
