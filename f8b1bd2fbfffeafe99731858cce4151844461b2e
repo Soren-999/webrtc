@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be96590d_582f9573",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-04T09:16:57Z",
+      "side": 1,
+      "message": "It will be tricky to create Sframe encrypter/decrypter in advance since we don\u0027t know what keys suite we will be using before the call on Create. (same with the sframe mode).",
+      "parentUuid": "36543772_2ec185f1",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11969956_b6a28339",
         "filename": "modules/sframe/BUILD.gn",
         "patchSetId": 9
