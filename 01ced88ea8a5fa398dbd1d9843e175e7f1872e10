@@ -39,6 +39,30 @@
       },
       "revId": "01ced88ea8a5fa398dbd1d9843e175e7f1872e10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5abf352_d18f651a",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T08:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81e70e8_e78b9bf8",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 77
+      },
+      "revId": "01ced88ea8a5fa398dbd1d9843e175e7f1872e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
