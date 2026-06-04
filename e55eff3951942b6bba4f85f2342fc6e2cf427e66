@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c0ae18_30f79783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-04T12:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46b23cf_2b8df48c",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "e55eff3951942b6bba4f85f2342fc6e2cf427e66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d325fbd1_1bbe8517",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-06-04T11:45:12Z",
       "side": 1,
       "message": "can you please reorder this line to keep alhpabetical order",
+      "revId": "e55eff3951942b6bba4f85f2342fc6e2cf427e66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874d7b25_aaa03aa4",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-04T12:20:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d325fbd1_1bbe8517",
       "revId": "e55eff3951942b6bba4f85f2342fc6e2cf427e66",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
