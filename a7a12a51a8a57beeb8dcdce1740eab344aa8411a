@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7dc707_e583fec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-04T13:21:25Z",
+      "side": 1,
+      "message": "Could we limit the scope of noparent to only 1 or 2 files, maybe just rtcstats_objects.h ?\n\nThis is done for webrtc_sdp.cc in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/OWNERS.",
+      "parentUuid": "ba8309fd_1ed7d3e2",
+      "revId": "a7a12a51a8a57beeb8dcdce1740eab344aa8411a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "237fea8a_9a562efe",
