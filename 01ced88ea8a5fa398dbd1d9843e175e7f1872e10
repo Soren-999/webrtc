@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "01ced88ea8a5fa398dbd1d9843e175e7f1872e10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81e70e8_e78b9bf8",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_bwe.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-06-04T08:24:52Z",
+      "side": 1,
+      "message": "I\u0027d prefer setting the title here (for consistency with the other plots)",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 77
+      },
+      "revId": "01ced88ea8a5fa398dbd1d9843e175e7f1872e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
