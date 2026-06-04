@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24dc780a_368a9d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T12:59:11Z",
+      "side": 1,
+      "message": "Seems I forgot to ask you to review this one.",
+      "revId": "0a16d69e81018d5fe4c2083272cdcc5c6abbec04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
