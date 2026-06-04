@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59d7ae2_f296d340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-06-04T07:51:36Z",
+      "side": 1,
+      "message": "The bug was approved for M144 LTS. So, we can land this CL to M144 branch.",
+      "revId": "6869ec7de93402e0d76bedac8ff7d7d9a7f97e8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
