@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b1f71e_7465792d",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T12:24:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1de0572_770733c6",
+      "range": {
+        "startLine": 278,
+        "startChar": 17,
+        "endLine": 278,
+        "endChar": 23
+      },
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47a7e047_c197e6be",
@@ -118,6 +142,48 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "045d33fc_b47bcabb",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T12:24:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9c392051_88462f69",
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b8f08b_cde4b818",
+        "filename": "api/transport/network_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T12:24:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47a7e047_c197e6be",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 21
+      },
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b38ce336_c0eb9058",
@@ -155,6 +221,30 @@
           ]
         }
       ],
+      "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6e3786_5173e7f2",
+        "filename": "modules/congestion_controller/goog_cc/goog_cc_network_control_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-04T12:24:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b38ce336_c0eb9058",
+      "range": {
+        "startLine": 1041,
+        "startChar": 3,
+        "endLine": 1041,
+        "endChar": 7
+      },
       "revId": "4a64b189fd95b73cdef2a603d918b79184202c61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
