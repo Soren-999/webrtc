@@ -16,6 +16,154 @@
       "message": "boivie@ found me a nice race condition!",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15824df_fb9e3795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:26:57Z",
+      "side": 1,
+      "message": "A faster and perhaps safer out would be to not do SNAP on subsequent negotiations.\nIt seems like a relatively rare situation to have happen.",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77891fda_1efdf76d",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:26:57Z",
+      "side": 1,
+      "message": "You can use the short form of WaitUntil.",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cea4ff_0ce9c79f",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:26:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this wait is required for the test to work.",
+      "fixSuggestions": [
+        {
+          "fixId": "c069b68e_3baaacdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 971,
+                "startChar": 0,
+                "endLine": 972,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27557096_c4b7c708",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:26:57Z",
+      "side": 1,
+      "message": "what error is this EXPECT checking for?",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6a0168_ab395329",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:26:57Z",
+      "side": 1,
+      "message": "EXPECT_THAT(captured_answer, Not(IsEmpty()));",
+      "fixSuggestions": [
+        {
+          "fixId": "f657d511_00780839",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::IsEmpty;\n"
+            },
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 984,
+                "startChar": 0,
+                "endLine": 985,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(captured_answer, Not(IsEmpty()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ed8a55_6c5abded",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-04T13:26:57Z",
+      "side": 1,
+      "message": "Add a test for what happens if there\u0027s too much buffered data?",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
