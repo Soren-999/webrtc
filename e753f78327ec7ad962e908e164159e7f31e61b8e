@@ -70,6 +70,30 @@
       },
       "revId": "e753f78327ec7ad962e908e164159e7f31e61b8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0fa12a_e0fabb59",
+        "filename": "test/pc/e2e/analyzer/video/dvqa/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-06-04T14:15:14Z",
+      "side": 1,
+      "message": "Ah, thanks. This was visibility. I got confused.",
+      "parentUuid": "dc05714f_22a710e3",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "e753f78327ec7ad962e908e164159e7f31e61b8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
