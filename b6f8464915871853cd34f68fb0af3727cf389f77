@@ -34,6 +34,24 @@
       "parentUuid": "a008d50e_ffa8c260",
       "revId": "b6f8464915871853cd34f68fb0af3727cf389f77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08894115_73d1ab00",
+        "filename": "rtc_base/ssl_fingerprint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-05T12:31:44Z",
+      "side": 1,
+      "message": "I like the idea of [[deprecated]] saying \"I have cleaned up all the usages in my own codebase, now you should clean up yours\". Allowing _DEPRECATE_ to not mean [[deprecated]] is confusing.\n\nI\u0027m in sympathy with the idea that we should not try to enforce non-deprecation across codebases - so patching Chromium to accept deprecated functions in webrtc or other third party dependencies is reasonable. But that should, in my opinion, apply equally to [[deprecated]] and ABSL_DEPRECATE_AND_INLINE.\n\nNot a hill I\u0027m willing to die on - I can live with the dissonance. But that doesn\u0027t mean I agree it\u0027s right.",
+      "parentUuid": "0381d56b_98afc8c7",
+      "revId": "b6f8464915871853cd34f68fb0af3727cf389f77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
