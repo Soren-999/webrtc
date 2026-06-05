@@ -142,6 +142,7 @@ if (rtc_include_tests) {
       ":webrtc_nonparallel_tests",
       "//call:call_tests",
       "//call/adaptation:resource_adaptation_tests",
+      "//modules:modules_unittests",
       "//pc:peerconnection_unittests",
       "//test:test_support_unittests",
       "//video:video_tests",

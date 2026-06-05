@@ -1099,9 +1099,7 @@ if (rtc_include_tests) {
     }
   }
 
-  rtc_library("video_coding_unittests") {
-    testonly = true
-
+  rtc_cc_test("video_coding_unittests") {
     sources = [
       "chain_diff_calculator_unittest.cc",
       "codecs/test/videocodec_test_fixture_config_unittest.cc",

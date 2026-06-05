@@ -129,8 +129,7 @@ rtc_library("timing_module") {
   ]
 }
 
-rtc_library("timing_unittests") {
-  testonly = true
+rtc_cc_test("timing_unittests") {
   sources = [
     "decode_time_percentile_filter_unittest.cc",
     "default_video_jitter_timing_unittest.cc",

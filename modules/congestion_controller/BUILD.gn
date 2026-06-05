@@ -42,9 +42,7 @@ rtc_library("congestion_controller") {
 }
 
 if (rtc_include_tests) {
-  rtc_library("congestion_controller_unittests") {
-    testonly = true
-
+  rtc_cc_test("congestion_controller_unittests") {
     sources = [
       "receive_side_congestion_controller_unittest.cc",
       "remb_throttler_unittest.cc",
