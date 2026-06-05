@@ -103,7 +103,7 @@
       },
       'system_wrappers_unittests': {},
       'test_support_unittests': {
-        'mixins': ['shards-2'],
+        'mixins': ['shards-4'],
       },
       'tools_unittests': {},
       'video_adaptation_tests': {},
