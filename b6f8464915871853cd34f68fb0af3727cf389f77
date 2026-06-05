@@ -16,6 +16,24 @@
       "message": "This is the kind of change that makes me think that removing [[deprecated]] from ABSL_DEPRECATE_AND_INLINE was not a Good Thing. It doesn\u0027t do what it says on the label any more.",
       "revId": "b6f8464915871853cd34f68fb0af3727cf389f77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0381d56b_98afc8c7",
+        "filename": "rtc_base/ssl_fingerprint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T11:30:55Z",
+      "side": 1,
+      "message": "I disagree.\n\nEven within WebRTC it allows to first mark symbols \"deprecated\" and only in next change update all usages in WebRTC - split between this change and https://webrtc-review.git.corp.google.com/c/src/+/476743 was intentional.\n\nI think it is not right thing to generate errors when deprecated code is used as that defeats the purpose of deprecated keyword. And that what triggered patching ABSL_DEPRECATE_AND_INLINE in chromium (in vanilla abseil this keyword still deprecates symbols).\n\nThe main reason why it was patched wasn\u0027t WebRTC, but it was done to make it simpler to roll abseil into chromium. Right now almost every roll we have to add extra patch to undo deprecations done by abseil because some third libraries in chromium are old enough to still use old symbols in abseil.\ne.g. https://chromium-review.git.corp.google.com/c/chromium/src/+/7876407/6/third_party/abseil-cpp/patches/0001-Undeprecate-deprecated.patch\n\nIMHO, chromium is too strict regarding usage of deprecated code - it demands that deprecated symbols to be cleaned up immediately, which is not feasible when rolling one third party library used by other third party libraries.\n\n(or may be deprecation keyword itself is not flexible, may be deprecation should have more phases than two, or have some other ways to apply selectively)",
+      "parentUuid": "a008d50e_ffa8c260",
+      "revId": "b6f8464915871853cd34f68fb0af3727cf389f77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
