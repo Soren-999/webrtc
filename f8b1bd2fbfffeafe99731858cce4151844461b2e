@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e3e96ac_9167a3f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-05T14:25:19Z",
+      "side": 1,
+      "message": "My understanding is that media pipelines are still using worker thread (didnt know about the plan to move most of things to network thread). Since worker thread is not gone yet, i think for now i need to keep using it right? With a note that it should be changed to network in the future? So that encryption/decryption of each frame/packet didnt require thread hops",
+      "parentUuid": "0a214a20_c1858bef",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad44c84d_984957ae",
         "filename": "media/base/fake_media_engine.h",
         "patchSetId": 9
