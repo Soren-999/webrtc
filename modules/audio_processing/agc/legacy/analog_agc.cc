@@ -18,6 +18,7 @@
  */
 
 #include <span>
+#include <array>
 #include "modules/audio_processing/agc/legacy/analog_agc.h"
 
 #include <cstdint>
@@ -92,7 +93,7 @@ const size_t kNumSubframes = 10;
  * fprintf(1, '\t%i, %i, %i, %i,\n', round(10.^(linspace(0,10,32)/20) * 2^12));
  */
 /* Q12 */
-const uint16_t kGainTableAnalog[GAIN_TBL_LEN] = {
+const std::array<uint16_t, GAIN_TBL_LEN> kGainTableAnalog = {
     4096, 4251, 4412, 4579,  4752,  4932,  5118,  5312,  5513,  5722, 5938,
     6163, 6396, 6638, 6889,  7150,  7420,  7701,  7992,  8295,  8609, 8934,
     9273, 9623, 9987, 10365, 10758, 11165, 11587, 12025, 12480, 12953};
