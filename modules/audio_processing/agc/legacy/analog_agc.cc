@@ -17,6 +17,7 @@
  *
  */
 
+#include <span>
 #include "modules/audio_processing/agc/legacy/analog_agc.h"
 
 #include <cstdint>
@@ -946,7 +947,7 @@ int WebRtcAgc_Analyze(void* agcInst,
                       int32_t* outMicLevel,
                       int16_t echo,
                       uint8_t* saturationWarning,
-                      int32_t gains[11]) {
+                      std::span<int32_t, 11> gains) {
   LegacyAgc* stt = reinterpret_cast<LegacyAgc*>(agcInst);
 
   if (stt == nullptr) {

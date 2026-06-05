@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <span>
 #include "modules/audio_processing/agc/legacy/digital_agc.h"
 
 #include <cstdint>
@@ -277,7 +278,7 @@ int32_t WebRtcAgc_ComputeDigitalGains(DigitalAgc* stt,
                                       size_t /* num_bands */,
                                       uint32_t FS,
                                       int16_t lowlevelSignal,
-                                      int32_t gains[11]) {
+                                      std::span<int32_t, 11> gains) {
   int32_t tmp32;
   int32_t env[10];
   int32_t max_nrg;

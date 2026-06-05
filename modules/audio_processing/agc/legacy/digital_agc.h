@@ -14,6 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include <span>
+
 namespace webrtc {
 
 typedef struct {
@@ -47,7 +49,7 @@ int32_t WebRtcAgc_ComputeDigitalGains(DigitalAgc* digitalAgcInst,
                                       size_t num_bands,
                                       uint32_t FS,
                                       int16_t lowLevelSignal,
-                                      int32_t gains[11]);
+                                      std::span<int32_t, 11> gains);
 
 int32_t WebRtcAgc_ApplyDigitalGains(const int32_t gains[11],
                                     size_t num_bands,

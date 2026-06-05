@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <span>
+
 namespace webrtc {
 
 enum {
@@ -158,7 +160,7 @@ int WebRtcAgc_Analyze(void* agcInst,
                       int32_t* outMicLevel,
                       int16_t echo,
                       uint8_t* saturationWarning,
-                      int32_t gains[11]);
+                      std::span<int32_t, 11> gains);
 
 /*
  * This function processes a 10 ms frame by applying precomputed digital gains.

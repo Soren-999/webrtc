@@ -47,7 +47,7 @@ int16_t MapSetting(GainControl::Mode mode) {
 
 // Applies the sub-frame `gains` to all the bands in `out` and clamps the output
 // in the signed 16 bit range.
-void ApplyDigitalGain(const int32_t gains[11],
+void ApplyDigitalGain(std::span<const int32_t, 11> gains,
                       size_t num_bands,
                       float* const* out) {
   constexpr float kScaling = 1.f / 65536.f;
@@ -91,7 +91,7 @@ struct GainControlImpl::MonoAgcState {
 
   MonoAgcState(const MonoAgcState&) = delete;
   MonoAgcState& operator=(const MonoAgcState&) = delete;
-  int32_t gains[11];
+  std::array<int32_t, 11> gains;
   Handle* state;
 };
 
