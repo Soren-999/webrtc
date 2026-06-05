@@ -21,6 +21,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include "common_audio/third_party/ooura/fft_size_128/ooura_fft.h"
 
 #include "common_audio/third_party/ooura/fft_size_128/ooura_fft_tables_common.h"
@@ -488,7 +489,7 @@ void OouraFft::bitrv2_128(float* a) const {
   unsigned int j, j1, k, k1;
   float xr, xi, yr, yi;
 
-  const int ip[4] = {0, 64, 32, 96};
+  const std::array<int, 4> ip = {0, 64, 32, 96};
   for (k = 0; k < 4; k++) {
     for (j = 0; j < k; j++) {
       j1 = 2 * j + ip[k];
