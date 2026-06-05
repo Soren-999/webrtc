@@ -54,17 +54,18 @@
                     _preferredEncrypted];
 }
 
-- (webrtc::RtpHeaderExtensionCapability)nativeRtpHeaderExtensionCapability {
-  webrtc::RtpHeaderExtensionCapability rtpHeaderExtensionCapability;
-  rtpHeaderExtensionCapability.uri = [NSString stdStringForString:_uri];
-  if (_preferredId != nil) {
-    rtpHeaderExtensionCapability.preferred_id =
-        std::optional<webrtc::RtpHeaderExtensionId>(_preferredId.intValue);
-  }
-  rtpHeaderExtensionCapability.preferred_encrypt = _preferredEncrypted;
-  rtpHeaderExtensionCapability.direction = [RTC_OBJC_TYPE(RTCRtpTransceiver)
-      nativeRtpTransceiverDirectionFromDirection:_direction];
-  return rtpHeaderExtensionCapability;
+webrtc::RtpTransceiverDirection direction = [RTC_OBJC_TYPE(RTCRtpTransceiver)
+    nativeRtpTransceiverDirectionFromDirection:_direction];
+if (_preferredId != nil) {
+  return webrtc::RtpHeaderExtensionCapability(
+      [NSString stdStringForString:_uri],
+      webrtc::RtpHeaderExtensionId(_preferredId.intValue),
+      _preferredEncrypted,
+      direction);
+} else {
+  return webrtc::RtpHeaderExtensionCapability(
+      [NSString stdStringForString:_uri], _preferredEncrypted, direction);
+}
 }
 
 @end

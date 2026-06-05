@@ -152,10 +152,10 @@ TEST(RtpParametersConversionTest, ToRtpCapabilities) {
   Codec rtx = CreateVideoRtxCodec(014, 101);
   Codec rtx2 = CreateVideoRtxCodec(105, 109);
 
-  RtpCapabilities capabilities =
-      ToRtpCapabilities({vp8, ulpfec, rtx, rtx2},
-                        {RtpExtension("uri", RtpHeaderExtensionId(1)),
-                         RtpExtension("uri2", RtpHeaderExtensionId(3))});
+  RtpCapabilities capabilities = ToRtpCapabilities(
+      {vp8, ulpfec, rtx, rtx2},
+      {RtpHeaderExtensionCapability("uri", RtpHeaderExtensionId(1)),
+       RtpHeaderExtensionCapability("uri2", RtpHeaderExtensionId(3))});
   ASSERT_EQ(3u, capabilities.codecs.size());
   EXPECT_EQ("VP8", capabilities.codecs[0].name);
   EXPECT_EQ("ulpfec", capabilities.codecs[1].name);
@@ -170,14 +170,15 @@ TEST(RtpParametersConversionTest, ToRtpCapabilities) {
             capabilities.header_extensions[1].preferred_id);
   EXPECT_EQ(0u, capabilities.fec.size());
 
-  capabilities =
-      ToRtpCapabilities({vp8, red, red2, ulpfec, rtx}, RtpHeaderExtensions());
+  capabilities = ToRtpCapabilities({vp8, red, red2, ulpfec, rtx},
+                                   std::vector<RtpHeaderExtensionCapability>());
   EXPECT_EQ(4u, capabilities.codecs.size());
   EXPECT_THAT(
       capabilities.fec,
       UnorderedElementsAre(FecMechanism::RED, FecMechanism::RED_AND_ULPFEC));
 
-  capabilities = ToRtpCapabilities({vp8, red, flexfec}, RtpHeaderExtensions());
+  capabilities = ToRtpCapabilities({vp8, red, flexfec},
+                                   std::vector<RtpHeaderExtensionCapability>());
   EXPECT_EQ(3u, capabilities.codecs.size());
   EXPECT_THAT(capabilities.fec,
               UnorderedElementsAre(FecMechanism::RED, FecMechanism::FLEXFEC));
