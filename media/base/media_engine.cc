@@ -78,14 +78,28 @@ RtpParameters CreateRtpParametersWithEncodings(StreamParams sp) {
   return parameters;
 }
 
+std::vector<RtpHeaderExtensionCapability>
+GetDefaultEnabledRtpHeaderCapabilities(
+    const RtpHeaderExtensionQueryInterface& query_interface,
+    const FieldTrialsView* field_trials) {
+  std::vector<RtpHeaderExtensionCapability> extensions;
+  for (const RtpHeaderExtensionCapability& entry :
+       query_interface.GetRtpHeaderExtensions(field_trials)) {
+    if (entry.direction != RtpTransceiverDirection::kStopped)
+      extensions.push_back(entry);
+  }
+  return extensions;
+}
+
 std::vector<RtpExtension> GetDefaultEnabledRtpHeaderExtensions(
     const RtpHeaderExtensionQueryInterface& query_interface,
     const FieldTrialsView* field_trials) {
   std::vector<RtpExtension> extensions;
-  for (const auto& entry :
-       query_interface.GetRtpHeaderExtensions(field_trials)) {
-    if (entry.direction != RtpTransceiverDirection::kStopped)
+  for (const RtpHeaderExtensionCapability& entry :
+       GetDefaultEnabledRtpHeaderCapabilities(query_interface, field_trials)) {
+    if (entry.preferred_id.has_value()) {
       extensions.emplace_back(entry.uri, *entry.preferred_id);
+    }
   }
   return extensions;
 }

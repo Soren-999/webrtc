@@ -16,7 +16,6 @@
 
 #include "api/rtp_parameters.h"
 #include "media/base/codec.h"
-#include "pc/session_description.h"
 
 namespace webrtc {
 
@@ -39,7 +38,7 @@ RtpCodecCapability ToRtpCodecCapability(const Codec& cricket_codec);
 
 RtpCapabilities ToRtpCapabilities(
     const std::vector<Codec>& cricket_codecs,
-    const RtpHeaderExtensions& cricket_extensions);
+    const std::vector<RtpHeaderExtensionCapability>& extensions);
 
 }  // namespace webrtc
 
