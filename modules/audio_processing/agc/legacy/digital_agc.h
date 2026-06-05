@@ -55,7 +55,7 @@ int32_t WebRtcAgc_ApplyDigitalGains(std::span<const int32_t, 11> gains,
                                     size_t num_bands,
                                     uint32_t FS,
                                     std::span<const int16_t *const> in_near,
-                                    int16_t* const* out);
+                                    std::span<int16_t *const> out);
 
 int32_t WebRtcAgc_AddFarendToDigital(DigitalAgc* digitalAgcInst,
                                      const int16_t* inFar,

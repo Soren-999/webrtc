@@ -183,7 +183,7 @@ int WebRtcAgc_Process(const void* agcInst,
                       std::span<const int32_t, 11> gains,
                       std::span<const int16_t *const> in_near,
                       size_t num_bands,
-                      int16_t* const* out);
+                      std::span<int16_t *const> out);
 
 /*
  * This function sets the config parameters (targetLevelDbfs,
