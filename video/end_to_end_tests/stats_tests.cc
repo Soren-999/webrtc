@@ -544,15 +544,14 @@ TEST_F(StatsEndToEndTest, MAYBE_ContentTypeSwitches) {
 
   metrics::Reset();
 
-  CallConfig send_config = SendCallConfig();
-  test.ModifySenderBitrateConfig(&send_config.bitrate_config);
-  CallConfig recv_config = RecvCallConfig();
-  test.ModifyReceiverBitrateConfig(&recv_config.bitrate_config);
-
   VideoEncoderConfig encoder_config_with_screenshare;
 
-  SendTask(task_queue(), [this, &test, &send_config, &recv_config,
-                          &encoder_config_with_screenshare]() {
+  SendTask(task_queue(), [this, &test, &encoder_config_with_screenshare]() {
+    CallConfig send_config = SendCallConfig();
+    test.ModifySenderBitrateConfig(&send_config.bitrate_config);
+    CallConfig recv_config = RecvCallConfig();
+    test.ModifyReceiverBitrateConfig(&recv_config.bitrate_config);
+
     CreateSenderCall(std::move(send_config));
     CreateReceiverCall(std::move(recv_config));
     CreateReceiveTransport(test.GetReceiveTransportConfig(), &test);

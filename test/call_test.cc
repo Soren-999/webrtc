@@ -260,7 +260,8 @@ void CallTest::RunBaseTest(BaseTest* test) {
 }
 
 CallConfig CallTest::SendCallConfig() const {
-  CallConfig sender_config(send_env_, network_thread_.get());
+  CallConfig sender_config(send_env_, TaskQueueBase::Current(),
+                           network_thread_.get());
   sender_config.network_state_predictor_factory =
       network_state_predictor_factory_.get();
   sender_config.network_controller_factory = network_controller_factory_.get();
@@ -268,7 +269,7 @@ CallConfig CallTest::SendCallConfig() const {
 }
 
 CallConfig CallTest::RecvCallConfig() const {
-  return CallConfig(recv_env_, network_thread_.get());
+  return CallConfig(recv_env_, TaskQueueBase::Current(), network_thread_.get());
 }
 
 void CallTest::CreateCalls() {
