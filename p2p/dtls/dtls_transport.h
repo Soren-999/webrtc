@@ -259,7 +259,7 @@ class DtlsTransportInternalImpl : public DtlsTransportInternal {
 
   std::string ToString() const {
     const std::array<absl::string_view, 2> RECEIVING_ABBREV = {"_", "R"};
-    const absl::string_view WRITABLE_ABBREV[2] = {"_", "W"};
+    const std::array<absl::string_view, 2> WRITABLE_ABBREV = {"_", "W"};
     StringBuilder sb;
     sb << "DtlsTransport[" << transport_name() << "|" << component_ << "|"
        << RECEIVING_ABBREV[receiving()] << WRITABLE_ABBREV[writable()] << "]";
