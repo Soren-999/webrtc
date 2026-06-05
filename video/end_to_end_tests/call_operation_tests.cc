@@ -32,7 +32,7 @@ namespace webrtc {
 class CallOperationEndToEndTest : public test::CallTest {};
 
 TEST_F(CallOperationEndToEndTest, ReceiverCanBeStartedTwice) {
-  CreateCalls();
+  CreateCalls(TaskQueueBase::Current());
 
   test::NullTransport transport;
   CreateSendConfig(1, 0, 0, &transport);
@@ -47,7 +47,7 @@ TEST_F(CallOperationEndToEndTest, ReceiverCanBeStartedTwice) {
 }
 
 TEST_F(CallOperationEndToEndTest, ReceiverCanBeStoppedTwice) {
-  CreateCalls();
+  CreateCalls(TaskQueueBase::Current());
 
   test::NullTransport transport;
   CreateSendConfig(1, 0, 0, &transport);
@@ -62,7 +62,7 @@ TEST_F(CallOperationEndToEndTest, ReceiverCanBeStoppedTwice) {
 }
 
 TEST_F(CallOperationEndToEndTest, ReceiverCanBeStoppedAndRestarted) {
-  CreateCalls();
+  CreateCalls(TaskQueueBase::Current());
 
   test::NullTransport transport;
   CreateSendConfig(1, 0, 0, &transport);
