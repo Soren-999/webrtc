@@ -46,7 +46,7 @@ namespace {
 const int16_t kSlope1[8] = {21793, 12517, 7189, 4129, 2372, 1362, 472, 78};
 
 /* The offset in Q14 */
-const int16_t kOffset1[8] = {25395, 23911, 22206, 20737,
+const std::array<int16_t, 8> kOffset1 = {25395, 23911, 22206, 20737,
                              19612, 18805, 17951, 17367};
 
 /* The slope of in Q13*/
