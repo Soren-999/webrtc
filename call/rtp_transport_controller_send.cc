@@ -98,14 +98,16 @@ TargetRateConstraints ConvertConstraints(const BitrateConstraints& contraints,
 RtpTransportControllerSend::RtpTransportControllerSend(
     const RtpTransportConfig& config)
     : env_(config.env),
-      task_queue_(TaskQueueBase::Current()),
+      sequence_checker_(config.worker_thread),
+      task_queue_(config.worker_thread),
       bitrate_configurator_(config.bitrate_config),
       pacer_started_(false),
       pacer_(&env_.clock(),
              &packet_router_,
              env_.field_trials(),
              TimeDelta::Millis(5),
-             3),
+             3,
+             task_queue_),
       observer_(nullptr),
       controller_factory_override_(config.network_controller_factory),
       process_interval_(TimeDelta::PlusInfinity()),
@@ -120,6 +122,7 @@ RtpTransportControllerSend::RtpTransportControllerSend(
       congestion_window_size_(DataSize::PlusInfinity()),
       is_congested_(false),
       retransmission_rate_limiter_(&env_.clock(), kRetransmitWindowSizeMs) {
+  RTC_DCHECK(task_queue_);
   initial_config_.constraints =
       ConvertConstraints(config.bitrate_config, &env_.clock());
   initial_config_.default_pacing_time_window =
