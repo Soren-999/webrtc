@@ -50,6 +50,23 @@
       "message": "LGTM",
       "revId": "ef357bc777f999dc232d8b9ba5f010f273a363ad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edded207_ec27de9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-05T07:37:08Z",
+      "side": 1,
+      "message": "I think good practice when patching with fixes is to first upload the virgin patch (which will error) and then upload the version with changes, so that changes are easily inspectible. That may have been difficult to do here.\n\nApproving anyway.",
+      "revId": "ef357bc777f999dc232d8b9ba5f010f273a363ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
