@@ -545,8 +545,10 @@ TEST_F(StatsEndToEndTest, MAYBE_ContentTypeSwitches) {
   metrics::Reset();
 
   CallConfig send_config = SendCallConfig();
+  send_config.worker_task_queue = task_queue();
   test.ModifySenderBitrateConfig(&send_config.bitrate_config);
   CallConfig recv_config = RecvCallConfig();
+  recv_config.worker_task_queue = task_queue();
   test.ModifyReceiverBitrateConfig(&recv_config.bitrate_config);
 
   VideoEncoderConfig encoder_config_with_screenshare;

@@ -85,7 +85,8 @@ class ChannelSendTest : public ::testing::Test {
             {.field_trials = &field_trials_, .time = &time_controller_})),
         transport_controller_(
             RtpTransportConfig{.env = env_,
-                               .bitrate_config = GetBitrateConfig()}) {
+                               .bitrate_config = GetBitrateConfig(),
+                               .worker_thread = TaskQueueBase::Current()}) {
     channel_ = voe::CreateChannelSend(env_, &transport_, nullptr, nullptr,
                                       crypto_options_, false, kRtcpIntervalMs,
                                       kSsrc, nullptr, &transport_controller_);
