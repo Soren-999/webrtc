@@ -94,6 +94,30 @@
       },
       "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9e6314_13c1bb0d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-05T10:55:54Z",
+      "side": 0,
+      "message": "The changes that remove the calls to SetOptions have now landed separately.",
+      "parentUuid": "38b517fa_7c0e7d45",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 11
+      },
+      "revId": "a5c033d09da9636bbfdcd7cbdf22cf6058cf50ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
