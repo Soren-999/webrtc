@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a008d50e_ffa8c260",
+        "filename": "rtc_base/ssl_fingerprint.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-05T11:14:49Z",
+      "side": 1,
+      "message": "This is the kind of change that makes me think that removing [[deprecated]] from ABSL_DEPRECATE_AND_INLINE was not a Good Thing. It doesn\u0027t do what it says on the label any more.",
+      "revId": "b6f8464915871853cd34f68fb0af3727cf389f77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
