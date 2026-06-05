@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b568c7_7e3ce2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-05T10:57:06Z",
+      "side": 1,
+      "message": "Just a heads up that this field trial may be removed in the near future.",
+      "revId": "1a9de8a6d56446b9c9de9383f1826e61617e17a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
