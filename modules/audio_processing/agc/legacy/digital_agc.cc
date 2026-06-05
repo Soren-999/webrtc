@@ -480,7 +480,7 @@ int32_t WebRtcAgc_ComputeDigitalGains(DigitalAgc* stt,
 int32_t WebRtcAgc_ApplyDigitalGains(std::span<const int32_t, 11> gains,
                                     size_t num_bands,
                                     uint32_t FS,
-                                    const int16_t* const* in_near,
+                                    std::span<const int16_t *const> in_near,
                                     int16_t* const* out) {
   // Apply gain
   // handle first sub frame separately

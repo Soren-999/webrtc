@@ -181,7 +181,7 @@ int WebRtcAgc_Analyze(void* agcInst,
  */
 int WebRtcAgc_Process(const void* agcInst,
                       std::span<const int32_t, 11> gains,
-                      const int16_t* const* in_near,
+                      std::span<const int16_t *const> in_near,
                       size_t num_bands,
                       int16_t* const* out);
 
