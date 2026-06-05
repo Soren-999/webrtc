@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c44bfe_d78d5f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T09:31:19Z",
+      "side": 1,
+      "message": "would like to eventually remove the merged class too, it doesn\u0027t have much usage already, but one step at a time.",
+      "revId": "8addd6fd189da8a21bb1b81e9150948788f7020a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
