@@ -28,6 +28,7 @@
 #include "absl/algorithm/algorithm.h"
 #include "absl/algorithm/container.h"
 #include "absl/base/nullability.h"
+#include "absl/cleanup/cleanup.h"
 #include "absl/functional/any_invocable.h"
 #include "absl/functional/bind_front.h"
 #include "absl/strings/match.h"
@@ -90,6 +91,7 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 #include "rtc_base/dscp.h"
 #include "rtc_base/experiments/struct_parameters_parser.h"
 #include "rtc_base/logging.h"
@@ -2201,6 +2203,32 @@ WebRtcVoiceReceiveChannel::~WebRtcVoiceReceiveChannel() {
   }
 }
 
+void WebRtcVoiceReceiveChannel::SetReceiveSsrcs_n(
+    const flat_set<uint32_t>& ssrcs) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  ssrcs_n_.insert(ssrcs.begin(), ssrcs.end());
+  std::erase_if(unsignaled_recv_ssrcs_n_,
+                [&](uint32_t ssrc) { return ssrcs.contains(ssrc); });
+}
+
+void WebRtcVoiceReceiveChannel::ClearReceiveSinks_n(
+    std::optional<std::vector<uint32_t>> ssrcs) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+  if (!ssrcs.has_value()) {
+    for (uint32_t ssrc : ssrcs_n_) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+    }
+    ssrcs_n_.clear();
+    unsignaled_recv_ssrcs_n_.clear();  // Reset mirrored list
+  } else {
+    for (uint32_t ssrc : *ssrcs) {
+      call_->DestroyAudioReceiveStreamNetworkState(ssrc);
+      ssrcs_n_.erase(ssrc);
+      std::erase(unsignaled_recv_ssrcs_n_, ssrc);
+    }
+  }
+}
+
 bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
     const AudioReceiverParameters& params) {
   TRACE_EVENT0("webrtc", "WebRtcVoiceMediaChannel::SetReceiverParameters");
@@ -2460,6 +2488,7 @@ bool WebRtcVoiceReceiveChannel::RemoveRecvStream(uint32_t ssrc) {
   it->second->SetRawAudioSink(nullptr);
   delete it->second;
   recv_streams_.erase(it);
+
   return true;
 }
 
@@ -2604,17 +2633,74 @@ void WebRtcVoiceReceiveChannel::OnPacketReceived(RtpPacketReceived packet) {
 
 bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
     const RtpPacketReceived& packet) {
-  RTC_DCHECK_RUN_ON(worker_thread_);
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
   uint32_t ssrc = packet.Ssrc();
 
-  if (absl::c_linear_search(unsignaled_recv_ssrcs_, ssrc)) {
-    RTC_LOG(LS_INFO) << "Unsignaled stream already exists for SSRC=" << ssrc;
+  // If this SSRC is already tracked, return early
+  if (std::find(unsignaled_recv_ssrcs_n_.begin(),
+                unsignaled_recv_ssrcs_n_.end(),
+                ssrc) != unsignaled_recv_ssrcs_n_.end()) {
     return true;
+  }
+
+  unsignaled_recv_ssrcs_n_.push_back(ssrc);
+  ssrcs_n_.insert(ssrc);
+  std::optional<uint32_t> evicted_ssrc;
+
+  // If we exceed the limit, synchronously evict the oldest on the network
+  // thread, then remove it on the worker thread in
+  // `CreateDefaultReceiveStream_w`.
+  if (unsignaled_recv_ssrcs_n_.size() > kMaxUnsignaledRecvStreams) {
+    evicted_ssrc = unsignaled_recv_ssrcs_n_.front();
+    unsignaled_recv_ssrcs_n_.erase(unsignaled_recv_ssrcs_n_.begin());
+
+    // Synchronously unregister from demuxer and disconnect delegates
+    call_->DestroyAudioReceiveStreamNetworkState(*evicted_ssrc);
+    ssrcs_n_.erase(*evicted_ssrc);
+  }
+
+  if (worker_thread_->IsCurrent()) {
+    CreateDefaultReceiveStream_w(packet, evicted_ssrc);
+  } else {
+    worker_thread_->PostTask(
+        SafeTask(task_safety_.flag(), [this, packet, evicted_ssrc] {
+          CreateDefaultReceiveStream_w(packet, evicted_ssrc);
+        }));
+  }
+
+  return true;
+}
+
+void WebRtcVoiceReceiveChannel::CreateDefaultReceiveStream_w(
+    const RtpPacketReceived& packet,
+    std::optional<uint32_t> evicted_ssrc) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  // Deterministic RAII eviction cleanup under all exit paths
+  absl::Cleanup cleanup_eviction = [this, evicted_ssrc] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    if (evicted_ssrc.has_value()) {
+      RTC_DLOG(LS_INFO) << "Removing evicted unsignaled receive stream SSRC="
+                        << *evicted_ssrc;
+      RemoveRecvStream(*evicted_ssrc);
+    }
+    // Assert that stream size is safe AFTER eviction has been processed
+    RTC_DCHECK_LE(unsignaled_recv_ssrcs_.size(), kMaxUnsignaledRecvStreams);
+  };
+
+  uint32_t ssrc = packet.Ssrc();
+  if (recv_streams_.find(ssrc) != recv_streams_.end()) {
+    call_->network_thread()->PostTask(
+        SafeTask(network_thread_safety_, [this, packet] {
+          RTC_DCHECK_RUN_ON(&network_thread_checker_);
+          OnPacketReceived(packet);
+        }));
+    return;
   }
 
   // Create an unsignaled receive stream for this previously not received
   // ssrc. If there already is N unsignaled receive streams, delete the
   // oldest. See: https://bugs.chromium.org/p/webrtc/issues/detail?id=5208
+  RTC_DCHECK(!absl::c_linear_search(unsignaled_recv_ssrcs_, ssrc));
 
   // Add new stream.
   StreamParams sp = unsignaled_stream_params_;
@@ -2622,20 +2708,11 @@ bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
   RTC_LOG(LS_INFO) << "Creating unsignaled receive stream for SSRC=" << ssrc;
   if (!AddRecvStream(sp)) {
     RTC_LOG(LS_WARNING) << "Could not create unsignaled receive stream.";
-    return false;
+    return;
   }
   unsignaled_recv_ssrcs_.push_back(ssrc);
   RTC_HISTOGRAM_COUNTS_LINEAR("WebRTC.Audio.NumOfUnsignaledStreams",
                               unsignaled_recv_ssrcs_.size(), 1, 100, 101);
-
-  // Remove oldest unsignaled stream, if we have too many.
-  if (unsignaled_recv_ssrcs_.size() > kMaxUnsignaledRecvStreams) {
-    uint32_t remove_ssrc = unsignaled_recv_ssrcs_.front();
-    RTC_DLOG(LS_INFO) << "Removing unsignaled receive stream with SSRC="
-                      << remove_ssrc;
-    RemoveRecvStream(remove_ssrc);
-  }
-  RTC_DCHECK_GE(kMaxUnsignaledRecvStreams, unsignaled_recv_ssrcs_.size());
 
   SetOutputVolume(ssrc, default_recv_volume_);
   SetBaseMinimumPlayoutDelayMs(ssrc, default_recv_base_minimum_delay_ms_);
@@ -2657,7 +2734,12 @@ bool WebRtcVoiceReceiveChannel::MaybeCreateDefaultReceiveStream(
         new ProxySink(default_sink_.get()));
     SetRawAudioSink(ssrc, std::move(proxy_sink));
   }
-  return true;
+
+  call_->network_thread()->PostTask(
+      SafeTask(network_thread_safety_, [this, packet] {
+        RTC_DCHECK_RUN_ON(&network_thread_checker_);
+        OnPacketReceived(packet);
+      }));
 }
 
 bool WebRtcVoiceReceiveChannel::GetStats(VoiceMediaReceiveInfo* info,
@@ -2868,25 +2950,27 @@ bool WebRtcVoiceReceiveChannel::MaybeDeregisterUnsignaledRecvStream(
     uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   auto it = absl::c_find(unsignaled_recv_ssrcs_, ssrc);
-  if (it != unsignaled_recv_ssrcs_.end()) {
-    bool is_latest_unsignaled = (it == unsignaled_recv_ssrcs_.end() - 1);
-    unsignaled_recv_ssrcs_.erase(it);
-    if (default_sink_) {
-      // Detach the default sink from the deregistered stream. This is needed
-      // to prevent the ProxySink from holding a dangling pointer to the
-      // default_sink_.
-      SetRawAudioSink(ssrc, nullptr);
-      if (is_latest_unsignaled && !unsignaled_recv_ssrcs_.empty()) {
-        // The deregistered stream was the latest unsignaled stream, so it held
-        // the default sink. Since it was removed, we must pass the default sink
-        // to the *new* latest unsignaled stream via a new ProxySink.
-        std::unique_ptr<AudioSinkInterface> proxy_sink(
-            new ProxySink(default_sink_.get()));
-        SetRawAudioSink(unsignaled_recv_ssrcs_.back(), std::move(proxy_sink));
-      }
-    }
-    return true;
+  if (it == unsignaled_recv_ssrcs_.end()) {
+    return false;
   }
-  return false;
+
+  bool is_latest_unsignaled = (it == unsignaled_recv_ssrcs_.end() - 1);
+  unsignaled_recv_ssrcs_.erase(it);
+
+  if (default_sink_) {
+    // Detach the default sink from the deregistered stream. This is needed
+    // to prevent the ProxySink from holding a dangling pointer to the
+    // default_sink_.
+    SetRawAudioSink(ssrc, nullptr);
+    if (is_latest_unsignaled && !unsignaled_recv_ssrcs_.empty()) {
+      // The deregistered stream was the latest unsignaled stream, so it held
+      // the default sink. Since it was removed, we must pass the default sink
+      // to the *new* latest unsignaled stream via a new ProxySink.
+      std::unique_ptr<AudioSinkInterface> proxy_sink(
+          new ProxySink(default_sink_.get()));
+      SetRawAudioSink(unsignaled_recv_ssrcs_.back(), std::move(proxy_sink));
+    }
+  }
+  return true;
 }
 }  // namespace webrtc
