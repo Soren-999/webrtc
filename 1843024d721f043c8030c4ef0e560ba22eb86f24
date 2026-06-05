@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9df14b09_c1d0d2a8",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-05T07:46:34Z",
+      "side": 1,
+      "message": "Isn\u0027t it clearer to just wait for the state of the DTLS transport to be \"connected\"?",
+      "parentUuid": "71058827_0eb5ba73",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27557096_c4b7c708",
         "filename": "pc/data_channel_integrationtest.cc",
         "patchSetId": 7
@@ -270,6 +288,24 @@
       "side": 1,
       "message": "Tricky one... in the end this is resend behavior.",
       "parentUuid": "25ed8a55_6c5abded",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980af86f_657d48f9",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-05T07:46:34Z",
+      "side": 1,
+      "message": "Wouldn\u0027t just writing a ton of small packets (filling the SCTP cwnd) into the datachannel before phase 3 do it? (if the SCTP CWND allows more than kMaxEarlyReceivedPackets, that is)\n\nBasically either the overflow should either never happen or be covered by a test.",
+      "parentUuid": "2f6c9acc_c7b2115e",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
