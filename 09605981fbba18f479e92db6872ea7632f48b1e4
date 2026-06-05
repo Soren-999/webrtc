@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e993bf_ef48aa7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-05T14:17:00Z",
+      "side": 1,
+      "message": "Making the constructors the preferred way to create RtpHeaderExtensionCapability.\nRemoving the conversion to extension and back to capability was a net win.",
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
