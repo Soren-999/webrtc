@@ -75,9 +75,7 @@ if (rtc_include_tests && !build_with_chromium) {
       deps += [ "../resources:modules_tests_bundle_data" ]
     }
   }
-  rtc_test("modules_unittests") {
-    testonly = true
-    defines = []
+  rtc_cc_test("modules_unittests_shared_unittests") {
     sources = [ "module_common_types_public_unittest.cc" ]
 
     deps = [
@@ -85,6 +83,12 @@ if (rtc_include_tests && !build_with_chromium) {
       ":module_api_public",
       "../test:run_loop",
       "../test:test_support",
+    ]
+  }
+
+  rtc_test_suite("modules_unittests") {
+    tests = [
+      ":modules_unittests_shared_unittests",
       "audio_coding:audio_coding_unittests",
       "audio_device:audio_device_unittests",
       "audio_mixer:audio_mixer_unittests",
@@ -100,24 +104,10 @@ if (rtc_include_tests && !build_with_chromium) {
     ]
 
     if (rtc_enable_protobuf) {
-      deps += [ "audio_processing/aec3/neural_residual_echo_estimator:neural_residual_echo_estimator_unittest" ]
+      tests += [ "audio_processing/aec3/neural_residual_echo_estimator:neural_residual_echo_estimator_unittest" ]
     }
     if (rtc_desktop_capture_supported) {
-      deps += [ "desktop_capture:desktop_capture_unittests" ]
-    }
-
-    data_deps = [ "../resources:modules_unittests_data" ]
-
-    if (is_android) {
-      use_default_launcher = false
-      deps += [ "../sdk/android:libjingle_peerconnection_java" ]
-      shard_timeout = 900
-    }
-    if (is_ios) {
-      info_plist = "../test/ios/Info.plist"
-      deps += [ "../resources:modules_unittests_bundle_data" ]
-      configs += [ "..:common_objc" ]
-      ldflags = [ "-ObjC" ]
+      tests += [ "desktop_capture:desktop_capture_unittests" ]
     }
   }
 }

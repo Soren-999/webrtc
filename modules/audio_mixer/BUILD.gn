@@ -93,9 +93,7 @@ if (rtc_include_tests) {
     ]
   }
 
-  rtc_library("audio_mixer_unittests") {
-    testonly = true
-
+  rtc_cc_test("audio_mixer_unittests") {
     sources = [
       "audio_frame_manipulator_unittest.cc",
       "audio_mixer_impl_unittest.cc",

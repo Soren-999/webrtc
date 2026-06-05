@@ -72,9 +72,7 @@ rtc_library("interval_budget") {
 }
 
 if (rtc_include_tests) {
-  rtc_library("pacing_unittests") {
-    testonly = true
-
+  rtc_cc_test("pacing_unittests") {
     sources = [
       "bitrate_prober_unittest.cc",
       "interval_budget_unittest.cc",

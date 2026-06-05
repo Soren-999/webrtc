@@ -539,9 +539,7 @@ if (rtc_include_tests) {
     ]
   }
 
-  rtc_library("rtp_rtcp_unittests") {
-    testonly = true
-
+  rtc_cc_test("rtp_rtcp_unittests") {
     sources = [
       "source/absolute_capture_time_interpolator_unittest.cc",
       "source/absolute_capture_time_sender_unittest.cc",
