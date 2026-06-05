@@ -16,6 +16,357 @@
       "message": "Making the constructors the preferred way to create RtpHeaderExtensionCapability.\nRemoving the conversion to extension and back to capability was a net win.",
       "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2caf1f_6f4b19be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "first pass, but I\u0027ll need to recheck when I\u0027ll have better concentration.",
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ba4dec_82b777a0",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "prefer write type explicitly when traversing linear container (vector or span)",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8faa0ac_31ba7333",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_engine.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  for (const RtpHeaderExtensionCapability\u0026 entry :\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118d9271_406a12e4",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "though allowed, omitting {} is discouraged here:\n\nhttps://google.github.io/styleguide/cppguide.html#Formatting_Looping_Branching\n“For historical reasons, we allow, but discourage, one exception to the above rules: the curly braces for the controlled statement or the line breaks inside the curly braces may be omitted if as a result the entire statement appears on either a single line or on two lines.”",
+      "fixSuggestions": [
+        {
+          "fixId": "74657655_b9ce440c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_engine.cc",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    if (entry.direction !\u003d RtpTransceiverDirection::kStopped) {\n"
+            },
+            {
+              "path": "media/base/media_engine.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac0e3d9_080e4140",
+        "filename": "media/base/media_engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "tbh I\u0027m not comfortable passing field trials by pointer, but that is unrelated to this change.\n\n(would rather pass it by const reference when it doesn\u0027t need to outlive the call like here)",
+      "range": {
+        "startLine": 319,
+        "startChar": 4,
+        "endLine": 319,
+        "endChar": 27
+      },
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de63136_f94882fe",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "I wonder why field trials aren\u0027t passed though available:\nPeerConnectionFactory::field_trials()",
+      "range": {
+        "startLine": 144,
+        "startChar": 35,
+        "endLine": 144,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff49d181_f3b08c7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_factory.cc",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "          media_engine()-\u003evoice(), \u0026field_trials());\n"
+            },
+            {
+              "path": "pc/peer_connection_factory.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "          media_engine()-\u003evideo(), \u0026field_trials());\n"
+            },
+            {
+              "path": "pc/peer_connection_factory.cc",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "          media_engine()-\u003evoice(), \u0026field_trials());\n"
+            },
+            {
+              "path": "pc/peer_connection_factory.cc",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "          media_engine()-\u003evideo(), \u0026field_trials());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc96c56_895ac2ca",
+        "filename": "pc/rtp_parameters_conversion.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "With `extensions` become span, this line would slightly change:\n\n```suggestion\n  capabilities.header_extensions.assign(extensions.begin(), extensions.end());\n```",
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5382cb9_b62b0d03",
+        "filename": "pc/rtp_parameters_conversion.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "`std::span\u003cconst RtpHeaderExtensionCapability\u003e`",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04280e2f_3e3d93b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_parameters_conversion.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cspan\u003e\n"
+            },
+            {
+              "path": "pc/rtp_parameters_conversion.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    std::span\u003cconst RtpHeaderExtensionCapability\u003e extensions);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ecec02_ab94732b",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "if \u0027ToRtpCapabilities\u0027 would take std::span as 2nd parameter, you\u0027ll need to add an extra {} around it.",
+      "fixSuggestions": [
+        {
+          "fixId": "0d8d9009_66d4ccee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_parameters_conversion_unittest.cc",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "      {{RtpHeaderExtensionCapability(\"uri\", RtpHeaderExtensionId(1)),\n        RtpHeaderExtensionCapability(\"uri2\", RtpHeaderExtensionId(3))}});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f43beb3_798af38e",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-05T14:45:02Z",
+      "side": 1,
+      "message": "{} would do here",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2fe0752_a549719a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_parameters_conversion_unittest.cc",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "  capabilities \u003d ToRtpCapabilities({vp8, red, red2, ulpfec, rtx}, {});\n"
+            },
+            {
+              "path": "pc/rtp_parameters_conversion_unittest.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "  capabilities \u003d ToRtpCapabilities({vp8, red, flexfec}, {});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09605981fbba18f479e92db6872ea7632f48b1e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
