@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b4cc04_30d590f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-06T13:58:33Z",
+      "side": 1,
+      "message": "The complexity of our previous PT allocation strategy continues to need decoding.",
+      "revId": "a0af7998b0e262f486367b2e59825a172c381d94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
