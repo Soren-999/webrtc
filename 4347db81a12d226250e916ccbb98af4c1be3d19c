@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b4444e_3f3e3397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-06T13:49:50Z",
+      "side": 1,
+      "message": "Yes, exactly. This is a prerequisite to allow constructing Call objects on the signaling thread.",
+      "parentUuid": "396b5a00_c96c3106",
+      "revId": "4347db81a12d226250e916ccbb98af4c1be3d19c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f52d59e_efae081c",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "4347db81a12d226250e916ccbb98af4c1be3d19c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3c116e_23328fee",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-06T13:49:50Z",
+      "side": 1,
+      "message": "Done. There\u0027s still work in progress to make sure that this is called on the network thread.",
+      "parentUuid": "4f52d59e_efae081c",
       "revId": "4347db81a12d226250e916ccbb98af4c1be3d19c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
