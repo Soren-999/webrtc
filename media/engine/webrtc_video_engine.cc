@@ -3000,6 +3000,17 @@ void WebRtcVideoReceiveChannel::SetReceive(bool receive) {
   receiving_ = receive;
 }
 
+void WebRtcVideoReceiveChannel::SetReceiveNonSenderRttEnabled(bool enabled) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  if (enable_non_sender_rtt_ == enabled) {
+    return;
+  }
+  enable_non_sender_rtt_ = enabled;
+  for (auto& kv : receive_streams_) {
+    kv.second->SetNonSenderRttMeasurement(enabled);
+  }
+}
+
 bool WebRtcVideoReceiveChannel::ValidateReceiveSsrcAvailability(
     const StreamParams& sp) const {
   for (uint32_t ssrc : sp.ssrcs) {
@@ -3076,7 +3087,7 @@ bool WebRtcVideoReceiveChannel::AddRecvStream(const StreamParams& sp,
 
   auto receive_stream = new WebRtcVideoReceiveStream(
       env_, call_, sp, std::move(config), default_stream, recv_codecs_,
-      flexfec_config);
+      flexfec_config, enable_non_sender_rtt_);
   if (receiving_) {
     receive_stream->StartReceiveStream();
   }
@@ -3474,13 +3485,15 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::WebRtcVideoReceiveStream(
     VideoReceiveStreamInterface::Config config,
     bool default_stream,
     const std::vector<VideoCodecSettings>& recv_codecs,
-    const FlexfecReceiveStream::Config& flexfec_config)
+    const FlexfecReceiveStream::Config& flexfec_config,
+    bool enable_non_sender_rtt)
     : env_(env),
       call_(call),
       stream_params_(sp),
       stream_(nullptr),
       default_stream_(default_stream),
       config_(std::move(config)),
+      enable_non_sender_rtt_(enable_non_sender_rtt),
       flexfec_config_(flexfec_config),
       flexfec_stream_(nullptr),
       sink_(nullptr),
@@ -3503,7 +3516,8 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::WebRtcVideoReceiveStream(
     config_.rtp.nack.rtp_history_ms = *codec.rtx_time;
   }
 
-  config_.rtp.rtcp_xr.receiver_reference_time_report = HasRrtr(codec.codec);
+  config_.rtp.rtcp_xr.receiver_reference_time_report =
+      HasRrtr(codec.codec) || enable_non_sender_rtt_;
 
   if (codec.ulpfec.red_rtx_payload_type != -1) {
     config_.rtp
@@ -3599,7 +3613,7 @@ bool WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::ReconfigureCodecs(
     stream_->SetNackHistory(TimeDelta::Millis(new_history_ms));
   }
 
-  const bool has_rtr = HasRrtr(codec.codec);
+  const bool has_rtr = HasRrtr(codec.codec) || enable_non_sender_rtt_;
   if (has_rtr != config_.rtp.rtcp_xr.receiver_reference_time_report) {
     config_.rtp.rtcp_xr.receiver_reference_time_report = has_rtr;
     stream_->SetRtcpXr(config_.rtp.rtcp_xr);
@@ -3788,6 +3802,19 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::SetFrameDecryptor(
            "remote_ssrc="
         << config_.rtp.remote_ssrc;
     stream_->SetFrameDecryptor(frame_decryptor);
+  }
+}
+
+void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::
+    SetNonSenderRttMeasurement(bool enabled) {
+  enable_non_sender_rtt_ = enabled;
+  const bool report =
+      config_.rtp.rtcp_xr.receiver_reference_time_report || enabled;
+  if (report != config_.rtp.rtcp_xr.receiver_reference_time_report) {
+    config_.rtp.rtcp_xr.receiver_reference_time_report = report;
+    if (stream_) {
+      stream_->SetRtcpXr(config_.rtp.rtcp_xr);
+    }
   }
 }
 

@@ -843,11 +843,23 @@ RTCError BaseChannel::SetRemoteContent_w(const MediaContentDescription* content,
                                                    : RtcpMode::kCompound);
     voice_media_receive_channel()->SetReceiveNackEnabled(
         voice_media_send_channel()->SenderNackEnabled());
+    // Enable non-sender RTT (RRTR/DLRR) when negotiated via
+    // a=rtcp-xr:rcvr-rtt (RFC 3611), or when the legacy rtcp-fb rrtr was
+    // signaled on the send codec.
     voice_media_receive_channel()->SetReceiveNonSenderRttEnabled(
+        content->rtcp_xr_rcvr_rtt() ||
         voice_media_send_channel()->SenderNonSenderRttEnabled());
   }
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
+
+  if (media_type_ == MediaType::VIDEO) {
+    // Enable non-sender RTT (RRTR/DLRR) when negotiated via
+    // a=rtcp-xr:rcvr-rtt (RFC 3611). The legacy rtcp-fb rrtr path is
+    // handled in the video engine via HasRrtr.
+    video_media_receive_channel()->SetReceiveNonSenderRttEnabled(
+        content->rtcp_xr_rcvr_rtt());
+  }
 
   error = UpdateRemoteStreams_w(content, type);
 
