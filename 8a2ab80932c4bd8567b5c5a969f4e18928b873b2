@@ -16,6 +16,23 @@
       "message": "Wrong level for enabling the feature.\n\nThe correct way of enabling this is to change the default SDP to include RRTR in its rtcp-xr block (probably with a field trial to control it - it should be safe to do so, so a field trial with IsDisabled should be enough - but you should always be ableo to roll back). We should never send an RRTR to a correspondent that has not indicated that it\u0027s willing to respond to it.\n\nRemember that libwebrtc is used for a lot more things than Chrome.",
       "revId": "8a2ab80932c4bd8567b5c5a969f4e18928b873b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cadbf1_6a8d9910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-06T13:48:38Z",
+      "side": 1,
+      "message": "One CL for the negotiation and one CL for the enabling probably makes sense.\n\nNote: The current negotiation, which is completely non-standard, looks for \"rrtr\" in the \"a\u003drtcp-fb:\u003cpt\u003e\" field - produced in WriteRtcpFbHeader and parsed in ParseRtcpFbAttribute. Would be good to use the proper XR attribute instead - we\u0027ll have to send both and accept both for some interim period.",
+      "revId": "8a2ab80932c4bd8567b5c5a969f4e18928b873b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
