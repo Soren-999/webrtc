@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396b5a00_c96c3106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-06T13:37:11Z",
+      "side": 1,
+      "message": "I assume that once this tendency has gone far enough, we can create objects from the thread where the owner lives rather than from the thread where they do most of the work?\n\nNot yet there, probably. Looks good.",
+      "revId": "4347db81a12d226250e916ccbb98af4c1be3d19c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f52d59e_efae081c",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-06T13:37:11Z",
+      "side": 1,
+      "message": "time to modify this comment? (we\u0027ve launched it in chrome)",
+      "fixSuggestions": [
+        {
+          "fixId": "ff203c3e_ae2e8d3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 465,
+                "startChar": 0,
+                "endLine": 467,
+                "endChar": 0
+              },
+              "replacement": "  // and simplify task posting logic now that the combined network/worker\n  // project has launched.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4347db81a12d226250e916ccbb98af4c1be3d19c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
