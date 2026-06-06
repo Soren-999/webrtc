@@ -1090,6 +1090,126 @@ TEST_F(RTCStatsIntegrationTest, GetStatsFromCallee) {
   RTCStatsReportVerifier(report.get()).VerifyReport({});
 }
 
+// Verifies a=rtcp-xr:rcvr-rtt (RFC 3611) is advertised in the offer and that
+// the negotiated flag enables non-sender RTT (RRTR/DLRR) on a recvonly audio
+// receiver, surfacing round_trip_time on the remote-outbound-rtp stats.
+TEST_F(RTCStatsIntegrationTest, RcvrRttNegotiatedEnablesAudioRtt) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+  PeerConnectionInterface::IceServer ice_server;
+  ice_server.uri = "stun:1.1.1.1:3478";
+  config.servers.push_back(ice_server);
+  EXPECT_TRUE(caller_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  EXPECT_TRUE(callee_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
+
+  // Caller sends audio; callee adds nothing, so it is negotiated recvonly.
+  caller_->GetAndAddUserMedia(true, AudioOptions(), false);
+  caller_->CreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());
+  EXPECT_TRUE(caller_->WaitForConnection());
+  EXPECT_TRUE(callee_->WaitForConnection());
+
+  // The generated offer should advertise rcvr-rtt.
+  ASSERT_TRUE(caller_->pc()->local_description() != nullptr);
+  std::string offer_sdp;
+  ASSERT_TRUE(caller_->pc()->local_description()->ToString(&offer_sdp));
+  EXPECT_NE(offer_sdp.find("a=rtcp-xr:rcvr-rtt"), std::string::npos);
+  // Interim: the legacy a=rtcp-fb:<pt> rrtr is advertised alongside it.
+  EXPECT_NE(offer_sdp.find(" rrtr"), std::string::npos);
+
+  // The recvonly callee should measure non-sender RTT.
+  scoped_refptr<const RTCStatsReport> report;
+  constexpr int kMaxWaitMs = 10000;
+  auto AudioRttDefined = [&report, this] {
+    report = GetStatsFromCallee();
+    auto outbound = report->GetStatsOfType<RTCRemoteOutboundRtpStreamStats>();
+    for (const auto* stats : outbound) {
+      if (stats->round_trip_time.has_value() &&
+          stats->round_trip_time_measurements.has_value() &&
+          *stats->round_trip_time_measurements > 0u) {
+        return true;
+      }
+    }
+    return false;
+  };
+  EXPECT_THAT(
+      WaitUntil([&] { return AudioRttDefined(); }, IsTrue(),
+                {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
+      IsRtcOk());
+}
+
+// When the field trial is disabled, the offer must not advertise rcvr-rtt.
+TEST_F(RTCStatsIntegrationTest, RcvrRttFieldTrialDisabledOmitsAttribute) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+  PeerConnectionInterface::IceServer ice_server;
+  ice_server.uri = "stun:1.1.1.1:3478";
+  config.servers.push_back(ice_server);
+  EXPECT_TRUE(caller_->CreatePc(
+      config, CreateBuiltinAudioEncoderFactory(),
+      CreateBuiltinAudioDecoderFactory(),
+      CreateTestFieldTrialsPtr("WebRTC-RtcpXrReceiverReferenceTime/Disabled/")));
+  EXPECT_TRUE(callee_->CreatePc(
+      config, CreateBuiltinAudioEncoderFactory(),
+      CreateBuiltinAudioDecoderFactory(),
+      CreateTestFieldTrialsPtr("WebRTC-RtcpXrReceiverReferenceTime/Disabled/")));
+  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
+
+  caller_->GetAndAddUserMedia(true, AudioOptions(), false);
+  caller_->CreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());
+  EXPECT_TRUE(caller_->WaitForConnection());
+
+  ASSERT_TRUE(caller_->pc()->local_description() != nullptr);
+  std::string offer_sdp;
+  ASSERT_TRUE(caller_->pc()->local_description()->ToString(&offer_sdp));
+  EXPECT_EQ(offer_sdp.find("a=rtcp-xr:rcvr-rtt"), std::string::npos);
+}
+
+// With rcvr-rtt negotiated, a recvonly endpoint must report non-sender RTT on
+// both the audio and video remote-outbound-rtp stats (video resolves the
+// bugs.webrtc.org/12529 stats gap).
+TEST_F(RTCStatsIntegrationTest, RcvrRttNegotiatedEnablesVideoRtt) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+  PeerConnectionInterface::IceServer ice_server;
+  ice_server.uri = "stun:1.1.1.1:3478";
+  config.servers.push_back(ice_server);
+  EXPECT_TRUE(caller_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  EXPECT_TRUE(callee_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
+
+  // Caller sends audio and video; callee adds nothing, so it is recvonly.
+  caller_->GetAndAddUserMedia(true, AudioOptions(), true);
+  caller_->CreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());
+  EXPECT_TRUE(caller_->WaitForConnection());
+  EXPECT_TRUE(callee_->WaitForConnection());
+
+  scoped_refptr<const RTCStatsReport> report;
+  constexpr int kMaxWaitMs = 10000;
+  auto AllRemoteOutboundHaveRtt = [&report, this] {
+    report = GetStatsFromCallee();
+    auto outbound = report->GetStatsOfType<RTCRemoteOutboundRtpStreamStats>();
+    if (outbound.size() < 2u)
+      return false;
+    for (const auto* stats : outbound) {
+      if (!stats->round_trip_time.has_value() ||
+          !stats->round_trip_time_measurements.has_value() ||
+          *stats->round_trip_time_measurements == 0u) {
+        return false;
+      }
+    }
+    return true;
+  };
+  EXPECT_THAT(
+      WaitUntil([&] { return AllRemoteOutboundHaveRtt(); }, IsTrue(),
+                {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
+      IsRtcOk());
+}
+
 // These tests exercise the integration of the stats selection algorithm inside
 // of PeerConnection. See rtcstatstraveral_unittest.cc for more detailed stats
 // traversal tests on particular stats graphs.
