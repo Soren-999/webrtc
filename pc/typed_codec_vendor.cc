@@ -10,6 +10,7 @@
 
 #include "pc/typed_codec_vendor.h"
 
+#include <cstddef>
 #include <functional>
 #include <map>
 #include <string>
@@ -30,7 +31,9 @@
 #include "media/base/media_engine.h"
 #include "pc/codec_configuration.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/containers/flat_set.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 
@@ -129,7 +132,6 @@ std::vector<CodecConfiguration> CollectVideoCodecConfigurations(
   bool has_red = false;
   bool has_ulpfec = false;
   bool has_flexfec = false;
-  bool has_rtx = false;
 
   for (const SdpVideoFormat& format : formats) {
     if (absl::EqualsIgnoreCase(format.name, kRedCodecName)) {
@@ -138,13 +140,39 @@ std::vector<CodecConfiguration> CollectVideoCodecConfigurations(
       has_ulpfec = true;
     } else if (absl::EqualsIgnoreCase(format.name, kFlexfecCodecName)) {
       has_flexfec = true;
-    } else if (absl::EqualsIgnoreCase(format.name, kRtxCodecName)) {
-      has_rtx = true;
     }
   }
 
   std::vector<CodecConfiguration> out;
-  for (const SdpVideoFormat& format : formats) {
+
+  for (size_t i = 0; i < formats.size(); ++i) {
+    const SdpVideoFormat& format = formats[i];
+    if (absl::EqualsIgnoreCase(format.name, kRtxCodecName)) {
+      if (add_auxiliary_codecs) {
+        // If we add auxiliary codecs, we will enable RTX for all primary codecs
+        // anyway, so we don't need to associate this RTX format.
+        continue;
+      }
+      if (i == 0) {
+        RTC_LOG(LS_ERROR) << "RTX codec at index 0 is invalid.";
+        return {};
+      }
+      const SdpVideoFormat& preceding_format = formats[i - 1];
+      Codec preceding_codec = CreateVideoCodec(preceding_format);
+      if (preceding_codec.IsResiliencyCodec()) {
+        RTC_LOG(LS_ERROR) << "RTX codec preceded by resiliency codec "
+                          << preceding_format.name << " is invalid.";
+        return {};
+      }
+      if (rtx_enabled) {
+        if (!out.empty()) {
+          out.back().resiliency.rtx = true;
+        } else {
+          RTC_DCHECK(false) << "Preceding codec was not added to out?";
+        }
+      }
+      continue;
+    }
     Codec codec = CreateVideoCodec(format);
     if (codec.IsResiliencyCodec()) {
       continue;
@@ -154,21 +182,23 @@ std::vector<CodecConfiguration> CollectVideoCodecConfigurations(
 
     CodecConfiguration config;
     config.codec = codec;
-    if (rtx_enabled && (has_rtx || add_auxiliary_codecs)) {
-      Codec::ResiliencyType resiliency_type = codec.GetResiliencyType();
+    out.push_back(config);
+  }
+
+  for (auto& config : out) {
+    config.resiliency.red = has_red;
+    config.resiliency.ulpfec = has_ulpfec;
+    config.resiliency.flexfec = has_flexfec;
+
+    if (rtx_enabled && add_auxiliary_codecs) {
+      Codec::ResiliencyType resiliency_type = config.codec.GetResiliencyType();
       if (resiliency_type != Codec::ResiliencyType::kFlexfec &&
           resiliency_type != Codec::ResiliencyType::kUlpfec) {
         config.resiliency.rtx = true;
       }
     }
-    config.resiliency.red = has_red;
-    config.resiliency.ulpfec = has_ulpfec;
-    if (trials.IsEnabled("WebRTC-FlexFEC-03-Advertised") ||
-        trials.IsEnabled("WebRTC-FlexFEC-03")) {
-      config.resiliency.flexfec = has_flexfec;
-    }
-    out.push_back(config);
   }
+
   return out;
 }
 
