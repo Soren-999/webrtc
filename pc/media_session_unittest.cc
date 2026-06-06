@@ -1027,6 +1027,26 @@ TEST_F(MediaSessionDescriptionFactoryTest, TestCreateAudioOffer) {
   EXPECT_EQ(acd->protocol(), kMediaProtocolDtlsSavpf);
 }
 
+// With the RRTR field trial enabled (default), an offer must advertise both
+// the standard a=rtcp-xr:rcvr-rtt and the legacy a=rtcp-fb:<pt> rrtr, so peers
+// understanding either form can negotiate non-sender RTT during the interim.
+TEST_F(MediaSessionDescriptionFactoryTest,
+       CreateAudioOfferAdvertisesBothRrtrForms) {
+  std::unique_ptr<SessionDescription> offer =
+      f1_.CreateOfferOrError(CreateAudioMediaSession(), nullptr).MoveValue();
+  ASSERT_TRUE(offer.get());
+  const MediaContentDescription* acd =
+      GetFirstAudioContentDescription(offer.get());
+  ASSERT_TRUE(acd);
+  // Standard rtcp-xr:rcvr-rtt.
+  EXPECT_TRUE(acd->rtcp_xr_rcvr_rtt());
+  // Legacy rtcp-fb rrtr on every codec.
+  ASSERT_FALSE(acd->codecs().empty());
+  for (const Codec& codec : acd->codecs()) {
+    EXPECT_TRUE(HasRrtr(codec));
+  }
+}
+
 // Create an offer with just Opus and RED.
 TEST_F(MediaSessionDescriptionFactoryTest,
        TestCreateAudioOfferWithJustOpusAndRed) {

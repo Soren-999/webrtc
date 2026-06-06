@@ -98,6 +98,8 @@ const char kAttributeMsid[] = "msid";
 const char kAttributeBundleOnly[] = "bundle-only";
 const char kAttributeRtcpMux[] = "rtcp-mux";
 const char kAttributeRtcpReducedSize[] = "rtcp-rsize";
+const char kAttributeRtcpXr[] = "rtcp-xr";
+const char kRtcpXrFormatRcvrRtt[] = "rcvr-rtt";
 const char kAttributeSsrc[] = "ssrc";
 const char kSsrcAttributeCname[] = "cname";
 const char kAttributeExtmapAllowMixed[] = "extmap-allow-mixed";
@@ -1341,6 +1343,14 @@ void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
   // a=rtcp-rsize
   if (media_desc->rtcp_reduced_size()) {
     InitAttrLine(kAttributeRtcpReducedSize, &os);
+    AddLine(os.str(), message);
+  }
+
+  // RFC 3611
+  // a=rtcp-xr:rcvr-rtt=all
+  if (media_desc->rtcp_xr_rcvr_rtt()) {
+    InitAttrLine(kAttributeRtcpXr, &os);
+    os << kSdpDelimiterColon << kRtcpXrFormatRcvrRtt << "=all";
     AddLine(os.str(), message);
   }
 
@@ -2769,6 +2779,14 @@ bool ParseContent(absl::string_view message,
         media_desc->set_rtcp_mux(true);
       } else if (HasAttribute(*line, kAttributeRtcpReducedSize)) {
         media_desc->set_rtcp_reduced_size(true);
+      } else if (HasAttribute(*line, kAttributeRtcpXr)) {
+        // RFC 3611: a=rtcp-xr:<format-list>. We only consume rcvr-rtt
+        // (receiver reference time report), which enables non-sender RTT.
+        std::string xr_value;
+        if (GetValue(*line, kAttributeRtcpXr, &xr_value, error) &&
+            xr_value.find(kRtcpXrFormatRcvrRtt) != std::string::npos) {
+          media_desc->set_rtcp_xr_rcvr_rtt(true);
+        }
       } else if (HasAttribute(*line, kAttributeRtcpRemoteEstimate)) {
         media_desc->set_remote_estimate(true);
       } else if (HasAttribute(*line, kAttributeSframe)) {
