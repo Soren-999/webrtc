@@ -3320,6 +3320,30 @@ TEST_F(WebRtcSdpTest, DeserializeSerializeRtcpWithCcfb) {
   TestSerialize(jdesc_output);
 }
 
+TEST_F(WebRtcSdpTest, DeserializeSerializeRtcpXrRcvrRtt) {
+  const char kSdpWithRcvrRtt[] =
+      "v=0\r\n"
+      "o=- 18446744069414584320 18446462598732840960 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n"
+      "m=audio 9 RTP/SAVPF 111\r\n"
+      "a=rtpmap:111 opus/48000/2\r\n"
+      "a=rtcp-xr:rcvr-rtt=all\r\n";
+
+  // Deserialize: rcvr-rtt should set the flag on the media description.
+  std::unique_ptr<SessionDescriptionInterface> jdesc =
+      SdpDeserialize(kSdpWithRcvrRtt);
+  ASSERT_THAT(jdesc, NotNull());
+  const AudioContentDescription* acd =
+      GetFirstAudioContentDescription(jdesc->description());
+  ASSERT_THAT(acd, NotNull());
+  EXPECT_TRUE(acd->rtcp_xr_rcvr_rtt());
+
+  // Serialize: the attribute should round-trip.
+  EXPECT_NE(SdpSerialize(*jdesc).find("a=rtcp-xr:rcvr-rtt=all"),
+            std::string::npos);
+}
+
 TEST_F(WebRtcSdpTest, DeserializeVideoFmtp) {
   const char kSdpWithFmtpString[] =
       "v=0\r\n"

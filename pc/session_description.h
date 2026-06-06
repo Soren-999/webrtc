@@ -105,6 +105,11 @@ class MediaContentDescription {
     rtcp_reduced_size_ = reduced_size;
   }
 
+  // Whether RFC 3611 rcvr-rtt (receiver reference time report) was
+  // negotiated, enabling non-sender RTT (RRTR/DLRR) on this m-section.
+  bool rtcp_xr_rcvr_rtt() const { return rtcp_xr_rcvr_rtt_; }
+  void set_rtcp_xr_rcvr_rtt(bool enable) { rtcp_xr_rcvr_rtt_ = enable; }
+
   // Indicates support for the remote network estimate packet type. This
   // functionality is experimental and subject to change without notice.
   bool remote_estimate() const { return remote_estimate_; }
@@ -342,6 +347,7 @@ class MediaContentDescription {
  private:
   bool rtcp_mux_ = false;
   bool rtcp_reduced_size_ = false;
+  bool rtcp_xr_rcvr_rtt_ = false;
   bool remote_estimate_ = false;
   bool rtcp_fb_ack_ccfb_ = false;
   int bandwidth_ = kAutoBandwidth;
