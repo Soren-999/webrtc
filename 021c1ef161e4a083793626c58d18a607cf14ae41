@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2e8d00_da37dccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:49:19Z",
+      "side": 1,
+      "message": "Nice!\n\nShould the call.h file have comments indicating that this object can be created on any thread, but has to be destroyed on the worker thread?",
+      "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e6160b_6ac4d4a9",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:49:19Z",
+      "side": 1,
+      "message": "It probably doesn\u0027t matter since it\u0027s all on the same thread, but I like to see the \"started\" flag set after the start operations are done. Just a matter of taste.\n(Of course, if some of those operations can be done multiple times and check that the started flag is true, ignore this comment.)",
+      "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6cb1ad4_f1769b8c",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:49:19Z",
+      "side": 1,
+      "message": "to me this looks like a convoluted form of decode_metronome \u003d std::move(decode_metronome_) - the point is to get unique_ptr into the lambda and have the objects destroyed at the end of the lambda, right?\n\nIn the case where the lambda is destroyed before being executed, it seems to me that the metronomes would leak - is the worry that they could be destroyed on the wrong thread in that case?\n\nIf needed, the reason for the release-then-capture-then-release pattern should probably be documented in a comment, so that the next reader doesn\u0027t appear to simplify it.",
+      "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
