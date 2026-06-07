@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b063da5b_ea0b8680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-07T13:34:00Z",
+      "side": 1,
+      "message": "Agreed it should have a single source of truth. In the stacked enabling CL (crrev.com/c/479241) the enable decision is the OR of the negotiated rtcp-xr flag and the legacy HasRrtr (rtcp-fb) path, applied at one point per receive channel, so they do not conflict -- but you are right that it is still two representations. I can unify: at negotiation set the rcvr-rtt flag \u003d (rtcp-xr negotiated) || (rtcp-fb rrtr negotiated), and have the enabling read only that single flag, dropping the separate HasRrtr-driven enable in the engines. Want me to go that way? It would span this CL (negotiation) and 479241 (enabling).",
+      "parentUuid": "74c686e5_0e4ac6b5",
+      "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac4360d_65f5cb92",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-07T13:34:00Z",
+      "side": 1,
+      "message": "Yes. On the receive side RTCPReceiver::HandleXrReceiveReferenceTime stores every received RRTR unconditionally (not gated by any flag), and RTCPSender::BuildExtendedReports unconditionally emits a DLRR item for each stored RRTR (the AddDlrrItem loop over feedback_state_.last_xr_rtis). So a libWebRTC endpoint always replies with a DLRR when it receives an RRTR, regardless of its own non-sender-RTT config -- so \u003dall is accurate.",
+      "parentUuid": "fb54880d_0407789d",
+      "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171044f5_3936d2bb",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-07T13:34:00Z",
+      "side": 1,
+      "message": "Done in PS2 -- added CreateAudioOfferAdvertisesBothRrtrForms in media_session_unittest.cc: it asserts the offer audio m-section has rtcp_xr_rcvr_rtt() set AND every codec carries the rrtr feedback param (HasRrtr), i.e. both a\u003drtcp-xr:rcvr-rtt and a\u003drtcp-fb:\u003cpt\u003e rrtr are present. I put it in media_session_unittest since the dual-advertise is offer-generation logic; happy to also add a pure serialization check in webrtc_sdp_unittest if you prefer.",
+      "parentUuid": "c33c8fa2_26cfd421",
+      "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
