@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c686e5_0e4ac6b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:08:19Z",
+      "side": 1,
+      "message": "Looks good for the negotiation part, but doesn\u0027t cover the interference between the old and new ways of enabling RRTR.",
+      "revId": "38e7c11ab99d4bd99b7be4cc354a2ee6364bde1c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb54880d_0407789d",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:08:19Z",
+      "side": 1,
+      "message": "Using \u003dall means that we promise that our receivers will reply with a DLRR when they get an RRTR. Will they in fact do so?",
+      "revId": "38e7c11ab99d4bd99b7be4cc354a2ee6364bde1c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33c8fa2_26cfd421",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:08:19Z",
+      "side": 1,
+      "message": "Can you add a test that checks that if the RRTR functionality is enabled at all, an offer will include BOTH the rtcp-fb: rrtr and the rtcp-xr:rcvr-rtt attributes?",
+      "revId": "38e7c11ab99d4bd99b7be4cc354a2ee6364bde1c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
