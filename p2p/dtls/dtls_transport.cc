@@ -60,14 +60,6 @@
 
 namespace webrtc {
 namespace {
-// Workaround for external dependency.
-class SimpleIceTransport : public IceTransportInterface {
- public:
-  explicit SimpleIceTransport(IceTransportInternal* internal)
-      : internal_(internal) {}
-  IceTransportInternal* internal() override { return internal_; }
-  IceTransportInternal* const internal_;
-};
 
 HistogramDtlsVersion ToHistogramDtlsVersion(int version_bytes) {
   switch (version_bytes) {
@@ -274,19 +266,6 @@ DtlsTransportInternalImpl::DtlsTransportInternalImpl(
     dtls_in_stun_ = ice_transport_->internal()->config().dtls_handshake_in_stun;
   }
 }
-
-DtlsTransportInternalImpl::DtlsTransportInternalImpl(
-    const Environment& env,
-    IceTransportInternal* ice_transport,
-    const CryptoOptions& crypto_options,
-    SSLProtocolVersion max_version,
-    SslStreamFactory ssl_stream_factory)
-    : DtlsTransportInternalImpl(
-          env,
-          make_ref_counted<SimpleIceTransport>(ice_transport),
-          crypto_options,
-          max_version,
-          ssl_stream_factory) {}
 
 DtlsTransportInternalImpl::~DtlsTransportInternalImpl() {
   if (dtls_in_stun_) {
