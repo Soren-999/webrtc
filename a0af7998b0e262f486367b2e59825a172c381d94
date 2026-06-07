@@ -114,6 +114,24 @@
       "parentUuid": "0d9c2c18_21edc981",
       "revId": "a0af7998b0e262f486367b2e59825a172c381d94",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cd80e4_a6134738",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T17:59:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e8b5fed_7a12a11b",
+      "revId": "a0af7998b0e262f486367b2e59825a172c381d94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

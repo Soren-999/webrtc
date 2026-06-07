@@ -16,6 +16,23 @@
       "message": "Sometimes Jetski code isn\u0027t as simple as it can be. PTAL.",
       "revId": "583ae4701dd657fd688c7c2c051021998629c13c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161c1fb7_bc9fa295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T17:59:50Z",
+      "side": 1,
+      "message": "good to go",
+      "revId": "583ae4701dd657fd688c7c2c051021998629c13c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
