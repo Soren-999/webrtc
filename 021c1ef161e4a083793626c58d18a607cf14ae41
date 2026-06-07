@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f8c331_7ad76fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T16:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca2e8d00_da37dccd",
+      "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73e6160b_6ac4d4a9",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3530ca7d_d8ae71cd",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T16:56:55Z",
+      "side": 1,
+      "message": "Changed. Personally I prefer the opposite. I prefer setting such flags immediately after checking them to reduce the chances of early returns accidentally breaking things later:\n\n```\nif (has_been_attempted_exactly_once_) {\n  if (IsThisTrialDisabled(\"foo\")) {\n    return false; // this causes the flag to not be set.\n  }\n  has_been_attempted_exactly_once_ \u003d true;\n}\n```\n\nAnother thing that this avoids is if there is any chance of recursion:\n\n```\nvoid EnsureInitialized() {\n  if (initialized_) {\n    Foo();\n    initialized_ \u003d true;  // too late.\n  }\n}\n\nvoid Foo() {\n  EnsureInitialized();\n  Bar();\n}\n```",
+      "parentUuid": "73e6160b_6ac4d4a9",
+      "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6cb1ad4_f1769b8c",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-06-07T13:49:19Z",
       "side": 1,
       "message": "to me this looks like a convoluted form of decode_metronome \u003d std::move(decode_metronome_) - the point is to get unique_ptr into the lambda and have the objects destroyed at the end of the lambda, right?\n\nIn the case where the lambda is destroyed before being executed, it seems to me that the metronomes would leak - is the worry that they could be destroyed on the wrong thread in that case?\n\nIf needed, the reason for the release-then-capture-then-release pattern should probably be documented in a comment, so that the next reader doesn\u0027t appear to simplify it.",
+      "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473183e5_b6dfcae4",
+        "filename": "pc/peer_connection_factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T16:56:55Z",
+      "side": 1,
+      "message": "yeah, I cleaned this up and added a comment explaining what\u0027s going on. TL;DR is that the lambda doesn\u0027t end up being cleaned up on the target thread but actually at the call site due to FunctionView. However, all the std::unique_ptr\u0027s are a bit overkill.",
+      "parentUuid": "d6cb1ad4_f1769b8c",
       "revId": "021c1ef161e4a083793626c58d18a607cf14ae41",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
