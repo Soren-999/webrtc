@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc1d82c_45e64b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:41:25Z",
+      "side": 1,
+      "message": "I got tired of another new contributor picking up the wrong WaitUntil pattern.\n\nIf desirable, I can use \"git cl split\" on this CL, but it\u0027s all mechanical (I think).",
+      "revId": "29def6c259cb43472ffa2170a17535e695629804",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
