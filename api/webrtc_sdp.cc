@@ -98,6 +98,8 @@ const char kAttributeMsid[] = "msid";
 const char kAttributeBundleOnly[] = "bundle-only";
 const char kAttributeRtcpMux[] = "rtcp-mux";
 const char kAttributeRtcpReducedSize[] = "rtcp-rsize";
+const char kAttributeRtcpXr[] = "rtcp-xr";
+const char kRtcpXrFormatRcvrRtt[] = "rcvr-rtt";
 const char kAttributeSsrc[] = "ssrc";
 const char kSsrcAttributeCname[] = "cname";
 const char kAttributeExtmapAllowMixed[] = "extmap-allow-mixed";
@@ -1344,6 +1346,22 @@ void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
     AddLine(os.str(), message);
   }
 
+  // RFC 3611
+  // a=rtcp-xr:rcvr-rtt=all
+  if (media_desc->receive_non_sender_rtt()) {
+    InitAttrLine(kAttributeRtcpXr, &os);
+    os << kSdpDelimiterColon << kRtcpXrFormatRcvrRtt << "=all";
+    AddLine(os.str(), message);
+    // Interim backward-compat: also advertise the non-standard
+    // a=rtcp-fb:<pt> rrtr for peers that do not understand rtcp-xr.
+    for (const Codec& codec : media_desc->codecs()) {
+      StringBuilder fb_os;
+      WriteRtcpFbHeader(codec.id, &fb_os);
+      fb_os << " " << kRtcpFbParamRrtr;
+      AddLine(fb_os.str(), message);
+    }
+  }
+
   if (media_desc->conference_mode()) {
     InitAttrLine(kAttributeXGoogleFlag, &os);
     os << kSdpDelimiterColon << kValueConference;
@@ -2493,6 +2511,14 @@ bool ParseRtcpFbAttribute(absl::string_view line,
   }
   const FeedbackParam feedback_param(id, param);
 
+  // The non-standard "rrtr" rtcp-fb is the legacy way of signaling receiver
+  // reference time reports (RFC 3611). Translate it to the single internal
+  // flag rather than storing it as a per-codec feedback param.
+  if (id == kRtcpFbParamRrtr) {
+    media_desc->set_receive_non_sender_rtt(true);
+    return true;
+  }
+
   if (media_type == MediaType::AUDIO || media_type == MediaType::VIDEO) {
     UpdateCodec(media_desc, payload_type, feedback_param);
   }
@@ -2769,6 +2795,14 @@ bool ParseContent(absl::string_view message,
         media_desc->set_rtcp_mux(true);
       } else if (HasAttribute(*line, kAttributeRtcpReducedSize)) {
         media_desc->set_rtcp_reduced_size(true);
+      } else if (HasAttribute(*line, kAttributeRtcpXr)) {
+        // RFC 3611: a=rtcp-xr:<format-list>. We only consume rcvr-rtt
+        // (receiver reference time report), which enables non-sender RTT.
+        std::string xr_value;
+        if (GetValue(*line, kAttributeRtcpXr, &xr_value, error) &&
+            xr_value.find(kRtcpXrFormatRcvrRtt) != std::string::npos) {
+          media_desc->set_receive_non_sender_rtt(true);
+        }
       } else if (HasAttribute(*line, kAttributeRtcpRemoteEstimate)) {
         media_desc->set_remote_estimate(true);
       } else if (HasAttribute(*line, kAttributeSframe)) {
