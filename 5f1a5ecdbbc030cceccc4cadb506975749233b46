@@ -19,6 +19,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfe0c01_a80214cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:54:14Z",
+      "side": 1,
+      "message": "Yes, I think that would be the simpler path for maintenance (when we drop the rtcp-fb part, only the parser/generator would have to be modified).",
+      "parentUuid": "b063da5b_ea0b8680",
+      "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4c655e_423fec11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:54:14Z",
+      "side": 1,
+      "message": "Thanks!\n\nReopened the comments where I think more work is needed.",
+      "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dac4360d_65f5cb92",
@@ -51,6 +86,24 @@
       "side": 1,
       "message": "Done in PS2 -- added CreateAudioOfferAdvertisesBothRrtrForms in media_session_unittest.cc: it asserts the offer audio m-section has rtcp_xr_rcvr_rtt() set AND every codec carries the rrtr feedback param (HasRrtr), i.e. both a\u003drtcp-xr:rcvr-rtt and a\u003drtcp-fb:\u003cpt\u003e rrtr are present. I put it in media_session_unittest since the dual-advertise is offer-generation logic; happy to also add a pure serialization check in webrtc_sdp_unittest if you prefer.",
       "parentUuid": "c33c8fa2_26cfd421",
+      "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d755a7_af847563",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:54:14Z",
+      "side": 1,
+      "message": "The code in webrtc_sdp (converting between the media session format and the SDP format) should be exercised by webrtc_sdp unittests, while functionality belongs in media_session_unittest, so yes, please add the pure serialization/deserialization tests.",
+      "parentUuid": "171044f5_3936d2bb",
       "revId": "5f1a5ecdbbc030cceccc4cadb506975749233b46",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
