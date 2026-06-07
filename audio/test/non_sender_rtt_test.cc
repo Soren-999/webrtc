@@ -58,10 +58,8 @@ TEST_F(NonSenderRttTest, NonSenderRttStats) {
       // Wait until we have an RTT measurement, but no longer than
       // `kLongTimeoutMs`. This usually takes around 5 seconds, but in rare
       // cases it can take more than 10 seconds.
-      EXPECT_THAT(
-          WaitUntil([&] { return HasRoundTripTimeMeasurement(); }, IsTrue(),
-                    {.timeout = TimeDelta::Millis(kLongTimeoutMs)}),
-          IsRtcOk());
+      EXPECT_TRUE(WaitUntil([&] { return HasRoundTripTimeMeasurement(); },
+                            {.timeout = TimeDelta::Millis(kLongTimeoutMs)}));
     }
 
     void OnStreamsStopped() override {

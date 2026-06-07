@@ -240,10 +240,8 @@ void PhysicalSocketTest::ConnectInternalAcceptError(const IPAddress& loopback) {
   EXPECT_FALSE(sink.Check(client1.get(), testing::SSE_CLOSE));
 
   // Server has pending connection, try to accept it (will fail).
-  EXPECT_THAT(
-      WaitUntil([&] { return (sink.Check(server.get(), testing::SSE_READ)); },
-                ::testing::IsTrue()),
-      IsRtcOk());
+  EXPECT_TRUE(
+      WaitUntil([&] { return (sink.Check(server.get(), testing::SSE_READ)); }));
   // Simulate "::accept" returning an error.
   SetFailAccept(true);
   std::unique_ptr<Socket> accepted(server->Accept(&accept_addr));
@@ -266,10 +264,8 @@ void PhysicalSocketTest::ConnectInternalAcceptError(const IPAddress& loopback) {
   EXPECT_FALSE(sink.Check(client2.get(), testing::SSE_CLOSE));
 
   // Server has pending connection, try to accept it (will succeed).
-  EXPECT_THAT(
-      WaitUntil([&] { return (sink.Check(server.get(), testing::SSE_READ)); },
-                ::testing::IsTrue()),
-      IsRtcOk());
+  EXPECT_TRUE(
+      WaitUntil([&] { return (sink.Check(server.get(), testing::SSE_READ)); }));
   SetFailAccept(false);
   std::unique_ptr<Socket> accepted2(server->Accept(&accept_addr));
   ASSERT_TRUE(accepted2);

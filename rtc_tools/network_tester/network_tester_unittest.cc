@@ -44,10 +44,8 @@ TEST(NetworkTesterTest, ServerClient) {
       test::ResourcePath("network_tester/server_config", "dat"),
       test::OutputPath() + "server_packet_log.dat");
   client.SendConnectTo("127.0.0.1", port);
-  EXPECT_THAT(
-      WaitUntil([&] { return server.IsTestDone() && client.IsTestDone(); },
-                ::testing::IsTrue()),
-      IsRtcOk());
+  EXPECT_TRUE(
+      WaitUntil([&] { return server.IsTestDone() && client.IsTestDone(); }));
 }
 
 }  // namespace webrtc

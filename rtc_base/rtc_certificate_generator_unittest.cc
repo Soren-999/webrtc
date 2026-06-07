@@ -98,9 +98,8 @@ TEST_F(RTCCertificateGeneratorTest, GenerateAsyncECDSA) {
   // posted to this thread (which is done by `EXPECT_TRUE_WAIT`).
   EXPECT_FALSE(fixture_.GenerateAsyncCompleted());
   EXPECT_FALSE(fixture_.certificate());
-  EXPECT_THAT(WaitUntil([&] { return fixture_.GenerateAsyncCompleted(); },
-                        ::testing::IsTrue(), {.timeout = kGenerationTimeoutMs}),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil([&] { return fixture_.GenerateAsyncCompleted(); },
+                        {.timeout = kGenerationTimeoutMs}));
   EXPECT_TRUE(fixture_.certificate());
 }
 
@@ -140,9 +139,8 @@ TEST_F(RTCCertificateGeneratorTest, GenerateWithInvalidParamsShouldFail) {
 
   fixture_.generator()->GenerateCertificateAsync(invalid_params, std::nullopt,
                                                  fixture_.OnGenerated());
-  EXPECT_THAT(WaitUntil([&] { return fixture_.GenerateAsyncCompleted(); },
-                        ::testing::IsTrue(), {.timeout = kGenerationTimeoutMs}),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil([&] { return fixture_.GenerateAsyncCompleted(); },
+                        {.timeout = kGenerationTimeoutMs}));
   EXPECT_FALSE(fixture_.certificate());
 }
 

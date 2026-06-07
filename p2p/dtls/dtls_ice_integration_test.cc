@@ -120,11 +120,9 @@ TEST_P(DtlsIceIntegrationTest, SmokeTest) {
   server_thread()->PostTask([&]() { server_.ice()->MaybeStartGathering(); });
 
   // Note: this only reaches the pending piggybacking state.
-  EXPECT_THAT(
-      WaitUntil(
-          [&] { return client_.dtls->writable() && server_.dtls->writable(); },
-          IsTrue(), wait_until_settings()),
-      IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] { return client_.dtls->writable() && server_.dtls->writable(); },
+      wait_until_settings()));
 
   client_thread()->BlockingCall([&]() {
     EXPECT_EQ(client_.dtls->IsDtlsPiggybackSupportedByPeer(),
@@ -153,11 +151,9 @@ TEST_P(DtlsIceIntegrationTest, AddCandidates) {
   server_.ice()->MaybeStartGathering();
 
   // Note: this only reaches the pending piggybacking state.
-  EXPECT_THAT(
-      WaitUntil(
-          [&] { return client_.dtls->writable() && server_.dtls->writable(); },
-          IsTrue(), wait_until_settings()),
-      IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] { return client_.dtls->writable() && server_.dtls->writable(); },
+      wait_until_settings()));
   EXPECT_EQ(client_.dtls->IsDtlsPiggybackSupportedByPeer(),
             client_.config.dtls_in_stun && server_.config.dtls_in_stun);
   EXPECT_EQ(server_.dtls->IsDtlsPiggybackSupportedByPeer(),
@@ -174,13 +170,12 @@ TEST_P(DtlsIceIntegrationTest, AddCandidates) {
 
   // Validate that we can add new Connections (that become writable).
   network_manager_->AddInterface(SocketAddress("192.168.2.1", 0));
-  EXPECT_THAT(WaitUntil(
-                  [&] {
-                    return CountWritableConnections(client_.ice()) > 1 &&
-                           CountWritableConnections(server_.ice()) > 1;
-                  },
-                  IsTrue(), wait_until_settings()),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return CountWritableConnections(client_.ice()) > 1 &&
+               CountWritableConnections(server_.ice()) > 1;
+      },
+      wait_until_settings()));
 }
 
 // Check that DtlsInStun still works even if SetRemoteFingerprint is called
@@ -193,22 +188,19 @@ TEST_P(DtlsIceIntegrationTest, ClientLateCertificate) {
   client_thread()->PostTask([&]() { client_.ice()->MaybeStartGathering(); });
   server_thread()->PostTask([&]() { server_.ice()->MaybeStartGathering(); });
 
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return client_thread()->BlockingCall([&]() {
-                      return CountWritableConnections(client_.ice());
-                    }) > 0;
-                  },
-                  IsTrue(), wait_until_settings()),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil(
+      [&] {
+        return client_thread()->BlockingCall([&]() {
+          return CountWritableConnections(client_.ice());
+        }) > 0;
+      },
+      wait_until_settings()));
 
   client_thread()->BlockingCall([&]() { SetRemoteFingerprint(client_); });
 
-  ASSERT_THAT(
-      WaitUntil(
-          [&] { return client_.dtls->writable() && server_.dtls->writable(); },
-          IsTrue(), wait_until_settings()),
-      IsRtcOk());
+  ASSERT_TRUE(WaitUntil(
+      [&] { return client_.dtls->writable() && server_.dtls->writable(); },
+      wait_until_settings()));
 
   client_thread()->BlockingCall([&]() {
     EXPECT_EQ(client_.dtls->IsDtlsPiggybackSupportedByPeer(),
@@ -235,16 +227,15 @@ TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
   client_thread()->PostTask([&]() { client_.ice()->MaybeStartGathering(); });
   server_thread()->PostTask([&]() { server_.ice()->MaybeStartGathering(); });
 
-  EXPECT_THAT(WaitUntil(
-                  [&] {
-                    return client_thread()->BlockingCall([&]() {
-                      return client_.dtls->writable();
-                    }) && server_thread()->BlockingCall([&]() {
-                      return server_.dtls->writable();
-                    });
-                  },
-                  IsTrue(), wait_until_settings()),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return client_thread()->BlockingCall([&]() {
+          return client_.dtls->writable();
+        }) && server_thread()->BlockingCall([&]() {
+          return server_.dtls->writable();
+        });
+      },
+      wait_until_settings()));
 
   EXPECT_EQ(client_thread()->BlockingCall([&]() {
     return client_.dtls->IsDtlsPiggybackSupportedByPeer();
@@ -273,16 +264,15 @@ TEST_P(DtlsIceIntegrationTest, LongRunningTestWithPacketLoss) {
   client_thread()->PostTask([&]() { client_.ice()->MaybeStartGathering(); });
   server_thread()->PostTask([&]() { server_.ice()->MaybeStartGathering(); });
 
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return client_thread()->BlockingCall([&]() {
-                      return client_.dtls->writable();
-                    }) && server_thread()->BlockingCall([&]() {
-                      return server_.dtls->writable();
-                    });
-                  },
-                  IsTrue(), wait_until_settings()),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil(
+      [&] {
+        return client_thread()->BlockingCall([&]() {
+          return client_.dtls->writable();
+        }) && server_thread()->BlockingCall([&]() {
+          return server_.dtls->writable();
+        });
+      },
+      wait_until_settings()));
 
   auto now = CurrentTime();
   auto end = now + TimeDelta::Minutes(
@@ -327,16 +317,15 @@ TEST_P(DtlsIceIntegrationTest, LongRunningTestWithPacketLoss) {
       }
     }
 
-    EXPECT_THAT(WaitUntil(
-                    [&] {
-                      return client_thread()->BlockingCall([&]() {
-                        return client_.dtls->writable();
-                      }) && server_thread()->BlockingCall([&]() {
-                        return server_.dtls->writable();
-                      });
-                    },
-                    IsTrue(), wait_until_settings()),
-                IsRtcOk());
+    EXPECT_TRUE(WaitUntil(
+        [&] {
+          return client_thread()->BlockingCall([&]() {
+            return client_.dtls->writable();
+          }) && server_thread()->BlockingCall([&]() {
+            return server_.dtls->writable();
+          });
+        },
+        wait_until_settings()));
     ASSERT_THAT(client_thread()->BlockingCall(
                     [&]() { return client_.dtls->dtls_state(); }),
                 Not(Eq(DtlsTransportState::kFailed)));
@@ -374,11 +363,9 @@ TEST_P(DtlsIceIntegrationTest, AlmostFullSTUN_BINDING) {
   server_thread()->PostTask([&]() { server_.ice()->MaybeStartGathering(); });
 
   // Note: this only reaches the pending piggybacking state.
-  EXPECT_THAT(
-      WaitUntil(
-          [&] { return client_.dtls->writable() && server_.dtls->writable(); },
-          IsTrue(), wait_until_settings()),
-      IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] { return client_.dtls->writable() && server_.dtls->writable(); },
+      wait_until_settings()));
 
   client_thread()->BlockingCall([&]() {
     EXPECT_EQ(client_.dtls->IsDtlsPiggybackSupportedByPeer(),
