@@ -66,7 +66,9 @@ For the 10 selected candidates:
 2. **Code Removal:** Delete the deprecated declarations and implementation.
 3. **Bug Tracking:** If a `TODO` with a bug number was attached to the
    deprecated function and removed, add that bug number with a `webrtc:` prefix
-   to the `Bug:` line in the commit message.
+   to the `Bug:` line in the commit message. If no specific bug is associated
+   with the removed code, use `Bug: webrtc:42224904` as the default tracking
+   bug.
 4. **Local Build:** Perform a clean build of all major targets (e.g.,
    `rtc_unittests`, `rtc_pc_unittests`, `peerconnection_unittests`).
 5. **Verification:** Run the relevant test suites and ensure 100% pass rate.
