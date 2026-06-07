@@ -120,12 +120,16 @@ PeerConnectionFactory::PeerConnectionFactory(
 
 PeerConnectionFactory::~PeerConnectionFactory() {
   RTC_DCHECK_RUN_ON(signaling_thread());
-  worker_thread()->BlockingCall([this] {
-    RTC_DCHECK_RUN_ON(worker_thread());
-    decode_metronome_ = nullptr;
-    encode_metronome_ = nullptr;
-    StopAecDump();
-  });
+  std::unique_ptr<Metronome> decode_metronome = std::move(decode_metronome_);
+  std::unique_ptr<Metronome> encode_metronome = std::move(encode_metronome_);
+  worker_thread()->BlockingCall(
+      [decode_metronome_ptr = decode_metronome.release(),
+       encode_metronome_ptr = encode_metronome.release(), this] {
+        RTC_DCHECK_RUN_ON(worker_thread());
+        std::unique_ptr<Metronome> decode_metronome(decode_metronome_ptr);
+        std::unique_ptr<Metronome> encode_metronome(encode_metronome_ptr);
+        StopAecDump();
+      });
 }
 
 void PeerConnectionFactory::SetOptions(const Options& options) {
@@ -314,10 +318,7 @@ PeerConnectionFactory::CreatePeerConnectionOrError(
   dependencies.allocator->SetNetworkIgnoreMask(options().network_ignore_mask);
   dependencies.allocator->SetVpnList(configuration.vpn_list);
 
-  std::unique_ptr<Call> call =
-      worker_thread()->BlockingCall([this, &env, &configuration] {
-        return CreateCall_w(env, std::move(configuration));
-      });
+  std::unique_ptr<Call> call = CreateCall_s(env, configuration);
 
   auto pc = PeerConnection::Create(env, context_, options_, std::move(call),
                                    configuration, dependencies, stun_servers,
@@ -357,10 +358,10 @@ scoped_refptr<AudioTrackInterface> PeerConnectionFactory::CreateAudioTrack(
   return AudioTrackProxy::Create(signaling_thread(), track);
 }
 
-std::unique_ptr<Call> PeerConnectionFactory::CreateCall_w(
+std::unique_ptr<Call> PeerConnectionFactory::CreateCall_s(
     const Environment& env,
     const PeerConnectionInterface::RTCConfiguration& configuration) {
-  RTC_DCHECK_RUN_ON(worker_thread());
+  RTC_DCHECK_RUN_ON(signaling_thread());
 
   CallConfig call_config(env, worker_thread(), network_thread());
   if (!context_->media_engine() || !context_->call_factory()) {
