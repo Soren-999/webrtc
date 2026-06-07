@@ -52,6 +52,8 @@
 #include "test/wait_until.h"
 
 using ::testing::Contains;
+using ::testing::Ge;
+using ::testing::Gt;
 using ::testing::IsTrue;
 using ::testing::SizeIs;
 
@@ -1088,6 +1090,94 @@ TEST_F(RTCStatsIntegrationTest, GetStatsFromCallee) {
                 IsTrue(), {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
       IsRtcOk());
   RTCStatsReportVerifier(report.get()).VerifyReport({});
+}
+
+// A recvonly audio endpoint measures non-sender RTT (RRTR/DLRR) once rcvr-rtt
+// is negotiated, surfacing round_trip_time on remote-outbound-rtp. The SDP
+// negotiation itself is covered by the negotiation CL.
+TEST_F(RTCStatsIntegrationTest, RcvrRttNegotiatedEnablesAudioRtt) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+  PeerConnectionInterface::IceServer ice_server;
+  ice_server.uri = "stun:1.1.1.1:3478";
+  config.servers.push_back(ice_server);
+  EXPECT_TRUE(caller_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  EXPECT_TRUE(callee_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
+
+  // Caller sends audio; callee adds nothing, so it is negotiated recvonly.
+  caller_->GetAndAddUserMedia(true, AudioOptions(), false);
+  caller_->CreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());
+  EXPECT_TRUE(caller_->WaitForConnection());
+  EXPECT_TRUE(callee_->WaitForConnection());
+
+  // The recvonly callee should measure non-sender RTT.
+  // TODO(webrtc:516205747): runs against the virtual socket server with a
+  // real clock (a valid RTT needs an RRTR exchange plus three SR blocks), so
+  // this takes a few seconds; switch to a simulated clock when the fixture
+  // supports it.
+  scoped_refptr<const RTCStatsReport> report;
+  constexpr int kMaxWaitMs = 10000;
+  EXPECT_THAT(
+      WaitUntil(
+          [&] {
+            report = GetStatsFromCallee();
+            int with_rtt = 0;
+            for (const auto* stats :
+                 report->GetStatsOfType<RTCRemoteOutboundRtpStreamStats>()) {
+              if (stats->round_trip_time_measurements.value_or(0) > 0u) {
+                ++with_rtt;
+              }
+            }
+            return with_rtt;
+          },
+          Gt(0), {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
+      IsRtcOk());
+}
+
+// With rcvr-rtt negotiated, a recvonly endpoint must report non-sender RTT on
+// both the audio and video remote-outbound-rtp stats (video resolves the
+// bugs.webrtc.org/12529 stats gap).
+TEST_F(RTCStatsIntegrationTest, RcvrRttNegotiatedEnablesVideoRtt) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.sdp_semantics = SdpSemantics::kUnifiedPlan;
+  PeerConnectionInterface::IceServer ice_server;
+  ice_server.uri = "stun:1.1.1.1:3478";
+  config.servers.push_back(ice_server);
+  EXPECT_TRUE(caller_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  EXPECT_TRUE(callee_->CreatePc(config, CreateBuiltinAudioEncoderFactory(),
+                                CreateBuiltinAudioDecoderFactory()));
+  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
+
+  // Caller sends audio and video; callee adds nothing, so it is recvonly.
+  caller_->GetAndAddUserMedia(true, AudioOptions(), true);
+  caller_->CreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());
+  EXPECT_TRUE(caller_->WaitForConnection());
+  EXPECT_TRUE(callee_->WaitForConnection());
+
+  // TODO(webrtc:516205747): real clock; see the audio test above.
+  scoped_refptr<const RTCStatsReport> report;
+  constexpr int kMaxWaitMs = 10000;
+  // Both the audio and video remote-outbound-rtp must report a non-sender
+  // RTT measurement, so at least two streams carry one.
+  EXPECT_THAT(
+      WaitUntil(
+          [&] {
+            report = GetStatsFromCallee();
+            int with_rtt = 0;
+            for (const auto* stats :
+                 report->GetStatsOfType<RTCRemoteOutboundRtpStreamStats>()) {
+              if (stats->round_trip_time_measurements.value_or(0) > 0u) {
+                ++with_rtt;
+              }
+            }
+            return with_rtt;
+          },
+          Ge(2), {.timeout = TimeDelta::Millis(kMaxWaitMs)}),
+      IsRtcOk());
 }
 
 // These tests exercise the integration of the stats selection algorithm inside
