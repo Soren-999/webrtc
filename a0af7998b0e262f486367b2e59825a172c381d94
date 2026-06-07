@@ -16,6 +16,86 @@
       "message": "The complexity of our previous PT allocation strategy continues to need decoding.",
       "revId": "a0af7998b0e262f486367b2e59825a172c381d94",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78fef1f_5772b036",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T08:00:41Z",
+      "side": 1,
+      "message": "nit: This function now has three separate loops that could be factored out into their own functions to improve readability.",
+      "fixSuggestions": [
+        {
+          "fixId": "6d6ad3ac_814a1080",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/typed_codec_vendor.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// Collects video codec configurations from a list of `SdpVideoFormat`s.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0af7998b0e262f486367b2e59825a172c381d94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9c2c18_21edc981",
+        "filename": "pc/typed_codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-07T08:00:41Z",
+      "side": 1,
+      "message": "should the check for `kRtxCodecName` at index 0 be here too? (just to slightly simplify the loop below)\n\ni.e.\n```\nif (formats.empty() || absl::EqualsIgnoreCase(formats[0].name, kRtxCodecName)) {\n  return {};\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "796bca72_61ff32ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/typed_codec_vendor.cc",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "  if (formats.empty() ||\n      absl::EqualsIgnoreCase(formats[0].name, kRtxCodecName)) {\n    if (!formats.empty() \u0026\u0026\n        absl::EqualsIgnoreCase(formats[0].name, kRtxCodecName)) {\n      RTC_LOG(LS_ERROR) \u003c\u003c \"RTX codec at index 0 is invalid.\";\n    }\n"
+            },
+            {
+              "path": "pc/typed_codec_vendor.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a0af7998b0e262f486367b2e59825a172c381d94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
