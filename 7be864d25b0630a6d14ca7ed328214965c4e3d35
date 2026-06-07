@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d3c037_dbfaa00b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused about why so much new plumbing is needed given that we already support RRTR with the nonstandard signaling.\n\nSome detailed comments added, but that\u0027s the core question for this CL.",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2346fe_46615eb5",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "Is this value known at channel creation time, or does it really have to be changeable later?\n\nSetters are a PITA in general, because they require us to deal with state transitions. If we can set them at creation time, life becomes simpler. But if we have to tweak them based on SDP offer/answer, I guess it\u0027s necessary.",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402b24bd_e801b991",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "Can this be part of VideoReceiveStreamInterface::Config?",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641df2b3_6051ef21",
+        "filename": "pc/channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "At this level, we don\u0027t care about how it\u0027s actually signalled. So the name \"rtcp_xr_rcvr_rtt\" may be too gnarly - what about calling it receive_non_sender_rtt or something else readable?",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeebd11b_870bd6a1",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "EXPECT_THAT(offer_sdp, HasSubstr(\"a\u003drtcp-xr:rcvr-rtt\"));\n\nThis test really belongs in the SDP negotiation CL.",
+      "fixSuggestions": [
+        {
+          "fixId": "92b746da_5d3733b4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::HasSubstr;\n"
+            },
+            {
+              "path": "pc/rtc_stats_integrationtest.cc",
+              "range": {
+                "startLine": 1118,
+                "startChar": 0,
+                "endLine": 1119,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(offer_sdp, HasSubstr(\"a\u003drtcp-xr:rcvr-rtt\"));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573f60e0_b3759aed",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "WaitUntil([\u0026] { return AudioRttDefined(); }}",
+      "fixSuggestions": [
+        {
+          "fixId": "3b734072_e45b715a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_integrationtest.cc",
+              "range": {
+                "startLine": 1137,
+                "startChar": 0,
+                "endLine": 1141,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(WaitUntil(AudioRttDefined, IsTrue(),\n                        {.timeout \u003d TimeDelta::Millis(kMaxWaitMs)}),\n              IsRtcOk());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80ac604_0572d10d",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "Add the field trials to the wrapper rather than using CreateTestFieldTrialsPtr multiple times.",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ba0fe5_a8e04f83",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "Check that you still get the rrtr attribute.",
+      "fixSuggestions": [
+        {
+          "fixId": "b0ee5190_6a4fd571",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Interim: the legacy a\u003drtcp-fb:\u003cpt\u003e rrtr is still advertised.\n  EXPECT_NE(offer_sdp.find(\" rrtr\"), std::string::npos);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b3b492_154e352c",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "Is this using a fake clock or a real clock? If real clock, it will take a while - the tests I added on RRTR indicate that you need an RRTR exchange followed by three SR blocks to get a valid RTT measurement.",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645869cb_7e71cd8b",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T13:30:13Z",
+      "side": 1,
+      "message": "\"Mirroring the audio receive stream\" indicates only what you wrote first, and doesn\u0027t have documentation value. Comments should reflect the current state, not how we got there.\n\nIs this the same interface that was used before?",
+      "revId": "7be864d25b0630a6d14ca7ed328214965c4e3d35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
