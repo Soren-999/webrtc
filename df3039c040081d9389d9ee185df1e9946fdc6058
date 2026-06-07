@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2edac7_c2fc3704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-07T13:39:37Z",
+      "side": 1,
+      "message": "Good point -- most of this is redundant with the existing HasRrtr path. I will simplify by bridging the new signaling to the existing mechanism instead of adding a parallel one: when rtcp-xr:rcvr-rtt is negotiated I will add the rrtr feedback param to the negotiated codecs (in media_session), so HasRrtr(codec) becomes true. Then the existing enablement handles everything -- video sets receiver_reference_time_report \u003d HasRrtr at stream construction, and audio sets send_codec_spec-\u003eenable_non_sender_rtt \u003d HasRrtr. That removes the video SetReceiveNonSenderRttEnabled, the stream member/ctor param, and the pc/channel.cc wiring from this CL, and it also gives the single source of truth you flagged on 479240 -- both signalings just funnel through HasRrtr.\n\nThat leaves this CL as essentially the stats plumbing only: surfacing the already-computed video non-sender RTT into RTCRemoteOutboundRtpStreamStats (the bugs.webrtc.org/12529 gap), which is the one genuinely new piece.\n\nI will rework along those lines and address the detailed comments: the config-vs-setter question goes away, rename rtcp_xr_rcvr_rtt -\u003e receive_non_sender_rtt, move the offer-has-rtcp-xr test to 479240, also assert the rrtr attribute, field trials via the wrapper, and switch the RTT test to a simulated clock per your note about needing the RRTR + 3 SR exchange. Thanks!",
+      "parentUuid": "f8d3c037_dbfaa00b",
+      "revId": "df3039c040081d9389d9ee185df1e9946fdc6058",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
