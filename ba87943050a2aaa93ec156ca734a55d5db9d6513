@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c56445_9496f5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-07T14:23:33Z",
+      "side": 1,
+      "message": "Whittling away, now that it\u0027s simple.",
+      "revId": "ba87943050a2aaa93ec156ca734a55d5db9d6513",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
