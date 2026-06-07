@@ -59,6 +59,23 @@ TaskQueuePacedSender::TaskQueuePacedSender(
   RTC_DCHECK_GE(max_hold_back_window_, PacingController::kMinSleepTime);
 }
 
+TaskQueuePacedSender::TaskQueuePacedSender(
+    Clock* clock,
+    PacingController::PacketSender* packet_sender,
+    const FieldTrialsView& field_trials,
+    TimeDelta max_hold_back_window,
+    int max_hold_back_window_in_packets,
+    TaskQueueBase* task_queue,
+    PacerConfig initial_pacer_config)
+    : TaskQueuePacedSender(clock,
+                           packet_sender,
+                           field_trials,
+                           max_hold_back_window,
+                           max_hold_back_window_in_packets,
+                           task_queue) {
+  pacing_controller_.SetPacerConfig(initial_pacer_config);
+}
+
 TaskQueuePacedSender::~TaskQueuePacedSender() {
   RTC_DCHECK_RUN_ON(task_queue_);
   is_shutdown_ = true;
