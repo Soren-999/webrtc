@@ -55,6 +55,13 @@ class TaskQueuePacedSender : public RtpPacketPacer, public RtpPacketSender {
                        TimeDelta max_hold_back_window,
                        int max_hold_back_window_in_packets,
                        TaskQueueBase* task_queue);
+  TaskQueuePacedSender(Clock* clock,
+                       PacingController::PacketSender* packet_sender,
+                       const FieldTrialsView& field_trials,
+                       TimeDelta max_hold_back_window,
+                       int max_hold_back_window_in_packets,
+                       TaskQueueBase* task_queue,
+                       PacerConfig initial_pacer_config);
 
   ~TaskQueuePacedSender() override;
 
