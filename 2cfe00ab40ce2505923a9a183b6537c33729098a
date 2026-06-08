@@ -16,6 +16,92 @@
       "message": "Now everything seems to compile.",
       "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e044510_fdb3311d",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T09:01:25Z",
+      "side": 1,
+      "message": "but that also mean that current code \n`RtpHeaderExtensionCapability(\"uri\", 12, Direction::kSendOnly)` would still compile but would now use non-deprecated constructor\n`RtpHeaderExtensionCapability(uri, /*preferred_encrypt\u003d*/12 !\u003d 0, direction)`\n\nHow did you check there are no more such call sites [downstream]?",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 51
+      },
+      "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7619f2_c5d67a6c",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T09:01:25Z",
+      "side": 1,
+      "message": "why lack of preferred_id makes the extension not enabled?\n\nMay be delete `GetDefaultEnabledRtpHeaderExtensions` function altogether. Quick code search suggests it is not used outside WebRTC (and it shouldn\u0027t be as it is not part of the api)",
+      "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d48b96_de25d694",
+        "filename": "pc/rtp_parameters_conversion.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T09:01:25Z",
+      "side": 1,
+      "message": "why keep it as a separate helper function,\nwouldn\u0027t be simpler to just update the function body directly?\n```suggestion\nRtpCapabilities ToRtpCapabilities(\n    const std::vector\u003cCodec\u003e\u0026 cricket_codecs,\n    std::span\u003cconst RtpHeaderExtensionCapabilitiy\u003e extensions) {\n  RtpCapabilities capabilities;\n  bool have_red \u003d false;\n  bool have_ulpfec \u003d false;\n  bool have_flexfec \u003d false;\n  bool have_rtx \u003d false;\n  for (const Codec\u0026 cricket_codec : cricket_codecs) {\n    if (cricket_codec.name \u003d\u003d kRedCodecName) {\n      if (have_red) {\n        // There should only be one RED codec entry in caps.\n        continue;\n      }\n      have_red \u003d true;\n    } else if (cricket_codec.name \u003d\u003d kUlpfecCodecName) {\n      have_ulpfec \u003d true;\n    } else if (cricket_codec.name \u003d\u003d kFlexfecCodecName) {\n      have_flexfec \u003d true;\n    } else if (cricket_codec.name \u003d\u003d kRtxCodecName) {\n      if (have_rtx) {\n        // There should only be one RTX codec entry in caps.\n        continue;\n      }\n      have_rtx \u003d true;\n    }\n    auto codec_capability \u003d ToRtpCodecCapability(cricket_codec);\n    if (cricket_codec.name \u003d\u003d kRtxCodecName ||\n        cricket_codec.name \u003d\u003d kRedCodecName) {\n      // For RTX this removes the APT which points to a payload type.\n      // For RED this removes the redundancy spec which points to a payload\n      // type.\n      codec_capability.parameters.clear();\n    }\n    capabilities.codecs.push_back(codec_capability);\n  }\n  capabilities.header_extensions.assign(extensions.begin(), extensions.end());\n  if (have_red) {\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 17
+      },
+      "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f90599a_c9f15878",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T09:01:25Z",
+      "side": 1,
+      "message": "if you have a separate variable, then you need one less \u0027{}\u0027 wrapped around, \nand you do not have to use dynamic std::vector - you can use std::array instead\n```suggestion\n  std::array header_extension_caps \u003d {\n      RtpHeaderExtensionCapability(\"uri\", RtpHeaderExtensionId(1)),\n      RtpHeaderExtensionCapability(\"uri2\", RtpHeaderExtensionId(3))};\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 71
+      },
+      "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
