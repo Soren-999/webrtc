@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69f72a3_422f9d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T12:44:40Z",
+      "side": 1,
+      "message": "Good point -- fixed. The rcvr-rtt parse now splits the rtcp-xr value on whitespace and matches a whole token by the \"rcvr-rtt\u003d\" prefix instead of a substring search.",
+      "parentUuid": "d2d69c2b_484a93cc",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19899d5_af003bb3",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T12:44:40Z",
+      "side": 1,
+      "message": "rrtr is no longer carried as a codec feedback param: the parser intercepts a\u003drtcp-fb rrtr and folds it into receive_non_sender_rtt rather than storing it on the codec, so AddRtcpFbLines never emits it. This block is therefore the sole place rrtr is emitted (driven by the flag). Added a comment to make that explicit.",
+      "parentUuid": "8605beae_9b04da14",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8156aa2_317e6942",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T12:44:40Z",
+      "side": 1,
+      "message": "Done: split on whitespace and match the \"rcvr-rtt\u003d\" prefix (absl::StartsWith), so xfoobarrcvr-rtrr no longer matches. Accepting both \u003dall and \u003dsender, and requiring the \"\u003d\" rejects partial tokens.",
+      "parentUuid": "737f71f9_55f2df78",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3ca280_185b2665",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T12:44:40Z",
+      "side": 1,
+      "message": "Done -- switched both to EXPECT_THAT(reserialized, HasSubstr(...)).",
+      "parentUuid": "7e519a95_e8fa4c41",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
