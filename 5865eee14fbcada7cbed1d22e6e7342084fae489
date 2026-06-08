@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5301c41_efd47f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-08T07:33:31Z",
+      "side": 1,
+      "message": "As discussed :) After this one, there will be an integration CL that connects the calculator into the video timing simulator.",
+      "revId": "5865eee14fbcada7cbed1d22e6e7342084fae489",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
