@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2446080_554d6765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T12:35:03Z",
+      "side": 1,
+      "message": "Zoe, can you please check this change, or delegate to someone who tracks how we traverse java-\u003ecpp layer.",
+      "revId": "41cac85d6753345cd02d18588cd59afae32d3b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c6b271_c44c5eff",
