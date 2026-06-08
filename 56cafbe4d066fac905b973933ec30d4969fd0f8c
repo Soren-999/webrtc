@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef72bc00_42ecc010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T11:40:06Z",
+      "side": 1,
+      "message": "Most of the smaller nits seem to be unaddressed - is there an upload missing?\nPlease mark resolved the comments you think are addressed; if something\u0027s not addressed in this CL, add a TODO to the code.",
+      "revId": "56cafbe4d066fac905b973933ec30d4969fd0f8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
