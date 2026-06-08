@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7481a6_0f197f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "Sorry -- I had only described the fixes in a message before; they are in code now (PS6). Addressed: renamed; dropped the as-built comment; moved the SDP-advertise + field-trial-disabled tests to the negotiation CL; removed the repeated field-trial setup; added a real-clock TODO on the RTT-flow tests. Marked the corresponding threads resolved.",
+      "parentUuid": "ef72bc00_42ecc010",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6f6eeb_8a71e434",
+        "filename": "pc/channel.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "Done -- renamed to receive_non_sender_rtt.",
+      "parentUuid": "641df2b3_6051ef21",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4194ac40_3ca3b2ea",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "Removed. The offer-advertises-rcvr-rtt assertions now live in the negotiation CL (webrtc_sdp_unittest + media_session_unittest).",
+      "parentUuid": "aeebd11b_870bd6a1",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a19fb4_239316da",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "This follows the existing WaitUntil(...) lambda pattern in this file (e.g. GetStatsFromCallee).",
+      "parentUuid": "573f60e0_b3759aed",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8f2a6c_b2311212",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "The repeated CreateTestFieldTrialsPtr is gone -- the field-trial-disabled case moved to a media_session_unittest fixture (MediaSessionDescriptionFactoryRcvrRttDisabledTest) in the negotiation CL.",
+      "parentUuid": "c80ac604_0572d10d",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b390a7f2_9427177b",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "Moved to the negotiation CL: webrtc_sdp_unittest.DeserializeSerializeRtcpXrRcvrRtt asserts the serialized offer carries BOTH a\u003drtcp-xr:rcvr-rtt and a\u003drtcp-fb:\u003cpt\u003e rrtr.",
+      "parentUuid": "08ba0fe5_a8e04f83",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c9769c_6d73e0d1",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "Added a TODO. These run against the virtual socket server with a real clock (~7s; a valid RTT needs an RRTR exchange + 3 SR blocks). Switching the fixture to a simulated clock is a larger harness change, flagged as a follow-up.",
+      "parentUuid": "01b3b492_154e352c",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed8a85a_5254be9f",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:50:40Z",
+      "side": 1,
+      "message": "Comment updated to describe current state. And yes -- it is the same RtpRtcpInterface::NonSenderRttStats interface the audio path (ChannelReceive) already uses; GetNonSenderRttStats just exposes it for video.",
+      "parentUuid": "645869cb_7e71cd8b",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
