@@ -73,6 +73,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c1539d_0e087465",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T13:07:55Z",
+      "side": 1,
+      "message": "I\u0027m reworking that pattern - it\u0027s a result of the better pattern being the newer one.\nNow that https://webrtc-review.git.corp.google.com/c/src/+/479141 has landed, there will be no more bad examples to copy from (I hope).",
+      "parentUuid": "64a19fb4_239316da",
+      "revId": "6098d8ddaa94afe16e8893519b35ded1c92655ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d8f2a6c_b2311212",
