@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f85ff6_d1dac827",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T11:31:27Z",
+      "side": 1,
+      "message": "I basically YOLOed this - assuming that if someone depended on this one, they would have an unit test for it. And none came up; I suspect the constructor is unused.\nI have now compiled and tested without the new constructor, so we should be reasonably safe that nobody\u0027s using it.\n\nBut the new constructor (without preferred-id, but with all other arguments) is the one I think we should encourage moving towards, so I\u0027m leaving that in.",
+      "parentUuid": "1e044510_fdb3311d",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 51
+      },
+      "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7619f2_c5d67a6c",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-06-08T09:01:25Z",
       "side": 1,
       "message": "why lack of preferred_id makes the extension not enabled?\n\nMay be delete `GetDefaultEnabledRtpHeaderExtensions` function altogether. Quick code search suggests it is not used outside WebRTC (and it shouldn\u0027t be as it is not part of the api)",
+      "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606a968e_fdb43942",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T11:31:27Z",
+      "side": 1,
+      "message": "That\u0027s just illogical. Seems to be assuming that the preferred id is always set - in which case it should be a DCHECK not a skip.\nFour usages, all in peer_connection_factory.cc, and they convert back to Capability immediately. This is not right, and it\u0027s a change in behavior in the wrong direction (we should be aiming for less preferred ids, not more). Will address that silliness in another CL.\n\nI\u0027ve changed this instance to use NotSet() when preferred id is not given. Tests still pass.",
+      "parentUuid": "ba7619f2_c5d67a6c",
       "revId": "2cfe00ab40ce2505923a9a183b6537c33729098a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
