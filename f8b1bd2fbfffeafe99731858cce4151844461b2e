@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deee8bb6_0b10187c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T10:41:17Z",
+      "side": 1,
+      "message": "Mentions of `bugs.webrtc.org/11993` or `42222117` are sprinkled throughout the code related to that. It\u0027s an old issue but there\u0027s been some progress recently. As long as the appropriate checks are in place it\u0027ll be easier to guard against regressions.",
+      "parentUuid": "2e3e96ac_9167a3f3",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad44c84d_984957ae",
         "filename": "media/base/fake_media_engine.h",
         "patchSetId": 9
