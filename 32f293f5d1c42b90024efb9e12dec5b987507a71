@@ -16,6 +16,29 @@
       "message": "Promised cleanup from previous CL.",
       "revId": "32f293f5d1c42b90024efb9e12dec5b987507a71",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2c6f7d_7d0acb3d",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T14:10:50Z",
+      "side": 1,
+      "message": "```suggestion\n  RtpCapabilities capabilities \u003d ToRtpCapabilities(\n      {{vp8, ulpfec, rtx, rtx2}},\n      {{RtpHeaderExtensionCapability(\"uri\", RtpHeaderExtensionId(1)),\n        RtpHeaderExtensionCapability(\"uri2\", RtpHeaderExtensionId(3))}});\n```\n(I\u0027ve doubled checked locally this compiles)\n\nAnd it is possible to make it even shorter, if you wish (hiding call to the implicit RtpHeaderExtensionCapability constructor) \n```suggestion\n  RtpCapabilities capabilities \u003d ToRtpCapabilities(\n      {{vp8, ulpfec, rtx, rtx2}},\n      {{{\"uri\", RtpHeaderExtensionId(1)}, {\"uri2\", RtpHeaderExtensionId(3)}}});\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 56
+      },
+      "revId": "32f293f5d1c42b90024efb9e12dec5b987507a71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
