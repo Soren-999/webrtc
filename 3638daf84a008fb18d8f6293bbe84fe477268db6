@@ -54,6 +54,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3bbf8eae_5781708b",
+        "filename": "pc/webrtc_session_description_factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T16:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86547cd_4c07174f",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "3638daf84a008fb18d8f6293bbe84fe477268db6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8aaaf98_b2a2e687",
         "filename": "pc/webrtc_session_description_factory.cc",
         "patchSetId": 5
@@ -99,6 +123,30 @@
           ]
         }
       ],
+      "revId": "3638daf84a008fb18d8f6293bbe84fe477268db6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc7b203_bbdfaacc",
+        "filename": "pc/webrtc_session_description_factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T16:15:50Z",
+      "side": 1,
+      "message": "Done. Figured I\u0027d also move `callbacks_` to a local variable to avoid reentrancy while in the destructor.",
+      "parentUuid": "b8aaaf98_b2a2e687",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 21
+      },
       "revId": "3638daf84a008fb18d8f6293bbe84fe477268db6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
