@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "656c2ca0_4e8f2ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-08T13:45:34Z",
+      "side": 1,
+      "message": "Ptal :) It\u0027s a lot of lines, but conceptually very simple: use the `RtcpRttSimulator` to calculate RTT samples from pairs of RTCP reports, feed those RTT samples into CallStats2, and propagate the session-level smoothed results to an externally provided callback.\n\nIn the next, and final, CL, I will wire up the `RttSimulator` into the video timing simulator.",
+      "revId": "698cd4ca32ccf72302291da3759223a44535a5f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
