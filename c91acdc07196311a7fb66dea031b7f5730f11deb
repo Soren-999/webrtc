@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1178b762_b92be1d9",
+        "filename": "pc/proxy_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:21:57Z",
+      "side": 1,
+      "message": "```suggestion\n  EXPECT_CALL(*fake_, Method0).Times(0);\n  EXPECT_EQ(fake_proxy_-\u003eMethod0(), \"\");\n```\nor better do not expect any result of the \u0027Method0\u0027 as that is not the point of the test\n\n```suggestion\n  EXPECT_CALL(*fake_, Method0).Times(0);\n  fake_proxy_-\u003eMethod0();\n```",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 40
+      },
+      "revId": "c91acdc07196311a7fb66dea031b7f5730f11deb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa38f26_6a4eadb3",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:21:57Z",
+      "side": 1,
+      "message": "do you want to log the error when underlying batch returned an error, or only when thart_thread_ was stopped early?",
+      "fixSuggestions": [
+        {
+          "fixId": "fe5858e3_884bdc96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/scoped_operations_batcher.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c91acdc07196311a7fb66dea031b7f5730f11deb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
