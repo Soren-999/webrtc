@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f495bd50_63e345fc",
+        "filename": "modules/desktop_capture/win/dxgi_output_duplicator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-08T17:17:06Z",
+      "side": 1,
+      "message": "All the way up in DxgiDuplicatorController, they call Initialize every frame and DeInitialze in the event that the Duplicate fails: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/dxgi_duplicator_controller.cc;drc\u003d77010a16c40f098e9a0d9022eed415ad8e491540;l\u003d192 (and line 222). Slightly modified the comment",
+      "parentUuid": "ddf0c3f4_d7c2d666",
+      "revId": "940546ec6a79e1f1befe2e38b01f3fa1965def16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90856daa_1a1cfe7e",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-06T00:03:31Z",
       "side": 1,
       "message": "nit: log at warning or info?  it seems like this is just normal behavior for this capturer",
+      "revId": "940546ec6a79e1f1befe2e38b01f3fa1965def16",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f857c0e4_e66b90cd",
+        "filename": "modules/desktop_capture/win/dxgi_output_duplicator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-08T17:17:06Z",
+      "side": 1,
+      "message": "I think it\u0027s a race if we hit this block, so it is unlikely we hit it. I can drop to a warning though.",
+      "parentUuid": "90856daa_1a1cfe7e",
       "revId": "940546ec6a79e1f1befe2e38b01f3fa1965def16",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
