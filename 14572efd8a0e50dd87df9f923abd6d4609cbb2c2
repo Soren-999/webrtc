@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a32e03_c4579955",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T10:54:39Z",
+      "side": 1,
+      "message": "What is special about this c++ header?\nthere should be lot\u0027s of c++ header that are exposed through standard headers and shouldn\u0027t be used directly.\n\n(other 3 entries in this mapping are WebRTC specfic, so do not raise the same question)",
+      "revId": "14572efd8a0e50dd87df9f923abd6d4609cbb2c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efb85a8_96056323",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T10:54:39Z",
+      "side": 1,
+      "message": "1st you (conditionally) remove the entry with \u0027key\u0027,\nthen you are replacing it with \u0027value\u0027\nSmells like 2nd would always be noop then.\nor.... maybe it should be in the else branch to make it clearer that \u0027key\u0027 is replaced by \u0027value\u0027 when \u0027value\u0027 is not present, and just removed when it is present.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "14572efd8a0e50dd87df9f923abd6d4609cbb2c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
