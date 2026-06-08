@@ -21,6 +21,75 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d2d69c2b_484a93cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T12:21:52Z",
+      "side": 1,
+      "message": "Take care when parsing. We have been bitten by substring search in the past.",
+      "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8605beae_9b04da14",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T12:21:52Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. You add emitting rrtr here, but you\u0027re not removing rrtr from the place where it was previously emitted. Why is it now not emitted?",
+      "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737f71f9_55f2df78",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T12:21:52Z",
+      "side": 1,
+      "message": "This will find strings like xfoobarrcvr-rtrrmorestuff too. It\u0027s safer to split on whitespace and then check if the string is there.\nDo you want to check for \u003dall also, or are you ok with accepting both \u003dsender and \u003dall? If accepting everything, at least check for the equals sign.",
+      "fixSuggestions": [
+        {
+          "fixId": "d744f211_cc1efecc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/webrtc_sdp.cc",
+              "range": {
+                "startLine": 2802,
+                "startChar": 0,
+                "endLine": 2805,
+                "endChar": 0
+              },
+              "replacement": "        if (GetValue(*line, kAttributeRtcpXr, \u0026xr_value, error)) {\n          std::vector\u003cabsl::string_view\u003e formats \u003d\n              split(xr_value, kSdpDelimiterSpaceChar);\n          for (const auto\u0026 format : formats) {\n            if (format \u003d\u003d absl::StrCat(kRtcpXrFormatRcvrRtt, \"\u003dall\")) {\n              media_desc-\u003eset_receive_non_sender_rtt(true);\n              break;\n            }\n          }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3b493e50_c5d5393b",
         "filename": "api/webrtc_sdp_unittest.cc",
         "patchSetId": 4
@@ -33,6 +102,51 @@
       "side": 1,
       "message": "Added: DeserializeSerializeRtcpXrRcvrRtt parses a\u003drtcp-xr:rcvr-rtt into the flag and, on serialize, asserts BOTH a\u003drtcp-xr:rcvr-rtt\u003dall and a\u003drtcp-fb:\u003cpt\u003e rrtr are emitted; DeserializeLegacyRtcpFbRrtr parses the legacy a\u003drtcp-fb rrtr into the flag. The offer-includes-both functionality test lives in media_session_unittest (CreateAudioOfferEnablesReceiveNonSenderRtt, plus a disabled-field-trial variant).",
       "parentUuid": "07d755a7_af847563",
+      "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e519a95_e8fa4c41",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T12:21:52Z",
+      "side": 1,
+      "message": "Use EXPECT_THAT(reserialized, HasSubstr()).",
+      "fixSuggestions": [
+        {
+          "fixId": "b692bc64_b6953d60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::HasSubstr;\n"
+            },
+            {
+              "path": "api/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 3345,
+                "startChar": 0,
+                "endLine": 3347,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(reserialized, HasSubstr(\"a\u003drtcp-xr:rcvr-rtt\u003dall\"));\n  EXPECT_THAT(reserialized, HasSubstr(\"a\u003drtcp-fb:111 rrtr\"));\n"
+            }
+          ]
+        }
+      ],
       "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
