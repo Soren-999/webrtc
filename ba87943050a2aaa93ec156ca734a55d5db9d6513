@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b23f7e_6b33ff82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T10:27:44Z",
+      "side": 1,
+      "message": "Thanks - TODO is still relevant, but likely decided by the discussion. (There may be open issues still.)",
+      "revId": "ba87943050a2aaa93ec156ca734a55d5db9d6513",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236eb2cf_42c25158",
@@ -49,6 +66,24 @@
           ]
         }
       ],
+      "revId": "ba87943050a2aaa93ec156ca734a55d5db9d6513",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fc2b8d_1468f781",
+        "filename": "media/sctp/sctp_transport_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T10:27:44Z",
+      "side": 1,
+      "message": "I think the TODO was about calling Start multiple times, so I didn\u0027t dare delete it. The question seems to have been settled on the link (in 2017), but I\u0027ll leave it as-is for now, since it was not addressed by the change. (The SctpOptions struct contains local and remote SCTP ports.)",
+      "parentUuid": "236eb2cf_42c25158",
       "revId": "ba87943050a2aaa93ec156ca734a55d5db9d6513",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
