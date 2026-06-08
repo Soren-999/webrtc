@@ -41,7 +41,8 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
   auto capturer =
       std::make_unique<ScreenCapturerMac>(options.configuration_monitor(),
                                           options.detect_updated_region(),
-                                          options.allow_iosurface());
+                                          options.allow_iosurface(),
+                                          options.prefer_cursor_embedded());
   if (!capturer->Init()) {
     return nullptr;
   }

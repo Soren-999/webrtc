@@ -39,7 +39,8 @@ class ScreenCapturerMac final : public DesktopCapturer {
   ScreenCapturerMac(
       scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
       bool detect_updated_region,
-      bool allow_iosurface);
+      bool allow_iosurface,
+      bool prefer_cursor_embedded);
   ~ScreenCapturerMac() override;
 
   ScreenCapturerMac(const ScreenCapturerMac&) = delete;
@@ -75,6 +76,9 @@ class ScreenCapturerMac final : public DesktopCapturer {
   std::unique_ptr<DesktopFrame> CreateFrame();
 
   const bool detect_updated_region_;
+
+  // Whether the embedded (hardware) cursor should be captured into frames.
+  const bool prefer_cursor_embedded_;
 
   Callback* callback_ = nullptr;
 

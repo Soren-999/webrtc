@@ -116,6 +116,41 @@ TEST_F(ScreenCapturerMacTest, Capture) {
   capturer_->CaptureFrame();
 }
 
+TEST_F(ScreenCapturerMacTest, FramesAreNotTaggedWithCursorByDefault) {
+  // The default options do not prefer the embedded cursor, so captured frames
+  // must not be tagged as possibly containing the cursor.
+  EXPECT_CALL(callback_,
+              OnCaptureResultPtr(DesktopCapturer::Result::SUCCESS, _))
+      .WillOnce([](DesktopCapturer::Result result,
+                   std::unique_ptr<DesktopFrame>* frame) {
+        EXPECT_FALSE((*frame)->may_contain_cursor());
+      });
+
+  SCOPED_TRACE("");
+  capturer_->Start(&callback_);
+  capturer_->CaptureFrame();
+}
+
+TEST_F(ScreenCapturerMacTest,
+       FramesAreTaggedWithCursorWhenEmbeddedCursorPreferred) {
+  // With the embedded cursor preferred, the cursor is rendered into the
+  // captured surface, so frames must be tagged as possibly containing it.
+  auto options = DesktopCaptureOptions::CreateDefault();
+  options.set_prefer_cursor_embedded(true);
+  capturer_ = DesktopCapturer::CreateScreenCapturer(options);
+
+  EXPECT_CALL(callback_,
+              OnCaptureResultPtr(DesktopCapturer::Result::SUCCESS, _))
+      .WillOnce([](DesktopCapturer::Result result,
+                   std::unique_ptr<DesktopFrame>* frame) {
+        EXPECT_TRUE((*frame)->may_contain_cursor());
+      });
+
+  SCOPED_TRACE("");
+  capturer_->Start(&callback_);
+  capturer_->CaptureFrame();
+}
+
 TEST_F(ScreenCapturerSckTest, Capture) {
   if (!CGPreflightScreenCaptureAccess()) {
     GTEST_SKIP()
@@ -163,6 +198,48 @@ TEST_F(ScreenCapturerSckTest, Capture) {
     capturer_->CaptureFrame();
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
   }
+}
+
+TEST_F(ScreenCapturerSckTest,
+       FramesAreTaggedWithCursorWhenEmbeddedCursorPreferred) {
+  if (!CGPreflightScreenCaptureAccess()) {
+    GTEST_SKIP()
+        << "ScreenCapturerSckTest needs TCC ScreenCapture authorization";
+  }
+
+  auto options = DesktopCaptureOptions::CreateDefault();
+  options.set_allow_sck_capturer(true);
+  options.set_prefer_cursor_embedded(true);
+  capturer_ = DesktopCapturer::CreateScreenCapturer(options);
+
+  std::atomic<bool> done{false};
+  std::atomic<DesktopCapturer::Result> result{
+      DesktopCapturer::Result::ERROR_TEMPORARY};
+  InSequence s;
+  EXPECT_CALL(callback_,
+              OnCaptureResultPtr(DesktopCapturer::Result::ERROR_TEMPORARY, _))
+      .Times(AnyNumber());
+  EXPECT_CALL(callback_,
+              OnCaptureResultPtr(AnyOf(DesktopCapturer::Result::ERROR_PERMANENT,
+                                       DesktopCapturer::Result::SUCCESS),
+                                 _))
+      .WillOnce([&result, &done](DesktopCapturer::Result res,
+                                 std::unique_ptr<DesktopFrame>* frame) {
+        result = res;
+        if (res == DesktopCapturer::Result::SUCCESS) {
+          EXPECT_TRUE((*frame)->may_contain_cursor());
+          done = true;
+        }
+      });
+  SCOPED_TRACE("");
+  capturer_->Start(&callback_);
+
+  while (result == DesktopCapturer::Result::ERROR_TEMPORARY) {
+    capturer_->CaptureFrame();
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
+  ASSERT_NE(result, DesktopCapturer::Result::ERROR_PERMANENT);
+  EXPECT_TRUE(done);
 }
 
 }  // namespace webrtc

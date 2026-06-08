@@ -151,8 +151,10 @@ webrtc::ScopedCFTypeRef<CGImageRef> CreateExcludedWindowRegionImage(
 ScreenCapturerMac::ScreenCapturerMac(
     webrtc::scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
     bool detect_updated_region,
-    bool allow_iosurface)
+    bool allow_iosurface,
+    bool prefer_cursor_embedded)
     : detect_updated_region_(detect_updated_region),
+      prefer_cursor_embedded_(prefer_cursor_embedded),
       desktop_config_monitor_(desktop_config_monitor),
       desktop_frame_provider_(allow_iosurface) {
   RTC_LOG(LS_INFO) << "Allow IOSurface: " << allow_iosurface;
@@ -266,6 +268,10 @@ void ScreenCapturerMac::CaptureFrame() {
           desktop_config_.bounds.top_left()));
     }
   }
+
+  // The embedded cursor is rendered into the captured surface when
+  // `prefer_cursor_embedded_` is set (see kCGDisplayStreamShowCursor below).
+  new_frame->set_may_contain_cursor(prefer_cursor_embedded_);
 
   helper_.set_size_most_recent(new_frame->size());
 
@@ -499,13 +505,14 @@ bool ScreenCapturerMac::RegisterRefreshAndMoveHandlers() {
       }
     };
 
-    webrtc::ScopedCFTypeRef<CFDictionaryRef> properties_dict(
-        CFDictionaryCreate(kCFAllocatorDefault,
-                           (const void*[]){kCGDisplayStreamShowCursor},
-                           (const void*[]){kCFBooleanFalse},
-                           1,
-                           &kCFTypeDictionaryKeyCallBacks,
-                           &kCFTypeDictionaryValueCallBacks));
+    webrtc::ScopedCFTypeRef<CFDictionaryRef> properties_dict(CFDictionaryCreate(
+        kCFAllocatorDefault,
+        (const void*[]){kCGDisplayStreamShowCursor},
+        (const void*[]){prefer_cursor_embedded_ ? kCFBooleanTrue :
+                                                  kCFBooleanFalse},
+        1,
+        &kCFTypeDictionaryKeyCallBacks,
+        &kCFTypeDictionaryValueCallBacks));
 
     CGDisplayStreamRef display_stream =
         CGDisplayStreamCreate(display_id,
