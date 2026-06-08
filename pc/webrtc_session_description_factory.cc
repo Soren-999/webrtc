@@ -12,7 +12,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <functional>
 #include <memory>
 #include <optional>
 #include <queue>
@@ -111,7 +110,7 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
     bool dtls_enabled,
     std::unique_ptr<RTCCertificateGeneratorInterface> cert_generator,
     scoped_refptr<RTCCertificate> certificate,
-    std::function<void(const scoped_refptr<RTCCertificate>&)>
+    absl::AnyInvocable<void(scoped_refptr<RTCCertificate>) &&>
         on_certificate_ready,
     CodecLookupHelper* codec_lookup_helper,
     const Environment& env)
@@ -134,7 +133,7 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
       session_id_(session_id),
       env_(env),
       certificate_request_state_(CERTIFICATE_NOT_NEEDED),
-      on_certificate_ready_(on_certificate_ready) {
+      on_certificate_ready_(std::move(on_certificate_ready)) {
   RTC_DCHECK(signaling_thread_);
 
   if (!dtls_enabled) {
@@ -142,6 +141,7 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
     transport_desc_factory_.SetInsecureForTesting();
     return;
   }
+  RTC_DCHECK(on_certificate_ready_);
   if (certificate) {
     // Use `certificate`.
     certificate_request_state_ = CERTIFICATE_WAITING;
@@ -425,12 +425,10 @@ void WebRtcSessionDescriptionFactory::Post(
   callbacks_.push(std::move(callback));
   signaling_thread_->PostTask([weak_ptr = weak_factory_.GetWeakPtr()] {
     if (weak_ptr) {
-      auto& callbacks = weak_ptr->callbacks_;
-      // Callbacks are pushed from the same thread, thus this task should
-      // corresond to the first entry in the queue.
-      RTC_DCHECK(!callbacks.empty());
-      std::move(callbacks.front())();
-      callbacks.pop();
+      RTC_DCHECK(!weak_ptr->callbacks_.empty());
+      auto callback = std::move(weak_ptr->callbacks_.front());
+      weak_ptr->callbacks_.pop();
+      std::move(callback)();
     }
   });
 }
@@ -451,7 +449,8 @@ void WebRtcSessionDescriptionFactory::SetCertificate(
 
   certificate_request_state_ = CERTIFICATE_SUCCEEDED;
 
-  on_certificate_ready_(certificate);
+  RTC_DCHECK(on_certificate_ready_);
+  std::move(on_certificate_ready_)(certificate);
 
   transport_desc_factory_.set_certificate(std::move(certificate));
 
