@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86547cd_4c07174f",
+        "filename": "pc/webrtc_session_description_factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T12:12:06Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Lambda_expressions\n\n“Do not use captures with initializers to introduce new names”",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0400d8b8_ae489116",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_session_description_factory.cc",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "                   on_certificate_ready \u003d std::move(on_certificate_ready)](\n"
+            },
+            {
+              "path": "pc/webrtc_session_description_factory.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "      std::move(on_certificate_ready)(certificate);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3638daf84a008fb18d8f6293bbe84fe477268db6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aaaf98_b2a2e687",
+        "filename": "pc/webrtc_session_description_factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T12:12:06Z",
+      "side": 1,
+      "message": "do you want to update this block too to pop before invoke?",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b9f8265f_adad972f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/webrtc_session_description_factory.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "    auto callback \u003d std::move(callbacks_.front());\n"
+            },
+            {
+              "path": "pc/webrtc_session_description_factory.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    std::move(callback)();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3638daf84a008fb18d8f6293bbe84fe477268db6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
