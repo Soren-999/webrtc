@@ -17,8 +17,18 @@
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "modules/rtp_rtcp/source/ntp_time_util.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/dlrr.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/extended_reports.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/receiver_report.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/rrtr.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/sender_report.h"
 #include "rtc_base/checks.h"
+#include "system_wrappers/include/clock.h"
+#include "system_wrappers/include/ntp_time.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "video/timing/simulator/rtp_packet_simulator.h"
@@ -45,6 +55,7 @@ class MockRtcEventLogDriverStream : public RtcEventLogDriver::StreamInterface {
               InsertSimulatedPacket,
               (const RtpPacketSimulator::SimulatedPacket& simulated_packet),
               (override));
+  MOCK_METHOD(void, UpdateMaxRtt, (TimeDelta max_rtt), (override));
   MOCK_METHOD(void, Close, (), (override));
 };
 
@@ -269,6 +280,94 @@ TEST_F(RtcEventLogDriverTest,
   EXPECT_CALL(*stream_factory_.stream2_ptr_, InsertSimulatedPacket);
   RtcEventLogDriver driver(RtcEventLogDriver::Config(), parsed_log.get(),
                            kEmptyFieldTrialsString, BuildStreamFactory());
+  driver.Simulate();
+}
+
+TEST_F(RtcEventLogDriverTest, CalculatesRttFromSrAndRr) {
+  SimulatedClock log_clock(Timestamp::Seconds(10000));
+  parsed_log_builder_.LogVideoRecvConfig(kSsrc1, kRtxSsrc1);
+
+  // 1. Outgoing SR from us (SSRC = kSenderSsrc).
+  constexpr uint32_t kSenderSsrc = 5555;
+  NtpTime sr_ntp = log_clock.ConvertTimestampToNtpTime(log_clock.CurrentTime());
+  rtcp::SenderReport sr;
+  sr.SetSenderSsrc(kSenderSsrc);
+  sr.SetNtp(sr_ntp);
+  parsed_log_builder_.LogRtcpPacketOutgoing(sr);
+
+  // Advance time by 150ms.
+  parsed_log_builder_.AdvanceTime(TimeDelta::Millis(150));
+  log_clock.AdvanceTime(TimeDelta::Millis(150));
+
+  // 2. Incoming RR from peer (SSRC = kReceiverSsrc), reporting on kSenderSsrc.
+  // Delay since last SR = 50ms.
+  // Transit time = 150ms. RTT = 150 - 50 = 100ms.
+  constexpr uint32_t kReceiverSsrc = 6666;
+  rtcp::ReceiverReport rr;
+  rr.SetSenderSsrc(kReceiverSsrc);
+  rtcp::ReportBlock block;
+  block.SetMediaSsrc(kSenderSsrc);
+  block.SetLastSr(CompactNtp(sr_ntp));
+  block.SetDelayLastSr(SaturatedToCompactNtp(TimeDelta::Millis(50)));
+  rr.AddReportBlock(block);
+  parsed_log_builder_.LogRtcpPacketIncoming(rr);
+
+  std::unique_ptr<ParsedRtcEventLog> parsed_log = parsed_log_builder_.Build();
+  RtcEventLogDriver driver(RtcEventLogDriver::Config(), parsed_log.get(),
+                           kEmptyFieldTrialsString, BuildStreamFactory());
+
+  EXPECT_CALL(*stream_factory_.stream1_ptr_,
+              UpdateMaxRtt(TimeDelta::Millis(100)));
+  EXPECT_CALL(*stream_factory_.stream1_ptr_, Close());
+
+  driver.Simulate();
+}
+
+TEST_F(RtcEventLogDriverTest, CalculatesRttFromXrRrtrAndXrDlrr) {
+  SimulatedClock log_clock(Timestamp::Seconds(10000));
+  parsed_log_builder_.LogVideoRecvConfig(kSsrc1, kRtxSsrc1);
+
+  // Receiver RTT:
+  // We (Receiver) send XR containing RRTR (Outgoing XR).
+  // Peer (Sender) receives it, and sends XR containing DLRR (Incoming XR)
+  // reporting on us.
+  constexpr uint32_t kReceiverSsrc = 5555;
+  constexpr uint32_t kSenderSsrc = 6666;
+
+  // 1. Outgoing XR with RRTR from us (Receiver).
+  NtpTime rrtr_ntp =
+      log_clock.ConvertTimestampToNtpTime(log_clock.CurrentTime());
+  rtcp::ExtendedReports xr_rrtr;
+  xr_rrtr.SetSenderSsrc(kReceiverSsrc);
+  rtcp::Rrtr rrtr;
+  rrtr.SetNtp(rrtr_ntp);
+  xr_rrtr.SetRrtr(rrtr);
+  parsed_log_builder_.LogRtcpPacketOutgoing(xr_rrtr);
+
+  // Advance time by 150ms.
+  parsed_log_builder_.AdvanceTime(TimeDelta::Millis(150));
+  log_clock.AdvanceTime(TimeDelta::Millis(150));
+
+  // 2. Incoming XR with DLRR from peer (Sender), reporting on kReceiverSsrc.
+  // Delay since last RR = 50ms.
+  // RTT = 150 - 50 = 100ms.
+  rtcp::ExtendedReports xr_dlrr;
+  xr_dlrr.SetSenderSsrc(kSenderSsrc);
+  rtcp::ReceiveTimeInfo dlrr_block;
+  dlrr_block.ssrc = kReceiverSsrc;
+  dlrr_block.last_rr = CompactNtp(rrtr_ntp);
+  dlrr_block.delay_since_last_rr = SaturatedToCompactNtp(TimeDelta::Millis(50));
+  xr_dlrr.AddDlrrItem(dlrr_block);
+  parsed_log_builder_.LogRtcpPacketIncoming(xr_dlrr);
+
+  std::unique_ptr<ParsedRtcEventLog> parsed_log = parsed_log_builder_.Build();
+  RtcEventLogDriver driver(RtcEventLogDriver::Config(), parsed_log.get(),
+                           kEmptyFieldTrialsString, BuildStreamFactory());
+
+  EXPECT_CALL(*stream_factory_.stream1_ptr_,
+              UpdateMaxRtt(TimeDelta::Millis(100)));
+  EXPECT_CALL(*stream_factory_.stream1_ptr_, Close());
+
   driver.Simulate();
 }
 

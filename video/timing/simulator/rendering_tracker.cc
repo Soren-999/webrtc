@@ -99,6 +99,11 @@ void RenderingTracker::SetDecodedFrameIdCallback(
   decoded_frame_id_cb_ = decoded_frame_id_cb;
 }
 
+void RenderingTracker::UpdateMaxRtt(TimeDelta max_rtt) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  video_stream_buffer_controller_.UpdateRtt(max_rtt.ms());
+}
+
 void RenderingTracker::OnAssembledFrame(
     std::unique_ptr<EncodedFrame> assembled_frame) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);

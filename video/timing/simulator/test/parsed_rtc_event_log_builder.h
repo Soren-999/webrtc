@@ -21,6 +21,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "system_wrappers/include/clock.h"
 
 namespace webrtc::video_timing_simulator {
@@ -45,6 +46,8 @@ class ParsedRtcEventLogBuilder {
   void LogRtpPacketIncoming(
       uint32_t ssrc,
       std::optional<uint16_t> rtx_original_sequence_number = std::nullopt);
+  void LogRtcpPacketIncoming(const rtcp::RtcpPacket& rtcp_packet);
+  void LogRtcpPacketOutgoing(const rtcp::RtcpPacket& rtcp_packet);
 
   // Returns the parsed log. Should only be called once.
   std::unique_ptr<ParsedRtcEventLog> Build();
