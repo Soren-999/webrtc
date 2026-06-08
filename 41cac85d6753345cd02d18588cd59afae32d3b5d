@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c556ac24_63f569d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:08:54Z",
+      "side": 1,
+      "message": "I trust bots this would work",
+      "revId": "41cac85d6753345cd02d18588cd59afae32d3b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c6b271_c44c5eff",
+        "filename": "sdk/android/src/java/org/webrtc/VideoEncoderWrapper.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:08:54Z",
+      "side": 1,
+      "message": "shouldn\u0027t imports be in one block?\n\n(e.g., here imports are inconsistent in order with \n`sdk/android/src/java/org/webrtc/NativeAndroidVideoTrackSource.java` file)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fe8019f1_61dc3b20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/java/org/webrtc/VideoEncoderWrapper.java",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "sdk/android/src/java/org/webrtc/VideoEncoderWrapper.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "import org.jni_zero.NativeMethods;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41cac85d6753345cd02d18588cd59afae32d3b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9430cc3_5700df05",
+        "filename": "webrtc.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:08:54Z",
+      "side": 1,
+      "message": "nit. may be swap branchest in spirit of\nhttps://testing.googleblog.com/2023/10/improve-readability-with-positive.html\n\n```suggestion\n  if (is_android) {\n    target_type \u003d \"shared_library_with_jni\"\n  } else {\n    target_type \u003d \"shared_library\"\n  }\n```",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 3
+      },
+      "revId": "41cac85d6753345cd02d18588cd59afae32d3b5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
