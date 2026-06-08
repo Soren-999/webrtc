@@ -20,6 +20,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb0e2897_178c99ed",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T14:43:18Z",
+      "side": 1,
+      "message": "Sideswipe: 014 is not the intended number here - that\u0027s a static PT.\nChanged it to 104.",
+      "fixSuggestions": [
+        {
+          "fixId": "8be95e9e_c3c2f6c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_parameters_conversion_unittest.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "  Codec rtx \u003d CreateVideoRtxCodec(104, 101);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32f293f5d1c42b90024efb9e12dec5b987507a71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e2c6f7d_7d0acb3d",
         "filename": "pc/rtp_parameters_conversion_unittest.cc",
         "patchSetId": 1
@@ -31,6 +66,30 @@
       "writtenOn": "2026-06-08T14:10:50Z",
       "side": 1,
       "message": "```suggestion\n  RtpCapabilities capabilities \u003d ToRtpCapabilities(\n      {{vp8, ulpfec, rtx, rtx2}},\n      {{RtpHeaderExtensionCapability(\"uri\", RtpHeaderExtensionId(1)),\n        RtpHeaderExtensionCapability(\"uri2\", RtpHeaderExtensionId(3))}});\n```\n(I\u0027ve doubled checked locally this compiles)\n\nAnd it is possible to make it even shorter, if you wish (hiding call to the implicit RtpHeaderExtensionCapability constructor) \n```suggestion\n  RtpCapabilities capabilities \u003d ToRtpCapabilities(\n      {{vp8, ulpfec, rtx, rtx2}},\n      {{{\"uri\", RtpHeaderExtensionId(1)}, {\"uri2\", RtpHeaderExtensionId(3)}}});\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 56
+      },
+      "revId": "32f293f5d1c42b90024efb9e12dec5b987507a71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58fb96b_09cf6efd",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-08T14:43:18Z",
+      "side": 1,
+      "message": "Still wondering if this is easier or harder to read :-)\nI think it\u0027s easier, so sticking with it.",
+      "parentUuid": "1e2c6f7d_7d0acb3d",
       "range": {
         "startLine": 155,
         "startChar": 0,
