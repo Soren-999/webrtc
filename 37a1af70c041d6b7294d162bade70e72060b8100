@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657100d2_89c20ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:57:42Z",
+      "side": 1,
+      "message": "Implemented in the latest patchset: receive_non_sender_rtt is now the single source of truth, and webrtc_sdp.cc is the only place that translates the wire forms -- parse sets the flag from either a\u003drtcp-xr:rcvr-rtt or the legacy a\u003drtcp-fb rrtr (the latter intercepted in ParseRtcpFbAttribute, no longer stored as a codec feedback param), and generate emits both forms from the flag. The enabling CL (479241) reads only the flag, so the old and new paths no longer interfere; dropping the rtcp-fb form later touches only the parser/generator.",
+      "parentUuid": "8bfe0c01_a80214cb",
+      "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b493e50_c5d5393b",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T11:57:42Z",
+      "side": 1,
+      "message": "Added: DeserializeSerializeRtcpXrRcvrRtt parses a\u003drtcp-xr:rcvr-rtt into the flag and, on serialize, asserts BOTH a\u003drtcp-xr:rcvr-rtt\u003dall and a\u003drtcp-fb:\u003cpt\u003e rrtr are emitted; DeserializeLegacyRtcpFbRrtr parses the legacy a\u003drtcp-fb rrtr into the flag. The offer-includes-both functionality test lives in media_session_unittest (CreateAudioOfferEnablesReceiveNonSenderRtt, plus a disabled-field-trial variant).",
+      "parentUuid": "07d755a7_af847563",
+      "revId": "37a1af70c041d6b7294d162bade70e72060b8100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
