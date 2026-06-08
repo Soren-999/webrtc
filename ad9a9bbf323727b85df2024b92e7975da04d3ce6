@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae61aadb_96cf39e5",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-08T13:22:11Z",
+      "side": 1,
+      "message": "Thanks -- switched to the value-returning WaitUntil form so I am not copying the old pattern: the lambda now returns the count of remote-outbound-rtp streams reporting a non-sender RTT measurement and the matcher checks it (Gt(0) for the audio-only test, Ge(2) for audio+video), instead of a bool predicate wrapped in IsTrue(). Gives a useful value on failure too.",
+      "parentUuid": "52c1539d_0e087465",
+      "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
