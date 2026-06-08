@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efddfc30_4775f70d",
+        "filename": "pc/proxy_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T12:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1178b762_b92be1d9",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 40
+      },
+      "revId": "c91acdc07196311a7fb66dea031b7f5730f11deb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aa38f26_6a4eadb3",
@@ -55,6 +79,24 @@
           ]
         }
       ],
+      "revId": "c91acdc07196311a7fb66dea031b7f5730f11deb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b955d4ad_ef898cd2",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T12:02:34Z",
+      "side": 1,
+      "message": "For now I\u0027d like to keep the `RTC_LOG_ERROR` for troubleshooting purposes. This should be a rare thing but if/when it happens, it can save time to know what the error was, including if it\u0027s for other reasons than the thread stopping early.\n\nWe did this previously but only in the destructor. I\u0027m removing that code now so that there won\u0027t be double logging.",
+      "parentUuid": "9aa38f26_6a4eadb3",
       "revId": "c91acdc07196311a7fb66dea031b7f5730f11deb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
