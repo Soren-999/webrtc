@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b350779_68c1a404",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:45:44Z",
+      "side": 1,
+      "message": "signaling thread shouldn\u0027t need a socket server, only network thread does.\n```suggestion\n  auto signaling_socket_server \u003d std::make_unique\u003cNullSocketServer\u003e();\n```",
+      "revId": "5b4329aa50d5669957292055e12f6907a9f58e3f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5922ab_8ab5d9a2",
+        "filename": "sdk/android/src/jni/pc/owned_factory_and_threads.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:45:44Z",
+      "side": 1,
+      "message": "keeping Environment shouldn\u0027t be generally needed - all classes that use it should have an own copy.\nBut it is still safer to keep an extra version here, and indeed destroy it last.\n(Some classes still keep raw pointer to clock, or field trials and rely on someone else to retain ownership)",
+      "revId": "5b4329aa50d5669957292055e12f6907a9f58e3f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

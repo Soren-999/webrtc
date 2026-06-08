@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd85fc8b_53bc41f7",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:45:44Z",
+      "side": 1,
+      "message": "may be Wait(TimeDelta::Millis(1)) instead of sleeping.\n(it still blocking inside a task, but at least uses single way or blocking instead of two ways)",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3735c83c_e6756c3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "    while (!signaling_thread_destroyed.Wait(TimeDelta::Millis(1))) {\n"
+            },
+            {
+              "path": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfe7ba4_fc7ca7d6",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:45:44Z",
+      "side": 1,
+      "message": "rather than triggering a crash, may be explicitly\n`FAIL() \u003c\u003c \"message\";`\n\nhttps://google.github.io/googletest/reference/assertions.html#success-failure",
+      "fixSuggestions": [
+        {
+          "fixId": "bc13cd07_3fedce41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "    FAIL() \u003c\u003c \"Signaling thread destroyed before worker thread finished \"\n              \"teardown.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86cea298_935ee3ae",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T11:45:44Z",
+      "side": 1,
+      "message": "why do you need heap allocation here?\nyou can test the same with stack allocated object.\n\nIf you want to stress and attach a comment regarding destructor - you can add an extra scope.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "241fd4b8_07efc0bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "  {\n    // We don\u0027t need a real factory for this test, nullptr is fine.\n    jni::OwnedFactoryAndThreads owned_factory(\n        std::move(socket_server), std::move(network_thread),\n        std::move(worker_thread), std::move(signaling_thread), env, nullptr);\n"
+            },
+            {
+              "path": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "    // `owned_factory` will be destructed at the end of this scope.\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
