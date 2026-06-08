@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "a34917f77ab19574730eae2050bafe4a6fc174ce",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d626da59_6660fd0d",
+        "filename": "pc/rtp_parameters_conversion_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T14:46:32Z",
+      "side": 1,
+      "message": "same apply here too\n\n\n```suggestion\n  capabilities \u003d ToRtpCapabilities({{vp8, red, red2, ulpfec, rtx}}, {});\n  EXPECT_EQ(4u, capabilities.codecs.size());\n  EXPECT_THAT(\n      capabilities.fec,\n      UnorderedElementsAre(FecMechanism::RED, FecMechanism::RED_AND_ULPFEC));\n\n  capabilities \u003d ToRtpCapabilities({{vp8, red, flexfec}}, {});\n```",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 54
+      },
+      "revId": "a34917f77ab19574730eae2050bafe4a6fc174ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
