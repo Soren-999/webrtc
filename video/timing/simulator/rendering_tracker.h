@@ -76,6 +76,8 @@ class RenderingTracker : public AssembledFrameCallback,
   void SetDecodedFrameIdCallback(
       DecodedFrameIdCallback* absl_nonnull decoded_id_cb);
 
+  void UpdateMaxRtt(TimeDelta max_rtt);
+
   // Inserts `assembled_frame` into the `VideoStreamBufferController` and logs
   // any rendered frames to the `observer_`.
   void OnAssembledFrame(std::unique_ptr<EncodedFrame> assembled_frame) override;

@@ -33,6 +33,7 @@
 #include "rtc_base/thread_annotations.h"
 #include "test/time_controller/simulated_time_task_queue_controller.h"
 #include "video/timing/simulator/rtp_packet_simulator.h"
+#include "video/timing/simulator/rtt_simulator.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -51,8 +52,7 @@ namespace webrtc::video_timing_simulator {
 // TODO: b/423646186 - Improvements:
 //  * Handle `LogSegment`s.
 //  * Handle stop events.
-//  * Parse RTT updates from RTCPs.
-class RtcEventLogDriver {
+class RtcEventLogDriver : public SimulatedRttCallback {
  public:
   // Configuration for the `RtcEventLogDriver` itself.
   struct Config {
@@ -73,6 +73,8 @@ class RtcEventLogDriver {
     // Insert `simulated_packet` into the stream.
     virtual void InsertSimulatedPacket(
         const RtpPacketSimulator::SimulatedPacket& simulated_packet) = 0;
+    // Propagate an RTT update to the stream components.
+    virtual void UpdateMaxRtt(TimeDelta max_rtt) = 0;
     // Notify the stream that no more packets will be inserted.
     virtual void Close() = 0;
   };
@@ -91,13 +93,16 @@ class RtcEventLogDriver {
                     const ParsedRtcEventLog* absl_nonnull parsed_log,
                     absl::string_view field_trials_string,
                     StreamInterfaceFactory stream_factory);
-  ~RtcEventLogDriver();
+  ~RtcEventLogDriver() override;
 
   RtcEventLogDriver(const RtcEventLogDriver&) = delete;
   RtcEventLogDriver& operator=(const RtcEventLogDriver&) = delete;
 
   // Perform the simulation. Should only be called once per instantiation.
   void Simulate();
+
+  // Implements SimulatedRttCallback. Called on the simulator_queue_.
+  void OnRttUpdate(TimeDelta max_rtt) override;
 
   Timestamp GetCurrentTimeForTesting() {
     return time_controller_.GetClock()->CurrentTime();
@@ -115,8 +120,13 @@ class RtcEventLogDriver {
                    absl::AnyInvocable<void() &&> handler);
 
   // RtcEventProcessor callbacks (running on main thread).
-  void OnLoggedVideoRecvConfig(const LoggedVideoRecvConfig& config);
-  void OnLoggedRtpPacketIncoming(const LoggedRtpPacketIncoming& packet);
+  void OnLoggedVideoRecvConfig(const LoggedVideoRecvConfig* config);
+  void OnLoggedRtpPacketIncoming(const LoggedRtpPacketIncoming* packet);
+  void OnOutgoingSenderReport(const LoggedRtcpPacketSenderReport* packet);
+  void OnOutgoingExtendedReports(const LoggedRtcpPacketExtendedReports* packet);
+  void OnIncomingSenderReport(const LoggedRtcpPacketSenderReport* packet);
+  void OnIncomingReceiverReport(const LoggedRtcpPacketReceiverReport* packet);
+  void OnIncomingExtendedReports(const LoggedRtcpPacketExtendedReports* packet);
 
   // Destroy owned objects on `simulator_queue_`.
   void TeardownOnQueue() RTC_RUN_ON(simulator_queue_);
@@ -133,8 +143,8 @@ class RtcEventLogDriver {
   // Simulator.
   RtcEventProcessor processor_;
   std::optional<Timestamp> prev_log_timestamp_;
-  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> simulator_queue_;
   RtpPacketSimulator packet_simulator_ RTC_GUARDED_BY(simulator_queue_);
+  std::unique_ptr<RttSimulator> rtt_simulator_ RTC_GUARDED_BY(simulator_queue_);
   // Owned streams. Keyed by `ssrc`, so that they can be replaced if needed.
   absl::flat_hash_map<uint32_t, std::unique_ptr<StreamInterface>> streams_
       RTC_GUARDED_BY(simulator_queue_);
@@ -144,6 +154,10 @@ class RtcEventLogDriver {
   // Keep track of all logged `ssrc`s for text logging purposes.
   absl::flat_hash_set<uint32_t> all_known_ssrcs_
       RTC_GUARDED_BY(simulator_queue_);
+
+  // Declared after helper objects so it is destroyed before them, preventing
+  // use-after-free on destruction if there are pending tasks.
+  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> simulator_queue_;
 };
 
 }  // namespace webrtc::video_timing_simulator

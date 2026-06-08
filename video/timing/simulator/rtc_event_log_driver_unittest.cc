@@ -25,6 +25,8 @@
 #include "video/timing/simulator/test/parsed_rtc_event_log_builder.h"
 
 namespace webrtc::video_timing_simulator {
+// TODO(brandtr): Add tests to verify RTT propagation during log replay once
+// ParsedRtcEventLogBuilder supports adding RTCP packets.
 namespace {
 
 using ::testing::Eq;
@@ -45,6 +47,7 @@ class MockRtcEventLogDriverStream : public RtcEventLogDriver::StreamInterface {
               InsertSimulatedPacket,
               (const RtpPacketSimulator::SimulatedPacket& simulated_packet),
               (override));
+  MOCK_METHOD(void, UpdateMaxRtt, (TimeDelta max_rtt), (override));
   MOCK_METHOD(void, Close, (), (override));
 };
 
