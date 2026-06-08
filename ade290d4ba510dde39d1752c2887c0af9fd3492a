@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2b352d_4e319924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-08T07:31:22Z",
+      "side": 1,
+      "message": "Thanks! I forgot about this. I should have removed this along with the old pacer, which had a fixed 200Hz wakeup schedule. The delayed startup was added to prevent that one from eating a bunch of CPU if you created peer connections but didn\u0027t send media on them...",
+      "revId": "ade290d4ba510dde39d1752c2887c0af9fd3492a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
