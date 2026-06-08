@@ -16,6 +16,41 @@
       "message": "Whittling away, now that it\u0027s simple.",
       "revId": "ba87943050a2aaa93ec156ca734a55d5db9d6513",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236eb2cf_42c25158",
+        "filename": "media/sctp/sctp_transport_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-08T09:23:00Z",
+      "side": 1,
+      "message": "with method below removed, this TODO doesn\u0027t look relevant any more to keep.",
+      "fixSuggestions": [
+        {
+          "fixId": "7e73f308_febc3bc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/sctp/sctp_transport_internal.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ba87943050a2aaa93ec156ca734a55d5db9d6513",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
