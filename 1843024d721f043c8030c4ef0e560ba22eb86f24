@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30ba211d_f7046565",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-08T05:15:45Z",
+      "side": 1,
+      "message": "maybe but the surrounding tests use the same pattern.",
+      "parentUuid": "9df14b09_c1d0d2a8",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27557096_c4b7c708",
         "filename": "pc/data_channel_integrationtest.cc",
         "patchSetId": 7
@@ -306,6 +324,24 @@
       "side": 1,
       "message": "Wouldn\u0027t just writing a ton of small packets (filling the SCTP cwnd) into the datachannel before phase 3 do it? (if the SCTP CWND allows more than kMaxEarlyReceivedPackets, that is)\n\nBasically either the overflow should either never happen or be covered by a test.",
       "parentUuid": "2f6c9acc_c7b2115e",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58955377_479a158d",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-08T05:15:45Z",
+      "side": 1,
+      "message": "done. Without exposing the buffer size this isn\u0027t easy to verify though. It did show that the \"buffer only in SNAP\" gate I hoped for does not work sadly. Should be an improvement in a rare edge case even for the normal path where this would currently run into \"oh we dropped this but since we are simultaneously opening it does not matter as much\"",
+      "parentUuid": "980af86f_657d48f9",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
