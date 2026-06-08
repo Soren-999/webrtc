@@ -39,6 +39,30 @@
       },
       "revId": "14572efd8a0e50dd87df9f923abd6d4609cbb2c2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9026ff9_25600632",
+        "filename": "tools_webrtc/iwyu/apply_include_cleaner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-08T11:08:20Z",
+      "side": 1,
+      "message": "correct, adding a else branch makes it clearer",
+      "parentUuid": "9efb85a8_96056323",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "14572efd8a0e50dd87df9f923abd6d4609cbb2c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
