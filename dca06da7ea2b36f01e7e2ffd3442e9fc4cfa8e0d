@@ -52,6 +52,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d884be6_99f70063",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T12:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd85fc8b_53bc41f7",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cfe7ba4_fc7ca7d6",
@@ -83,6 +107,24 @@
           ]
         }
       ],
+      "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5accc74a_a435f36b",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T12:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfe7ba4_fc7ca7d6",
       "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -134,6 +176,30 @@
           ]
         }
       ],
+      "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d2340d_23ebc69b",
+        "filename": "sdk/android/native_unittests/peerconnection/peer_connection_factory_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-08T12:30:42Z",
+      "side": 1,
+      "message": "No need for heap allocation, changed to using a variable on the stack.",
+      "parentUuid": "86cea298_935ee3ae",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 24
+      },
       "revId": "dca06da7ea2b36f01e7e2ffd3442e9fc4cfa8e0d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
