@@ -16,11 +16,13 @@
 
 #include "absl/base/nullability.h"
 #include "api/environment/environment.h"
+#include "api/environment/force_test_environment.h"
 #include "api/field_trials_view.h"
 #include "api/ref_counted_base.h"
 #include "api/rtc_event_log/rtc_event_log.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_factory.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/system/rtc_export.h"
 #include "system_wrappers/include/clock.h"
 
@@ -133,6 +135,10 @@ void Set(EnvironmentFactory& factory,
 
 template <typename... Utilities>
 Environment CreateEnvironment(Utilities&&... utilities) {
+  RTC_CHECK(!IsForceTestEnvironmentEnabled() ||
+            IsTestEnvironmentCheckBypassed())
+      << "CreateEnvironment is not allowed in tests. Use "
+         "CreateTestEnvironment.";
   EnvironmentFactory factory;
   webrtc_create_environment_internal::Set(
       factory, std::forward<Utilities>(utilities)...);
