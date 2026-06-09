@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cf863e_b79b89ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-09T09:29:08Z",
+      "side": 1,
+      "message": "Hey @tommi@webrtc.org, added you as a reviewer to this CL. Would you be ok if i will be adding you to sframe related CLs?",
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
