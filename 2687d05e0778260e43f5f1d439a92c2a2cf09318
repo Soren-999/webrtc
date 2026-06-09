@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc72ce4_3649dece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T13:58:27Z",
+      "side": 1,
+      "message": "Thanks!\n(that use of std::variant in \".field_trials\" was not something I remembered existing...)",
+      "revId": "2687d05e0778260e43f5f1d439a92c2a2cf09318",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -69,6 +69,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406334e1_69ada4b4",
+        "filename": "api/audio_codecs/opus/audio_decoder_opus_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T13:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb94565_b9400a46",
+      "range": {
+        "startLine": 92,
+        "startChar": 23,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95a2d358_d51ef601",
@@ -92,6 +116,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a8412e_cea47810",
+        "filename": "api/field_trials_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T13:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95a2d358_d51ef601",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f080f2b_1f0cc431",
@@ -105,6 +153,30 @@
       "writtenOn": "2026-06-09T13:19:50Z",
       "side": 1,
       "message": "Consider removing `field_trials_` member.\n```suggestion\n      absl::string_view field_trials)\n      : env_(CreateTestEnvironment({.field_trials \u003d field_trials})),\n        fake_decoder_(new CountingFakeDecoder()),\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9252db7e_2521f195",
+        "filename": "api/video_codecs/test/video_decoder_software_fallback_wrapper_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T13:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f080f2b_1f0cc431",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -145,6 +217,30 @@
       "writtenOn": "2026-06-09T13:19:50Z",
       "side": 1,
       "message": "```suggestion\n  const Environment env_ \u003d CreateTestEnvironment();\n```",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 62
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c88036_9db85436",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T13:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa3284e_76e252ab",
       "range": {
         "startLine": 333,
         "startChar": 0,
