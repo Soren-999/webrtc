@@ -50,6 +50,24 @@
       "message": "Seems that you need to delete TEST(RtpVideoSenderTest, PostTaskRaceDoesNotLeadToDanglingPointer) from rtp_video_sender_unittest - it is using a function that was landed post-M144.",
       "revId": "6ef751e8e60f61c5ff09245b71129fd2360c8a25",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad04711_7085421b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-06-09T05:36:15Z",
+      "side": 1,
+      "message": "Thank you for pointing it out. I removed the test in the latest patchset.",
+      "parentUuid": "bb798ea7_2bb1e2db",
+      "revId": "6ef751e8e60f61c5ff09245b71129fd2360c8a25",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
