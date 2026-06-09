@@ -16,6 +16,143 @@
       "message": "That was not a small number of changes needed.... and it\u0027s just one test binary.",
       "revId": "29cb8c4135304aae5021cd354ae366347d314714",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb94565_b9400a46",
+        "filename": "api/audio_codecs/opus/audio_decoder_opus_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T13:19:50Z",
+      "side": 1,
+      "message": "with CreateTestEnvironment, .field_trials could be assigned to a string directly.\n(and still would take field trials command line flag into account)",
+      "range": {
+        "startLine": 92,
+        "startChar": 23,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4bf67257_da5d8595",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_opus_unittest.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "  const Environment env \u003d CreateTestEnvironment({\n      .field_trials \u003d \"WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/\",\n  });\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_opus_unittest.cc",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  const Environment env \u003d CreateTestEnvironment({\n      .field_trials \u003d \"WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/\",\n  });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a2d358_d51ef601",
+        "filename": "api/field_trials_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T13:19:50Z",
+      "side": 1,
+      "message": "usings should generaly be before any code (e.g., you can add \u0027::testing::Test\u0027 to it to avoid repeating namespace name in a fixture.\n\n```suggestion\nusing ::testing::AllOf;\nusing ::testing::HasSubstr;\nusing ::testing::IsNull;\nusing ::testing::Not;\nusing ::testing::NotNull;\nusing ::testing::Test;\n\nclass FieldTrialsTest : public Test {\n private:\n  AutoBypassTestEnvironmentCheck bypass_;\n};\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f080f2b_1f0cc431",
+        "filename": "api/video_codecs/test/video_decoder_software_fallback_wrapper_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T13:19:50Z",
+      "side": 1,
+      "message": "Consider removing `field_trials_` member.\n```suggestion\n      absl::string_view field_trials)\n      : env_(CreateTestEnvironment({.field_trials \u003d field_trials})),\n        fake_decoder_(new CountingFakeDecoder()),\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f14f247_01d1a153",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T13:19:50Z",
+      "side": 1,
+      "message": "I think the need to change this code suggest that the new mechanic is over strict.\nThis code is fine - created environment would still respect command line flag for field trials.\n\nSo, may be \u0027EnvironmentFactory::CreateDefault\u0027 should check the \u0027force test field trials\u0027 flag only when no FieldTrials are provided.\n\nWhen field trials are provided, then check should already happen in construction of those field trials.\n\n\nBut on the other hand, forcing \u0027CreatTestEnvironment\u0027 over \u0027CreatEnvironment\u0027 in test make tests more consistent.\nSo I do not have a strong opinion.",
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa3284e_76e252ab",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T13:19:50Z",
+      "side": 1,
+      "message": "```suggestion\n  const Environment env_ \u003d CreateTestEnvironment();\n```",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 62
+      },
+      "revId": "29cb8c4135304aae5021cd354ae366347d314714",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
