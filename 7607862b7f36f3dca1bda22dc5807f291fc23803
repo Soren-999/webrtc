@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac50c07_350f52d2",
+        "filename": "api/environment/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T10:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b052057b_fc798545",
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "991e02c4_f5260220",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e74fee6_02b3b6e9",
+        "filename": "api/environment/environment_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T10:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "991e02c4_f5260220",
       "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -141,6 +177,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "95e23e77_40bf990e",
+        "filename": "api/environment/force_test_environment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T10:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d37f521a_e93772c2",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1f73f91d_23bd006a",
         "filename": "api/environment/force_test_environment.h",
         "patchSetId": 2
@@ -152,6 +212,24 @@
       "writtenOn": "2026-06-09T10:03:55Z",
       "side": 1,
       "message": "I wonder if it would be better to make these functions inline noop when prod build is used (e.g. when !DCHECK_IS_ON)\nbut same time their overhead probably is not large enough to worry.",
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b7c1c6_403d6fd6",
+        "filename": "api/environment/force_test_environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T10:36:53Z",
+      "side": 1,
+      "message": "Don\u0027t think that\u0027s needed. They\u0027ll only be called in tests.",
+      "parentUuid": "1f73f91d_23bd006a",
       "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -233,6 +311,30 @@
           ]
         }
       ],
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f23d61_3d7f2ee5",
+        "filename": "api/environment/force_test_environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-09T10:36:53Z",
+      "side": 1,
+      "message": "Fixed. The bots will show if there was a reason for them.",
+      "parentUuid": "e4ef88f9_b4d4c6d0",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 16
+      },
       "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
