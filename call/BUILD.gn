@@ -165,6 +165,7 @@ rtc_library("rtp_receiver") {
     "../rtc_base/containers:flat_set",
     "../rtc_base/system:no_unique_address",
     "//third_party/abseil-cpp/absl/base:nullability",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
