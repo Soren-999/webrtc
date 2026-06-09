@@ -117,7 +117,10 @@ def main():
         print(
             "\nThey will not run on CQ! Please add them to an rtc_test_suite "
             "in the root BUILD.gn or a relevant sub-directory.\n")
-        return 1
+
+        # TODO(webrtc:498394143): Uncomment when all the rtc_test targets have
+        # been migrated to rtc_cc_test.
+        # return 1
 
     with open(args.stamp, 'w', encoding='utf-8') as stamp_file:
         stamp_file.write('success')
