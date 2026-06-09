@@ -16,6 +16,68 @@
       "message": "Thanks!\n(that use of std::variant in \".field_trials\" was not something I remembered existing...)",
       "revId": "2687d05e0778260e43f5f1d439a92c2a2cf09318",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5eea07_f32e320c",
+        "filename": "api/environment/environment_factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T14:12:50Z",
+      "side": 1,
+      "message": "Why force this check on clock and task queue factory?\n\nTests often use real rather than simulated clock, and prod task queue factory (e.g., when object under tests doesn\u0027t use it)",
+      "revId": "2687d05e0778260e43f5f1d439a92c2a2cf09318",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e999092b_164556ba",
+        "filename": "api/environment/environment_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T14:12:50Z",
+      "side": 1,
+      "message": "please put fixture below aliases",
+      "fixSuggestions": [
+        {
+          "fixId": "f04cc0bc_7cb34517",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/environment/environment_unittest.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/environment/environment_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "class EnvironmentTest : public ::testing::Test {\n private:\n  AutoBypassTestEnvironmentCheck bypass_;\n};\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2687d05e0778260e43f5f1d439a92c2a2cf09318",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
