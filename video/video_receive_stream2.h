@@ -390,6 +390,7 @@ class VideoReceiveStream2
   const std::unique_ptr<TaskQueueBase, TaskQueueDeleter> decode_queue_;
 
   std::optional<uint32_t> last_decoded_rtp_timestamp_;
+  int decodable_frame_timeout_count_ = 0;
 };
 
 }  // namespace internal

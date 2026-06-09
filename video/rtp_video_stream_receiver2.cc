@@ -1354,6 +1354,14 @@ void RtpVideoStreamReceiver2::FrameDecoded(int64_t picture_id) {
   }
 }
 
+void RtpVideoStreamReceiver2::ResetReferenceFinder() {
+  RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+  RTC_LOG(LS_WARNING) << "Resetting RtpFrameReferenceFinder due to prolonged "
+                         "decode stall.";
+  reference_finder_ = std::make_unique<RtpFrameReferenceFinder>(
+      last_completed_picture_id_ + std::numeric_limits<uint16_t>::max());
+}
+
 void RtpVideoStreamReceiver2::SignalNetworkState(NetworkState state) {
   RTC_DCHECK_RUN_ON(&worker_task_checker_);
   rtp_rtcp_->SetRTCPStatus(state == kNetworkUp ? config_.rtp.rtcp_mode

@@ -648,6 +648,44 @@ TEST_F(RtpVideoStreamReceiver2Test, GenericKeyFrame) {
                                                     video_header, 0);
 }
 
+TEST_F(RtpVideoStreamReceiver2Test, ResetReferenceFinderRecoversStaleGopState) {
+  RtpPacketReceived rtp_packet;
+  CopyOnWriteBuffer data({'1', '2', '3', '4'});
+  rtp_packet.SetPayloadType(kPayloadType);
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+                                                           data.size());
+
+  // Keyframe establishes the GOP at a low sequence number.
+  rtp_packet.SetSequenceNumber(1);
+  rtp_packet.SetTimestamp(1);
+  EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_));
+  rtp_video_stream_receiver_->OnReceivedPayloadData(
+      data, rtp_packet, GetGenericVideoHeader(VideoFrameType::kVideoFrameKey),
+      0);
+  testing::Mock::VerifyAndClearExpectations(&mock_on_complete_frame_callback_);
+
+  // A frame arriving after a large sequence gap (as happens after a
+  // PacketBuffer clear during congestion) is blocked by the reference finder's
+  // GOP continuity check. No complete frame is produced.
+  rtp_packet.SetSequenceNumber(100);
+  rtp_packet.SetTimestamp(2);
+  EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_)).Times(0);
+  rtp_video_stream_receiver_->OnReceivedPayloadData(
+      data, rtp_packet, GetGenericVideoHeader(VideoFrameType::kVideoFrameDelta),
+      0);
+  testing::Mock::VerifyAndClearExpectations(&mock_on_complete_frame_callback_);
+
+  // After resetting the reference finder the stale GOP state is cleared, so a
+  // new keyframe is handed off again instead of being blocked.
+  rtp_video_stream_receiver_->ResetReferenceFinder();
+  rtp_packet.SetSequenceNumber(101);
+  rtp_packet.SetTimestamp(3);
+  EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_));
+  rtp_video_stream_receiver_->OnReceivedPayloadData(
+      data, rtp_packet, GetGenericVideoHeader(VideoFrameType::kVideoFrameKey),
+      0);
+}
+
 TEST_F(RtpVideoStreamReceiver2Test, SetProtectionPayloadTypes) {
   EXPECT_NE(rtp_video_stream_receiver_->red_payload_type(), 104);
   EXPECT_NE(rtp_video_stream_receiver_->ulpfec_payload_type(), 107);

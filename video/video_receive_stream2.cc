@@ -873,6 +873,7 @@ void VideoReceiveStream2::OnEncodedFrame(std::unique_ptr<EncodedFrame> frame) {
                          *result.decoded_frame_picture_id);
                    }
                    last_decoded_rtp_timestamp_ = rtp_timestamp;
+                   decodable_frame_timeout_count_ = 0;
 
                    HandleKeyFrameGeneration(received_frame_is_keyframe, now,
                                             result.force_request_key_frame,
@@ -912,6 +913,14 @@ void VideoReceiveStream2::OnDecodableFrameTimeout(TimeDelta wait) {
                                 ? absl::StrCat(*last_decoded_rtp_timestamp_)
                                 : "<not set>")
                         << ".";
+
+    // After prolonged decode stall, the RtpFrameReferenceFinder likely has
+    // stale GOP state preventing assembled keyframes from reaching the decoder.
+    if (++decodable_frame_timeout_count_ >= 3) {
+      rtp_video_stream_receiver_.ResetReferenceFinder();
+      decodable_frame_timeout_count_ = 0;
+    }
+
     RequestKeyFrame(now);
   }
 
