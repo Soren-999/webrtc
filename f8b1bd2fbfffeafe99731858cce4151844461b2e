@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3edbea7_5accbca0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-09T08:59:44Z",
+      "side": 1,
+      "message": "@tommi@webrtc.org Thanks for the steer on this. Before I move on with applying the changes, I\u0027d like to confirm that my understanding is correct.\n\nMy understanding\n- bugs.webrtc.org/42222117 (aka webrtc:11993) is a receive-side packet-delivery migration: today Call hands packets to the demuxer / RtpVideoStreamReceiver2 on the worker thread, and the goal is to move that hop onto the network thread. A grep across the tree confirms every existing TODO(bugs.webrtc.org/42222117) lives on the receive path; there is no symmetric send-side migration tracked there. Is it right?\n- The PRIMARY proxy in pc/sframe_{encrypter,decrypter}_proxy.h marshals every call onto the worker thread today, so both classes are de-facto single-threaded -- but you\u0027d like in-class guards so the proxy target can change without behavioural regression.\n\nWhat I plan to do in this patchset\n- SframeEncrypter and SframeDecrypter each get an RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_;, detached in the ctor.\n- Mutating / hot-path methods (SetEncryptionKey, Encrypt; AddDecryptionKey, RemoveDecryptionKey, Decrypt) assert RTC_DCHECK_RUN_ON(\u0026sequence_checker_).\n- The decrypter\u0027s checker carries a TODO(bugs.webrtc.org/42222117) noting it will bind to the network thread once the receive-side migration lands.\n\nDoes this match what you had in mind?",
+      "parentUuid": "deee8bb6_0b10187c",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad44c84d_984957ae",
         "filename": "media/base/fake_media_engine.h",
         "patchSetId": 9
