@@ -16,6 +16,225 @@
       "message": "The new flag immediately pinpointed an inappropriate CreateEnvironment in the binary where I suspected it might live, so it seems valid and valuable.",
       "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b052057b_fc798545",
+        "filename": "api/environment/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T10:03:55Z",
+      "side": 1,
+      "message": "prefer this target not to be public, but have limited visibility.\nI think default (visible in WebRTC, but not outside) should be fine.",
+      "fixSuggestions": [
+        {
+          "fixId": "c52bdfd8_74c2fe3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/environment/BUILD.gn",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991e02c4_f5260220",
+        "filename": "api/environment/environment_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T10:03:55Z",
+      "side": 1,
+      "message": "Caller might write `EnvironmentFactory().Create()` bypassing this wrapper,\nso it is better to enforce this check in `EnvironmentFactory::Create`\n\n(as a bonus that would avoid exposing \u0027force_test_environment\u0027 header)",
+      "fixSuggestions": [
+        {
+          "fixId": "4fc0251c_b75da694",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/environment/environment_factory.h",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37f521a_e93772c2",
+        "filename": "api/environment/force_test_environment.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T10:03:55Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Preincrement_and_Predecrement\n\n“Use the prefix form (++i) of the increment and decrement operators unless you need postfix semantics.”",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d0f8e7b3_89580409",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/environment/force_test_environment.cc",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  ++g_bypass_test_environment_check_count;\n"
+            },
+            {
+              "path": "api/environment/force_test_environment.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  --g_bypass_test_environment_check_count;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f73f91d_23bd006a",
+        "filename": "api/environment/force_test_environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T10:03:55Z",
+      "side": 1,
+      "message": "I wonder if it would be better to make these functions inline noop when prod build is used (e.g. when !DCHECK_IS_ON)\nbut same time their overhead probably is not large enough to worry.",
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ef88f9_b4d4c6d0",
+        "filename": "api/environment/force_test_environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T10:03:55Z",
+      "side": 1,
+      "message": "RTC_EXPORT is needed if these functions would be used from multiple chromium components or from inlined webrtc functions [that could be used from multiple components],\n\nBut it seems to me these functions should only be used from webrtc .cc files, and thus exporting them shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "db640e90_34cf4067",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/environment/force_test_environment.h",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/environment/force_test_environment.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "void SetForceTestEnvironment(bool force);\n"
+            },
+            {
+              "path": "api/environment/force_test_environment.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "bool IsForceTestEnvironmentEnabled();\n"
+            },
+            {
+              "path": "api/environment/force_test_environment.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "class AutoBypassTestEnvironmentCheck {\n"
+            },
+            {
+              "path": "api/environment/force_test_environment.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "bool IsTestEnvironmentCheckBypassed();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
