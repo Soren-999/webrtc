@@ -13,9 +13,12 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <set>
 #include <utility>
 
 #include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
+#include "absl/container/flat_hash_set.h"
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/environment/environment_factory.h"
@@ -32,6 +35,7 @@
 #include "rtc_base/logging.h"
 #include "test/time_controller/simulated_time_task_queue_controller.h"
 #include "video/timing/simulator/rtp_packet_simulator.h"
+#include "video/timing/simulator/rtt_simulator.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -49,18 +53,29 @@ RtcEventLogDriver::RtcEventLogDriver(
       parsed_log_(*parsed_log),
       stream_factory_(std::move(stream_factory)),
       prev_log_timestamp_(std::nullopt),
+      packet_simulator_(env_),
+      rtt_callback_adapter_(this),
       simulator_queue_(time_controller_.GetTaskQueueFactory()->CreateTaskQueue(
           "simulator_queue",
-          TaskQueueFactory::Priority::kNormal)),
-      packet_simulator_(env_) {
+          TaskQueueFactory::Priority::kNormal)) {
   RTC_DCHECK(stream_factory_) << "stream_factory must be provided";
+
+  bool done = false;
+  simulator_queue_->PostTask([this, &done]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    rtt_simulator_ = std::make_unique<RttSimulator>(
+        env_, simulator_queue_.get(), &rtt_callback_adapter_);
+    done = true;
+  });
+  time_controller_.AdvanceTime(TimeDelta::Zero());
+  RTC_DCHECK(done);
 
   // Config events.
   processor_.AddEvents(
       parsed_log_.video_recv_configs(),
-      [&](const auto& config) { OnLoggedVideoRecvConfig(config); });
+      [this](const auto& config) { OnLoggedVideoRecvConfig(&config); });
 
-  // Video packet events (media + RTX).
+  // RTP video packet events (media + RTX).
   for (const auto& stream : parsed_log_.incoming_rtp_packets_by_ssrc()) {
     bool is_video = parsed_log_.GetMediaType(
                         stream.ssrc, PacketDirection::kIncomingPacket) ==
@@ -68,13 +83,49 @@ RtcEventLogDriver::RtcEventLogDriver(
     if (!is_video) {
       continue;
     }
-    processor_.AddEvents(stream.incoming_packets, [&](const auto& packet) {
-      OnLoggedRtpPacketIncoming(packet);
+    processor_.AddEvents(stream.incoming_packets, [this](const auto& packet) {
+      OnLoggedRtpPacketIncoming(&packet);
     });
   }
+
+  // RTCP packet events (outgoing).
+  processor_.AddEvents(
+      parsed_log_.sender_reports(PacketDirection::kOutgoingPacket),
+      [this](const LoggedRtcpPacketSenderReport& packet) {
+        OnLoggedRtcpPacketSenderReportOutgoing(&packet);
+      },
+      PacketDirection::kOutgoingPacket);
+  processor_.AddEvents(
+      parsed_log_.extended_reports(PacketDirection::kOutgoingPacket),
+      [this](const LoggedRtcpPacketExtendedReports& packet) {
+        OnLoggedRtcpPacketExtendedReportsOutgoing(&packet);
+      },
+      PacketDirection::kOutgoingPacket);
+
+  // RTCP packet events (incoming).
+  processor_.AddEvents(
+      parsed_log_.sender_reports(PacketDirection::kIncomingPacket),
+      [this](const LoggedRtcpPacketSenderReport& packet) {
+        OnLoggedRtcpPacketSenderReportIncoming(&packet);
+      },
+      PacketDirection::kIncomingPacket);
+  processor_.AddEvents(
+      parsed_log_.receiver_reports(PacketDirection::kIncomingPacket),
+      [this](const LoggedRtcpPacketReceiverReport& packet) {
+        OnLoggedRtcpPacketReceiverReportIncoming(&packet);
+      },
+      PacketDirection::kIncomingPacket);
+  processor_.AddEvents(
+      parsed_log_.extended_reports(PacketDirection::kIncomingPacket),
+      [this](const LoggedRtcpPacketExtendedReports& packet) {
+        OnLoggedRtcpPacketExtendedReportsIncoming(&packet);
+      },
+      PacketDirection::kIncomingPacket);
 }
 
-RtcEventLogDriver::~RtcEventLogDriver() = default;
+RtcEventLogDriver::~RtcEventLogDriver() {
+  Teardown();
+}
 
 void RtcEventLogDriver::Simulate() {
   // Walk through events in timestamp order and call the registered handlers.
@@ -84,15 +135,14 @@ void RtcEventLogDriver::Simulate() {
   // the last logged event.
   time_controller_.AdvanceTime(kShutdownAdvanceTimeSlack);
 
-  // Tear down on the queue.
-  bool done = false;
-  simulator_queue_->PostTask([this, &done]() {
-    RTC_DCHECK_RUN_ON(simulator_queue_.get());
-    TeardownOnQueue();
-    done = true;
-  });
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  RTC_DCHECK(done);
+  Teardown();
+}
+
+void RtcEventLogDriver::OnMaxRttUpdate(TimeDelta max_rtt) {
+  RTC_DCHECK_RUN_ON(simulator_queue_.get());
+  for (auto& stream : streams_) {
+    stream.second->UpdateMaxRtt(max_rtt);
+  }
 }
 
 void RtcEventLogDriver::AdvanceTime(Timestamp log_timestamp) {
@@ -131,10 +181,10 @@ void RtcEventLogDriver::HandleEvent(Timestamp log_timestamp,
 }
 
 void RtcEventLogDriver::OnLoggedVideoRecvConfig(
-    const webrtc::LoggedVideoRecvConfig& config) {
-  uint32_t ssrc = config.config.remote_ssrc;
-  uint32_t rtx_ssrc = config.config.rtx_ssrc;
-  HandleEvent(config.log_time(), [this, ssrc, rtx_ssrc]() {
+    const webrtc::LoggedVideoRecvConfig* config) {
+  uint32_t ssrc = config->config.remote_ssrc;
+  uint32_t rtx_ssrc = config->config.rtx_ssrc;
+  HandleEvent(config->log_time(), [this, ssrc, rtx_ssrc]() {
     RTC_DCHECK_RUN_ON(simulator_queue_.get());
 
     all_known_ssrcs_.insert(ssrc);
@@ -179,17 +229,17 @@ void RtcEventLogDriver::OnLoggedVideoRecvConfig(
 }
 
 void RtcEventLogDriver::OnLoggedRtpPacketIncoming(
-    const webrtc::LoggedRtpPacketIncoming& packet) {
-  HandleEvent(packet.log_time(), [this, packet]() {
+    const webrtc::LoggedRtpPacketIncoming* packet) {
+  HandleEvent(packet->log_time(), [this, packet]() {
     RTC_DCHECK_RUN_ON(simulator_queue_.get());
-    uint32_t ssrc = packet.rtp.header.ssrc;
+    uint32_t ssrc = packet->rtp.header.ssrc;
     if (auto it = receiving_streams_.find(ssrc);
         it != receiving_streams_.end()) {
       RtpPacketSimulator::SimulatedPacket simulated_packet =
-          packet_simulator_.SimulateRtpPacketReceived(packet.rtp);
+          packet_simulator_.SimulateRtpPacketReceived(packet->rtp);
       RTC_DCHECK_EQ(simulated_packet.rtp_packet.arrival_time(),
-                    packet.log_time());
-      RTC_DCHECK_EQ(env_.clock().CurrentTime(), packet.log_time());
+                    packet->log_time());
+      RTC_DCHECK_EQ(env_.clock().CurrentTime(), packet->log_time());
       it->second->InsertSimulatedPacket(simulated_packet);
     } else if (!all_known_ssrcs_.contains(ssrc)) {
       RTC_LOG(LS_WARNING) << "Received packet for unknown ssrc=" << ssrc
@@ -199,13 +249,66 @@ void RtcEventLogDriver::OnLoggedRtpPacketIncoming(
   });
 }
 
+void RtcEventLogDriver::OnLoggedRtcpPacketSenderReportOutgoing(
+    const LoggedRtcpPacketSenderReport* packet) {
+  HandleEvent(packet->log_time(), [this, packet]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    rtt_simulator_->OnOutgoingSenderReport(*packet);
+  });
+}
+
+void RtcEventLogDriver::OnLoggedRtcpPacketExtendedReportsOutgoing(
+    const LoggedRtcpPacketExtendedReports* packet) {
+  HandleEvent(packet->log_time(), [this, packet]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    rtt_simulator_->OnOutgoingExtendedReports(*packet);
+  });
+}
+
+void RtcEventLogDriver::OnLoggedRtcpPacketSenderReportIncoming(
+    const LoggedRtcpPacketSenderReport* packet) {
+  HandleEvent(packet->log_time(), [this, packet]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    rtt_simulator_->OnIncomingSenderReport(*packet);
+  });
+}
+
+void RtcEventLogDriver::OnLoggedRtcpPacketReceiverReportIncoming(
+    const LoggedRtcpPacketReceiverReport* packet) {
+  HandleEvent(packet->log_time(), [this, packet]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    rtt_simulator_->OnIncomingReceiverReport(*packet);
+  });
+}
+
+void RtcEventLogDriver::OnLoggedRtcpPacketExtendedReportsIncoming(
+    const LoggedRtcpPacketExtendedReports* packet) {
+  HandleEvent(packet->log_time(), [this, packet]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    rtt_simulator_->OnIncomingExtendedReports(*packet);
+  });
+}
+
+void RtcEventLogDriver::Teardown() {
+  bool done = false;
+  simulator_queue_->PostTask([this, &done]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    TeardownOnQueue();
+    done = true;
+  });
+  time_controller_.AdvanceTime(TimeDelta::Zero());
+  RTC_DCHECK(done);
+}
+
 void RtcEventLogDriver::TeardownOnQueue() {
   RTC_DCHECK_RUN_ON(simulator_queue_.get());
   for (auto& stream : streams_) {
     stream.second->Close();
   }
+  all_known_ssrcs_.clear();
   receiving_streams_.clear();
   streams_.clear();
+  rtt_simulator_.reset();
 }
 
 }  // namespace webrtc::video_timing_simulator
