@@ -16,6 +16,24 @@
       "message": "This is changing public API naming. I assume it\u0027s not used by any code upstream, so probably it\u0027s fine to change it? Or I should rather create a new one, and make this deprecated first?\nSame for receiver",
       "revId": "e56b2c468c03e5ee99d795922c8eacdb7ff2d5cf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80c9518_fd5e6f2b",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-09T09:26:03Z",
+      "side": 1,
+      "message": "I think it\u0027s fine since (afaict) it\u0027s new enough that the only dependencies on it are also updated by this CL.",
+      "parentUuid": "a69186fe_12897d3f",
+      "revId": "e56b2c468c03e5ee99d795922c8eacdb7ff2d5cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
