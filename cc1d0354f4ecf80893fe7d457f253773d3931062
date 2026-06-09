@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b333e50_bebf7cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5053
+      },
+      "writtenOn": "2026-06-09T01:32:08Z",
+      "side": 1,
+      "message": "Can you mention in the description that we\u0027re throttling the frequency for RTCP decryption errors and were already doing this for RTP?",
+      "revId": "cc1d0354f4ecf80893fe7d457f253773d3931062",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a9d98fe_3238a3e5",
         "filename": "pc/srtp_transport.cc",
         "patchSetId": 1
