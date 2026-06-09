@@ -236,6 +236,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fb9381a_4aeea271",
+        "filename": "api/environment/force_test_environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-09T10:50:07Z",
+      "side": 1,
+      "message": "functions that checks if flag is used and can be bypassed have to be used by prod code.\nbut it is not on the hot path, so likely is fine. \nbinary size cost is also neglible.",
+      "parentUuid": "e6b7c1c6_403d6fd6",
+      "revId": "7607862b7f36f3dca1bda22dc5807f291fc23803",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e4ef88f9_b4d4c6d0",
         "filename": "api/environment/force_test_environment.h",
         "patchSetId": 2
