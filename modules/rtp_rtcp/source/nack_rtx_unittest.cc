@@ -124,7 +124,12 @@ class RtxLoopBackTransport : public Transport {
                count_ < consecutive_drop_end_) {
       return true;
     }
-    EXPECT_TRUE(stream_receiver_controller_.OnRtpPacket(packet));
+    RtpPacketSinkInterface* sink =
+        stream_receiver_controller_.ResolveSink(packet);
+    EXPECT_TRUE(sink != nullptr);
+    if (sink) {
+      sink->OnRtpPacket(packet);
+    }
     return true;
   }
 
