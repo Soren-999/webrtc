@@ -88,8 +88,9 @@ TEST(AudioDecoderOpusTest, MakeAudioDecoderCannotForceDefaultNumChannels) {
 }
 
 TEST(AudioDecoderOpusTest, MakeAudioDecoderForcesStereo) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/"));
+  const Environment env = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/")});
   auto decoder = AudioDecoderOpus::MakeAudioDecoder(
       env,
       /*config=*/{.num_channels = std::nullopt});
@@ -98,8 +99,9 @@ TEST(AudioDecoderOpusTest, MakeAudioDecoderForcesStereo) {
 }
 
 TEST(AudioDecoderOpusTest, MakeAudioDecoderCannotForceStereo) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/"));
+  const Environment env = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/")});
   auto decoder =
       AudioDecoderOpus::MakeAudioDecoder(env, /*config=*/{.num_channels = 1});
 

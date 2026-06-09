@@ -37,6 +37,7 @@
 #include "rtc_base/network_monitor_factory.h"
 #include "rtc_base/physical_socket_server.h"
 #include "rtc_base/socket_address.h"
+#include "test/create_test_environment.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -330,7 +331,8 @@ class NetworkTest : public ::testing::Test {
 
  protected:
   const FieldTrials field_trials_ = CreateTestFieldTrials();
-  const Environment env_ = CreateEnvironment(&field_trials_);
+  const Environment env_ =
+      CreateTestEnvironment({.field_trials = &field_trials_});
   test::RunLoop main_thread_;
   bool callback_called_ = false;
 };
@@ -1421,7 +1423,8 @@ TEST_F(NetworkTest, WebRTC_AllowMACBasedIPv6Address) {
   std::string ipv6_address = "2607:fc20:f340:1dc8:214:22ff:fe01:2345";
   std::string ipv6_mask = "FFFF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF";
   PhysicalSocketServer socket_server;
-  BasicNetworkManager manager(CreateEnvironment(&field_trials), &socket_server);
+  BasicNetworkManager manager(
+      CreateTestEnvironment({.field_trials = &field_trials}), &socket_server);
   manager.StartUpdating();
 
   // IPSec interface; name is in form "ipsec<index>".

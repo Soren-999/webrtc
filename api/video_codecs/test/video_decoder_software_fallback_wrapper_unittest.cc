@@ -25,6 +25,7 @@
 #include "modules/video_coding/codecs/vp8/include/vp8.h"
 #include "modules/video_coding/include/video_error_codes.h"
 #include "rtc_base/checks.h"
+#include "test/create_test_environment.h"
 #include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 
@@ -37,7 +38,7 @@ class VideoDecoderSoftwareFallbackWrapperTest : public ::testing::Test {
   explicit VideoDecoderSoftwareFallbackWrapperTest(
       const std::string& field_trials)
       : field_trials_(CreateTestFieldTrials(field_trials)),
-        env_(CreateEnvironment(&field_trials_)),
+        env_(CreateTestEnvironment({.field_trials = &field_trials_})),
         fake_decoder_(new CountingFakeDecoder()),
         fallback_wrapper_(CreateVideoDecoderSoftwareFallbackWrapper(
             env_,
