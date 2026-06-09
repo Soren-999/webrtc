@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7cfee52_4e20a404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5593
+      },
+      "writtenOn": "2026-06-09T01:34:56Z",
+      "side": 1,
+      "message": "does this auto submit wait until tree is open?",
+      "revId": "e8f2369dd063e14ae481c0eb976873fc10b32bcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
