@@ -167,6 +167,7 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
           mock_channel.callback(), mock_frame_transformer,
           main_thread.task_queue());
 
+  delegate->DisconnectFromNetworkThread();
   delegate->Reset();
   EXPECT_CALL(mock_channel, ReceiveFrame).Times(0);
   delegate->OnTransformedFrame(std::make_unique<MockTransformableAudioFrame>());
