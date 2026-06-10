@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d2e943_26b373ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:20:05Z",
+      "side": 1,
+      "message": "can you please add context why you are doing this?\n(there is nothing in the description and no issue attach that could had such context)\n\n\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\n\n“A CL description is a public record of change, and it is important that it communicates:\n...\n2. Why are these changes being made?”\n\"",
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39060c56_8ca136df",
+        "filename": "api/media_stream_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:20:05Z",
+      "side": 1,
+      "message": "smells like a too narrow flag for api....\nto make it a bit wider may be remove \u0027screencast\u0027 comment:\n\nvirtual bool allow_zero_hertz_video() const {\n  return is_screencast();\n}\n\nAlso, it might help to describe or link what \u0027zero-hertz mode\u0027 is in the first place.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "558fcfd9_1243fc9c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/media_stream_interface.h",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "  // Returns true if zero-hertz mode (i.e., not producing frames when content is\n  // static) is allowed. This can reduce CPU usage for static content.\n  virtual bool allow_zero_hertz_video() const { return is_screencast(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbdf9e1_3f7254e7",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:20:05Z",
+      "side": 1,
+      "message": "do your need to distinguish nullopt and false?\nIf not, prefer to use bool\n\n`std::optional\u003cbool\u003e` is too easy to misuse (https://abseil.io/tips/141)\n\n\n```suggestion\n  // Allows the zero-hertz feature to be enabled for regular video.\n  bool allow_zero_hertz_video \u003d false;\n```",
+      "range": {
+        "startLine": 159,
+        "startChar": 66,
+        "endLine": 161,
+        "endChar": 45
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a6c6e4_8c6a1e4f",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10623,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:20:05Z",
+      "side": 1,
+      "message": "I think implicit capture is a better fit here (and in tests more generally)\n\nhttp://go/c-readability-advice#explicit-vs-implicit-lambda-capture-clauses\n\n“if the lambda cannot escape the current scope, then the captured variables require no special attention”\n\n\nAnother option to reduce repetition is to use gtest Action\n`EXPECT_CALL(*adapter_ptr, Initialize).WillOnce(SaveArg\u003c0\u003e(\u0026video_stream_encoder_callback));`\nhttps://google.github.io/googletest/reference/actions.html#side-effects\nBut in this case lamda looks as readable, and, may be, more readable.",
+      "range": {
+        "startLine": 10623,
+        "startChar": 17,
+        "endLine": 10623,
+        "endChar": 47
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89e3d50_4cbc2fac",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10628,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:20:05Z",
+      "side": 1,
+      "message": "it is not obvious from the nearby context what type factory creates - expand \u0027auto\u0027",
+      "range": {
+        "startLine": 10628,
+        "startChar": 2,
+        "endLine": 10628,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6caed324_a2ef52ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_stream_encoder_unittest.cc",
+              "range": {
+                "startLine": 10628,
+                "startChar": 0,
+                "endLine": 10629,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSimpleVideoStreamEncoderFactory::AdaptedVideoStreamEncoder\u003e\n      video_stream_encoder \u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161086c6_525ddb04",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10652,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:20:05Z",
+      "side": 1,
+      "message": "https://google.github.io/googletest/gmock_cook_book.html#forcing-a-verification\n\n“Do not set new expectations after verifying and clearing a mock after its use. Setting expectations after code that exercises the mock has undefined behavior.”\n\nAlternative way to expect that things happen at a particular mode is not to set EXPECT_CALL,\nbut add ON_CALL that populates local variable (this way you also do not need to save \u0027adapter_ptr\u0027):\n\n```\nstd::vector\u003cstd::optional\u003cint\u003e\u003e zero_hertz_num_simulcast_layers;\nON_CALL(*adapter, SetZeroHertsModeEnabled).WillByDefault([\u0026](std::optional\u003cSomething\u003e c) {\n  zero_hertz_num_simulcast_layers.push_back(\n     c.has_value() ? std::optional(c-\u003enum_simulcast_layers) : std::nullopt)\n  }\n});\n...\n\nEXPECT_THAT(zero_hertz_num_simulcast_layers, IsEmpty();\n\u003crun the code\u003e\nEXPECT_THAT(zero_hertz_num_simulcast_layers, ElementsAre(0));\n\u003crun more code\u003e\nEXPECT_THAT(zero_hertz_num_simulcast_layers, ElementsAre(_, Gt(0)));\n\u003crun more code\u003e\nEXPECT_THAT(zero_hertz_num_simulcast_layers, ElementsAre(_, _, std::nullopt));",
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
