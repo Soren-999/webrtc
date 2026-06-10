@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67882423_6f8271f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T14:05:42Z",
+      "side": 1,
+      "message": "Updated the description.",
+      "parentUuid": "f7d2e943_26b373ed",
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39060c56_8ca136df",
         "filename": "api/media_stream_interface.h",
         "patchSetId": 2
@@ -147,6 +165,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b92355_8308b3ab",
+        "filename": "video/config/video_encoder_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T14:05:42Z",
+      "side": 1,
+      "message": "I would prefer to do that refactoring work in a followup CL.",
+      "parentUuid": "642adc5b_7a5f4758",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 30
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a6c6e4_8c6a1e4f",
@@ -160,6 +202,30 @@
       "writtenOn": "2026-06-10T13:20:05Z",
       "side": 1,
       "message": "I think implicit capture is a better fit here (and in tests more generally)\n\nhttp://go/c-readability-advice#explicit-vs-implicit-lambda-capture-clauses\n\n“if the lambda cannot escape the current scope, then the captured variables require no special attention”\n\n\nAnother option to reduce repetition is to use gtest Action\n`EXPECT_CALL(*adapter_ptr, Initialize).WillOnce(SaveArg\u003c0\u003e(\u0026video_stream_encoder_callback));`\nhttps://google.github.io/googletest/reference/actions.html#side-effects\nBut in this case lamda looks as readable, and, may be, more readable.",
+      "range": {
+        "startLine": 10623,
+        "startChar": 17,
+        "endLine": 10623,
+        "endChar": 47
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659262dc_3bde4061",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10623,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T14:05:42Z",
+      "side": 1,
+      "message": "Switched to implicit capture.",
+      "parentUuid": "f1a6c6e4_8c6a1e4f",
       "range": {
         "startLine": 10623,
         "startChar": 17,
@@ -211,6 +277,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9793453e_e803c13f",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10628,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T14:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89e3d50_4cbc2fac",
+      "range": {
+        "startLine": 10628,
+        "startChar": 2,
+        "endLine": 10628,
+        "endChar": 6
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "161086c6_525ddb04",
@@ -224,6 +314,24 @@
       "writtenOn": "2026-06-10T13:20:05Z",
       "side": 1,
       "message": "https://google.github.io/googletest/gmock_cook_book.html#forcing-a-verification\n\n“Do not set new expectations after verifying and clearing a mock after its use. Setting expectations after code that exercises the mock has undefined behavior.”\n\nAlternative way to expect that things happen at a particular mode is not to set EXPECT_CALL,\nbut add ON_CALL that populates local variable (this way you also do not need to save \u0027adapter_ptr\u0027):\n\n```\nstd::vector\u003cstd::optional\u003cint\u003e\u003e zero_hertz_num_simulcast_layers;\nON_CALL(*adapter, SetZeroHertsModeEnabled).WillByDefault([\u0026](std::optional\u003cSomething\u003e c) {\n  zero_hertz_num_simulcast_layers.push_back(\n     c.has_value() ? std::optional(c-\u003enum_simulcast_layers) : std::nullopt)\n  }\n});\n...\n\nEXPECT_THAT(zero_hertz_num_simulcast_layers, IsEmpty();\n\u003crun the code\u003e\nEXPECT_THAT(zero_hertz_num_simulcast_layers, ElementsAre(0));\n\u003crun more code\u003e\nEXPECT_THAT(zero_hertz_num_simulcast_layers, ElementsAre(_, Gt(0)));\n\u003crun more code\u003e\nEXPECT_THAT(zero_hertz_num_simulcast_layers, ElementsAre(_, _, std::nullopt));",
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d0c147_40fbacb2",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10652,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T14:05:42Z",
+      "side": 1,
+      "message": "The `VerifyAndClearExpectations` is not needed AFAICT, removed it.",
+      "parentUuid": "161086c6_525ddb04",
       "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
