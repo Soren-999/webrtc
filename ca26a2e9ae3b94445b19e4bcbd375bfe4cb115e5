@@ -254,6 +254,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c258d98_72793950",
+        "filename": "video/video_stream_encoder_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10623,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T14:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659262dc_3bde4061",
+      "range": {
+        "startLine": 10623,
+        "startChar": 17,
+        "endLine": 10623,
+        "endChar": 47
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f89e3d50_4cbc2fac",
