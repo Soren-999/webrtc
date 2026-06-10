@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '04a531fe414c309d8d87952617ee2aac4e3343fd',
+  'chromium_revision': 'd886618e97076917bb0acfe1316f64f60ad90f30',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -84,9 +84,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@ee8a8de34ab4dac0454742e66c8ccb673f71b057',
+    'https://chromium.googlesource.com/chromium/src/testing@fe04ec1bccd22a86d6f7c7ef2a1038c153b8bfc6',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@f712784a4126fa29f58076e0b140d13d2db97c66',
+    'https://chromium.googlesource.com/chromium/src/third_party@cdc494b2a1577f39543c173e336c302b1df3e397',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -523,7 +523,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@e14f57f5fbb97d5c97e14b372cdd4ddba5a23be9',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@47a577a5e4cd9c5c223048dba04eb71279454a2a',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -683,7 +683,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@a78af6ccd6ceed37c42006c82d05b1d22bf22f1a',
+    'https://chromium.googlesource.com/chromium/src/tools@26247a1f7537311bdfbb2a05cb4b48944645d5f5',
 
   'src/third_party/espresso': {
       'packages': [
@@ -879,7 +879,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + 'ea6b9f1bb6e1001d8b21574d5bc78ddef62e499d',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '2a2b25c0644f8e6695b7d724e912cb8c44d1d74e',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '60bff86ab0923b460263d5ac0e7dffc9a3fa860c',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
