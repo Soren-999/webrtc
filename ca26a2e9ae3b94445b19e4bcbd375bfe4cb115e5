@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "642adc5b_7a5f4758",
+        "filename": "video/config/video_encoder_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:24:11Z",
+      "side": 1,
+      "message": "(sorry for including AI-sugestion that completely mismatch the comment)",
+      "parentUuid": "c851bc8a_045bc63a",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 30
+      },
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1a6c6e4_8c6a1e4f",
         "filename": "video/video_stream_encoder_unittest.cc",
         "patchSetId": 2
