@@ -84,6 +84,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c851bc8a_045bc63a",
+        "filename": "video/config/video_encoder_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T13:22:28Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Access_Control\n\n“Make classes\u0027 data members private, unless they are constants.”",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c4f6431_d64c5ee1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/config/video_encoder_config.h",
+              "range": {
+                "startLine": 226,
+                "startChar": 0,
+                "endLine": 227,
+                "endChar": 0
+              },
+              "replacement": "  // Do not allow zero-hertz mode for regular video.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ca26a2e9ae3b94445b19e4bcbd375bfe4cb115e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1a6c6e4_8c6a1e4f",
         "filename": "video/video_stream_encoder_unittest.cc",
         "patchSetId": 2
