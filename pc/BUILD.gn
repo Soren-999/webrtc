@@ -3993,6 +3993,9 @@ if (rtc_include_tests && !build_with_chromium) {
       "//third_party/abseil-cpp/absl/memory",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
+    if (is_android) {
+      use_default_launcher = false
+    }
   }
 
   rtc_cc_test("peer_connection_stability_integrationtest") {
@@ -4557,6 +4560,10 @@ if (rtc_include_tests && !build_with_chromium) {
       "../test/pc/e2e/analyzer/video:default_video_quality_analyzer_shared",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
+
+    if (is_android) {
+      use_default_launcher = false
+    }
 
     if (is_ios) {
       deps += [ ":svc_tests_bundle_data" ]
