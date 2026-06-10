@@ -33,6 +33,23 @@
       "message": "hta@webrtc.org and hta@webrtc.org: could you please land this CL to M144 branch?",
       "revId": "d16896336e4fbdb5f27a0565c327757509f32f36",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7272b910_c30b9513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:33:27Z",
+      "side": 1,
+      "message": "It seems that the last change on this branch landed with No-Try: true. Can you add that to this CL? (If I do so, my +1 is invalidated)",
+      "revId": "d16896336e4fbdb5f27a0565c327757509f32f36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
