@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4093b64_daad7ba3",
+        "filename": "api/media_stream_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T08:59:33Z",
+      "side": 1,
+      "message": "The comment is outdated, updated.",
+      "parentUuid": "b4cd3018_e1ad84ba",
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee2eb73a_8a90cbec",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccae96cc_4fe6e262",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T08:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2eb73a_8a90cbec",
       "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -123,6 +159,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73359f7a_cbdc9a07",
+        "filename": "pc/video_track_source_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T08:59:33Z",
+      "side": 1,
+      "message": "Changed to `BYPASS` as suggested offline.",
+      "parentUuid": "12810633_85551d40",
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608e6b74_20c75dfb",
@@ -158,6 +212,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05617599_774a3c3e",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T08:59:33Z",
+      "side": 1,
+      "message": "I can imagine the zero hertz feature being a gain for basically anyone sharing content with static periods, but I can also see how enabling this feature by default for screensharing could break a bunch of assumptions in various systems.",
+      "parentUuid": "608e6b74_20c75dfb",
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee42a665_b8e6a7da",
@@ -171,6 +243,24 @@
       "writtenOn": "2026-06-10T08:45:48Z",
       "side": 1,
       "message": "Same comment here.",
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e7f3bd_00c09cde",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-10T08:59:33Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "ee42a665_b8e6a7da",
       "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
