@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1275f2a_1046c119",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-10T14:29:27Z",
+      "side": 1,
+      "message": "nit:\n\u0027is_screencast\u0027 and \u0027content_hint\u0027 are closely related fields.\nMay be do not insert new fields between them.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5c4f03c_3a85d477",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_channel.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  VideoTrackInterface::ContentHint content_hint;\n"
+            },
+            {
+              "path": "media/base/media_channel.h",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f4a7f38e18df4db2ff62d9e09f623cadc3e543ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
