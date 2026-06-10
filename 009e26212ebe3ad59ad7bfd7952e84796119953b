@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a8a74c_5f415a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:45:48Z",
+      "side": 1,
+      "message": "Quick commentary - mainly about naming and seeing if we can get rid of some special handling of \"screenshare\".",
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cd3018_e1ad84ba",
+        "filename": "api/media_stream_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:45:48Z",
+      "side": 1,
+      "message": "The comment and the function name don\u0027t align here. If the comment is right, this should be \"force_zero_hertz_video\"; if the name is right, the comment is wrong.",
+      "fixSuggestions": [
+        {
+          "fixId": "a42392b4_62780dd4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/media_stream_interface.h",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "  virtual bool force_zero_hertz_video() const { return false; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2eb73a_8a90cbec",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:45:48Z",
+      "side": 1,
+      "message": "Need a comment on this one about whether it\u0027s disabled by default or not, to keep the style of the others.",
+      "fixSuggestions": [
+        {
+          "fixId": "29dca8f8_043cb1b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_channel.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Allows sending video at 0Hz. Disabled by default.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12810633_85551d40",
+        "filename": "pc/video_track_source_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:45:48Z",
+      "side": 1,
+      "message": "Do you want BYPASS on this method? If not, why not?",
+      "fixSuggestions": [
+        {
+          "fixId": "06232922_a4e6e30d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/video_track_source_proxy.h",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "BYPASS_PROXY_CONSTMETHOD0(bool, allow_zero_hertz_video)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608e6b74_20c75dfb",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:45:48Z",
+      "side": 1,
+      "message": "would it be cleaner in the long run to just generate all ContentType::kScreen with allow_zero_hertz_video set to \"true\", and stop checking type here?",
+      "fixSuggestions": [
+        {
+          "fixId": "dc2a038a_c87c221e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_stream_encoder.cc",
+              "range": {
+                "startLine": 1013,
+                "startChar": 0,
+                "endLine": 1015,
+                "endChar": 0
+              },
+              "replacement": "    if (config.allow_zero_hertz_video) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee42a665_b8e6a7da",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T08:45:48Z",
+      "side": 1,
+      "message": "Same comment here.",
+      "revId": "009e26212ebe3ad59ad7bfd7952e84796119953b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
