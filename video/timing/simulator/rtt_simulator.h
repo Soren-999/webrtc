@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "absl/base/nullability.h"
+#include "absl/container/flat_hash_map.h"
 #include "api/environment/environment.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
@@ -22,6 +23,7 @@
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
 #include "modules/include/module_common_types.h"
+#include "rtc_base/task_utils/repeating_task.h"
 #include "rtc_base/thread_annotations.h"
 #include "video/call_stats2.h"
 #include "video/timing/simulator/rtcp_rtt_calculator.h"
@@ -37,8 +39,8 @@ class SimulatedRttCallback {
 // Simulates session-level Round Trip Time (RTT) estimation by processing logged
 // RTCP packets. It uses `RtcpRttCalculator` to calculate RTT samples from
 // Sender Reports (SR), Receiver Reports (RR), and Extended Reports (XR),
-// feeds them into `CallStats` to calculate moving averages/maxima, and
-// propagates the updates back to the driver via `SimulatedRttCallback`.
+// aggregates them across SSRCs, and polls the maximum RTT at 1Hz to
+// propagate the updates back to the driver via `SimulatedRttCallback`.
 class RttSimulator : public CallStatsObserver {
  public:
   RttSimulator(const Environment& env,
@@ -60,7 +62,7 @@ class RttSimulator : public CallStatsObserver {
   void OnRttUpdate(int64_t /*avg_rtt_ms*/, int64_t max_rtt_ms) override;
 
  private:
-  void UpdateCallStats(const std::vector<TimeDelta>& rtts, Timestamp now);
+  void UpdateRtts(const std::vector<RttSample>& rtts, Timestamp now);
 
   // Environment.
   SequenceChecker sequence_checker_;
@@ -72,6 +74,15 @@ class RttSimulator : public CallStatsObserver {
 
   // Outputs.
   SimulatedRttCallback& simulated_rtt_cb_;
+
+  // 1Hz update loop.
+  struct RttRecord {
+    TimeDelta rtt = TimeDelta::Zero();
+    Timestamp last_updated = Timestamp::MinusInfinity();
+  };
+  absl::flat_hash_map<uint32_t, RttRecord> last_rtts_by_ssrc_
+      RTC_GUARDED_BY(sequence_checker_);
+  RepeatingTaskHandle rtt_update_task_ RTC_GUARDED_BY(sequence_checker_);
 };
 
 }  // namespace webrtc::video_timing_simulator

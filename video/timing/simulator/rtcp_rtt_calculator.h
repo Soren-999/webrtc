@@ -27,6 +27,11 @@
 
 namespace webrtc::video_timing_simulator {
 
+struct RttSample {
+  uint32_t ssrc;
+  TimeDelta rtt;
+};
+
 // Calculates Round Trip Time (RTT) samples by pairing outgoing reports with
 // incoming feedback. It covers all standard RTCP RTT mechanisms:
 //
@@ -55,16 +60,16 @@ class RtcpRttCalculator {
                                  Timestamp now);
 
   // Processes an incoming SR and returns a list of calculated RTTs.
-  std::vector<TimeDelta> OnIncomingSenderReport(const rtcp::SenderReport& sr,
+  std::vector<RttSample> OnIncomingSenderReport(const rtcp::SenderReport& sr,
                                                 Timestamp now);
 
   // Processes an incoming RR and returns a list of calculated RTTs.
-  std::vector<TimeDelta> OnIncomingReceiverReport(
+  std::vector<RttSample> OnIncomingReceiverReport(
       const rtcp::ReceiverReport& rr,
       Timestamp now);
 
   // Processes an incoming XR and returns a list of calculated RTTs.
-  std::vector<TimeDelta> OnIncomingExtendedReports(
+  std::vector<RttSample> OnIncomingExtendedReports(
       const rtcp::ExtendedReports& xr,
       Timestamp now);
 
@@ -77,7 +82,7 @@ class RtcpRttCalculator {
   };
 
   // Helper to process report blocks from either SR or RR.
-  std::vector<TimeDelta> ProcessReportBlocks(
+  std::vector<RttSample> ProcessReportBlocks(
       const std::vector<rtcp::ReportBlock>& report_blocks,
       Timestamp now);
 

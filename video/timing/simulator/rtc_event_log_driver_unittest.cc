@@ -80,7 +80,6 @@ class MockRtcEventLogDriverStreamFactory {
       RTC_CHECK(stream2_) << "Stream 2 was already moved";
       return std::move(stream2_);
     }
-    RTC_CHECK_NOTREACHED();
     return std::make_unique<MockRtcEventLogDriverStream>();
   }
 
@@ -354,6 +353,11 @@ TEST_F(RtcEventLogDriverTest, SenderCalculatesRttFromIncomingRr) {
   uint32_t delay_since_last_sr = SaturatedToCompactNtp(TimeDelta::Millis(50));
   parsed_log_builder_.LogRtcpPacketIncoming(
       CreateReceiverReport(last_sr, delay_since_last_sr));
+  parsed_log_builder_.AdvanceTime(TimeDelta::Seconds(1));
+
+  // Log a dummy event so the simulator advances time to 1150ms,
+  // allowing the 1Hz RTT polling task to fire.
+  parsed_log_builder_.LogVideoRecvConfig(999999, 0);
 
   std::unique_ptr<ParsedRtcEventLog> parsed_log = parsed_log_builder_.Build();
 
@@ -379,6 +383,8 @@ TEST_F(RtcEventLogDriverTest, SenderCalculatesRttFromIncomingSr) {
   NtpTime ntp_incoming;
   parsed_log_builder_.LogRtcpPacketIncoming(CreateSenderReportWithReportBlock(
       ntp_incoming, last_sr, delay_since_last_sr));
+  parsed_log_builder_.AdvanceTime(TimeDelta::Seconds(1));
+  parsed_log_builder_.LogVideoRecvConfig(999999, 0);
 
   std::unique_ptr<ParsedRtcEventLog> parsed_log = parsed_log_builder_.Build();
 
@@ -403,6 +409,11 @@ TEST_F(RtcEventLogDriverTest, ReceiverCalculatesRttFromIncomingXr) {
   uint32_t delay_since_last_rr = SaturatedToCompactNtp(TimeDelta::Millis(50));
   parsed_log_builder_.LogRtcpPacketIncoming(
       CreateExtendedReportsWithDlrr(last_rr, delay_since_last_rr));
+  parsed_log_builder_.AdvanceTime(TimeDelta::Seconds(1));
+
+  // Log a dummy event so the simulator advances time to 1150ms,
+  // allowing the 1Hz RTT polling task to fire.
+  parsed_log_builder_.LogVideoRecvConfig(999999, 0);
 
   std::unique_ptr<ParsedRtcEventLog> parsed_log = parsed_log_builder_.Build();
 

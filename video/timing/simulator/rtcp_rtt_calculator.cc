@@ -66,7 +66,7 @@ void RtcpRttCalculator::OnOutgoingExtendedReports(
       SentReportValue{.sent_time = now};
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::OnIncomingSenderReport(
+std::vector<RttSample> RtcpRttCalculator::OnIncomingSenderReport(
     const rtcp::SenderReport& sr,
     Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
@@ -75,7 +75,7 @@ std::vector<TimeDelta> RtcpRttCalculator::OnIncomingSenderReport(
   return ProcessReportBlocks(sr.report_blocks(), now);
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::OnIncomingReceiverReport(
+std::vector<RttSample> RtcpRttCalculator::OnIncomingReceiverReport(
     const rtcp::ReceiverReport& rr,
     Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
@@ -84,13 +84,13 @@ std::vector<TimeDelta> RtcpRttCalculator::OnIncomingReceiverReport(
   return ProcessReportBlocks(rr.report_blocks(), now);
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::OnIncomingExtendedReports(
+std::vector<RttSample> RtcpRttCalculator::OnIncomingExtendedReports(
     const rtcp::ExtendedReports& xr,
     Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(now.IsFinite());
   CleanOldReports(now);
-  std::vector<TimeDelta> rtt_samples;
+  std::vector<RttSample> rtt_samples;
   rtt_samples.reserve(xr.dlrr().sub_blocks().size());
   for (const auto& block : xr.dlrr().sub_blocks()) {
     uint32_t sender_ssrc = block.ssrc;
@@ -116,18 +116,18 @@ std::vector<TimeDelta> RtcpRttCalculator::OnIncomingExtendedReports(
                          << delay_since_last_rr.ms() << ")";
         continue;
       }
-      rtt_samples.push_back(rtt);
+      rtt_samples.push_back({sender_ssrc, rtt});
     }
   }
   return rtt_samples;
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::ProcessReportBlocks(
+std::vector<RttSample> RtcpRttCalculator::ProcessReportBlocks(
     const std::vector<rtcp::ReportBlock>& report_blocks,
     Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(now.IsFinite());
-  std::vector<TimeDelta> rtt_samples;
+  std::vector<RttSample> rtt_samples;
   rtt_samples.reserve(report_blocks.size());
   for (const auto& block : report_blocks) {
     uint32_t sender_ssrc = block.source_ssrc();
@@ -153,7 +153,7 @@ std::vector<TimeDelta> RtcpRttCalculator::ProcessReportBlocks(
                          << delay_since_last_sr.ms() << ")";
         continue;
       }
-      rtt_samples.push_back(rtt);
+      rtt_samples.push_back({sender_ssrc, rtt});
     }
   }
   return rtt_samples;

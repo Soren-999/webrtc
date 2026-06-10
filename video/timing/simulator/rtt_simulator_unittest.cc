@@ -149,6 +149,7 @@ TEST_F(RttSimulatorTest, SenderCalculatesRttFromIncomingRr) {
                                                  recv_timestamp);
   EXPECT_CALL(callback_, OnMaxRttUpdate(TimeDelta::Millis(100)));
   SendTask([this, rr]() { rtt_simulator_->OnIncomingReceiverReport(rr); });
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 }
 
 TEST_F(RttSimulatorTest, SenderCalculatesRttFromIncomingSr) {
@@ -171,6 +172,7 @@ TEST_F(RttSimulatorTest, SenderCalculatesRttFromIncomingSr) {
   SendTask([this, sr_incoming]() {
     rtt_simulator_->OnIncomingSenderReport(sr_incoming);
   });
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 }
 
 TEST_F(RttSimulatorTest, ReceiverCalculatesRttFromIncomingXr) {
@@ -195,6 +197,7 @@ TEST_F(RttSimulatorTest, ReceiverCalculatesRttFromIncomingXr) {
   SendTask([this, xr_dlrr]() {
     rtt_simulator_->OnIncomingExtendedReports(xr_dlrr);
   });
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 }
 
 }  // namespace
