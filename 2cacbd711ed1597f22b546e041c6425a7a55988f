@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5729f93a_eadff8c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T19:58:16Z",
+      "side": 1,
+      "message": "Thanks - let\u0027s ship this version and continue to check the rest of the tests.",
+      "revId": "2cacbd711ed1597f22b546e041c6425a7a55988f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e69541bd_5b10b620",
         "filename": "api/environment/environment_factory.cc",
         "patchSetId": 5
@@ -14,6 +31,30 @@
       "writtenOn": "2026-06-10T12:40:49Z",
       "side": 1,
       "message": "I\u0027m worried about expanding public api, especially with a test-only funciton.\n\nI wonder if this approach would work instead:\n\n```suggestion\n  if (field_trials_ \u003d\u003d nullptr) {\n    RTC_CHECK(!IsForceTestEnvironmentEnabled() ||\n              IsTestEnvironmentCheckBypassed())\n      \u003c\u003c \"Production Environment creation is not allowed in tests. Use \"\n         \"CreateTestEnvironment.\";\n    Set(std::make_unique\u003cDeprecatedGlobalFieldTrials\u003e());\n  }\n```\n\nor, practically the same, but in a different file - extend `DeprecatedGlobalFieldTrials` constructor with that check, and remove the check from the EnvironmentFactory.\n\nWith such direction \u0027IsForceTest\u0027 check would run when you are constructing field trials regardless if they are constructed for Environment, TestEnvironment, or to be used by themself.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "2cacbd711ed1597f22b546e041c6425a7a55988f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196707b1_5e1d8e3b",
+        "filename": "api/environment/environment_factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-10T19:58:16Z",
+      "side": 1,
+      "message": "I am not sure, I find the creation quite complex, and I\u0027m not sure all paths that lead to this being called with null field trials. Better safe than sorry, at least at this pass.\n\nI\u0027m afraid that non-test-in-test may sneak back - once I\u0027ve made a pass through all the tests I care about, I may check what happens if I default the ForceTestEnvironment to true rather than false.",
+      "parentUuid": "e69541bd_5b10b620",
       "range": {
         "startLine": 103,
         "startChar": 0,
