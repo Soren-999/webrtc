@@ -1977,6 +1977,9 @@ if (rtc_include_tests) {
       "//third_party/abseil-cpp/absl/strings",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
+    if (is_android) {
+      use_default_launcher = false
+    }
   }
 
   rtc_cc_test("video_source_sink_controller_unittest") {
