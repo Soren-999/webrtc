@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c97a84_19467411",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T12:24:04Z",
+      "side": 1,
+      "message": "while changing with optimization purpose, consider using `flat_set\u003cabsl::string_view\u003e` or `absl::flat_hash_set` here too",
+      "range": {
+        "startLine": 1968,
+        "startChar": 2,
+        "endLine": 1968,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d5d4a253_80516146",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/webrtc_sdp.cc",
+              "range": {
+                "startLine": 1918,
+                "startChar": 0,
+                "endLine": 1919,
+                "endChar": 0
+              },
+              "replacement": "    const flat_set\u003cabsl::string_view\u003e\u0026 to_remove,\n"
+            },
+            {
+              "path": "api/webrtc_sdp.cc",
+              "range": {
+                "startLine": 1924,
+                "startChar": 0,
+                "endLine": 1925,
+                "endChar": 0
+              },
+              "replacement": "      if (!to_remove.contains(layer.rid)) {\n"
+            },
+            {
+              "path": "api/webrtc_sdp.cc",
+              "range": {
+                "startLine": 1968,
+                "startChar": 0,
+                "endLine": 1969,
+                "endChar": 0
+              },
+              "replacement": "  flat_set\u003cabsl::string_view\u003e to_remove;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef0a6953ec4eee0b52dc2cf367f39a2211ef7adb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

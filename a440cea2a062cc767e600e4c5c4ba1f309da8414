@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1df89ea2_d0517a7d",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T12:24:04Z",
+      "side": 1,
+      "message": "but why have an extra structure for that, you can populate flat_set directly.\n\n```suggestion\n  flat_set\u003cabsl::string_view\u003e send_rids;\n  send_rids.reserve(all_send_layers.size());\n  for (const SimulcastLayer\u0026 layer : all_send_layers) {\n    send_rids.insert(layer.rid);\n  }\n```",
+      "parentUuid": "5c97d22a_85730040",
+      "range": {
+        "startLine": 1949,
+        "startChar": 0,
+        "endLine": 1954,
+        "endChar": 66
+      },
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "694e1322_719b8a4a",
         "filename": "test/fuzzers/BUILD.gn",
         "patchSetId": 15
