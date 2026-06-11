@@ -250,7 +250,7 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
   explicit WebRtcVoiceEngineTestFake(absl::string_view field_trials_string = "")
       : use_null_apm_(GetParam()),
         field_trials_(CreateTestFieldTrials(field_trials_string)),
-        env_(CreateEnvironment(&field_trials_)),
+        env_(CreateTestEnvironment({.field_trials = &field_trials_})),
         adm_(test::MockAudioDeviceModule::CreateStrict()),
         apm_(use_null_apm_
                  ? nullptr
@@ -3874,7 +3874,7 @@ TEST(WebRtcVoiceEngineTest, CollectRecvCodecs) {
 TEST(WebRtcVoiceEngineTest, CollectRecvCodecsWithLatePtAssignment) {
   FieldTrials field_trials =
       CreateTestFieldTrials("WebRTC-PayloadTypesInTransport/Enabled/");
-  Environment env = CreateEnvironment(&field_trials);
+  Environment env = CreateTestEnvironment({.field_trials = &field_trials});
 
   for (bool use_null_apm : {false, true}) {
     std::vector<AudioCodecSpec> specs;

@@ -384,9 +384,8 @@ class WebRtcVideoEngineTest : public ::testing::Test {
   explicit WebRtcVideoEngineTest(const std::string& field_trials)
       : field_trials_(CreateTestFieldTrials(field_trials)),
         time_controller_(Timestamp::Millis(4711)),
-        env_(CreateEnvironment(field_trials_.CreateCopy(),
-                               time_controller_.CreateTaskQueueFactory(),
-                               time_controller_.GetClock())),
+        env_(CreateTestEnvironment({.field_trials = field_trials_.CreateCopy(),
+                                    .time = &time_controller_})),
         call_(Call::Create(CallConfig::CreateSingleThreaded(env_))),
         encoder_factory_(new FakeWebRtcVideoEncoderFactory),
         decoder_factory_(new FakeWebRtcVideoDecoderFactory),
@@ -402,9 +401,8 @@ class WebRtcVideoEngineTest : public ::testing::Test {
     if (!key.empty()) {
       field_trials_.Set(key, value);
     }
-    env_ = CreateEnvironment(field_trials_.CreateCopy(),
-                             time_controller_.CreateTaskQueueFactory(),
-                             time_controller_.GetClock());
+    env_ = CreateTestEnvironment({.field_trials = field_trials_.CreateCopy(),
+                                  .time = &time_controller_});
     encoder_factory_ = new FakeWebRtcVideoEncoderFactory();
     decoder_factory_ = new FakeWebRtcVideoDecoderFactory();
     engine_ = std::make_unique<WebRtcVideoEngine>(
@@ -8127,7 +8125,7 @@ class WebRtcVideoChannelScaleResolutionDownByTest
 TEST_P(WebRtcVideoChannelScaleResolutionDownByTest, ScaleResolutionDownBy) {
   ScaleResolutionDownByTestParameters test_params = std::get<0>(GetParam());
   std::string codec_name = std::get<1>(GetParam());
-  field_trials_.Merge(FieldTrials(test_params.field_trials));
+  field_trials_.Merge(CreateTestFieldTrials(test_params.field_trials));
   ResetTest();
   // Set up WebRtcVideoChannel for 3-layer simulcast.
   encoder_factory_->AddSupportedVideoCodecType(codec_name);

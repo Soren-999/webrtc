@@ -29,6 +29,7 @@
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
@@ -75,7 +76,7 @@ class Peer {
   Peer()
       : fake_dtls_transport_(kTransportName, kComponent),
         simulated_clock_(1000),
-        env_(CreateEnvironment(&simulated_clock_)) {
+        env_(CreateTestEnvironment({.time = &simulated_clock_})) {
     auto socket_ptr = std::make_unique<dcsctp::MockDcSctpSocket>();
     socket_ = socket_ptr.get();
 
