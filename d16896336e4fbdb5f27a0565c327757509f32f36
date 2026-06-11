@@ -50,6 +50,24 @@
       "message": "It seems that the last change on this branch landed with No-Try: true. Can you add that to this CL? (If I do so, my +1 is invalidated)",
       "revId": "d16896336e4fbdb5f27a0565c327757509f32f36",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b7c8a1_4a9101fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-06-11T02:42:00Z",
+      "side": 1,
+      "message": "ok, I add `No-Try: true` in the description. Please let me know if I have to do something more.",
+      "parentUuid": "7272b910_c30b9513",
+      "revId": "d16896336e4fbdb5f27a0565c327757509f32f36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
