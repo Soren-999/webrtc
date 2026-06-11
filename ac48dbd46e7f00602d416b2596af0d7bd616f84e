@@ -1,0 +1,185 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07919e6_2ff6518c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:43:38Z",
+      "side": 1,
+      "message": "I think you do not need to repeat \u0027Bug\u0027 and \u0027Fixes\u0027, last one should be enough\n```suggestion\nFixes: b/509982146\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "ac48dbd46e7f00602d416b2596af0d7bd616f84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b570346_d26205dc",
+        "filename": "pc/simulcast_sdp_serializer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:43:38Z",
+      "side": 1,
+      "message": "This looks like 3 individual tests, write them as such.\n(but also avoid \u0027_\u0027 in test names as mentioned in next comment)",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc5331c4_8235533a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/simulcast_sdp_serializer_unittest.cc",
+              "range": {
+                "startLine": 244,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "// Test that duplicate RIDs across layers in a direction are ignored during\n// deserialization.\nTEST_F(SimulcastSdpSerializerTest, DeserializeDuplicateRidsAcrossLayers) {\n  std::string simulcast_str \u003d \"send 1;1\";\n  SimulcastDescription expected;\n  expected.send_layers().AddLayer(SimulcastLayer(\"1\", false));\n  TestDeserialization(simulcast_str, expected);\n}\n\n// Test that duplicate RIDs across layers with alternative are ignored during\n// deserialization.\nTEST_F(SimulcastSdpSerializerTest, DeserializeDuplicateRidsAcrossAlternatives) {\n  std::string simulcast_str \u003d \"send 1,2;1\";\n  SimulcastDescription expected;\n  expected.send_layers().AddLayerWithAlternatives(\n      {SimulcastLayer(\"1\", false), SimulcastLayer(\"2\", false)});\n  TestDeserialization(simulcast_str, expected);\n}\n\n// Test that duplicate RIDs within alternatives are ignored during\n// deserialization.\nTEST_F(SimulcastSdpSerializerTest, DeserializeDuplicateRidsWithinAlternatives) {\n  std::string simulcast_str \u003d \"send 1,1\";\n  SimulcastDescription expected;\n  expected.send_layers().AddLayer(SimulcastLayer(\"1\", false));\n  TestDeserialization(simulcast_str, expected);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac48dbd46e7f00602d416b2596af0d7bd616f84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42575e1f_d0235ede",
+        "filename": "pc/simulcast_sdp_serializer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:43:38Z",
+      "side": 1,
+      "message": "do not use `_` in test names.\n\nhttps://google.github.io/googletest/faq.html#why-should-test-suite-names-and-test-names-not-contain-underscore\n\n“for simplicity, we just ask the users to avoid _ in TestSuiteName and TestName. The rule is more constraining than necessary, but it’s simple and easy to remember. It also gives GoogleTest some wiggle room in case its implementation needs to change in the future.\n\nIf you violate the rule, there may not be immediate consequences, but your test may (just may) break with a new compiler (or a new version of the compiler you are using) or with a new version of GoogleTest. Therefore it’s best to follow the rule.”",
+      "range": {
+        "startLine": 271,
+        "startChar": 46,
+        "endLine": 271,
+        "endChar": 47
+      },
+      "revId": "ac48dbd46e7f00602d416b2596af0d7bd616f84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e7cfb3_3c83b364",
+        "filename": "pc/simulcast_sdp_serializer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:43:38Z",
+      "side": 1,
+      "message": "avoid logic in tests (and avoid using \u0027+\u0027 for string concatenation).\n\nhttps://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html\n\nstd::string too_many_rids \u003d \"send 1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21;22;23;24;25;26;27;28;29;30;31;32;33\";\n\n(also might be a reason set smaller limit, e.g. 16 - that is still much more than practical)",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95bff7a8_9c8fe312",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/simulcast_sdp_serializer_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/strings/str_cat.h\"\n#include \"third_party/absl/strings/str_join.h\"\n"
+            },
+            {
+              "path": "pc/simulcast_sdp_serializer_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\nstd::string GenerateLargeSimulcastString(int num_rids) {\n  std::vector\u003cstd::string\u003e rids;\n  for (int i \u003d 0; i \u003c num_rids; ++i) {\n    rids.push_back(absl::StrCat(\"r\", i));\n  }\n  return absl::StrCat(\"send \", absl::StrJoin(rids, \";\"));\n}\n\n"
+            },
+            {
+              "path": "pc/simulcast_sdp_serializer_unittest.cc",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "  // kMaxSimulcastRids is 32. This string has 33 RIDs.\n  std::string too_many_rids \u003d\n      \"send r0;r1;r2;r3;r4;r5;r6;r7;r8;r9;r10;r11;r12;r13;r14;r15;r16;r17;\"\n      \"r18;r19;r20;r21;r22;r23;r24;r25;r26;r27;r28;r29;r30;r31;r32\";\n"
+            },
+            {
+              "path": "pc/simulcast_sdp_serializer_unittest.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "  std::string attack_input \u003d GenerateLargeSimulcastString(1000);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac48dbd46e7f00602d416b2596af0d7bd616f84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc0ec5f_ba89dc79",
+        "filename": "pc/simulcast_sdp_serializer_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:43:38Z",
+      "side": 1,
+      "message": "How does it verify \u0027quickiness\u0027?\nI suspect naive approach where all of string is still parsed still would pass this test as 1000 is not that large a number.\nand for larger number it would take longer to create the string than to parse it.\n\nMay be do not add this test.\nInstead.... do we have a fuzzer for this function? Feels like a natural fit - that one does shout when some input is too long to process.",
+      "range": {
+        "startLine": 285,
+        "startChar": 34,
+        "endLine": 285,
+        "endChar": 42
+      },
+      "revId": "ac48dbd46e7f00602d416b2596af0d7bd616f84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
