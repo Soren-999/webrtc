@@ -131,6 +131,24 @@
       "parentUuid": "7faf7ccf_9f71674a",
       "revId": "4278b9e818a19d2f3b54821498bd6e79d040d88a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfc04ba_72a035db",
+        "filename": "media/base/media_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T13:02:08Z",
+      "side": 1,
+      "message": "Yes, I would prefer that.\n\nnot that long time ago style guide goals were updated with such scenario in mind:\n\nhttps://google.github.io/styleguide/cppguide.html#Goals\n“Consistency should not generally be used as a justification to do things in an old style without considering the benefits of the new style, or the tendency of the codebase to converge on newer styles over time.”\n\nThough there is less consistency when you add new constants with new style, doing so pushes the codebase towards newer best practices instead of forever sticking to old ones.",
+      "parentUuid": "fefeb46d_1f458fc8",
+      "revId": "4278b9e818a19d2f3b54821498bd6e79d040d88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
