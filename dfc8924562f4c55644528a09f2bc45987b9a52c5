@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086d433e_9b41ed6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T07:49:31Z",
+      "side": 1,
+      "message": "Relatively straightforward too.",
+      "revId": "dfc8924562f4c55644528a09f2bc45987b9a52c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbda579_52c7f23b",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T07:49:31Z",
+      "side": 1,
+      "message": "Note: PeerConnectionFactoryDependencies cannot be brace-initialized (I tried).",
+      "fixSuggestions": [
+        {
+          "fixId": "6e76509b_697e33e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_interface_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    // Note: PeerConnectionFactoryDependencies cannot be brace-initialized.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dfc8924562f4c55644528a09f2bc45987b9a52c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
