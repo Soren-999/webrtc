@@ -39,6 +39,30 @@
       },
       "revId": "71d0f6d157869358bfdfd5876b13cf02cb2dfd96",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35001840_e46514ba",
+        "filename": "sdk/android/api/org/webrtc/DataChannel.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4509259
+      },
+      "writtenOn": "2026-06-11T14:12:03Z",
+      "side": 1,
+      "message": "Previously JNI Zero is part of the chromium build and not a standalone library, and therefore we have made copies of JNI Zero\u0027s annotations in WebRTC (e.g. we have created org.webrtc.CalledByNative which is a copy of org.jni_zero.CalledByNative).\n\nHowever, we have taken the effort to break JNI Zero out of chromium, and JNI Zero is now a small standalone library. Therefore, in this case, it\u0027s better to use JNI Zero\u0027s annotations directly. Because if we need to make changes to the annotations, WebRTC will directly get the change, instead of having to rely on us to make the same change in WebRTC\u0027s annotations.\n\nTherefore, I have changed WebRTC\u0027s annotations to JNI Zero\u0027s annotations in the places that I see. In the future, it\u0027s probably worthwhile to migrate all WebRTC\u0027s annotations. But I will leave that task to the future.",
+      "parentUuid": "3fadcea6_88793364",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "71d0f6d157869358bfdfd5876b13cf02cb2dfd96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
