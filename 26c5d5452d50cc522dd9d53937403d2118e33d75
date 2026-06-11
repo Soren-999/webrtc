@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b7241e_bd4012a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-11T12:49:18Z",
+      "side": 1,
+      "message": "Good point, i was too focused on video path now. I will rename it to make it more generic. Sframe packet buffer operates on already parsed SframeRtpPacketReceived, so it doesnt operate on the bits itself. Regarding the docs, i\u0027ve prepared this document describing my current idea what i\u0027m planning to do:\nhttps://github.com/webex/webrtc-sframe/pull/12",
+      "parentUuid": "a6258658_d3e9df4a",
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d6a119_c76fde12",
@@ -83,6 +101,24 @@
           ]
         }
       ],
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c99641b_99ebc1b0",
+        "filename": "modules/rtp_rtcp/source/sframe_descriptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-11T12:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d6a119_c76fde12",
       "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -144,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa5f888b_3c34a170",
+        "filename": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-11T12:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fae96a4_efbb9657",
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d96d4e06_10ee40c9",
         "filename": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.h",
         "patchSetId": 2
@@ -173,6 +227,24 @@
           ]
         }
       ],
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c7b191_4c90eb80",
+        "filename": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-11T12:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d96d4e06_10ee40c9",
       "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
