@@ -16,6 +16,29 @@
       "message": "Hi Zoe, could you please take a look and review this CL? Thanks!",
       "revId": "71d0f6d157869358bfdfd5876b13cf02cb2dfd96",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fadcea6_88793364",
+        "filename": "sdk/android/api/org/webrtc/DataChannel.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-06-11T14:00:27Z",
+      "side": 1,
+      "message": "Should we prefer JNI Zero’s annotation to the `org.webrtc` one? (and if so why?)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "71d0f6d157869358bfdfd5876b13cf02cb2dfd96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
