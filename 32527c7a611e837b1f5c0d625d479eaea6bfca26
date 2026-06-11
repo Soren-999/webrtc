@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7d235e_0dd80738",
+        "filename": "pc/sframe_decryptor_proxy.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-11T15:11:49Z",
+      "side": 1,
+      "message": "does the proxy need to be declared in the header? If it can be an implementation detail where it is created, that makes things simpler. I know that we use `internal()` in a few places but if we don\u0027t need any of that, I\u0027d prefer to have the proxy in the cc file.",
+      "fixSuggestions": [
+        {
+          "fixId": "95eae496_c7b45456",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sframe_decryptor_proxy.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "// The proxy implementation is an implementation detail and is defined in the .cc file.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32527c7a611e837b1f5c0d625d479eaea6bfca26",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

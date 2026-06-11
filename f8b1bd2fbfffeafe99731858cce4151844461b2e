@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "420d7431_2edd126d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-11T15:11:49Z",
+      "side": 1,
+      "message": "Great - yes that\u0027s the idea.\n\nWrt receive/send side and the network thread, most of the work recently has been on the receive side. However, it is still a goal to get rid of the worker thread, so to that end, it will affect send side code that depends on the worker thread. But if you\u0027re using the sequence checker, avoiding locks and generally strict about the runtime context in which code runs, moving it (eventually) will be easier and more predictable.",
+      "parentUuid": "d3edbea7_5accbca0",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad44c84d_984957ae",
         "filename": "media/base/fake_media_engine.h",
         "patchSetId": 9
@@ -413,6 +431,24 @@
       "side": 1,
       "message": "Will update!",
       "parentUuid": "11969956_b6a28339",
+      "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae2025b_d1703d68",
+        "filename": "modules/sframe/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-11T15:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3fd00a4_33eaf088",
       "revId": "f8b1bd2fbfffeafe99731858cce4151844461b2e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
