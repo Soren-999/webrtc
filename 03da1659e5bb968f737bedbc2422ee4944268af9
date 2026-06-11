@@ -50,6 +50,24 @@
       "message": "downstream code now updated",
       "revId": "03da1659e5bb968f737bedbc2422ee4944268af9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54c8a57_0ef1ed97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-06-11T08:22:35Z",
+      "side": 1,
+      "message": "I think all downstream usages are now removed. Should be all clear.",
+      "parentUuid": "e6f64e53_e75ee806",
+      "revId": "03da1659e5bb968f737bedbc2422ee4944268af9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
