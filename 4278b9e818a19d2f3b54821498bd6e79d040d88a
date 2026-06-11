@@ -33,6 +33,68 @@
       "message": "With Philip busy with impending leave of absence, perhaps Danil can look?",
       "revId": "4278b9e818a19d2f3b54821498bd6e79d040d88a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc4993c_e16232f6",
+        "filename": "media/base/media_constants.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T12:42:53Z",
+      "side": 1,
+      "message": "If you still want to use \u0027extern\u0027, then mark the new constants with constexpr\n\nhttps://abseil.io/tips/140\n\n“You should define the variables in the .cc file with constexpr, unless you need to support an old toolchain.”",
+      "revId": "4278b9e818a19d2f3b54821498bd6e79d040d88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7faf7ccf_9f71674a",
+        "filename": "media/base/media_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T12:42:53Z",
+      "side": 1,
+      "message": "prefer string_view for new constants (then users won\u0027t need to recalculate it\u0027s length on each use)\n\nconsider declaring these constants as inline constexpr over older way of declaring them as extern constants.\n\n\nhttps://abseil.io/tips/140",
+      "fixSuggestions": [
+        {
+          "fixId": "fc547874_9ba056c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_constants.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/strings/string_view.h\"\n"
+            },
+            {
+              "path": "media/base/media_constants.h",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "inline constexpr absl::string_view kMultiOpusCodecName \u003d \"multiopus\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4278b9e818a19d2f3b54821498bd6e79d040d88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
