@@ -38,6 +38,8 @@ RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
     bool pick_from_top_of_range) {
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   PayloadTypeRecorder& local_recorder = LookupRecorder(mid, /* local= */ true);
+  PayloadTypeRecorder& remote_recorder =
+      LookupRecorder(mid, /* local= */ false);
 
   if (pick_from_top_of_range && codec.id.IsSet()) {
     RTCErrorOr<Codec> existing = local_recorder.LookupCodec(codec.id);
@@ -48,6 +50,7 @@ RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
     } else if (codec.id >= 0 && codec.id <= 127 &&
                !payload_type_picker_.IsSeen(codec.id)) {
       local_recorder.AddMapping(codec.id, codec);
+
       return codec.id;
     }
   }
@@ -57,8 +60,6 @@ RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
     return local_result;
   }
 
-  PayloadTypeRecorder& remote_recorder =
-      LookupRecorder(mid, /* local= */ false);
   RTCErrorOr<PayloadType> remote_result =
       remote_recorder.LookupPayloadType(codec);
   if (remote_result.ok()) {
@@ -68,6 +69,7 @@ RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
       // Tell the local payload type registry that we've taken this
       RTC_DCHECK(local_codec.error().type() == RTCErrorType::INVALID_PARAMETER);
       AddLocalMapping(mid, remote_result.value(), codec);
+
       return remote_result;
     }
     // If we get here, PT is already in use, possibly for something else.

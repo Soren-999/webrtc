@@ -11,6 +11,7 @@
 #ifndef PC_CODEC_CONFIGURATION_H_
 #define PC_CODEC_CONFIGURATION_H_
 
+#include "api/payload_type.h"
 #include "media/base/codec.h"
 
 namespace webrtc {
@@ -21,6 +22,10 @@ struct ResiliencyInfo {
   bool red = false;
   bool ulpfec = false;
   bool flexfec = false;
+
+  PayloadType rtx_id = PayloadType::NotSet();
+  PayloadType red_id = PayloadType::NotSet();
+  bool red_no_fmtp = false;
 
   bool operator==(const ResiliencyInfo& other) const = default;
 };

@@ -196,9 +196,9 @@ RTCError MergeRtxCodec(const CodecConfiguration& config,
                                         config.codec.channels})
                     : CreateVideoCodec(PayloadType::NotSet(), kRtxCodecName);
     rtx.SetParam(kCodecParamAssociatedPayloadType, primary_codec.id.value());
-    // Convention: RTX PT = primary PT + 1.
-    // Suggester will ignore this if it is already in use or invalid.
-    PayloadType preferred_id = PayloadType(primary_codec.id.value() + 1);
+    PayloadType preferred_id = config.resiliency.rtx_id.IsSet()
+                                   ? config.resiliency.rtx_id
+                                   : PayloadType(primary_codec.id.value() + 1);
     if (preferred_id.Valid(/*rtcp_mux=*/true)) {
       rtx.id = preferred_id;
     }
@@ -214,7 +214,7 @@ RTCError MergeRtxCodec(const CodecConfiguration& config,
 }
 
 RTCError MergeRedCodec(const CodecConfiguration& config,
-                       const Codec& primary_codec,
+                       const std::vector<Codec>& primary_codecs_with_red,
                        absl::string_view mid,
                        CodecList& offered_codecs,
                        PayloadTypeSuggester& pt_suggester,
@@ -223,15 +223,22 @@ RTCError MergeRedCodec(const CodecConfiguration& config,
     return RTCError::OK();
   }
   auto red_it = absl::c_find_if(offered_codecs, [&](const Codec& c) {
-    return c.name == kRedCodecName && c.type == config.codec.type;
+    return c.name == kRedCodecName && c.type == config.codec.type &&
+           (config.codec.type == Codec::Type::kVideo ||
+            (c.clockrate == config.codec.clockrate &&
+             c.channels == config.codec.channels));
   });
 
   Codec red;
   bool newly_created = false;
   if (red_it == offered_codecs.end()) {
+    RTC_DCHECK(!primary_codecs_with_red.empty());
     red = (config.codec.type == Codec::Type::kAudio)
-              ? CreateAudioCodec({kRedCodecName, 48000, 2})
+              ? CreateAudioCodec({kRedCodecName,
+                                  primary_codecs_with_red[0].clockrate,
+                                  primary_codecs_with_red[0].channels})
               : CreateVideoCodec(kRedCodecName);
+    red.id = config.resiliency.red_id;
     RTCErrorOr<PayloadType> result =
         pt_suggester.SuggestPayloadType(mid, red, pick_from_top_of_range);
     if (!result.ok()) {
@@ -244,14 +251,18 @@ RTCError MergeRedCodec(const CodecConfiguration& config,
   }
 
   if (config.codec.type == Codec::Type::kAudio &&
-      absl::EqualsIgnoreCase(config.codec.name, kOpusCodecName)) {
-    if (red.params.empty()) {
-      StringBuilder param;
-      // Opus RED uses Opus as both the primary payload and
-      // the redundancy payload, with different timestamp offsets.
-      param << primary_codec.id.value() << "/" << primary_codec.id.value();
-      red.SetParam(kCodecParamNotInNameValueFormat, param.str());
+      !config.resiliency.red_no_fmtp) {
+    StringBuilder param;
+    for (size_t i = 0; i < primary_codecs_with_red.size(); ++i) {
+      if (i > 0) {
+        param << "/";
+      }
+      param << primary_codecs_with_red[i].id.value();
     }
+    if (primary_codecs_with_red.size() == 1) {
+      param << "/" << primary_codecs_with_red[0].id.value();
+    }
+    red.SetParam(kCodecParamNotInNameValueFormat, param.str());
   }
 
   if (newly_created) {
@@ -343,7 +354,7 @@ RTCError MergeCodecsFromConfigurations(
     bool pick_from_top_of_range = false) {
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
 
-  // Pass 1: Primary and RTX
+  // Pass 1: Primary, RTX, and Audio RED (placeholder)
   for (const CodecConfiguration& config : configurations) {
     // 1. Find or add primary codec
     auto primary_it = absl::c_find_if(offered_codecs, [&](const Codec& c) {
@@ -370,29 +381,65 @@ RTCError MergeCodecsFromConfigurations(
       return error;
     }
 
-    // Handle Audio RED immediately after the primary codec.
+    // 3. Handle Audio RED (add placeholder to preserve order)
     if (config.codec.type == Codec::Type::kAudio && config.resiliency.red) {
-      error = MergeRedCodec(config, primary_codec, mid, offered_codecs,
-                            pt_suggester, pick_from_top_of_range);
-      if (!error.ok()) {
-        return error;
+      auto red_it = absl::c_find_if(offered_codecs, [&](const Codec& c) {
+        return c.name == kRedCodecName && c.type == Codec::Type::kAudio &&
+               c.clockrate == config.codec.clockrate &&
+               c.channels == config.codec.channels;
+      });
+      if (red_it == offered_codecs.end()) {
+        Codec red = CreateAudioCodec(
+            {kRedCodecName, config.codec.clockrate, config.codec.channels});
+        red.id = config.resiliency.red_id;
+        RTCErrorOr<PayloadType> result =
+            pt_suggester.SuggestPayloadType(mid, red, pick_from_top_of_range);
+        if (!result.ok()) {
+          return result.MoveError();
+        }
+        red.id = result.value();
+        offered_codecs.push_back(red);
       }
     }
   }
 
-  // Pass 2: RED for Video
+  // Pass 2: RED FMTP Reconstruction (Audio and Video)
+  struct RedGroup {
+    CodecConfiguration representative_config;
+    std::vector<Codec> primary_codecs_with_red;
+  };
+  std::vector<RedGroup> red_groups;
+
   for (const CodecConfiguration& config : configurations) {
-    if (!config.resiliency.red || config.codec.type == Codec::Type::kAudio) {
+    if (!config.resiliency.red) {
       continue;
     }
-    // Find the primary codec in offered_codecs to pass to MergeRedCodec.
     auto primary_it = absl::c_find_if(offered_codecs, [&](const Codec& c) {
       return MatchesWithCodecRules(config.codec, c);
     });
-    RTC_DCHECK(primary_it != offered_codecs.end());
+    if (primary_it == offered_codecs.end()) {
+      continue;
+    }
 
-    RTCError error = MergeRedCodec(config, *primary_it, mid, offered_codecs,
-                                   pt_suggester, pick_from_top_of_range);
+    auto group_it = absl::c_find_if(red_groups, [&](const RedGroup& g) {
+      return g.representative_config.codec.type == config.codec.type &&
+             (config.codec.type == Codec::Type::kVideo ||
+              (g.representative_config.codec.clockrate ==
+                   config.codec.clockrate &&
+               g.representative_config.codec.channels ==
+                   config.codec.channels));
+    });
+    if (group_it == red_groups.end()) {
+      red_groups.push_back({config, {*primary_it}});
+    } else {
+      group_it->primary_codecs_with_red.push_back(*primary_it);
+    }
+  }
+
+  for (const auto& group : red_groups) {
+    RTCError error = MergeRedCodec(
+        group.representative_config, group.primary_codecs_with_red, mid,
+        offered_codecs, pt_suggester, pick_from_top_of_range);
     if (!error.ok()) {
       return error;
     }

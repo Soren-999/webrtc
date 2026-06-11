@@ -16,8 +16,10 @@
 #include <string>
 #include <vector>
 
+#include "absl/algorithm/container.h"
 #include "absl/base/nullability.h"
 #include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/field_trials_view.h"
@@ -31,9 +33,9 @@
 #include "media/base/media_engine.h"
 #include "pc/codec_configuration.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/containers/flat_set.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/string_encode.h"
 
 namespace webrtc {
 
@@ -41,8 +43,53 @@ namespace {
 
 std::vector<CodecConfiguration> CollectAudioCodecConfigurations(
     const std::vector<AudioCodecSpec>& specs,
+    const std::vector<Codec>& legacy_codecs,
+    bool rtx_enabled,
     bool add_auxiliary_codecs) {
   std::vector<CodecConfiguration> out;
+
+  struct CodecIdentifier {
+    std::string name;
+    int clockrate;
+    size_t channels;
+  };
+  std::map<int, CodecIdentifier> pt_to_codec;
+  for (const Codec& c : legacy_codecs) {
+    if (c.id != PayloadType::NotSet()) {
+      pt_to_codec[c.id.value()] = {c.name, c.clockrate, c.channels};
+    }
+  }
+
+  // Find supported RED formats and their targets.
+  struct RedTarget {
+    std::string name;
+    int clockrate;
+    size_t channels;
+  };
+  std::vector<RedTarget> red_targets;
+
+  for (const AudioCodecSpec& spec : specs) {
+    if (absl::EqualsIgnoreCase(spec.format.name, kRedCodecName)) {
+      auto red_it =
+          spec.format.parameters.find(kCodecParamNotInNameValueFormat);
+      if (red_it != spec.format.parameters.end() && !red_it->second.empty()) {
+        std::vector<absl::string_view> pts = split(red_it->second, '/');
+        for (auto pt_str : pts) {
+          int pt;
+          if (FromString(pt_str, &pt)) {
+            auto it = pt_to_codec.find(pt);
+            if (it != pt_to_codec.end()) {
+              red_targets.push_back(
+                  {it->second.name, it->second.clockrate, it->second.channels});
+            }
+          }
+        }
+      } else {
+        red_targets.push_back(
+            {"", spec.format.clockrate_hz, spec.format.num_channels});
+      }
+    }
+  }
 
   // Only generate CN payload types for these clockrates:
   std::map<int, bool, std::greater<int>> generate_cn = {{8000, false}};
@@ -54,9 +101,41 @@ std::vector<CodecConfiguration> CollectAudioCodecConfigurations(
     if (absl::EqualsIgnoreCase(spec.format.name, kRedCodecName)) {
       continue;
     }
+    if (absl::EqualsIgnoreCase(spec.format.name, kRtxCodecName)) {
+      if (rtx_enabled) {
+        if (!out.empty()) {
+          out.back().resiliency.rtx = true;
+        } else {
+          RTC_LOG(LS_ERROR)
+              << "RTX codec preceded by non-media codec is invalid";
+          return {};
+        }
+      }
+      continue;
+    }
 
     CodecConfiguration config;
     config.codec = CreateAudioCodec(spec.format);
+    auto legacy_it = absl::c_find_if(legacy_codecs, [&](const Codec& c) {
+      return absl::EqualsIgnoreCase(c.name, spec.format.name) &&
+             c.clockrate == spec.format.clockrate_hz &&
+             c.channels == spec.format.num_channels &&
+             c.params == spec.format.parameters;
+    });
+    if (legacy_it != legacy_codecs.end()) {
+      config.codec.id = legacy_it->id;
+
+      // Restore RTX ID.
+      auto legacy_rtx_it = absl::c_find_if(legacy_codecs, [&](const Codec& c) {
+        int apt;
+        return absl::EqualsIgnoreCase(c.name, kRtxCodecName) &&
+               c.GetParam(kCodecParamAssociatedPayloadType, &apt) &&
+               PayloadType(apt) == legacy_it->id;
+      });
+      if (legacy_rtx_it != legacy_codecs.end()) {
+        config.resiliency.rtx_id = legacy_rtx_it->id;
+      }
+    }
     if (spec.info.supports_network_adaption) {
       config.codec.AddFeedbackParam(
           FeedbackParam(kRtcpFbParamTransportCc, kParamValueEmpty));
@@ -76,6 +155,30 @@ std::vector<CodecConfiguration> CollectAudioCodecConfigurations(
       auto dtmf = generate_dtmf.find(spec.format.clockrate_hz);
       if (dtmf != generate_dtmf.end()) {
         dtmf->second = true;
+      }
+    }
+
+    for (const auto& target : red_targets) {
+      if (target.clockrate == spec.format.clockrate_hz &&
+          target.channels == spec.format.num_channels &&
+          (target.name.empty() ||
+           absl::EqualsIgnoreCase(target.name, spec.format.name))) {
+        config.resiliency.red = true;
+        if (target.name.empty()) {
+          config.resiliency.red_no_fmtp = true;
+        }
+
+        // Restore RED ID.
+        auto legacy_red_it =
+            absl::c_find_if(legacy_codecs, [&](const Codec& c) {
+              return absl::EqualsIgnoreCase(c.name, kRedCodecName) &&
+                     c.clockrate == spec.format.clockrate_hz &&
+                     c.channels == spec.format.num_channels;
+            });
+        if (legacy_red_it != legacy_codecs.end()) {
+          config.resiliency.red_id = legacy_red_it->id;
+        }
+        break;
       }
     }
 
@@ -111,13 +214,16 @@ std::vector<CodecConfiguration> CollectAudioCodecConfigurations(
 
 std::vector<CodecConfiguration> AudioCodecConfigurationsFromFactory(
     const VoiceEngineInterface& voice,
-    bool is_sender) {
+    bool is_sender,
+    bool rtx_enabled) {
   RTC_DCHECK(!is_sender || voice.encoder_factory()) << "No encoder factory";
   RTC_DCHECK(is_sender || voice.decoder_factory()) << "No decoder factory";
+  const std::vector<Codec>& legacy_codecs =
+      is_sender ? voice.LegacySendCodecs() : voice.LegacyRecvCodecs();
   return CollectAudioCodecConfigurations(
       is_sender ? voice.encoder_factory()->GetSupportedEncoders()
                 : voice.decoder_factory()->GetSupportedDecoders(),
-      voice.NeedsAuxiliaryCodecsAdded());
+      legacy_codecs, rtx_enabled, voice.NeedsAuxiliaryCodecsAdded());
 }
 
 std::vector<CodecConfiguration> CollectVideoCodecConfigurations(
@@ -220,8 +326,22 @@ Codecs CodecsFromConfigurations(
   for (const auto& config : configurations) {
     out.push_back(config.codec);
     if (type == MediaType::AUDIO) {
-      if (config.resiliency.red && shared_added.insert(kRedCodecName).second) {
-        out.push_back(CreateAudioCodec({kRedCodecName, 48000, 2}));
+      if (config.resiliency.rtx) {
+        Codec rtx = CreateAudioCodec(
+            {kRtxCodecName, config.codec.clockrate, config.codec.channels});
+        rtx.id = config.resiliency.rtx_id;
+        out.push_back(rtx);
+      }
+      if (config.resiliency.red) {
+        std::string key =
+            absl::StrCat(kRedCodecName, "-", config.codec.clockrate, "-",
+                         config.codec.channels);
+        if (shared_added.insert(key).second) {
+          Codec red = CreateAudioCodec(
+              {kRedCodecName, config.codec.clockrate, config.codec.channels});
+          red.id = config.resiliency.red_id;
+          out.push_back(red);
+        }
       }
     } else {
       if (config.resiliency.rtx) {
@@ -288,8 +408,8 @@ TypedCodecVendor::TypedCodecVendor(const MediaEngineInterface* absl_nonnull
 
   if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
     if (type == MediaType::AUDIO) {
-      configurations_ =
-          AudioCodecConfigurationsFromFactory(media_engine->voice(), is_sender);
+      configurations_ = AudioCodecConfigurationsFromFactory(
+          media_engine->voice(), is_sender, rtx_enabled);
     } else {
       configurations_ = VideoCodecConfigurationsFromFactory(
           media_engine->video(), is_sender, rtx_enabled, trials);

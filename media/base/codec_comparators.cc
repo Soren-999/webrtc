@@ -258,8 +258,7 @@ bool MatchesWithReferenceAttributesAndComparator(
     if (codec_to_match.type == Codec::Type::kAudio &&
         codec_to_match.name == kRedCodecName &&
         (codec_to_match.id == PayloadType::NotSet() ||
-         potential_match.id == PayloadType::NotSet() ||
-         codec_to_match.id == potential_match.id)) {
+         potential_match.id == PayloadType::NotSet())) {
       return true;
     }
     return false;
