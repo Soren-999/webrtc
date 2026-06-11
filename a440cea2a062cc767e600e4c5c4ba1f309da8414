@@ -1,0 +1,200 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096e6ca7_36aeebaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T10:32:28Z",
+      "side": 1,
+      "message": "forgot to review `webrtc_sdp.cc` changes, will continue reviewer them a bit later",
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00b6d15_c6459fa2",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T10:32:28Z",
+      "side": 1,
+      "message": "why create temporary vector instead of populating \u0027send_rids\u0027 directly?\nIs it to because flat_set insert is O(N)? but then consider using `absl::flat_hash_set` instead (generally absl::flat_hash_(set|map) is recommended as a default choice for container with unique keys)\n\nhttp://go/totw/183\n“Use absl::flat_hash_map unless there is a reason why it doesn\u0027t work well in your situation.”",
+      "range": {
+        "startLine": 1949,
+        "startChar": 0,
+        "endLine": 1954,
+        "endChar": 66
+      },
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683d73d9_4c6d3d0b",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T10:32:28Z",
+      "side": 1,
+      "message": "`send_rids` looks unused, why is it created?",
+      "fixSuggestions": [
+        {
+          "fixId": "069cc019_7df3e41f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/webrtc_sdp.cc",
+              "range": {
+                "startLine": 1949,
+                "startChar": 0,
+                "endLine": 1956,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694e1322_719b8a4a",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T10:32:28Z",
+      "side": 1,
+      "message": "please depend on `strings:string_view` for string_view\n(though.... I think you can trim includes in the fuzzer and this dependency won\u0027t be needed at all)",
+      "fixSuggestions": [
+        {
+          "fixId": "0f5834f5_e58bc55e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/BUILD.gn",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 488,
+                "endChar": 0
+              },
+              "replacement": "    \"//third_party/abseil-cpp/absl/strings:string_view\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8392bafa_1326ab17",
+        "filename": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T10:32:28Z",
+      "side": 1,
+      "message": "prefer to add into the BUILD.gn not to generate large inputs instead of discarding them.\n`libfuzzer_options \u003d [ \"max_len\u003d1024\" ]`",
+      "fixSuggestions": [
+        {
+          "fixId": "576e549d_9e6d20f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67780134_df40570f",
+        "filename": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T10:32:28Z",
+      "side": 1,
+      "message": "pass fuzz_data.ReadString() to avoid copy (for a fuzzer that matters)",
+      "range": {
+        "startLine": 29,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90ab1828_994b665a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  deserializer.DeserializeSimulcastDescription(fuzz_data.ReadString());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
