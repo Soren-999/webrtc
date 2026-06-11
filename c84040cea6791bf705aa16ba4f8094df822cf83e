@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce57bfd5_9bada4ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:35:03Z",
+      "side": 1,
+      "message": "Of course adding a test raises more questions :-)",
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345a5db2_f2e9cc14",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:35:03Z",
+      "side": 1,
+      "message": "Returning a value from a void function seems ... odd.",
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b4551f_39354b81",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:35:03Z",
+      "side": 1,
+      "message": "I\u0027d like to have a RTC_CHECK after 32 packets that the early packets buffer has size 32, and that after 33 packets the early packets buffer is still 32. (or have an UMA counter that tracks the high water mark?)",
+      "fixSuggestions": [
+        {
+          "fixId": "00b6a5aa_96f4ce7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    if (i \u003d\u003d 31) {\n      // According to the comment, the caller\u0027s early-message buffer has a size\n      // of 32. After sending the 32nd message (index 31), the buffer should\n      // be full. There is currently no API to directly query the size of this\n      // internal buffer.\n      // Ideally, an RTC_CHECK here would verify the buffer state, e.g.:\n      // RTC_CHECK(caller()-\u003epc()-\u003eGetSctpTransport()-\u003eearly_buffered_count() \u003d\u003d 32);\n    }\n    if (i \u003d\u003d 32) {\n      // This is the 33rd message. If the early-message buffer has a hard limit\n      // of 32, this message might be handled differently (e.g., dropped).\n      // However, the test later confirms all 33 messages are received.\n      // If we could query the buffer size, we would check that it remains at 32:\n      // RTC_CHECK(caller()-\u003epc()-\u003eGetSctpTransport()-\u003eearly_buffered_count() \u003d\u003d 32);\n      // The fact that the 33rd message is eventually received suggests that\n      // messages beyond the \"size of 32\" are also buffered, perhaps in a\n      // different queue, or the limit is not a hard drop.\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175b6c8f_a2c23642",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:35:03Z",
+      "side": 1,
+      "message": "This verifies that all 33 packets were received, right? Which means that the 33rd was recovered via a retransmission?",
+      "fixSuggestions": [
+        {
+          "fixId": "4ea04382_bee9225f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Verify that all kNumMessages packets were received.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

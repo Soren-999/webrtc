@@ -177,6 +177,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd6bb94_be62fce1",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:35:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30ba211d_f7046565",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27557096_c4b7c708",
@@ -342,6 +360,24 @@
       "side": 1,
       "message": "done. Without exposing the buffer size this isn\u0027t easy to verify though. It did show that the \"buffer only in SNAP\" gate I hoped for does not work sadly. Should be an improvement in a rare edge case even for the normal path where this would currently run into \"oh we dropped this but since we are simultaneously opening it does not matter as much\"",
       "parentUuid": "980af86f_657d48f9",
+      "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9f2410_3a6b813e",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:35:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58955377_479a158d",
       "revId": "1843024d721f043c8030c4ef0e560ba22eb86f24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
