@@ -76,6 +76,48 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c97d22a_85730040",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-11T10:52:37Z",
+      "side": 1,
+      "message": "it was just to initialize the flat_set. Since it holds few entries, I was using flat_set",
+      "parentUuid": "e00b6d15_c6459fa2",
+      "range": {
+        "startLine": 1949,
+        "startChar": 0,
+        "endLine": 1954,
+        "endChar": 66
+      },
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c5ea18_7734660c",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-11T10:52:37Z",
+      "side": 1,
+      "message": "uh - this should have been removed. It\u0027s from a very early iteration. Thanks for catching that. Removed.",
+      "parentUuid": "683d73d9_4c6d3d0b",
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694e1322_719b8a4a",
