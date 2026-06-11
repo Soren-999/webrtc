@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f45051_54db73ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T10:45:12Z",
+      "side": 1,
+      "message": "Yes -- the audio path has the equivalents (ChannelReceive::SetNonSenderRttMeasurement, and the voice stream SetNonSenderRttMeasurement has RTC_DCHECK_RUN_ON). I have matched the video side: added RTC_DCHECK_RUN_ON and made the video setter bidirectional.",
+      "parentUuid": "8e83ca79_fa117e18",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6efbe612_96fc24b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T10:45:12Z",
+      "side": 1,
+      "message": "Audio non-sender RTT is the pre-existing path (audio/channel_receive.cc + the voice channel SetReceiveNonSenderRttEnabled), already surfaced in stats and exercised by RcvrRttNegotiatedEnablesAudioRtt. The new code in this CL is the video equivalent (enablement + the 12529 stats plumbing), which is what the new video tests target. The setter-after-start behavior also exists for audio via the pre-existing voice mechanism; the new ToggleReceiveNonSenderRttAfterStreamStart test covers the video side added here.",
+      "parentUuid": "499422c2_4d43d6d6",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c839e75_b9929795",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3809,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T10:45:12Z",
+      "side": 1,
+      "message": "Done -- added RTC_DCHECK_RUN_ON(\u0026thread_checker_).",
+      "parentUuid": "c3a8265c_d6bec586",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac019c7_5a1cc4b8",
+        "filename": "pc/channel.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T10:45:12Z",
+      "side": 1,
+      "message": "Good question. After the negotiation CL (479240) the legacy rtcp-fb rrtr is folded into the single receive_non_sender_rtt flag by the SDP layer and is no longer stored as a codec feedback param, so HasRrtr()/SenderNonSenderRttEnabled() is always false now -- the audio || SenderNonSenderRttEnabled() was vestigial. Removed it so audio and video are symmetric (both drive off content-\u003ereceive_non_sender_rtt()), and also removed the now-dead HasRrtr from the video engine enablement.",
+      "parentUuid": "d513a390_3c2d6c79",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3565a70b_104cd97a",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T10:45:12Z",
+      "side": 1,
+      "message": "Done -- made SetNonSenderRttMeasurement bidirectional and added WebRtcVideoChannelTest.ToggleReceiveNonSenderRttAfterStreamStart (in webrtc_video_engine_unittest.cc, where the channel-level setter and the fake stream config are reachable). It asserts: off before negotiation; appears after a false-\u003etrue SetReceiveNonSenderRttEnabled on an already-running stream; disappears immediately after true-\u003efalse.",
+      "parentUuid": "760a8077_bc272983",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
