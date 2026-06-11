@@ -33,6 +33,148 @@
       "message": "Hey @hta@webrtc.org, @philipel@webrtc.org, may I ask for the second review? 😊",
       "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6258658_d3e9df4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T10:30:35Z",
+      "side": 1,
+      "message": "Not clear where this fits into the overall architecture. Is it a helper function intended to be used by the buffer handler (which already does the bit parsing), or does it belong somewhere else?\n\nAnd what is \"video\" doing in the names?",
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d6a119_c76fde12",
+        "filename": "modules/rtp_rtcp/source/sframe_descriptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T10:30:35Z",
+      "side": 1,
+      "message": "if using std::bitset, these can be the bit number instead of the bit mask.",
+      "fixSuggestions": [
+        {
+          "fixId": "6f129e7d_9ad643fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/sframe_descriptor.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // If using std::bitset, these can be bit indices: S\u003d7, E\u003d6, T\u003d5.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fae96a4_efbb9657",
+        "filename": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T10:30:35Z",
+      "side": 1,
+      "message": "consider if std::bitset\u003c8\u003e(descriptor_byte).test(n) would be more readable.",
+      "fixSuggestions": [
+        {
+          "fixId": "027200f7_3a8c1f0f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cbitset\u003e\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  std::bitset\u003c8\u003e descriptor_bits(descriptor_byte);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.cc",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  // Assuming SFrameDescriptor::kSBit, kEBit, and kTBit correspond to\n  // specific bit positions. Without seeing the definition of these constants,\n  // we are making an educated guess based on common bit flag patterns.\n  // For example, if kSBit is 0x80 (bit 7), kEBit is 0x40 (bit 6),\n  // and kTBit is 0x20 (bit 5).\n  descriptor.start \u003d descriptor_bits[7];\n  descriptor.end \u003d descriptor_bits[6];\n  descriptor.encryption_level \u003d descriptor_bits[5]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96d4e06_10ee40c9",
+        "filename": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T10:30:35Z",
+      "side": 1,
+      "message": "Consider if this might as well be a free function called CreateSframeFromRtpPacketReceived. We haven\u0027t used static stateless objects much. And what\u0027s video specific about it?",
+      "fixSuggestions": [
+        {
+          "fixId": "e9ec0187_71a8f0e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/video_rtp_depacketizer_sframe.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "// Parses the SFrame RTP payload descriptor from the given `packet`.\n// Consumes the first byte of the payload, returns a SframeRtpPacketReceived\n// carrying the parsed SFrameDescriptor and a copy of the packet whose payload\n// has had the descriptor byte stripped.\nstd::unique_ptr\u003cSframeRtpPacketReceived\u003e CreateSframeFromRtpPacketReceived(\n    const RtpPacketReceived\u0026 packet);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26c5d5452d50cc522dd9d53937403d2118e33d75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
