@@ -1,0 +1,179 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e88e8a_0e90fb5d",
+        "filename": "pc/peer_connection_audio_options_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:19:04Z",
+      "side": 1,
+      "message": "no need to save \u0027env_\u0027 as a member variable, while there is only single use of it.",
+      "fixSuggestions": [
+        {
+          "fixId": "ae3e8c36_28defff8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "      : worker_thread_(Thread::Create()),\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    dependencies.env \u003d CreateTestEnvironment();\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c207bc5a_b6545199",
+        "filename": "pc/peer_connection_bundle_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:19:04Z",
+      "side": 1,
+      "message": "please set it earlier, in particular before \u0027EnableMediaWithDefaults\u0027 call that may set one itself when absent (it currently doesn\u0027t, but it is a good candidate to set \u0027default\u0027 value to.\n\nIf some pcf dependency itself would require environment, then \u0027WithDefaults\u0027 would create default environment if one not set, then use that environment for such component. With current way that would lead that component using different environment than rest of the peer connection factory.",
+      "fixSuggestions": [
+        {
+          "fixId": "5c997669_1a92e594",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_bundle_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    pcf_deps.env \u003d env_;\n"
+            },
+            {
+              "path": "pc/peer_connection_bundle_unittest.cc",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27c96b6_a32a7ca6",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:19:04Z",
+      "side": 1,
+      "message": "prefer set it before \u0027EnableMediaWithDefaults(pcf_deps);\u0027",
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae0a171_55ba5c7a",
+        "filename": "pc/test/peer_connection_test_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:19:04Z",
+      "side": 1,
+      "message": "```suggestion\n  Environment env \u003d CreateTestEnvironment({.field_trials \u003d std::move(field_trials)});\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfd7fa6_72be6c00",
+        "filename": "pc/test/peer_connection_test_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T09:19:04Z",
+      "side": 1,
+      "message": "consider `EnableMediaWidthDefaults` instead to be generally safer to adding new paramteters.\n\nIn particular old code creates \u0027audio_processing\u0027 (`CreatePeerConnectionFactory` creates default one when not provided), but new code - doesn\u0027t.",
+      "fixSuggestions": [
+        {
+          "fixId": "d3a46d7c_77522d58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/peer_connection_test_wrapper.cc",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "  EnableMediaWithDefaults(dependencies);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
