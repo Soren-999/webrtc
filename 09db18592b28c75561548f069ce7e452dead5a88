@@ -56,6 +56,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac64652_71f244d4",
+        "filename": "pc/peer_connection_audio_options_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T09:38:36Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "30e88e8a_0e90fb5d",
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c207bc5a_b6545199",
@@ -101,6 +119,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2d6cf9_cd0f3d68",
+        "filename": "pc/peer_connection_bundle_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T09:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c207bc5a_b6545199",
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f27c96b6_a32a7ca6",
@@ -120,6 +156,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cea9aa1c_6ebaf674",
+        "filename": "pc/peer_connection_ice_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T09:38:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f27c96b6_a32a7ca6",
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cae0a171_55ba5c7a",
         "filename": "pc/test/peer_connection_test_wrapper.cc",
         "patchSetId": 2
@@ -131,6 +185,30 @@
       "writtenOn": "2026-06-11T09:19:04Z",
       "side": 1,
       "message": "```suggestion\n  Environment env \u003d CreateTestEnvironment({.field_trials \u003d std::move(field_trials)});\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 41
+      },
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e8db1e_8023692d",
+        "filename": "pc/test/peer_connection_test_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T09:38:36Z",
+      "side": 1,
+      "message": "This is tricky code. What Jetski said:\n\n\n  I decided not to apply it because doing so would break tests that rely on simulated time (or other custom\n  environment components).\n\n  ### Rationale:\n\n   PeerConnectionTestWrapper  is initialized with an  Environment  (stored in  env_ ) which may contain a custom\n  Clock  or  TaskQueueFactory  (for example, when running tests with a  TimeController  for simulated time).\n\n  • Using  EnvironmentFactory env_factory(env_) : This preserves all the utilities (clock, task queue factory,\n  event log) from the injected  env_  and only overrides the  field_trials  with the new ones.\n  • Using  CreateTestEnvironment : This would create a brand new environment with default (real-time) clock and\n  task queue factory, losing the simulated time configuration. This would cause simulated-time tests using this\n  wrapper to fail or hang.",
+      "parentUuid": "cae0a171_55ba5c7a",
       "range": {
         "startLine": 184,
         "startChar": 0,
@@ -172,6 +250,24 @@
           ]
         }
       ],
+      "revId": "09db18592b28c75561548f069ce7e452dead5a88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce1a333_b5ff0a4b",
+        "filename": "pc/test/peer_connection_test_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T09:38:36Z",
+      "side": 1,
+      "message": "Done. Jetski got the point when pointed out to it.",
+      "parentUuid": "fcfd7fa6_72be6c00",
       "revId": "09db18592b28c75561548f069ce7e452dead5a88",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
