@@ -58,6 +58,8 @@
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "modules/sframe/sframe_media_decryptor_interface.h"
+#include "modules/sframe/sframe_media_encryptor_interface.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/containers/flat_set.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -232,6 +234,11 @@ class MediaSendChannelInterface {
       uint32_t ssrc,
       scoped_refptr<FrameEncryptorInterface> frame_encryptor) = 0;
 
+  // Set the Sframe encryptor to use on all outgoing frames for the given SSRC.
+  virtual void SetSframeEncryptor(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaEncryptorInterface> sframe_encryptor) = 0;
+
   virtual RTCError SetRtpSendParameters(
       uint32_t ssrc,
       const RtpParameters& parameters,
@@ -321,6 +328,11 @@ class MediaReceiveChannelInterface {
   virtual void SetFrameDecryptor(
       uint32_t ssrc,
       scoped_refptr<FrameDecryptorInterface> frame_decryptor) = 0;
+
+  // Set the Sframe decryptor to use on all incoming frames for the given SSRC.
+  virtual void SetSframeDecryptor(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaDecryptorInterface> sframe_decryptor) = 0;
 
   virtual void SetDepacketizerToDecoderFrameTransformer(
       uint32_t ssrc,

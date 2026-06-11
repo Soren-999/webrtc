@@ -73,6 +73,8 @@
 #include "media/base/rtp_utils.h"
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "modules/sframe/sframe_media_decryptor_interface.h"
+#include "modules/sframe/sframe_media_encryptor_interface.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/containers/flat_set.h"
@@ -220,6 +222,10 @@ class RtpReceiveChannelHelper : public Base, public MediaChannelUtil {
   void SetFrameDecryptor(uint32_t /* ssrc */,
                          scoped_refptr<FrameDecryptorInterface>
                          /* frame_decryptor */) override {}
+
+  void SetSframeDecryptor(uint32_t /* ssrc */,
+                          scoped_refptr<SframeMediaDecryptorInterface>
+                          /* sframe_decryptor */) override {}
 
   void SetDepacketizerToDecoderFrameTransformer(
       uint32_t /* ssrc */,
@@ -439,6 +445,9 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
   void SetFrameEncryptor(uint32_t /* ssrc */,
                          scoped_refptr<FrameEncryptorInterface>
                          /* frame_encryptor */) override {}
+  void SetSframeEncryptor(uint32_t /* ssrc */,
+                          scoped_refptr<SframeMediaEncryptorInterface>
+                          /* sframe_encryptor */) override {}
   void SetEncoderToPacketizerFrameTransformer(
       uint32_t /* ssrc */,
       scoped_refptr<FrameTransformerInterface> /* frame_transformer */)

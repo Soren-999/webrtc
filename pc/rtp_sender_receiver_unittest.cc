@@ -49,6 +49,8 @@
 #include "media/base/stream_params.h"
 #include "media/base/test_utils.h"
 #include "media/engine/fake_webrtc_call.h"
+#include "modules/sframe/sframe_media_decryptor_interface.h"
+#include "modules/sframe/sframe_media_encryptor_interface.h"
 #include "p2p/base/p2p_constants.h"
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/dtls/fake_dtls_transport.h"
@@ -109,7 +111,29 @@ class MockVideoMediaSendChannel : public FakeVideoMediaSendChannel {
     last_set_frame_encryptor_ = frame_encryptor;
   }
 
+  void SetSframeEncryptor(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaEncryptorInterface> sframe_encryptor) override {
+    last_set_sframe_encryptor_ = sframe_encryptor;
+  }
+
   scoped_refptr<FrameEncryptorInterface> last_set_frame_encryptor_;
+  scoped_refptr<SframeMediaEncryptorInterface> last_set_sframe_encryptor_;
+};
+
+class MockVideoMediaReceiveChannel : public FakeVideoMediaReceiveChannel {
+ public:
+  MockVideoMediaReceiveChannel(const VideoOptions& options,
+                               TaskQueueBase* network_thread)
+      : FakeVideoMediaReceiveChannel(options, network_thread) {}
+
+  void SetSframeDecryptor(
+      uint32_t ssrc,
+      scoped_refptr<SframeMediaDecryptorInterface> sframe_decryptor) override {
+    last_set_sframe_decryptor_ = sframe_decryptor;
+  }
+
+  scoped_refptr<SframeMediaDecryptorInterface> last_set_sframe_decryptor_;
 };
 
 class RtpSenderReceiverTest
@@ -2256,6 +2280,89 @@ TEST_F(RtpSenderReceiverTest,
       SframeCipherSuite::kAes128GcmSha256_128);
   EXPECT_FALSE(result.ok());
   EXPECT_EQ(result.error().type(), RTCErrorType::INTERNAL_ERROR);
+}
+
+TEST_F(RtpSenderReceiverTest, CreateSframeEncryptorPushesToChannel) {
+  // Create mock channel that captures SetSframeEncryptor calls.
+  auto mock_channel = std::make_unique<MockVideoMediaSendChannel>(
+      VideoOptions(), network_thread_.get());
+  MockVideoMediaSendChannel* mock_channel_ptr = mock_channel.get();
+  video_media_send_channel_ = std::move(mock_channel);
+
+  // Create sender with the mock channel and a valid enable_sframe callback.
+  worker_thread_->BlockingCall([&]() {
+    video_rtp_sender_ = VideoRtpSender::Create(
+        CreateTestEnvironment(), signaling_thread_, worker_thread_.get(),
+        /*id=*/"", nullptr, []() -> RTCError { return RTCError::OK(); },
+        mock_channel_ptr, /*init_send_encodings=*/{},
+        /*simulcast_rejected=*/false, /*initial_simulcast_layers=*/{});
+  });
+  video_rtp_sender_->set_init_send_encodings({});
+
+  // Give the sender an SSRC so the channel push path is taken.
+  SetSsrc(kVideoSsrc, *video_rtp_sender_);
+  EXPECT_EQ(nullptr, mock_channel_ptr->last_set_sframe_encryptor_);
+
+  // Creating the encryptor should push it to the channel.
+  SframeEncryptorInit options{SframeMode::kPerFrame,
+                              SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = video_rtp_sender_->CreateSframeEncryptorOrError(options);
+  EXPECT_TRUE(result.ok());
+  EXPECT_NE(nullptr, mock_channel_ptr->last_set_sframe_encryptor_);
+}
+
+TEST_F(RtpSenderReceiverTest, SetSsrcPropagatesSframeEncryptorWithNoEncodings) {
+  // Create mock channel that captures SetSframeEncryptor calls.
+  auto mock_channel = std::make_unique<MockVideoMediaSendChannel>(
+      VideoOptions(), network_thread_.get());
+  MockVideoMediaSendChannel* mock_channel_ptr = mock_channel.get();
+  video_media_send_channel_ = std::move(mock_channel);
+
+  // Create sender with mock channel + enable_sframe callback, no SSRC.
+  worker_thread_->BlockingCall([&]() {
+    video_rtp_sender_ = VideoRtpSender::Create(
+        CreateTestEnvironment(), signaling_thread_, worker_thread_.get(),
+        /*id=*/"", nullptr, []() -> RTCError { return RTCError::OK(); },
+        mock_channel_ptr, /*init_send_encodings=*/{},
+        /*simulcast_rejected=*/false, /*initial_simulcast_layers=*/{});
+  });
+  video_rtp_sender_->set_init_send_encodings({});
+
+  // Create the encryptor while SSRC is still 0 (stores but does not push).
+  SframeEncryptorInit options{SframeMode::kPerFrame,
+                              SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = video_rtp_sender_->CreateSframeEncryptorOrError(options);
+  EXPECT_TRUE(result.ok());
+  mock_channel_ptr->last_set_sframe_encryptor_ = nullptr;
+
+  // Setting the SSRC should propagate the stored encryptor to the channel.
+  SetSsrc(kVideoSsrc, *video_rtp_sender_);
+  EXPECT_NE(nullptr, mock_channel_ptr->last_set_sframe_encryptor_);
+}
+
+TEST_F(RtpSenderReceiverTest, CreateSframeDecryptorPushesToChannel) {
+  // Create mock receive channel that captures SetSframeDecryptor calls.
+  auto mock_channel = std::make_unique<MockVideoMediaReceiveChannel>(
+      VideoOptions(), network_thread_.get());
+  MockVideoMediaReceiveChannel* mock_channel_ptr = mock_channel.get();
+  video_media_receive_channel_ = std::move(mock_channel);
+
+  // Create receiver with mock channel, enable_sframe callback, and SSRC.
+  auto receiver = make_ref_counted<VideoRtpReceiver>(
+      worker_thread_.get(), kVideoTrackId, std::vector<std::string>(),
+      []() -> RTCError { return RTCError::OK(); }, mock_channel_ptr);
+  auto setup_task = receiver->GetSetupForMediaChannel(kVideoSsrc);
+  worker_thread_->BlockingCall(
+      [task = std::move(setup_task)]() mutable { std::move(task)(); });
+
+  // Creating the decryptor should push it to the channel.
+  auto result = receiver->CreateSframeDecryptorOrError(
+      SframeCipherSuite::kAes128GcmSha256_128);
+  EXPECT_TRUE(result.ok());
+  EXPECT_NE(nullptr, mock_channel_ptr->last_set_sframe_decryptor_);
+
+  // Detach the channel before the receiver is destroyed.
+  worker_thread_->BlockingCall([&]() { receiver->SetMediaChannel(nullptr); });
 }
 
 }  // namespace webrtc

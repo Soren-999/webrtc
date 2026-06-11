@@ -1853,10 +1853,12 @@ rtc_library("rtp_receiver") {
   sources = [
     "rtp_receiver.cc",
     "rtp_receiver.h",
+    "sframe_decryptor_proxy.h",
   ]
   deps = [
     ":media_stream",
     ":media_stream_proxy",
+    ":proxy",
     "../api:dtls_transport_interface",
     "../api:frame_transformer_interface",
     "../api:media_stream_interface",
@@ -1868,6 +1870,8 @@ rtc_library("rtp_receiver") {
     "../api:sframe_types",
     "../api/crypto:frame_decryptor_interface",
     "../media:media_channel",
+    "../modules/sframe:sframe_decryptor",
+    "../modules/sframe:sframe_media_decryptor_interface",
     "../rtc_base:logging",
     "../rtc_base:macromagic",
     "../rtc_base:threading",
@@ -2052,10 +2056,12 @@ rtc_library("rtp_sender") {
   sources = [
     "rtp_sender.cc",
     "rtp_sender.h",
+    "sframe_encryptor_proxy.h",
   ]
   deps = [
     ":dtmf_sender",
     ":legacy_stats_collector_interface",
+    ":proxy",
     ":scoped_operations_batcher",
     ":simulcast_description",
     "../api:audio_options_api",
@@ -2080,6 +2086,8 @@ rtc_library("rtp_sender") {
     "../media:codec",
     "../media:media_channel",
     "../media:media_engine",
+    "../modules/sframe:sframe_encryptor",
+    "../modules/sframe:sframe_media_encryptor_interface",
     "../rtc_base:checks",
     "../rtc_base:crypto_random",
     "../rtc_base:event_tracer",
@@ -3477,6 +3485,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:rtp_parameters",
       "../api:rtp_receiver_interface",
       "../api:scoped_refptr",
+      "../api:sframe_decryptor_interface",
       "../api:sframe_encryptor_interface",
       "../api:sframe_types",
       "../api/crypto:frame_decryptor_interface",
@@ -3494,6 +3503,8 @@ if (rtc_include_tests && !build_with_chromium) {
       "../media:rtc_media_config",
       "../media:rtc_media_tests_utils",
       "../media:stream_params",
+      "../modules/sframe:sframe_media_decryptor_interface",
+      "../modules/sframe:sframe_media_encryptor_interface",
       "../p2p:dtls_transport_internal",
       "../p2p:p2p_constants",
       "../p2p:p2p_test_utils",
@@ -4476,6 +4487,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../media:rtc_simulcast_encoder_adapter",
       "../media:stream_params",
       "../modules/rtp_rtcp:rtp_rtcp_format",
+      "../modules/sframe:sframe_media_decryptor_interface",
       "../p2p:fake_ice_transport",
       "../p2p:fake_port_allocator",
       "../p2p:p2p_constants",

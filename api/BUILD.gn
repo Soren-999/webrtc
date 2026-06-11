@@ -282,7 +282,6 @@ rtc_library("sframe_decryptor_interface") {
   deps = [
     ":ref_count",
     ":rtc_error",
-    ":sframe_types",
   ]
 }
 

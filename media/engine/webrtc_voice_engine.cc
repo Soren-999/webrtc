@@ -89,6 +89,8 @@
 #include "modules/audio_mixer/audio_mixer_impl.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "modules/sframe/sframe_media_decryptor_interface.h"
+#include "modules/sframe/sframe_media_encryptor_interface.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/dscp.h"
 #include "rtc_base/experiments/struct_parameters_parser.h"
@@ -1721,6 +1723,14 @@ void WebRtcVoiceSendChannel::SetFrameEncryptor(
   }
 }
 
+void WebRtcVoiceSendChannel::SetSframeEncryptor(
+    uint32_t ssrc,
+    scoped_refptr<SframeMediaEncryptorInterface> sframe_encryptor) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  // TODO(bugs.webrtc.org/479862368): Forward sframe encryptor to the
+  // send stream so it can be used in the RTP send pipeline.
+}
+
 bool WebRtcVoiceSendChannel::InsertDtmf(uint32_t ssrc,
                                         int event,
                                         int duration) {
@@ -2595,6 +2605,14 @@ void WebRtcVoiceReceiveChannel::SetFrameDecryptor(
   if (ssrc == 0) {
     unsignaled_frame_decryptor_ = frame_decryptor;
   }
+}
+
+void WebRtcVoiceReceiveChannel::SetSframeDecryptor(
+    uint32_t ssrc,
+    scoped_refptr<SframeMediaDecryptorInterface> sframe_decryptor) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  // TODO(bugs.webrtc.org/479862368): Forward sframe decryptor to the
+  // receive stream so it can be used in the RTP receive pipeline.
 }
 
 void WebRtcVoiceReceiveChannel::OnPacketReceived(RtpPacketReceived packet) {

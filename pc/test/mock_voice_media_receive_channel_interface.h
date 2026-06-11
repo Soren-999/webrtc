@@ -28,6 +28,7 @@
 #include "media/base/media_channel.h"
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "modules/sframe/sframe_media_decryptor_interface.h"
 #include "test/gmock.h"
 
 namespace webrtc {
@@ -118,6 +119,11 @@ class MockVoiceMediaReceiveChannelInterface
               SetFrameDecryptor,
               (uint32_t ssrc,
                scoped_refptr<FrameDecryptorInterface> frame_decryptor),
+              (override));
+  MOCK_METHOD(void,
+              SetSframeDecryptor,
+              (uint32_t ssrc,
+               scoped_refptr<SframeMediaDecryptorInterface> sframe_decryptor),
               (override));
   MOCK_METHOD(void,
               SetDepacketizerToDecoderFrameTransformer,
