@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "499422c2_4d43d6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:46:29Z",
+      "side": 1,
+      "message": "repeat again why this isn\u0027t implemented or tested for audio - is that a later CL, or is there a reason it\u0027s not been planned?",
+      "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae61aadb_96cf39e5",
         "filename": "pc/rtc_stats_integrationtest.cc",
         "patchSetId": 8
@@ -15,6 +32,41 @@
       "side": 1,
       "message": "Thanks -- switched to the value-returning WaitUntil form so I am not copying the old pattern: the lambda now returns the count of remote-outbound-rtp streams reporting a non-sender RTT measurement and the matcher checks it (Gt(0) for the audio-only test, Ge(2) for audio+video), instead of a bool predicate wrapped in IsTrue(). Gives a useful value on failure too.",
       "parentUuid": "52c1539d_0e087465",
+      "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760a8077_bc272983",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:46:29Z",
+      "side": 1,
+      "message": "Can you add tests that verify what happens when SetReceiveNonSenderRtt() is used to change the value after the stream has started (in both directions, false -\u003e true and true -\u003e false)? What I\u0027d expect is that the value appears some time after the false -\u003e true transition, and disappears instantly after the true -\u003e false transition.\n\n(If you have API to change it after construction, add tests for what happens if you use them.)",
+      "fixSuggestions": [
+        {
+          "fixId": "0554601d_50e2f794",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "TEST_F(RTCStatsIntegrationTest, SetReceiveNonSenderRttEnablesVideoRtt) {\n  PeerConnectionInterface::RTCConfiguration config;\n  config.sdp_semantics \u003d SdpSemantics::kUnifiedPlan;\n  PeerConnectionInterface::IceServer ice_server;\n  ice_server.uri \u003d \"stun:1.1.1.1:3478\";\n  config.servers.push_back(ice_server);\n  EXPECT_TRUE(caller_-\u003eCreatePc(config, CreateBuiltinAudioEncoderFactory(),\n                                CreateBuiltinAudioDecoderFactory()));\n  EXPECT_TRUE(callee_-\u003eCreatePc(config, CreateBuiltinAudioEncoderFactory(),\n                                CreateBuiltinAudioDecoderFactory()));\n  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());\n\n  // Caller sends audio and video; callee adds nothing, so it is recvonly.\n  // Initially, recvNonSenderRtt is false on the callee\u0027s transceivers.\n  caller_-\u003eGetAndAddUserMedia(true, AudioOptions(), true);\n  caller_-\u003eCreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());\n  EXPECT_TRUE(caller_-\u003eWaitForConnection());\n  EXPECT_TRUE(callee_-\u003eWaitForConnection());\n\n  // Verify that remote-outbound-rtp stats do not have RTT measurements yet.\n  scoped_refptr\u003cconst RTCStatsReport\u003e report \u003d GetStatsFromCallee();\n  int with_rtt \u003d 0;\n  for (const auto* stats :\n       report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n    if (stats-\u003eround_trip_time_measurements.value_or(0) \u003e 0u) {\n      ++with_rtt;\n    }\n  }\n  EXPECT_EQ(with_rtt, 0);\n\n  // Find the video transceiver on the callee and enable recvNonSenderRtt.\n  rtc::scoped_refptr\u003cRtpTransceiverInterface\u003e video_transceiver;\n  for (const auto\u0026 tr : callee_-\u003epc()-\u003eGetTransceivers()) {\n    if (tr-\u003emedia_type() \u003d\u003d MediaType::VIDEO) {\n      video_transceiver \u003d tr;\n      break;\n    }\n  }\n  ASSERT_TRUE(video_transceiver);\n  EXPECT_FALSE(video_transceiver-\u003eGetDirection() \u003d\u003d\n               RtpTransceiverDirection::kSendOnly);\n  EXPECT_TRUE(video_transceiver-\u003eGetReceiveNonSenderRtt());\n\n  // Wait for the remote-outbound-rtp stats to show RTT measurements.\n  constexpr int kMaxWaitMs \u003d 10000;\n  EXPECT_THAT(\n      WaitUntil(\n          [\u0026] {\n            report \u003d GetStatsFromCallee();\n            with_rtt \u003d 0;\n            for (const auto* stats :\n                 report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n              if (stats-\u003eround_trip_time_measurements.value_or(0) \u003e 0u) {\n                ++with_rtt;\n              }\n            }\n            // Expect at least one video remote-outbound-rtp to have RTT.\n            return with_rtt \u003e 0;\n          },\n          IsTrue(), {.timeout \u003d TimeDelta::Millis(kMaxWaitMs)}),\n      IsRtcOk());\n}\n\nTEST_F(RTCStatsIntegrationTest, SetReceiveNonSenderRttDisablesVideoRtt) {\n  // Start with receive non-sender RTT enabled by default in the offer.\n  PeerConnectionInterface::RTCConfiguration config;\n  config.sdp_semantics \u003d SdpSemantics::kUnifiedPlan;\n  PeerConnectionInterface::IceServer ice_server;\n  ice_server.uri \u003d \"stun:1.1.1.1:3478\";\n  config.servers.push_back(ice_server);\n  EXPECT_TRUE(caller_-\u003eCreatePc(config, CreateBuiltinAudioEncoderFactory(),\n                                CreateBuiltinAudioDecoderFactory()));\n  EXPECT_TRUE(callee_-\u003eCreatePc(config, CreateBuiltinAudioEncoderFactory(),\n                                CreateBuiltinAudioDecoderFactory()));\n  PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());\n\n  // Caller sends audio and video; callee adds nothing, so it is recvonly.\n  caller_-\u003eGetAndAddUserMedia(true, AudioOptions(), true);\n  caller_-\u003eCreateOffer(PeerConnectionInterface::RTCOfferAnswerOptions());\n  EXPECT_TRUE(caller_-\u003eWaitForConnection());\n  EXPECT_TRUE(callee_-\u003eWaitForConnection());\n\n  // Wait until RTT measurements are present.\n  scoped_refptr\u003cconst RTCStatsReport\u003e report;\n  constexpr int kMaxWaitMs \u003d 10000;\n  EXPECT_THAT(\n      WaitUntil(\n          [\u0026] {\n            report \u003d GetStatsFromCallee();\n            int with_rtt \u003d 0;\n            for (const auto* stats :\n                 report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n              if (stats-\u003eround_trip_time_measurements.value_or(0) \u003e 0u) {\n                ++with_rtt;\n              }\n            }\n            return with_rtt \u003e\u003d 2;  // Both audio and video\n          },\n          IsTrue(), {.timeout \u003d TimeDelta::Millis(kMaxWaitMs)}),\n      IsRtcOk());\n\n  // Find the video transceiver on the callee.\n  rtc::scoped_refptr\u003cRtpTransceiverInterface\u003e video_transceiver;\n  for (const auto\u0026 tr : callee_-\u003epc()-\u003eGetTransceivers()) {\n    if (tr-\u003emedia_type() \u003d\u003d MediaType::VIDEO) {\n      video_transceiver \u003d tr;\n      break;\n    }\n  }\n  ASSERT_TRUE(video_transceiver);\n\n  // Get the current number of RTT measurements for the video stream.\n  report \u003d GetStatsFromCallee();\n  const RTCRemoteOutboundRtpStreamStats* initial_video_remote_outbound \u003d\n      nullptr;\n  for (const auto* stats :\n       report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n    if (stats-\u003ekind.has_value() \u0026\u0026 *stats-\u003ekind \u003d\u003d \"video\") {\n      initial_video_remote_outbound \u003d stats;\n      break;\n    }\n  }\n  ASSERT_TRUE(initial_video_remote_outbound);\n  uint32_t initial_rtt_measurements \u003d\n      initial_video_remote_outbound-\u003eround_trip_time_measurements.value_or(0);\n  EXPECT_GT(initial_rtt_measurements, 0u);\n\n  // Disable recvNonSenderRtt on the video transceiver.\n  EXPECT_TRUE(video_transceiver-\u003eSetReceiveNonSenderRtt(false));\n  callee_-\u003eAwaitNegotiationNeeded();\n  PeerConnectionTestWrapper::AwaitNegotiation(caller_.get(), callee_.get());\n\n  // Wait for some time to ensure no new RTT measurements are added.\n  // We expect the count to not increase.\n  constexpr int kWaitAfterDisableMs \u003d 5000;\n  int wait_count \u003d 0;\n  while (wait_count * 100 \u003c kWaitAfterDisableMs) {\n    report \u003d GetStatsFromCallee();\n    const RTCRemoteOutboundRtpStreamStats* current_video_remote_outbound \u003d\n        nullptr;\n    for (const auto* stats :\n         report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n      if (stats-\u003ekind.has_value() \u0026\u0026 *stats-\u003ekind \u003d\u003d \"video\") {\n        current_video_remote_outbound \u003d stats;\n        break;\n      }\n    }\n    ASSERT_TRUE(current_video_remote_outbound);\n    uint32_t current_rtt_measurements \u003d\n        current_video_remote_outbound-\u003eround_trip_time_measurements.value_or(0);\n    EXPECT_EQ(current_rtt_measurements, initial_rtt_measurements)\n        \u003c\u003c \"RTT measurements increased after disabling recvNonSenderRtt.\";\n    rtc::Thread::SleepMs(100);\n    wait_count++;\n  }\n}\n\n"
+            }
+          ]
+        }
+      ],
       "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
