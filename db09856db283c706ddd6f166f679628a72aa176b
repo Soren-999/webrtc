@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6412c603_5a484ae1",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8127,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T08:59:12Z",
+      "side": 1,
+      "message": "here field trials from the command line are injected twice:\nfirst when `field_trials_` is created, then when test-specfic field trials are applied, and this, I think, may lead to surprising behavior where wrong value is used...\n\nBut probably won\u0027t - test_param.field_trials still takes priority of the command line either way, and there are no field trials injected inbetween that command line may override, so this is just a bit inefficient.\n\nIt could be that cleaner way would be to delete `field_trials_` member altogether,\nbut that could be a larger refactoring (and a general issue when you do too much setup in a fixture and thus it is hard to inject custom behavior in such setup)",
+      "revId": "db09856db283c706ddd6f166f679628a72aa176b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf8d3ad_b9cd7896",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T08:59:12Z",
+      "side": 1,
+      "message": "can you delete `field_trials_` here instead?\n(doen\u0027t look used directly)\n\n\n```suggestion\n        env_(CreateTestEnvironment({.field_trials \u003d field_trials_string})),\n```",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 70
+      },
+      "revId": "db09856db283c706ddd6f166f679628a72aa176b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11667f7d_7de24a40",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-11T08:59:12Z",
+      "side": 1,
+      "message": "```suggestion\n  Environment env \u003d CreateTestEnvironment({.field_trials \u003d \"WebRTC-PayloadTypesInTransport/Enabled/\"});\n```",
+      "range": {
+        "startLine": 3874,
+        "startChar": 0,
+        "endLine": 3876,
+        "endChar": 75
+      },
+      "revId": "db09856db283c706ddd6f166f679628a72aa176b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
