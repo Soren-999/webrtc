@@ -20,6 +20,69 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8e83ca79_fa117e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:48:57Z",
+      "side": 1,
+      "message": "Adding a few more Gemini-generated comments. Is this handling already present in the audio path?",
+      "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a8265c_d6bec586",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3809,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:48:57Z",
+      "side": 1,
+      "message": "It might be worth adding an `RTC_DCHECK_RUN_ON(\u0026thread_checker_)` here for consistency with other methods in this class, even though it\u0027s currently only called from the channel which already performs the check.",
+      "range": {
+        "startLine": 3809,
+        "startChar": 0,
+        "endLine": 3809,
+        "endChar": 0
+      },
+      "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d513a390_3c2d6c79",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-11T08:48:57Z",
+      "side": 1,
+      "message": "Just for my understanding, why does video not check `video_media_send_channel()-\u003eSenderNonSenderRttEnabled()` like audio does? The comment says it\u0027s handled via `HasRrtr`, but isn\u0027t that codec-specific? If a codec doesn\u0027t have `rrtr` but the channel was configured to prefer it, would video miss it? (Looking at the audio path, it seems more comprehensive).",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 0
+      },
+      "revId": "ad9a9bbf323727b85df2024b92e7975da04d3ce6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae61aadb_96cf39e5",
         "filename": "pc/rtc_stats_integrationtest.cc",
         "patchSetId": 8
