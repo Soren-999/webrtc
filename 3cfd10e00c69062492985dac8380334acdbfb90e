@@ -39,6 +39,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a7b1805b_779b626f",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T11:43:28Z",
+      "side": 1,
+      "message": "It has to be changeable after construction: a recvonly endpoint creates its receive streams while processing the offer, before SetReceiverParameters runs, so the value is not known at stream-construction time -- I verified that setting it only at creation left video RTT unset for the recvonly callee. That is the same reason the voice channel uses SetReceiveNonSenderRttEnabled. The new ToggleReceiveNonSenderRttAfterStreamStart test exercises exactly this after-construction change (false-\u003etrue enables, true-\u003efalse disables).",
+      "parentUuid": "5f2346fe_46615eb5",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6c839e75_b9929795",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 9
@@ -57,6 +75,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9ec260fd_6683525d",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T11:43:28Z",
+      "side": 1,
+      "message": "Same answer as on media_channel.h: the value can change after construction (recvonly streams are created before the receive params are finalized), so it cannot live purely in the construction-time Config; it is applied via the setter like the voice channel. The Toggle test covers the after-start transitions.",
+      "parentUuid": "402b24bd_e801b991",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c254ec49_f85736bf",
         "filename": "media/engine/webrtc_video_engine_unittest.cc",
         "patchSetId": 9
@@ -68,6 +104,24 @@
       "writtenOn": "2026-06-11T10:55:50Z",
       "side": 1,
       "message": "I\u0027m a bit skeptical here, because we\u0027re checking that we\u0027re configured to receive the report, we don\u0027t actually check that the report shows up. But that may be harder to test for, so not insisting.",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca11cb51_035d9082",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-11T11:43:28Z",
+      "side": 1,
+      "message": "Fair -- the engine-level test only checks the config wiring because the FakeCall does not produce a real RTT. The actual measurement showing up is covered end-to-end by the integration tests RcvrRttNegotiatedEnablesAudioRtt and RcvrRttNegotiatedEnablesVideoRtt, which wait until round_trip_time_measurements \u003e 0 on the remote-outbound-rtp stats.",
+      "parentUuid": "c254ec49_f85736bf",
       "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
