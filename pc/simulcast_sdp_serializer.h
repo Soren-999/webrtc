@@ -21,6 +21,11 @@
 
 namespace webrtc {
 
+// Generous upper bound on the number of parsed RIDs to prevent CPU/memory
+// exhaustion attacks from maliciously large inputs. Practical simulcast limits
+// are much lower (e.g. kMaxSimulcastStreams = 3).
+inline constexpr size_t kMaxSimulcastRids = 32;
+
 // This class serializes simulcast components of the SDP.
 // Example:
 //     SimulcastDescription can be serialized and deserialized by this class.
