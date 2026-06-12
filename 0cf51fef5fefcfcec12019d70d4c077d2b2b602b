@@ -207,6 +207,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dadc1047_c0ba187f",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T12:42:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "8533f3e1_ba726c9b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d77e86_c7f2f50a",
         "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
         "patchSetId": 3
@@ -281,6 +305,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7825a5b_3c77ef63",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T12:42:40Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "6783f303_c26baca9",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 74
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bd4e7c_dbe89a00",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T12:42:40Z",
+      "side": 1,
+      "message": "Switchde to `ParseSframeRtpPacketOrError`, will it more suitable?",
+      "parentUuid": "37d77e86_c7f2f50a",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 74
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db5b3661_7789d0aa",
         "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe_unittest.cc",
         "patchSetId": 3
@@ -292,6 +364,30 @@
       "writtenOn": "2026-06-12T09:45:55Z",
       "side": 1,
       "message": "This looks like a superset of `ParsesAllFlagCombinationsForKFrame`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 44,
+        "endLine": 138,
+        "endChar": 73
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e03efdd_87f40a12",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T12:42:40Z",
+      "side": 1,
+      "message": "You are right, removed",
+      "parentUuid": "db5b3661_7789d0aa",
       "range": {
         "startLine": 138,
         "startChar": 44,
