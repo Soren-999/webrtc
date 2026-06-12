@@ -16,6 +16,125 @@
       "message": "Now I asked jetski to fix *all* the test binaries. Let\u0027s see if it succeeded.",
       "revId": "9feb6d719b92baac6e5754c4c7f3dbee14708330",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380bd4a3_5fbed96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T19:59:11Z",
+      "side": 1,
+      "message": "I\u0027m not reviewing completeness, just a direction of the step.",
+      "parentUuid": "ba7b0c91_52883650",
+      "revId": "9feb6d719b92baac6e5754c4c7f3dbee14708330",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254668cb_e92041a5",
+        "filename": "call/rtp_video_sender_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T19:59:11Z",
+      "side": 1,
+      "message": "you can remove `field_trials_` instead - it is not used directly.",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cafcfa3_8a31e8a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_video_sender_unittest.cc",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "      : time_controller_(Timestamp::Millis(1000000)),\n"
+            },
+            {
+              "path": "call/rtp_video_sender_unittest.cc",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "            {.field_trials \u003d field_trials,\n             .time \u003d \u0026time_controller_})),\n"
+            },
+            {
+              "path": "call/rtp_video_sender_unittest.cc",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9feb6d719b92baac6e5754c4c7f3dbee14708330",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee537b91_f11c8698",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer_bindings_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T19:59:11Z",
+      "side": 1,
+      "message": "why this test bypass test field trials instead of using them?\nI do not mind given this a test for tools helper, not a test for prod code,\nbut a comment or TODO might be helpful for the future reader.",
+      "revId": "9feb6d719b92baac6e5754c4c7f3dbee14708330",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92495d1_2a55aa4d",
+        "filename": "video/timing/simulator/rtc_event_log_driver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T19:59:11Z",
+      "side": 1,
+      "message": "```suggestion\n      env_(CreateTestEnvironment({.field_trials \u003d field_trials_string,\n      .time \u003d \u0026time_controller_})),\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 70
+      },
+      "revId": "9feb6d719b92baac6e5754c4c7f3dbee14708330",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
