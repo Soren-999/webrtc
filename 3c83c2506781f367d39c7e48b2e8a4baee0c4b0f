@@ -16,6 +16,156 @@
       "message": "Please?",
       "revId": "3c83c2506781f367d39c7e48b2e8a4baee0c4b0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51673ced_3687244f",
+        "filename": "video/video_send_stream_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T16:46:14Z",
+      "side": 1,
+      "message": "I\u0027m not entirely happy with how we \"configure\" things here and e.g. infer send-side bwe based on the pacing factor override, and the use of three magic field trials. But changing that is out of scope for this CL.",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 74
+      },
+      "revId": "3c83c2506781f367d39c7e48b2e8a4baee0c4b0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94177dc6_73d5402a",
+        "filename": "video/video_send_stream_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T16:46:14Z",
+      "side": 1,
+      "message": "Nice that we could remove the convoluted video send stream tests, these are much nicer!",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 797,
+        "endChar": 65
+      },
+      "revId": "3c83c2506781f367d39c7e48b2e8a4baee0c4b0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbfc979_8c98024a",
+        "filename": "video/video_send_stream_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T16:46:14Z",
+      "side": 1,
+      "message": "nit: `.Time(1)` is implicit and can be omitted",
+      "range": {
+        "startLine": 801,
+        "startChar": 68,
+        "endLine": 801,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4d24467b_223fe5f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/video_send_stream_impl_unittest.cc",
+              "range": {
+                "startLine": 801,
+                "startChar": 0,
+                "endLine": 802,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(transport_controller_, EnablePeriodicAlrProbing(true));\n"
+            },
+            {
+              "path": "video/video_send_stream_impl_unittest.cc",
+              "range": {
+                "startLine": 804,
+                "startChar": 0,
+                "endLine": 805,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(transport_controller_, SetQueueTimeLimit(_));\n"
+            },
+            {
+              "path": "video/video_send_stream_impl_unittest.cc",
+              "range": {
+                "startLine": 808,
+                "startChar": 0,
+                "endLine": 809,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(transport_controller_, SetPacingFactor(1.0f));\n"
+            },
+            {
+              "path": "video/video_send_stream_impl_unittest.cc",
+              "range": {
+                "startLine": 842,
+                "startChar": 0,
+                "endLine": 843,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(transport_controller_, EnablePeriodicAlrProbing(true));\n"
+            },
+            {
+              "path": "video/video_send_stream_impl_unittest.cc",
+              "range": {
+                "startLine": 845,
+                "startChar": 0,
+                "endLine": 846,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(transport_controller_, SetQueueTimeLimit(_));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c83c2506781f367d39c7e48b2e8a4baee0c4b0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77164cd_2dc0bf13",
+        "filename": "video/video_send_stream_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T16:46:14Z",
+      "side": 1,
+      "message": "If all arguments ars `_` (and there aren\u0027t multiple methods with the same name) then you can omit the whole argument parentheses. I.e. just `EXPECT_CALL(transport_controller_, SetQueueTimeLimit);` is enough. Same below.",
+      "range": {
+        "startLine": 804,
+        "startChar": 54,
+        "endLine": 804,
+        "endChar": 57
+      },
+      "revId": "3c83c2506781f367d39c7e48b2e8a4baee0c4b0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
