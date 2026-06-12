@@ -83,6 +83,30 @@
       },
       "revId": "ef0a6953ec4eee0b52dc2cf367f39a2211ef7adb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191761b0_23fe8c97",
+        "filename": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883231b5_5e1792c8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "ef0a6953ec4eee0b52dc2cf367f39a2211ef7adb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

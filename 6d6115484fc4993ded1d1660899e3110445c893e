@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fc8bc1_24c29fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:40:15Z",
+      "side": 1,
+      "message": "I\u0027ve changed the approach now to be much more conservative and keep most of the code as is while adding the restriction.",
+      "revId": "6d6115484fc4993ded1d1660899e3110445c893e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

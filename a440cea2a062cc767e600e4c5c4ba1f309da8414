@@ -142,6 +142,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b246e99_3d0a1bd6",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:40:15Z",
+      "side": 1,
+      "message": "all removed now and I changed the approach because the behavior needs to be to ignore rather than remove duplicates. I\u0027ve removed that pattern to just populate the flat_set variables directly. I think we have a few places in the code that do this and, as you point out, is just because of the O(N) insertion cost.",
+      "parentUuid": "1df89ea2_d0517a7d",
+      "range": {
+        "startLine": 1949,
+        "startChar": 0,
+        "endLine": 1954,
+        "endChar": 66
+      },
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694e1322_719b8a4a",
@@ -177,6 +201,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20924991_fc2e1549",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "694e1322_719b8a4a",
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8392bafa_1326ab17",
@@ -208,6 +250,24 @@
           ]
         }
       ],
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daa9369_9a1932bf",
+        "filename": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8392bafa_1326ab17",
       "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -259,6 +319,30 @@
           ]
         }
       ],
+      "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3f3156_ff92ddc9",
+        "filename": "test/fuzzers/simulcast_sdp_serializer_fuzzer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67780134_df40570f",
+      "range": {
+        "startLine": 29,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 54
+      },
       "revId": "a440cea2a062cc767e600e4c5c4ba1f309da8414",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
