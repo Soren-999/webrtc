@@ -19,6 +19,7 @@
 #include <memory>
 #include <optional>
 #include <set>
+#include <span>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -762,6 +763,29 @@ void WriteSctpInit(const std::vector<uint8_t>& cookie, StringBuilder* os) {
   *os << kSdpDelimiterColon << Base64Encode(cookie);
 }
 
+bool IsValidExtmapUri(absl::string_view uri) {
+  for (size_t i = 0; i < uri.size(); ++i) {
+    char c = uri[i];
+    if (static_cast<unsigned char>(c) < 32 || c == 127) {
+      return false;
+    }
+    if (c == '%') {
+      if (i + 2 >= uri.size()) {
+        return false;
+      }
+      char decoded;
+      if (hex_decode(std::span<char>(&decoded, 1), uri.substr(i + 1, 2)) != 1) {
+        return false;
+      }
+      if (static_cast<unsigned char>(decoded) < 32 || decoded == 127) {
+        return false;
+      }
+      i += 2;
+    }
+  }
+  return true;
+}
+
 bool ParseExtmap(absl::string_view line,
                  RtpExtension* extmap,
                  SdpParseError* error) {
@@ -802,6 +826,10 @@ bool ParseExtmap(absl::string_view line,
     if (uri == RtpExtension::kEncryptHeaderExtensionsUri) {
       return ParseFailed(line, "Recursive encrypted header.", error);
     }
+  }
+
+  if (!IsValidExtmapUri(uri)) {
+    return ParseFailed(line, "URI contains invalid characters.", error);
   }
 
   *extmap = RtpExtension(uri, RtpHeaderExtensionId(value), encrypted);
