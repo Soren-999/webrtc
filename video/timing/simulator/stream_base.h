@@ -78,9 +78,11 @@ struct StreamBase {
     for (auto& frame : self().frames) {
       TimeDelta one_way_delay =
           frame.OneWayDelay(arrival_offset, departure_offset);
-      baseline_filter.Insert(one_way_delay);
-      frame.frame_delay_variation =
-          one_way_delay - baseline_filter.GetFilteredValue();
+      if (one_way_delay.IsFinite()) {
+        baseline_filter.Insert(one_way_delay);
+        frame.frame_delay_variation =
+            one_way_delay - baseline_filter.GetFilteredValue();
+      }
     }
   }
 
