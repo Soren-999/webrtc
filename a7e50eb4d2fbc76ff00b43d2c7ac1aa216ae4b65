@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90832bad_706f7858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-12T20:40:25Z",
+      "side": 1,
+      "message": "Given the amount of changes, it feels like the code-review bit should have been removed. Waiting for another review.",
+      "revId": "a7e50eb4d2fbc76ff00b43d2c7ac1aa216ae4b65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
