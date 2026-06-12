@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb6e11b_686ed631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-12T10:29:45Z",
+      "side": 1,
+      "message": "Sorry for the delay.",
+      "revId": "0312ddc47ec92dca5dbd4b86f8b52de2a0ee7ac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2f44e2_b4714f9f",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-12T10:29:45Z",
+      "side": 1,
+      "message": "This is different to the original cl. We should not set new_codec_ and update_sample_rate_and_channels to true after a partial flush since that will reset a bunch of state.",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 34
+      },
+      "revId": "0312ddc47ec92dca5dbd4b86f8b52de2a0ee7ac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde3f6c2_a65dc715",
+        "filename": "modules/audio_coding/neteq/packet_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-12T10:29:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure if \"count_waiting_time\" makes sense to use here...I don\u0027t recall why it was used.",
+      "range": {
+        "startLine": 161,
+        "startChar": 55,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "0312ddc47ec92dca5dbd4b86f8b52de2a0ee7ac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6454fb_a9e5b656",
+        "filename": "modules/audio_coding/neteq/packet_buffer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-12T10:29:45Z",
+      "side": 1,
+      "message": "The change to GetSpanSamples will affect the jitter buffer behavior without this feature (it is used in DecisionLogic), so I\u0027m not comfortable submitting it without careful evaluation. I suggest removing it since it will not affect the flushing significantly. We may look into submitting it separately.",
+      "range": {
+        "startLine": 318,
+        "startChar": 21,
+        "endLine": 318,
+        "endChar": 35
+      },
+      "revId": "0312ddc47ec92dca5dbd4b86f8b52de2a0ee7ac1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
