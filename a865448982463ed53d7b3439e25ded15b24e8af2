@@ -87,6 +87,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e2793a_2e62c35d",
+        "filename": "modules/audio_coding/test/TestRedFec.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-12T10:34:49Z",
+      "side": 1,
+      "message": "Did a general pass about this pattern - there were a bunch of them.",
+      "parentUuid": "7e45d862_a8007239",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "revId": "a865448982463ed53d7b3439e25ded15b24e8af2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1046937c_7d53704f",
@@ -100,6 +124,30 @@
       "writtenOn": "2026-06-12T08:31:49Z",
       "side": 1,
       "message": "here field trials are always the same as default test field trials, which \u0027CreateTestEnvironment\u0027 would create by default, so parameter to \u0027CreateTestEnvironment\u0027 can be removed.\n\n(a bit unclear if `field_trials_` member can be removed too, that might need additional exploration of the tests in this file)\n```suggestion\n        env_(CreateTestEnvironment()),\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "a865448982463ed53d7b3439e25ded15b24e8af2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378f762e_6c0caec7",
+        "filename": "modules/video_coding/codecs/test/video_codec_unittest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-12T10:34:49Z",
+      "side": 1,
+      "message": "Jetski claims that some of the tests modify field_trials_ and reinitialize, so can\u0027t delete this. Seems like it should be refactored, though, but \"not in this CL\".",
+      "parentUuid": "1046937c_7d53704f",
       "range": {
         "startLine": 43,
         "startChar": 35,

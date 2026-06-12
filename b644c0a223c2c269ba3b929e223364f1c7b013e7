@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db33a6df_2f3623e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-12T10:34:49Z",
+      "side": 1,
+      "message": "Thanks - fixing the points raised invalidated the +1, though.",
+      "revId": "b644c0a223c2c269ba3b929e223364f1c7b013e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
