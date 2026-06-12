@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878392b9_e53711c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-12T07:07:05Z",
+      "side": 1,
+      "message": "lets see if the release notes skill can extract \"PSA:\" too!",
+      "revId": "e48b738c3c8a949aaef9e4db68b54903b7be2a23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
