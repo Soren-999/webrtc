@@ -27,6 +27,7 @@
 #include "api/audio_codecs/builtin_audio_encoder_factory.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "api/environment/force_test_environment.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/voip/voip_statistics.h"
@@ -55,6 +56,7 @@ constexpr int kPcmuPayload = 0;
 
 class AudioChannelTest : public ::testing::Test {
  public:
+  AutoBypassTestEnvironmentCheck bypass_;
   const SdpAudioFormat kPcmuFormat = {"pcmu", 8000, 1};
 
   AudioChannelTest()
