@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90adfb7d_af846519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T11:04:32Z",
+      "side": 1,
+      "message": "Sorry for the late response. lgtm % comment",
+      "revId": "170131abad1ab9b74a83aae623e19be859e33c02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ea8044_ff8d877f",
+        "filename": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T11:04:32Z",
+      "side": 1,
+      "message": "Each _sample_ requires 2 bytes, right? With 1.5 samples per pixel resulting in 3 bytes per pixel on average.",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f175cf38_785bc7b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "  // Each sample in 12-bit requires 2 bytes. YUV 4:2:0 requires 1.5 samples per\n  // pixel on average, resulting in 3 bytes per pixel.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "170131abad1ab9b74a83aae623e19be859e33c02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89870c06_9c52b49a",
+        "filename": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-12T11:04:32Z",
+      "side": 1,
+      "message": "I think this expression becomes hard to read without parentheses to make it clear. Otherwise just multiply by 3 as specified in the comment above.",
+      "range": {
+        "startLine": 152,
+        "startChar": 63,
+        "endLine": 152,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03d7232e_e104bcdd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "  size_t size_limit \u003d static_cast\u003csize_t\u003e(kMaxFrameSizePixels) * 3;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "170131abad1ab9b74a83aae623e19be859e33c02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
