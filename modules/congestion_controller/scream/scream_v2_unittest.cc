@@ -608,6 +608,49 @@ TEST(ScreamV2Test, LossEventsAreNotIgnoredIfQueueDelayIsDetected) {
   // ref_window should decrease!
   EXPECT_LT(scream.ref_window(), ref_window_before_loss);
 }
+TEST(ScreamV2Test, TargetRateAdaptsAfterPauseAndCapacityIncrease) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment({.time = &clock});
+  ScreamV2 scream(env);
+  const DataRate kMaxDataRate = DataRate::KilobitsPerSec(2000);
+  scream.SetTargetBitrateConstraints(DataRate::Zero(), kMaxDataRate,
+                                     DataRate::KilobitsPerSec(300));
+
+  // Low capacity (200kbps), high queue delay (100ms)
+  // Run for a while to let the target rate converge to a low value.
+  DataRate send_rate = DataRate::KilobitsPerSec(300);
+  CcFeedbackGenerator feedback_generator_1(
+      {.network_config = {.queue_delay_ms = 100,
+                          .link_capacity = DataRate::KilobitsPerSec(200)}});
+  for (int i = 0; i < 50; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator_1.ProcessUntilNextFeedback(
+            send_rate, clock, [&](const SentPacket& packet) {
+              scream.OnPacketSent(packet.data_in_flight);
+            });
+    scream.OnTransportPacketsFeedback(feedback);
+    send_rate = scream.target_rate();
+  }
+  EXPECT_LT(send_rate, DataRate::KilobitsPerSec(300));
+
+  clock.AdvanceTime(TimeDelta::Seconds(3));
+
+  // Resume with high capacity (2Mbit) and low queue delay (20ms). Expect fast
+  // ramp up.
+  CcFeedbackGenerator feedback_generator_2(
+      {.network_config = {.queue_delay_ms = 20,
+                          .link_capacity = kMaxDataRate}});
+  for (int i = 0; i < 50; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator_2.ProcessUntilNextFeedback(
+            send_rate, clock, [&](const SentPacket& packet) {
+              scream.OnPacketSent(packet.data_in_flight);
+            });
+    scream.OnTransportPacketsFeedback(feedback);
+    send_rate = scream.target_rate();
+  }
+  EXPECT_GT(send_rate, DataRate::KilobitsPerSec(1000));
+}
 
 }  // namespace
 }  // namespace webrtc
