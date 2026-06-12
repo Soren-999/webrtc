@@ -32,6 +32,7 @@ namespace webrtc::video_timing_simulator {
 namespace {
 
 using ::testing::ElementsAre;
+using ::testing::Field;
 using ::testing::IsEmpty;
 
 constexpr uint32_t kSenderSsrc = 123456;
@@ -105,10 +106,14 @@ TEST(RtcpRttCalculatorTest, SenderCalculatesRttFromIncomingSr) {
   NtpTime ntp_incoming = clock.ConvertTimestampToNtpTime(clock.CurrentTime());
   rtcp::SenderReport sr_incoming =
       CreateSrWithReportBlock(ntp_incoming, last_sr, delay_since_last_sr);
-  std::vector<TimeDelta> rtts =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts =
       calculator.OnIncomingSenderReport(sr_incoming, clock.CurrentTime());
 
-  EXPECT_THAT(rtts, ElementsAre(Near(TimeDelta::Millis(100))));
+  EXPECT_THAT(
+      stream_rtts,
+      ElementsAre(AllOf(Field(&RtcpRttCalculator::StreamRtt::ssrc, kSenderSsrc),
+                        Field(&RtcpRttCalculator::StreamRtt::rtt,
+                              Near(TimeDelta::Millis(100))))));
 }
 
 TEST(RtcpRttCalculatorTest, SenderCalculatesRttFromIncomingRr) {
@@ -126,10 +131,14 @@ TEST(RtcpRttCalculatorTest, SenderCalculatesRttFromIncomingRr) {
   uint32_t delay_since_last_sr = SaturatedToCompactNtp(TimeDelta::Millis(50));
   rtcp::ReceiverReport rr =
       CreateRrWithReportBlock(last_sr, delay_since_last_sr);
-  std::vector<TimeDelta> rtts =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts =
       calculator.OnIncomingReceiverReport(rr, clock.CurrentTime());
 
-  EXPECT_THAT(rtts, ElementsAre(Near(TimeDelta::Millis(100))));
+  EXPECT_THAT(
+      stream_rtts,
+      ElementsAre(AllOf(Field(&RtcpRttCalculator::StreamRtt::ssrc, kSenderSsrc),
+                        Field(&RtcpRttCalculator::StreamRtt::rtt,
+                              Near(TimeDelta::Millis(100))))));
 }
 
 TEST(RtcpRttCalculatorTest, ReceiverCalculatesRttFromIncomingXr) {
@@ -147,10 +156,14 @@ TEST(RtcpRttCalculatorTest, ReceiverCalculatesRttFromIncomingXr) {
   uint32_t delay_since_last_rr = SaturatedToCompactNtp(TimeDelta::Millis(50));
   rtcp::ExtendedReports xr_dlrr =
       CreateXrWithDlrr(last_rr, delay_since_last_rr);
-  std::vector<TimeDelta> rtts =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts =
       calculator.OnIncomingExtendedReports(xr_dlrr, clock.CurrentTime());
 
-  EXPECT_THAT(rtts, ElementsAre(Near(TimeDelta::Millis(100))));
+  EXPECT_THAT(stream_rtts,
+              ElementsAre(AllOf(
+                  Field(&RtcpRttCalculator::StreamRtt::ssrc, kReceiverSsrc),
+                  Field(&RtcpRttCalculator::StreamRtt::rtt,
+                        Near(TimeDelta::Millis(100))))));
 }
 
 TEST(RtcpRttCalculatorTest, SenderCalculatesRttForMultipleRrsMatchingSingleSr) {
@@ -168,9 +181,13 @@ TEST(RtcpRttCalculatorTest, SenderCalculatesRttForMultipleRrsMatchingSingleSr) {
   uint32_t delay_since_last_sr1 = SaturatedToCompactNtp(TimeDelta::Millis(50));
   rtcp::ReceiverReport rr1 =
       CreateRrWithReportBlock(last_sr, delay_since_last_sr1);
-  std::vector<TimeDelta> rtts1 =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts1 =
       calculator.OnIncomingReceiverReport(rr1, clock.CurrentTime());
-  EXPECT_THAT(rtts1, ElementsAre(Near(TimeDelta::Millis(100))));
+  EXPECT_THAT(
+      stream_rtts1,
+      ElementsAre(AllOf(Field(&RtcpRttCalculator::StreamRtt::ssrc, kSenderSsrc),
+                        Field(&RtcpRttCalculator::StreamRtt::rtt,
+                              Near(TimeDelta::Millis(100))))));
 
   // Second incoming RR: 150ms delay, arrives after another 100ms (total 250ms
   // since SR)
@@ -179,9 +196,13 @@ TEST(RtcpRttCalculatorTest, SenderCalculatesRttForMultipleRrsMatchingSingleSr) {
   uint32_t delay_since_last_sr2 = SaturatedToCompactNtp(TimeDelta::Millis(150));
   rtcp::ReceiverReport rr2 =
       CreateRrWithReportBlock(last_sr, delay_since_last_sr2);
-  std::vector<TimeDelta> rtts2 =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts2 =
       calculator.OnIncomingReceiverReport(rr2, clock.CurrentTime());
-  EXPECT_THAT(rtts2, ElementsAre(Near(TimeDelta::Millis(100))));
+  EXPECT_THAT(
+      stream_rtts2,
+      ElementsAre(AllOf(Field(&RtcpRttCalculator::StreamRtt::ssrc, kSenderSsrc),
+                        Field(&RtcpRttCalculator::StreamRtt::rtt,
+                              Near(TimeDelta::Millis(100))))));
 }
 
 TEST(RtcpRttCalculatorTest, RejectsNegativeRtt) {
@@ -199,10 +220,10 @@ TEST(RtcpRttCalculatorTest, RejectsNegativeRtt) {
   uint32_t delay_since_last_sr = SaturatedToCompactNtp(TimeDelta::Millis(100));
   rtcp::ReceiverReport rr =
       CreateRrWithReportBlock(last_sr, delay_since_last_sr);
-  std::vector<TimeDelta> rtts =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts =
       calculator.OnIncomingReceiverReport(rr, clock.CurrentTime());
 
-  EXPECT_THAT(rtts, IsEmpty());
+  EXPECT_THAT(stream_rtts, IsEmpty());
 }
 
 TEST(RtcpRttCalculatorTest, IgnoresRrWithZeroLastSr) {
@@ -211,10 +232,10 @@ TEST(RtcpRttCalculatorTest, IgnoresRrWithZeroLastSr) {
 
   // Incoming RR with last_sr = 0 (means no SR received yet).
   rtcp::ReceiverReport rr = CreateRrWithReportBlock(/*last_sr=*/0, 0);
-  std::vector<TimeDelta> rtts =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts =
       calculator.OnIncomingReceiverReport(rr, clock.CurrentTime());
 
-  EXPECT_THAT(rtts, IsEmpty());
+  EXPECT_THAT(stream_rtts, IsEmpty());
 }
 
 TEST(RtcpRttCalculatorTest, CleansOldReportsAfterOneMinute) {
@@ -232,10 +253,10 @@ TEST(RtcpRttCalculatorTest, CleansOldReportsAfterOneMinute) {
   // Incoming RR: should be ignored because the SR was cleaned up.
   uint32_t last_sr = CompactNtp(ntp);
   rtcp::ReceiverReport rr = CreateRrWithReportBlock(last_sr, 0);
-  std::vector<TimeDelta> rtts =
+  std::vector<RtcpRttCalculator::StreamRtt> stream_rtts =
       calculator.OnIncomingReceiverReport(rr, clock.CurrentTime());
 
-  EXPECT_THAT(rtts, IsEmpty());
+  EXPECT_THAT(stream_rtts, IsEmpty());
 }
 
 }  // namespace

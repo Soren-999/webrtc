@@ -149,6 +149,7 @@ TEST_F(RttSimulatorTest, SenderCalculatesRttFromIncomingRr) {
                                                  recv_timestamp);
   EXPECT_CALL(callback_, OnMaxRttUpdate(TimeDelta::Millis(100)));
   SendTask([this, rr]() { rtt_simulator_->OnIncomingReceiverReport(rr); });
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 }
 
 TEST_F(RttSimulatorTest, SenderCalculatesRttFromIncomingSr) {
@@ -171,6 +172,7 @@ TEST_F(RttSimulatorTest, SenderCalculatesRttFromIncomingSr) {
   SendTask([this, sr_incoming]() {
     rtt_simulator_->OnIncomingSenderReport(sr_incoming);
   });
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 }
 
 TEST_F(RttSimulatorTest, ReceiverCalculatesRttFromIncomingXr) {
@@ -195,6 +197,42 @@ TEST_F(RttSimulatorTest, ReceiverCalculatesRttFromIncomingXr) {
   SendTask([this, xr_dlrr]() {
     rtt_simulator_->OnIncomingExtendedReports(xr_dlrr);
   });
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+}
+
+TEST_F(RttSimulatorTest, RttUpdatesAreRateLimitedAndCoalesced) {
+  // Outgoing SR.
+  Timestamp sent_timestamp = time_controller_.GetClock()->CurrentTime();
+  NtpTime ntp = env_.clock().ConvertTimestampToNtpTime(sent_timestamp);
+  auto sr = CreateLoggedRtcpPacketSenderReport(ntp, sent_timestamp);
+  SendTask([this, sr]() { rtt_simulator_->OnOutgoingSenderReport(sr); });
+
+  // Incoming RR 1: 50ms delay, arrives after 150ms since SR => RTT is 100ms.
+  time_controller_.AdvanceTime(TimeDelta::Millis(150));
+  Timestamp recv_timestamp1 = time_controller_.GetClock()->CurrentTime();
+  uint32_t last_sr = CompactNtp(ntp);
+  uint32_t delay_since_last_sr1 = SaturatedToCompactNtp(TimeDelta::Millis(50));
+  auto rr1 = CreateLoggedRtcpPacketReceiverReport(last_sr, delay_since_last_sr1,
+                                                  recv_timestamp1);
+  // We expect no immediate RTT update.
+  EXPECT_CALL(callback_, OnMaxRttUpdate).Times(0);
+  SendTask([this, rr1]() { rtt_simulator_->OnIncomingReceiverReport(rr1); });
+  testing::Mock::VerifyAndClearExpectations(&callback_);
+
+  // Incoming RR 2: 250ms delay, arrives after 700ms since SR => RTT is 450ms.
+  time_controller_.AdvanceTime(TimeDelta::Millis(550));
+  Timestamp recv_timestamp2 = time_controller_.GetClock()->CurrentTime();
+  uint32_t delay_since_last_sr2 = SaturatedToCompactNtp(TimeDelta::Millis(250));
+  auto rr2 = CreateLoggedRtcpPacketReceiverReport(last_sr, delay_since_last_sr2,
+                                                  recv_timestamp2);
+  // Still no immediate RTT update.
+  EXPECT_CALL(callback_, OnMaxRttUpdate).Times(0);
+  SendTask([this, rr2]() { rtt_simulator_->OnIncomingReceiverReport(rr2); });
+  testing::Mock::VerifyAndClearExpectations(&callback_);
+
+  // One second after the first RR, we expect an RTT update with the latest RTT.
+  EXPECT_CALL(callback_, OnMaxRttUpdate(TimeDelta::Millis(450))).Times(1);
+  time_controller_.AdvanceTime(TimeDelta::Millis(450));
 }
 
 }  // namespace
