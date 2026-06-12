@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94533186_6ad9b73b",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:15:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973b0b06_30d7567b",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8854f8b6_8e226ca2",
@@ -152,6 +176,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08906bb3_825ba312",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:15:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d00452_8812da96",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eb26691_ac7caf14",
@@ -165,6 +213,30 @@
       "writtenOn": "2026-06-12T10:49:02Z",
       "side": 1,
       "message": "I like to link this article with this advice: https://google.github.io/googletest/gmock_cook_book.html#UseOnCall\n\nIn particular that includes advice to use ON_CALL instead EXPECT_CALL for setting behaviour without setting expectations.",
+      "range": {
+        "startLine": 142,
+        "startChar": 34,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0806bf0_b50901b6",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:15:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb26691_ac7caf14",
       "range": {
         "startLine": 142,
         "startChar": 34,
@@ -212,6 +284,30 @@
           ]
         }
       ],
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac67a2f_87da2e04",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:15:26Z",
+      "side": 1,
+      "message": "oops - I totally missed this when I was focused on finding the right public links for everything. Thanks for catching.",
+      "parentUuid": "0d48884d_292213de",
+      "range": {
+        "startLine": 172,
+        "startChar": 17,
+        "endLine": 172,
+        "endChar": 104
+      },
       "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
