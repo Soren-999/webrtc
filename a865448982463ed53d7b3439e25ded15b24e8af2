@@ -16,6 +16,98 @@
       "message": "Not quite home yet.",
       "revId": "a865448982463ed53d7b3439e25ded15b24e8af2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556d5259_1ce85730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T08:31:49Z",
+      "side": 1,
+      "message": "as long as it is a step into right direction. Doesn\u0027t have to be complete.",
+      "parentUuid": "7a971d68_8f6ffb92",
+      "revId": "a865448982463ed53d7b3439e25ded15b24e8af2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e45d862_a8007239",
+        "filename": "modules/audio_coding/test/TestRedFec.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T08:31:49Z",
+      "side": 1,
+      "message": "field trials (and thus parameter) can be removed (test environment by default creates test field trials)",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a6389ca_1efaf6d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/test/TestRedFec.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/audio_coding/test/TestRedFec.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "    : env_(CreateTestEnvironment()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a865448982463ed53d7b3439e25ded15b24e8af2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1046937c_7d53704f",
+        "filename": "modules/video_coding/codecs/test/video_codec_unittest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T08:31:49Z",
+      "side": 1,
+      "message": "here field trials are always the same as default test field trials, which \u0027CreateTestEnvironment\u0027 would create by default, so parameter to \u0027CreateTestEnvironment\u0027 can be removed.\n\n(a bit unclear if `field_trials_` member can be removed too, that might need additional exploration of the tests in this file)\n```suggestion\n        env_(CreateTestEnvironment()),\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 35,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "a865448982463ed53d7b3439e25ded15b24e8af2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
