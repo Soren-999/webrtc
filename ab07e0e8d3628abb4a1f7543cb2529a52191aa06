@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074c6395_f976f598",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T11:54:49Z",
+      "side": 1,
+      "message": "std::optional::value is discouraged, can you update this example to dereference using \u0027*\u0027\n\n(advice and motivation regarding std::optional::value is briefly mentioned in the end in https://abseil.io/tips/181 and https://abseil.io/tips/224)",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8dec3969_9eb1e344",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/pre-reviewer/SKILL.md",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "  `*std::move(opt)`). Note that this is generally not recommended for\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab07e0e8d3628abb4a1f7543cb2529a52191aa06",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

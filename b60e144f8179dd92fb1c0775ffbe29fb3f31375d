@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "69f0fa76_f992a146",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T11:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8854f8b6_8e226ca2",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "abceb8cf_8cb2e32c",
         "filename": "agents/skills/pre-reviewer/SKILL.md",
         "patchSetId": 3
