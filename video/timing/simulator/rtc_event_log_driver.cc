@@ -123,7 +123,9 @@ RtcEventLogDriver::RtcEventLogDriver(
       PacketDirection::kIncomingPacket);
 }
 
-RtcEventLogDriver::~RtcEventLogDriver() = default;
+RtcEventLogDriver::~RtcEventLogDriver() {
+  Teardown();
+}
 
 void RtcEventLogDriver::Simulate() {
   // Walk through events in timestamp order and call the registered handlers.
@@ -133,15 +135,7 @@ void RtcEventLogDriver::Simulate() {
   // the last logged event.
   time_controller_.AdvanceTime(kShutdownAdvanceTimeSlack);
 
-  // Tear down on the queue.
-  bool done = false;
-  simulator_queue_->PostTask([this, &done]() {
-    RTC_DCHECK_RUN_ON(simulator_queue_.get());
-    TeardownOnQueue();
-    done = true;
-  });
-  time_controller_.AdvanceTime(TimeDelta::Zero());
-  RTC_DCHECK(done);
+  Teardown();
 }
 
 void RtcEventLogDriver::AdvanceTime(Timestamp log_timestamp) {
@@ -212,7 +206,11 @@ void RtcEventLogDriver::OnLoggedVideoRecvConfig(
         RTC_LOG(LS_WARNING)
             << "Stream for ssrc=" << ssrc << " already existed. Overwriting it."
             << " (simulated_ts=" << env_.clock().CurrentTime() << ")";
-        it->second->Close();
+        StreamInterface* old_stream = it->second.get();
+        old_stream->Close();
+        absl::erase_if(receiving_streams_, [old_stream](const auto& kv) {
+          return kv.second == old_stream;
+        });
       }
     }
     std::unique_ptr<StreamInterface> stream =
@@ -294,6 +292,17 @@ void RtcEventLogDriver::UpdateMaxRtt(TimeDelta max_rtt) {
   for (auto& stream : streams_) {
     stream.second->UpdateMaxRtt(max_rtt);
   }
+}
+
+void RtcEventLogDriver::Teardown() {
+  bool done = false;
+  simulator_queue_->PostTask([this, &done]() {
+    RTC_DCHECK_RUN_ON(simulator_queue_.get());
+    TeardownOnQueue();
+    done = true;
+  });
+  time_controller_.AdvanceTime(TimeDelta::Zero());
+  RTC_DCHECK(done);
 }
 
 void RtcEventLogDriver::TeardownOnQueue() {

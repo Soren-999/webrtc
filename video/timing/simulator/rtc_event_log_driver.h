@@ -149,6 +149,7 @@ class RtcEventLogDriver {
 
   void UpdateMaxRtt(TimeDelta max_rtt);
 
+  void Teardown();
   // Destroy owned objects on `simulator_queue_`.
   void TeardownOnQueue() RTC_RUN_ON(simulator_queue_);
 
