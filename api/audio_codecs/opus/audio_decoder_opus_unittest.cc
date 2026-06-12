@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <memory>
 #include <optional>
+#include <vector>
 
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
@@ -69,6 +70,46 @@ TEST(AudioDecoderOpusTest, SdpToConfigForcesStereo) {
       AudioDecoderOpus::SdpToConfig(GetSdpAudioFormat(StereoParam::kStereo));
 
   EXPECT_THAT(config, Optional(Field(&Config::num_channels, 2)));
+}
+
+TEST(AudioDecoderOpusTest, SdpToConfigParsesSurround51AsMultiStream) {
+  const std::optional<Config> config =
+      AudioDecoderOpus::SdpToConfig(SdpAudioFormat("opus", 48000, 6));
+
+  ASSERT_TRUE(config.has_value());
+  EXPECT_EQ(config->num_channels, 6);
+  EXPECT_EQ(config->num_streams, 4);
+  EXPECT_EQ(config->coupled_streams, 2);
+  EXPECT_EQ(config->channel_mapping,
+            (std::vector<unsigned char>{0, 4, 1, 2, 3, 5}));
+}
+
+TEST(AudioDecoderOpusTest, SdpToConfigParsesSurround71AsMultiStream) {
+  const std::optional<Config> config =
+      AudioDecoderOpus::SdpToConfig(SdpAudioFormat("opus", 48000, 8));
+
+  ASSERT_TRUE(config.has_value());
+  EXPECT_EQ(config->num_channels, 8);
+  EXPECT_EQ(config->num_streams, 5);
+  EXPECT_EQ(config->coupled_streams, 3);
+  EXPECT_EQ(config->channel_mapping,
+            (std::vector<unsigned char>{0, 6, 1, 2, 3, 4, 5, 7}));
+}
+
+TEST(AudioDecoderOpusTest, SdpToConfigPreservesExplicitSurroundParameters) {
+  // An explicit channel layout on an "opus/48000/N" format is respected rather
+  // than overwritten by the family 1 defaults.
+  SdpAudioFormat format("opus", 48000, 6);
+  format.parameters.emplace("num_streams", "6");
+  format.parameters.emplace("coupled_streams", "0");
+  format.parameters.emplace("channel_mapping", "0,1,2,3,4,5");
+  const std::optional<Config> config = AudioDecoderOpus::SdpToConfig(format);
+
+  ASSERT_TRUE(config.has_value());
+  EXPECT_EQ(config->num_streams, 6);
+  EXPECT_EQ(config->coupled_streams, 0);
+  EXPECT_EQ(config->channel_mapping,
+            (std::vector<unsigned char>{0, 1, 2, 3, 4, 5}));
 }
 
 TEST(AudioDecoderOpusTest, MakeAudioDecoderForcesDefaultNumChannels) {

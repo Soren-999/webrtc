@@ -316,11 +316,26 @@ TEST(AudioEncoderFactoryTemplateTest, Opus) {
   AudioCodecInfo info = {48000, 1, 32000, 6000, 510000};
   info.allow_comfort_noise = false;
   info.supports_network_adaption = true;
+  // Surround Opus is advertised under the canonical "opus/48000/6" (5.1) and
+  // "opus/48000/8" (7.1) formats, encoded through the multi-stream path.
+  AudioCodecInfo surround_5_1_info = {48000, 6, 192000, 6000, 510000};
+  surround_5_1_info.allow_comfort_noise = false;
+  surround_5_1_info.supports_network_adaption = false;
+  AudioCodecInfo surround_7_1_info = {48000, 8, 256000, 6000, 510000};
+  surround_7_1_info.allow_comfort_noise = false;
+  surround_7_1_info.supports_network_adaption = false;
   EXPECT_THAT(
       factory->GetSupportedEncoders(),
-      ::testing::ElementsAre(AudioCodecSpec{
-          {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}},
-          info}));
+      ::testing::ElementsAre(
+          AudioCodecSpec{
+              {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}},
+              info},
+          AudioCodecSpec{
+              {"opus", 48000, 6, {{"minptime", "10"}, {"useinbandfec", "1"}}},
+              surround_5_1_info},
+          AudioCodecSpec{
+              {"opus", 48000, 8, {{"minptime", "10"}, {"useinbandfec", "1"}}},
+              surround_7_1_info}));
   EXPECT_EQ(std::nullopt, factory->QueryAudioEncoder({"foo", 8000, 1}));
   EXPECT_EQ(
       info,

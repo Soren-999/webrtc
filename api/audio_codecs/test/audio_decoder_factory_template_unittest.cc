@@ -291,8 +291,23 @@ TEST(AudioDecoderFactoryTemplateTest, Opus) {
   opus_info.supports_network_adaption = true;
   const SdpAudioFormat opus_format(
       {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}});
+  // Surround Opus is advertised under the canonical "opus/48000/6" (5.1) and
+  // "opus/48000/8" (7.1) formats.
+  AudioCodecInfo surround_5_1_info{48000, 6, 128000};
+  surround_5_1_info.allow_comfort_noise = false;
+  surround_5_1_info.supports_network_adaption = false;
+  const SdpAudioFormat surround_5_1_format(
+      {"opus", 48000, 6, {{"minptime", "10"}, {"useinbandfec", "1"}}});
+  AudioCodecInfo surround_7_1_info{48000, 8, 200000};
+  surround_7_1_info.allow_comfort_noise = false;
+  surround_7_1_info.supports_network_adaption = false;
+  const SdpAudioFormat surround_7_1_format(
+      {"opus", 48000, 8, {{"minptime", "10"}, {"useinbandfec", "1"}}});
   EXPECT_THAT(factory->GetSupportedDecoders(),
-              ::testing::ElementsAre(AudioCodecSpec{opus_format, opus_info}));
+              ::testing::ElementsAre(
+                  AudioCodecSpec{opus_format, opus_info},
+                  AudioCodecSpec{surround_5_1_format, surround_5_1_info},
+                  AudioCodecSpec{surround_7_1_format, surround_7_1_info}));
   EXPECT_FALSE(factory->IsSupportedDecoder({"opus", 48000, 1}));
   EXPECT_TRUE(factory->IsSupportedDecoder({"opus", 48000, 2}));
   EXPECT_EQ(nullptr, factory->Create(env, {"bar", 16000, 1}, std::nullopt));
