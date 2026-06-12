@@ -91,7 +91,8 @@ class RtcEventLogDriver {
                              const>;
 
   // Slack added after final event, in order to catch any straggling frames.
-  static constexpr TimeDelta kShutdownAdvanceTimeSlack = TimeDelta::Millis(100);
+  static constexpr TimeDelta kShutdownAdvanceTimeSlack =
+      TimeDelta::Millis(1000);
 
   RtcEventLogDriver(const Config& config,
                     const ParsedRtcEventLog* absl_nonnull parsed_log,

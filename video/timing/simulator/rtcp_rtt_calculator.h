@@ -41,6 +41,11 @@ namespace webrtc::video_timing_simulator {
 // Outgoing reports are cached for up to 1 minute before being cleaned up.
 class RtcpRttCalculator {
  public:
+  struct StreamRtt {
+    uint32_t ssrc = 0;
+    TimeDelta rtt = TimeDelta::MinusInfinity();
+  };
+
   RtcpRttCalculator();
   ~RtcpRttCalculator();
 
@@ -55,16 +60,16 @@ class RtcpRttCalculator {
                                  Timestamp now);
 
   // Processes an incoming SR and returns a list of calculated RTTs.
-  std::vector<TimeDelta> OnIncomingSenderReport(const rtcp::SenderReport& sr,
+  std::vector<StreamRtt> OnIncomingSenderReport(const rtcp::SenderReport& sr,
                                                 Timestamp now);
 
   // Processes an incoming RR and returns a list of calculated RTTs.
-  std::vector<TimeDelta> OnIncomingReceiverReport(
+  std::vector<StreamRtt> OnIncomingReceiverReport(
       const rtcp::ReceiverReport& rr,
       Timestamp now);
 
   // Processes an incoming XR and returns a list of calculated RTTs.
-  std::vector<TimeDelta> OnIncomingExtendedReports(
+  std::vector<StreamRtt> OnIncomingExtendedReports(
       const rtcp::ExtendedReports& xr,
       Timestamp now);
 
@@ -77,7 +82,7 @@ class RtcpRttCalculator {
   };
 
   // Helper to process report blocks from either SR or RR.
-  std::vector<TimeDelta> ProcessReportBlocks(
+  std::vector<StreamRtt> ProcessReportBlocks(
       const std::vector<rtcp::ReportBlock>& report_blocks,
       Timestamp now);
 
