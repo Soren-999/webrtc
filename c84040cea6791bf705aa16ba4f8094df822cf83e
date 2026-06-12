@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0f5300_72746fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-12T14:26:33Z",
+      "side": 1,
+      "message": "which leads to a more complex test which leads to more questions!",
+      "parentUuid": "ce57bfd5_9bada4ec",
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "345a5db2_f2e9cc14",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-11T08:35:03Z",
       "side": 1,
       "message": "Returning a value from a void function seems ... odd.",
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583c564c_acdf54b4",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-12T14:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345a5db2_f2e9cc14",
       "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -72,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "042b3eae_e7101d39",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-12T14:26:33Z",
+      "side": 1,
+      "message": "problem here is this needs a hop to the network thread and then wait ... but it does not have to wait for the 33rd message to increase the counter to 32. And it seems some periodic messages happen in the middle too.\n\nStill a better test.",
+      "parentUuid": "c5b4551f_39354b81",
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "175b6c8f_a2c23642",
         "filename": "pc/data_channel_integrationtest.cc",
         "patchSetId": 9
@@ -101,6 +155,24 @@
           ]
         }
       ],
+      "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d0e93d_7ad324d8",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-12T14:26:33Z",
+      "side": 1,
+      "message": "What gets pushed out of the buffer (by message 32 already, possibly earlier) is the DCEP open. Its retransmission is asserted by the SizeIs above.",
+      "parentUuid": "175b6c8f_a2c23642",
       "revId": "c84040cea6791bf705aa16ba4f8094df822cf83e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
