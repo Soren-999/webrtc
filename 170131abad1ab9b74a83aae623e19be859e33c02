@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bab8a8c_d88cbd06",
+        "filename": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-06-12T11:33:45Z",
+      "side": 1,
+      "message": "Yes, should be _sample_. I also realized that we support 4:4:4. Adjusted the change.",
+      "parentUuid": "b1ea8044_ff8d877f",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "170131abad1ab9b74a83aae623e19be859e33c02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89870c06_9c52b49a",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "170131abad1ab9b74a83aae623e19be859e33c02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378a034a_0f33ae43",
+        "filename": "modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-06-12T11:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89870c06_9c52b49a",
+      "range": {
+        "startLine": 152,
+        "startChar": 63,
+        "endLine": 152,
+        "endChar": 74
+      },
       "revId": "170131abad1ab9b74a83aae623e19be859e33c02",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
