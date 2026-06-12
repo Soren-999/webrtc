@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db254e57_9626802d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T11:42:23Z",
+      "side": 1,
+      "message": "Thanks @tommi@webrtc.org for the review, will apply suggestions!",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c2c262_c46f7520",
@@ -174,6 +191,24 @@
       "writtenOn": "2026-06-12T10:21:13Z",
       "side": 1,
       "message": "given this implementation, a proxy definition does not need to be proxied across threads (i.e. can use `BYPASS`).",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3337b1_a6d079ec",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T11:42:23Z",
+      "side": 1,
+      "message": "I think this one won\u0027t need a proxy definition at all, since it will be called only internally. Only the public api interface methods will require proxy:\nhttps://webrtc-review.googlesource.com/c/src/+/474020/11/pc/sframe_encryptor_proxy.h\n\nActually, i didnt put a proxy implementation in this CL. To keep just encryptor impl here. Should I add it as well?",
+      "parentUuid": "60aa2a36_869e2553",
       "revId": "24be570259f768ce475e56a78989f13d3b681b19",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
