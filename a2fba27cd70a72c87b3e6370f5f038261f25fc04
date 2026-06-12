@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59bc138c_85449ea8",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-06-12T12:54:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned storing absolute timestamps in the handover state. Since handover will take non-zero time, there is a risk that we will restore timestamps that are now in the past, which can trigger bugs and inconsistencies. Also, clocks are not always perfectly synced.\n\nI would prefer if we could write relative expiration times in the handover state and accept that we will let these expire slightly later than theoretically correct.",
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af71636c_c180adda",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-06-12T12:54:19Z",
+      "side": 1,
+      "message": "This should be unsigned; uint64_t",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089c69de_01f33548",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-06-12T12:54:19Z",
+      "side": 1,
+      "message": "uint16_t",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d440f719_4a8f0110",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-06-12T12:54:19Z",
+      "side": 1,
+      "message": "uint64_t",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de038bcb_5f0f14a8",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-06-12T12:54:19Z",
+      "side": 1,
+      "message": "This is written to handover state, but never restored.",
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009f2ce7_bc307306",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-06-12T12:54:19Z",
+      "side": 1,
+      "message": "I didn\u0027t even know this would compile 😊\n\nlast_cumulative_tsn_ack_ should be created from the tsn_unwrapper_ in RetransmissionQueue. How? I guess one option is to pass tsn_unwrapper_ into this method and use it here, or to unwrap it in RetransmissionQueue::RestoreFromHandoverState and pass in the UnwrappedTsn here (that\u0027s probably cleaner).",
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
