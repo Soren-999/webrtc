@@ -181,6 +181,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06ac314_d0e6c6fc",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-12T12:38:29Z",
+      "side": 1,
+      "message": "Sorry, I realize now that my suggestion doesn\u0027t make sense since you want to remove one byte from the payload section of the RTP packet and not the first byte the RTP packet itself. Just ignore my comment :).",
+      "parentUuid": "df301f4e_f4b9ab56",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37d77e86_c7f2f50a",
