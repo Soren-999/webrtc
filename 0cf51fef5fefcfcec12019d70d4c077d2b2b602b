@@ -16,6 +16,75 @@
       "message": "Not sure if rtp_depacketizer_sframe.h is in that case necessary header+source file, maybe it would be better to put CreateSframeFromRtpPacketReceived within `modules/rtp_rtcp/source/sframe_rtp_packet_received.h`?",
       "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99246c02_330d0c9f",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-12T09:45:55Z",
+      "side": 1,
+      "message": "To avoid copying you can use [`CopyOnWriteBuffer::Slize`](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/copy_on_write_buffer.h;l\u003d227;drc\u003d565bbdd51ceb39ec8e0ee251b72452499b47853e) in combination with [`RtpPacket::Parse`](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/rtp_rtcp/source/rtp_packet.h;l\u003d65;drc\u003d6d654970801937bfece8e3e89d9446dd6fc3589a) (certainly not obvious).",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d77e86_c7f2f50a",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-12T09:45:55Z",
+      "side": 1,
+      "message": "nit: This function does not create an Sframe. Maybe `SframePacketReceivedFromRtpPacketReceived` (or maybe something shorter)?",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 74
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5b3661_7789d0aa",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-06-12T09:45:55Z",
+      "side": 1,
+      "message": "This looks like a superset of `ParsesAllFlagCombinationsForKFrame`?",
+      "range": {
+        "startLine": 138,
+        "startChar": 44,
+        "endLine": 138,
+        "endChar": 73
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
