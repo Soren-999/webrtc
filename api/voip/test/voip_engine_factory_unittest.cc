@@ -47,6 +47,7 @@ TEST(VoipEngineFactoryTest, UseNoAudioProcessing) {
   VoipEngineConfig config;
   config.encoder_factory = make_ref_counted<MockAudioEncoderFactory>();
   config.decoder_factory = make_ref_counted<MockAudioDecoderFactory>();
+  config.env = CreateEnvironment(CreateTestFieldTrialsPtr());
   config.audio_device_module = test::MockAudioDeviceModule::CreateNice();
 
   auto voip_engine = CreateVoipEngine(std::move(config));
