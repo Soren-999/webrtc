@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c7f588_806e4218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4913653
+      },
+      "writtenOn": "2026-06-12T07:57:24Z",
+      "side": 1,
+      "message": "LGTM, but I don\u0027t have vote permissions.",
+      "revId": "75bace1ea0e99aeefbece7f5f3e520a8685382ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
