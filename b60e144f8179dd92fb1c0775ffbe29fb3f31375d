@@ -1,0 +1,219 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973b0b06_30d7567b",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "http://go/tott/696",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce16f627_f7abbd5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/pre-reviewer/SKILL.md",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "This skill acts as a pre-review confidence check tool for WebRTC C++\ncontributions. Use this skill to evaluate code changes for common C++\nanti-patterns, concurrency bugs, test hygiene issues, and CL description\ncompleteness.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8854f8b6_8e226ca2",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "The source is here\nhttp://go/totw/181#moving-from-the-value-of-an-abslstatusor\n\nand this advice is actually more nuanced that I remember:\nWithin WebRTC scope it is recommended for std::optional, but not for std::unique_ptr.\n\nThough the tip itself is public (https://abseil.io/tips/181) this nuance is stripped out.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abceb8cf_8cb2e32c",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "found this draft regarding this topic:\nhttp://go/totw/labs/should-i-return-std-move\n\nNot sure how common it is these day to try to move when returning (and sometimes it is helpful, for example when you move a single member variable out of a class)\n\nIn particular note this section that suggests that though this advice is correct, it is probably historical:\ngo/totw/labs/should-i-return-std-move#shouldnt-we-just-fix-the-language",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9f1d4f_82c6ca5d",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this one is about. Could be there an example?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d00452_8812da96",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "this advice looks too narrow to put into generic skill.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4320d5ff_9ad73fc7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/pre-reviewer/SKILL.md",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb26691_ac7caf14",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "I like to link this article with this advice: https://google.github.io/googletest/gmock_cook_book.html#UseOnCall\n\nIn particular that includes advice to use ON_CALL instead EXPECT_CALL for setting behaviour without setting expectations.",
+      "range": {
+        "startLine": 142,
+        "startChar": 34,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d48884d_292213de",
+        "filename": "agents/skills/pre-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:49:02Z",
+      "side": 1,
+      "message": "Can you please make this a non-local link pointing to webrtc.googlesource.com repo",
+      "range": {
+        "startLine": 172,
+        "startChar": 17,
+        "endLine": 172,
+        "endChar": 104
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08a4b22a_b252e8e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/pre-reviewer/SKILL.md",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "  - *Reference:* [WebRTC Documentation Guidelines](https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/how_to_write_documentation.md)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b60e144f8179dd92fb1c0775ffbe29fb3f31375d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
