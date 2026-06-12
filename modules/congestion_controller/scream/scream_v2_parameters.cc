@@ -66,7 +66,10 @@ ScreamV2Parameters::ScreamV2Parameters(const FieldTrialsView& trials)
       allow_large_pacing_bursts_after_congestion_time(
           "AllowLargePacingBurstsAfterCongestionTime",
           TimeDelta::Seconds(15)),
-      enable_alr("EnableAlr", true) {
+      enable_alr("EnableAlr", true),
+      alr_feedback_gap_threshold("AlrFeedbackGapThreshold",
+                                 TimeDelta::Millis(150)),
+      alr_prevent_duration_rtts("AlrPreventDurationRtts", 5) {
   ParseFieldTrial({&min_ref_window,
                    &l4s_avg_g_up,
                    &l4s_avg_g_down,
@@ -102,7 +105,9 @@ ScreamV2Parameters::ScreamV2Parameters(const FieldTrialsView& trials)
                    &pacing_factor,
                    &feedback_hold_time_avg_g,
                    &allow_large_pacing_bursts_after_congestion_time,
-                   &enable_alr},
+                   &enable_alr,
+                   &alr_feedback_gap_threshold,
+                   &alr_prevent_duration_rtts},
                   trials.Lookup("WebRTC-Bwe-ScreamV2"));
 }
 
