@@ -1,0 +1,261 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c2c262_c46f7520",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "instead of calling Detach(), either initialize the sequence checker as detached via the ctor, or, if possible, provide the correct thread/tq directly to the constructor.",
+      "fixSuggestions": [
+        {
+          "fixId": "354b5896_5eb8b2e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "          ToSframeCipherSuite(cipher_suite))),\n      sequence_checker_(SequenceChecker::Detached()) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1cc39d_edc602be",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "use the full type",
+      "fixSuggestions": [
+        {
+          "fixId": "27104393_3eaea88e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor.cc",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "  sframe::Result\u003cvoid\u003e result \u003d context_-\u003eadd_key(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b6b68f_2debcf63",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "can more error information from `result` be added to the returned RTCError object?",
+      "fixSuggestions": [
+        {
+          "fixId": "e4c25cdc_eb3a608e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "                    \"Failed to set encryption key: \" + result.error());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d44a98_186cd1a5",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "You can use RTCError::InvalidState();.\nSame for construction of RTCError elsewhere in this file.",
+      "fixSuggestions": [
+        {
+          "fixId": "1d93a2bb_d26ec886",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "    return RTCError::InternalError(\"Failed to set encryption key\");\n"
+            },
+            {
+              "path": "modules/sframe/sframe_encryptor.cc",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "    return RTCError::InvalidState(\"Sframe encryption key not set\");\n"
+            },
+            {
+              "path": "modules/sframe/sframe_encryptor.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "    return RTCError::InternalError(\"Sframe encryption failed\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60aa2a36_869e2553",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "given this implementation, a proxy definition does not need to be proxied across threads (i.e. can use `BYPASS`).",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9510d16c_bd8612ff",
+        "filename": "modules/sframe/sframe_encryptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "can you add documentation? If this can never fail (as the current implementation suggests) you could add absl non-nullness annotation.",
+      "fixSuggestions": [
+        {
+          "fixId": "c385cef1_a19a5f9a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/base/nullability.h\"\n"
+            },
+            {
+              "path": "modules/sframe/sframe_encryptor.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "  // Creates a new `SframeEncryptor`. This factory method never fails.\n  static absl::Nonnull\u003cscoped_refptr\u003cSframeEncryptor\u003e\u003e Create(\n      SframeMode mode, SframeCipherSuite cipher_suite);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fa9550_f92dee54",
+        "filename": "modules/sframe/sframe_encryptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:21:13Z",
+      "side": 1,
+      "message": "primary proxy is probably not something everyone will understand. Instead I suggest you name the specific thread that is configured as the proxy\u0027s primary thread (signaling).",
+      "fixSuggestions": [
+        {
+          "fixId": "219ac5f2_23fcde75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "  // is the media-pipeline (worker) thread reached via the signaling thread.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
