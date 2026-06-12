@@ -62,10 +62,11 @@ class ParsedRtcEventLogBuilder {
   // clock and environment! This is because the `ParsedRtcEventLogBuilder` acts
   // as the logger, which in production would happen in a different context than
   // the simulation.
+
   SimulatedClock log_clock_;
   const Environment log_env_;
-  std::unique_ptr<RtcEventLog> log_;
   std::unique_ptr<ParsedRtcEventLog> parsed_log_;
+  std::unique_ptr<RtcEventLog> log_;
 };
 
 }  // namespace webrtc::video_timing_simulator
