@@ -177,6 +177,10 @@ class OutstandingData {
   // as a breakpoint that a FORWARD-TSN shouldn't cross.
   void BeginResetStreams();
 
+  void AddHandoverState(DcSctpSocketHandoverState& state) const;
+  void RestoreFromState(const DcSctpSocketHandoverState& state,
+                        UnwrappedTSN last_cumulative_tsn_ack);
+
  private:
   // A fragmented message's DATA chunk while in the retransmission queue, and
   // its associated metadata.
@@ -193,10 +197,12 @@ class OutstandingData {
          webrtc::Timestamp time_sent,
          MaxRetransmits max_retransmissions,
          webrtc::Timestamp expires_at,
-         LifecycleId lifecycle_id)
+         LifecycleId lifecycle_id,
+         uint16_t num_retransmissions = 0)
         : message_id_(message_id),
           time_sent_(time_sent),
           max_retransmissions_(max_retransmissions),
+          num_retransmissions_(num_retransmissions),
           expires_at_(expires_at),
           lifecycle_id_(lifecycle_id),
           data_(std::move(data)) {}
@@ -207,6 +213,10 @@ class OutstandingData {
     OutgoingMessageId message_id() const { return message_id_; }
 
     webrtc::Timestamp time_sent() const { return time_sent_; }
+    webrtc::Timestamp expires_at() const { return expires_at_; }
+
+    MaxRetransmits max_retransmissions() const { return max_retransmissions_; }
+    uint16_t num_retransmissions() const { return num_retransmissions_; }
 
     const Data& data() const { return data_; }
 
