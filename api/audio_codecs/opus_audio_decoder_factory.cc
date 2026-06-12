@@ -10,47 +10,19 @@
 
 #include "api/audio_codecs/opus_audio_decoder_factory.h"
 
-#include <memory>
-#include <optional>
-#include <utility>
-#include <vector>
-
-#include "api/audio_codecs/audio_codec_pair_id.h"
-#include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
 #include "api/audio_codecs/audio_decoder_factory_template.h"
-#include "api/audio_codecs/audio_format.h"
-#include "api/audio_codecs/opus/audio_decoder_multi_channel_opus.h"
 #include "api/audio_codecs/opus/audio_decoder_opus.h"
 #include "api/scoped_refptr.h"
 
 namespace webrtc {
 
-namespace {
-
-// Modify an audio decoder to not advertise support for anything.
-template <typename T>
-struct NotAdvertised {
-  using Config = typename T::Config;
-  static std::optional<Config> SdpToConfig(const SdpAudioFormat& audio_format) {
-    return T::SdpToConfig(audio_format);
-  }
-  static void AppendSupportedDecoders(
-      std::vector<AudioCodecSpec>* /* specs */) {
-    // Don't advertise support for anything.
-  }
-  static std::unique_ptr<AudioDecoder> MakeAudioDecoder(
-      Config config,
-      std::optional<AudioCodecPairId> codec_pair_id = std::nullopt) {
-    return T::MakeAudioDecoder(std::move(config), codec_pair_id);
-  }
-};
-
-}  // namespace
-
 scoped_refptr<AudioDecoderFactory> CreateOpusAudioDecoderFactory() {
-  return CreateAudioDecoderFactory<
-      AudioDecoderOpus, NotAdvertised<AudioDecoderMultiChannelOpus>>();
+  // AudioDecoderOpus's SdpToConfig accepts both "opus" (mono/stereo) and
+  // "multiopus" (5.1/7.1) formats. AppendSupportedDecoders advertises only
+  // the mono/stereo form, preserving the previous "multiopus is decodable
+  // but not advertised" behavior.
+  return CreateAudioDecoderFactory<AudioDecoderOpus>();
 }
 
 }  // namespace webrtc

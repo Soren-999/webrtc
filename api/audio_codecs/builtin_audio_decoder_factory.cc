@@ -25,7 +25,6 @@
 #include "api/audio_codecs/g722/audio_decoder_g722.h"
 #include "api/scoped_refptr.h"
 #if WEBRTC_USE_BUILTIN_OPUS
-#include "api/audio_codecs/opus/audio_decoder_multi_channel_opus.h"
 #include "api/audio_codecs/opus/audio_decoder_opus.h"  // nogncheck
 #endif
 
@@ -54,10 +53,13 @@ struct NotAdvertised {
 }  // namespace
 
 scoped_refptr<AudioDecoderFactory> CreateBuiltinAudioDecoderFactory() {
+  // AudioDecoderOpus's SdpToConfig accepts both "opus" (mono/stereo) and
+  // "multiopus" (5.1/7.1) formats while AppendSupportedDecoders advertises
+  // only the mono/stereo form.
   return CreateAudioDecoderFactory<
 
 #if WEBRTC_USE_BUILTIN_OPUS
-      AudioDecoderOpus, NotAdvertised<AudioDecoderMultiChannelOpus>,
+      AudioDecoderOpus,
 #endif
 
       AudioDecoderG722, AudioDecoderG711, NotAdvertised<AudioDecoderL16>>();
