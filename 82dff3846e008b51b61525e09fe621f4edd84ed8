@@ -16,6 +16,23 @@
       "message": "This should be the last one. Once all of them land, we can consider flipping the flag.",
       "revId": "82dff3846e008b51b61525e09fe621f4edd84ed8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c600c6_721784ec",
+        "filename": "audio/channel_receive_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-12T10:50:56Z",
+      "side": 1,
+      "message": "```suggestion\n            {.time \u003d \u0026time_controller_, .event_log \u003d \u0026log_}),\n```",
+      "revId": "82dff3846e008b51b61525e09fe621f4edd84ed8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
