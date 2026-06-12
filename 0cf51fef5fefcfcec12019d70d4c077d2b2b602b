@@ -111,6 +111,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf28f8be_c097003f",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T12:12:23Z",
+      "side": 1,
+      "message": "Correct me if i\u0027m wrong. With slice i will be able to get zero-copy access to header.",
+      "parentUuid": "99246c02_330d0c9f",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01f48ac_a0cb3bc4",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T12:12:23Z",
+      "side": 1,
+      "message": "I\u0027m brainstorming how to do it with Slice, but didnt come up with any good idea.\nAccessing a slice is indeed a zero-copy, but i would need to build a new buffer with rtp header and payload. So it would require a two slices.\n| rtp-header | sframe-header | payload |\nSo I would need to do something like:\n```\nCopyOnWriteBuffer buffer(packet.Buffer().Slice(0, header_size));\nbuffer.AppendData(packet.Buffer().Slice(header_size + 1, payload_size - 1 + padding_size));\n```\nHere creation of buffer is indeed zero copy, but second one will trigger un-attach from original buffer, and perform a copy. Right?\n\nAlso cannot take just a payload slice, and pass it into RtpPacket::Parse, as it will also require to have a header slice to parse correctly, right?",
+      "parentUuid": "99246c02_330d0c9f",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d77e86_c7f2f50a",
         "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
         "patchSetId": 3
