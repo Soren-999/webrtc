@@ -196,6 +196,11 @@
       'shards': 2
     }
   },
+  'shards-24': {
+    'swarming': {
+      'shards': 24
+    }
+  },
   'shards-4': {
     'swarming': {
       'shards': 4
@@ -204,11 +209,6 @@
   'shards-6': {
     'swarming': {
       'shards': 6
-    }
-  },
-  'shards-8': {
-    'swarming': {
-      'shards': 8
     }
   },
   'timeout-3h': {
