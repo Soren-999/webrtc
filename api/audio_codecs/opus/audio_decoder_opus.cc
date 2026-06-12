@@ -10,10 +10,8 @@
 
 #include "api/audio_codecs/opus/audio_decoder_opus.h"
 
-#include <map>
 #include <memory>
 #include <optional>
-#include <string>
 #include <utility>
 #include <vector>
 
@@ -22,6 +20,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
+#include "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_impl.h"
 #include "modules/audio_coding/codecs/opus/audio_decoder_opus.h"
 #include "rtc_base/checks.h"
 
@@ -37,15 +36,25 @@ int GetDefaultNumChannels(const FieldTrialsView& field_trials) {
 
 std::optional<AudioDecoderOpus::Config> AudioDecoderOpus::SdpToConfig(
     const SdpAudioFormat& format) {
+  if (format.clockrate_hz != 48000) {
+    return std::nullopt;
+  }
+
+  // Multi-stream (multiopus) branch.
+  if (absl::EqualsIgnoreCase(format.name, "multiopus")) {
+    return AudioDecoderMultiChannelOpusImpl::SdpToConfig(format);
+  }
+
+  // Single-stream (opus) branch.
   if (!absl::EqualsIgnoreCase(format.name, "opus") ||
-      format.clockrate_hz != 48000 || format.num_channels != 2) {
+      format.num_channels != 2) {
     return std::nullopt;
   }
 
   Config config;
 
-  // Parse the "stereo" codec parameter. If set, it overrides the default number
-  // of channels.
+  // Parse the "stereo" codec parameter. If set, it overrides the default
+  // number of channels.
   const auto stereo_param = format.parameters.find("stereo");
   if (stereo_param != format.parameters.end()) {
     if (stereo_param->second == "0") {
@@ -81,6 +90,10 @@ std::unique_ptr<AudioDecoder> AudioDecoderOpus::MakeAudioDecoder(
   if (!config.IsOk()) {
     RTC_DCHECK_NOTREACHED();
     return nullptr;
+  }
+  if (!config.channel_mapping.empty()) {
+    return AudioDecoderMultiChannelOpusImpl::MakeAudioDecoder(
+        std::move(config));
   }
   return std::make_unique<AudioDecoderOpusImpl>(
       env.field_trials(),
