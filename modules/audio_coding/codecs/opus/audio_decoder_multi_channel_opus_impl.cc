@@ -38,7 +38,7 @@ AudioDecoderMultiChannelOpusImpl::MakeAudioDecoder(
   // allocates memory.
   OpusDecInst* dec_state = nullptr;
   const int error = WebRtcOpus_MultistreamDecoderCreate(
-      &dec_state, config.num_channels, config.num_streams,
+      &dec_state, *config.num_channels, config.num_streams,
       config.coupled_streams, config.channel_mapping.data());
   if (error != 0) {
     return nullptr;
@@ -121,7 +121,7 @@ int AudioDecoderMultiChannelOpusImpl::DecodeInternal(const uint8_t* encoded,
       WebRtcOpus_Decode(dec_state_, encoded, encoded_len, decoded, &temp_type);
   if (ret > 0)
     ret *= static_cast<int>(
-        config_.num_channels);  // Return total number of samples.
+        *config_.num_channels);  // Return total number of samples.
   *speech_type = ConvertSpeechType(temp_type);
   return ret;
 }
@@ -144,7 +144,7 @@ int AudioDecoderMultiChannelOpusImpl::DecodeRedundantInternal(
                                  &temp_type);
   if (ret > 0)
     ret *= static_cast<int>(
-        config_.num_channels);  // Return total number of samples.
+        *config_.num_channels);  // Return total number of samples.
   *speech_type = ConvertSpeechType(temp_type);
   return ret;
 }
@@ -181,7 +181,7 @@ int AudioDecoderMultiChannelOpusImpl::SampleRateHz() const {
 }
 
 size_t AudioDecoderMultiChannelOpusImpl::Channels() const {
-  return config_.num_channels;
+  return *config_.num_channels;
 }
 
 }  // namespace webrtc

@@ -69,7 +69,7 @@ constexpr int kOpusSupportedFrameLengths[] = {10, 20, 40, 60};
 
 int GetBitrateBps(const AudioEncoderMultiChannelOpusConfig& config) {
   RTC_DCHECK(config.IsOk());
-  return config.bitrate_bps;
+  return *config.bitrate_bps;
 }
 int GetMaxPlaybackRate(const SdpAudioFormat& format) {
   const auto param = GetFormatParameter<int>(format, "maxplaybackrate");
@@ -307,7 +307,7 @@ AudioEncoderMultiChannelOpusImpl::SdpToConfig(const SdpAudioFormat& format) {
 AudioCodecInfo AudioEncoderMultiChannelOpusImpl::QueryAudioEncoder(
     const AudioEncoderMultiChannelOpusConfig& config) {
   RTC_DCHECK(config.IsOk());
-  AudioCodecInfo info(48000, config.num_channels, config.bitrate_bps,
+  AudioCodecInfo info(48000, config.num_channels, *config.bitrate_bps,
                       AudioEncoderOpusConfig::kMinBitrateBps,
                       AudioEncoderOpusConfig::kMaxBitrateBps);
   info.allow_comfort_noise = false;

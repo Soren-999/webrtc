@@ -15,7 +15,6 @@ if (is_android) {
 rtc_library("audio_encoder_opus_config") {
   visibility = [ "*" ]
   sources = [
-    "audio_encoder_multi_channel_opus_config.cc",
     "audio_encoder_multi_channel_opus_config.h",
     "audio_encoder_opus_config.cc",
     "audio_encoder_opus_config.h",

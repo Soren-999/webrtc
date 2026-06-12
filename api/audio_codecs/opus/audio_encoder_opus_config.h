@@ -20,6 +20,9 @@
 
 namespace webrtc {
 
+// Unified config covering both single-stream Opus (mono/stereo) and
+// multi-stream Opus (a.k.a. multiopus, e.g. 5.1/7.1 surround).
+// `channel_mapping` empty => single-stream; non-empty => multi-stream.
 struct RTC_EXPORT AudioEncoderOpusConfig {
   static const int kDefaultLowRateComplexity;
   static constexpr int kDefaultFrameSizeMs = 20;
@@ -68,6 +71,14 @@ struct RTC_EXPORT AudioEncoderOpusConfig {
   // NOTE: This member isn't necessary, and will soon go away. See
   // https://bugs.chromium.org/p/webrtc/issues/detail?id=7847
   int payload_type = -1;
+
+  // Multi-stream only (ignored when channel_mapping is empty).
+  // Number of mono/stereo Opus streams (RFC 7845 5.1.1).
+  int num_streams = -1;
+  // Number of channel pairs coupled together; must be <= num_streams.
+  int coupled_streams = -1;
+  // Channel mapping table from input channels to encoded streams.
+  std::vector<unsigned char> channel_mapping;
 };
 
 }  // namespace webrtc
