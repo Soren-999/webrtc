@@ -18,22 +18,17 @@
 #include "api/audio_codecs/audio_codec_pair_id.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
-#include "api/audio_codecs/opus/audio_decoder_multi_channel_opus_config.h"
 #include "api/field_trials_view.h"
 #include "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_impl.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
-
-std::optional<AudioDecoderMultiChannelOpusConfig>
-AudioDecoderMultiChannelOpus::SdpToConfig(const SdpAudioFormat& format) {
-  return AudioDecoderMultiChannelOpusImpl::SdpToConfig(format);
-}
 
 void AudioDecoderMultiChannelOpus::AppendSupportedDecoders(
     std::vector<AudioCodecSpec>* specs) {
   // To get full utilization of the surround support of the Opus lib, we can
-  // mark which channel is the low frequency effects (LFE). But that is not done
-  // ATM.
+  // mark which channel is the low frequency effects (LFE). But that is not
+  // done ATM.
   {
     AudioCodecInfo surround_5_1_opus_info{48000, 6,
                                           /* default_bitrate_bps= */ 128000};
@@ -69,9 +64,14 @@ void AudioDecoderMultiChannelOpus::AppendSupportedDecoders(
 }
 
 std::unique_ptr<AudioDecoder> AudioDecoderMultiChannelOpus::MakeAudioDecoder(
-    AudioDecoderMultiChannelOpusConfig config,
+    Config config,
     std::optional<AudioCodecPairId> /*codec_pair_id*/,
-    const FieldTrialsView* /* field_trials */) {
+    const FieldTrialsView* /*field_trials*/) {
+  if (!config.IsOk() || config.channel_mapping.empty()) {
+    RTC_DCHECK_NOTREACHED();
+    return nullptr;
+  }
   return AudioDecoderMultiChannelOpusImpl::MakeAudioDecoder(std::move(config));
 }
+
 }  // namespace webrtc

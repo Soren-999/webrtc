@@ -15,11 +15,13 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/match.h"
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/audio_encoder_factory.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
 #include "api/environment/environment.h"
+#include "modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus_impl.h"
 #include "modules/audio_coding/codecs/opus/audio_encoder_opus.h"
 #include "rtc_base/checks.h"
 
@@ -27,6 +29,9 @@ namespace webrtc {
 
 std::optional<AudioEncoderOpusConfig> AudioEncoderOpus::SdpToConfig(
     const SdpAudioFormat& format) {
+  if (absl::EqualsIgnoreCase(format.name, "multiopus")) {
+    return AudioEncoderMultiChannelOpusImpl::SdpToConfig(format);
+  }
   return AudioEncoderOpusImpl::SdpToConfig(format);
 }
 
@@ -37,6 +42,9 @@ void AudioEncoderOpus::AppendSupportedEncoders(
 
 AudioCodecInfo AudioEncoderOpus::QueryAudioEncoder(
     const AudioEncoderOpusConfig& config) {
+  if (!config.channel_mapping.empty()) {
+    return AudioEncoderMultiChannelOpusImpl::QueryAudioEncoder(config);
+  }
   return AudioEncoderOpusImpl::QueryAudioEncoder(config);
 }
 
@@ -47,6 +55,10 @@ std::unique_ptr<AudioEncoder> AudioEncoderOpus::MakeAudioEncoder(
   if (!config.IsOk()) {
     RTC_DCHECK_NOTREACHED();
     return nullptr;
+  }
+  if (!config.channel_mapping.empty()) {
+    return AudioEncoderMultiChannelOpusImpl::MakeAudioEncoder(
+        std::move(config), options.payload_type);
   }
   return std::make_unique<AudioEncoderOpusImpl>(env, std::move(config),
                                                 options.payload_type);

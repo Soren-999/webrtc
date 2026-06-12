@@ -18,19 +18,33 @@
 #include "api/audio_codecs/audio_codec_pair_id.h"
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/audio_format.h"
-#include "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h"
+#include "api/audio_codecs/opus/audio_encoder_opus.h"
+#include "api/audio_codecs/opus/audio_encoder_opus_config.h"
 #include "api/field_trials_view.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
 
-// Opus encoder API for use as a template parameter to
-// CreateAudioEncoderFactory<...>().
+// Backward-compat name for AudioEncoderOpus restricted to multi-stream
+// (multiopus) formats. Encoding logic lives in AudioEncoderOpus; this
+// wrapper exists so existing factory registrations and call sites that
+// reference AudioEncoderMultiChannelOpus continue to compile.
 struct RTC_EXPORT AudioEncoderMultiChannelOpus {
-  using Config = AudioEncoderMultiChannelOpusConfig;
-  static std::optional<Config> SdpToConfig(const SdpAudioFormat& audio_format);
+  using Config = AudioEncoderOpusConfig;
+
+  static std::optional<Config> SdpToConfig(const SdpAudioFormat& format) {
+    return AudioEncoderOpus::SdpToConfig(format);
+  }
+
+  // Advertises only multiopus surround formats (5.1, 7.1).
   static void AppendSupportedEncoders(std::vector<AudioCodecSpec>* specs);
-  static AudioCodecInfo QueryAudioEncoder(const Config& config);
+
+  static AudioCodecInfo QueryAudioEncoder(const Config& config) {
+    return AudioEncoderOpus::QueryAudioEncoder(config);
+  }
+
+  // Legacy overload kept for callers that don't have an Environment.
+  // Surround configs only.
   static std::unique_ptr<AudioEncoder> MakeAudioEncoder(
       Config config,
       int payload_type,
