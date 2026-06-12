@@ -54,6 +54,7 @@
 #include "pc/simulcast_sdp_serializer.h"
 #include "rtc_base/base64.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
@@ -1914,13 +1915,13 @@ void RemoveDuplicateRidDescriptions(const std::vector<int>& payload_types,
 // If a group of alternatives is empty after removing layers, the group should
 // be removed altogether.
 SimulcastLayerList RemoveRidsFromSimulcastLayerList(
-    const std::set<std::string>& to_remove,
+    const flat_set<absl::string_view>& to_remove,
     const SimulcastLayerList& layers) {
   SimulcastLayerList result;
   for (const std::vector<SimulcastLayer>& vector : layers) {
     std::vector<SimulcastLayer> new_layers;
     for (const SimulcastLayer& layer : vector) {
-      if (to_remove.find(layer.rid) == to_remove.end()) {
+      if (!to_remove.contains(layer.rid)) {
         new_layers.push_back(layer);
       }
     }
@@ -1938,44 +1939,40 @@ SimulcastLayerList RemoveRidsFromSimulcastLayerList(
 // 2. They do not appear in the list of `valid_rids`.
 void RemoveInvalidRidsFromSimulcast(
     const std::vector<RidDescription>& valid_rids,
-    SimulcastDescription* simulcast) {
+    SimulcastDescription* absl_nonnull simulcast) {
   RTC_DCHECK(simulcast);
-  std::set<std::string> to_remove;
-  std::vector<SimulcastLayer> all_send_layers =
-      simulcast->send_layers().GetAllLayers();
+  flat_set<absl::string_view> valid_send_rids;
+  flat_set<absl::string_view> valid_recv_rids;
+  for (const RidDescription& rid : valid_rids) {
+    if (rid.direction == RidDirection::kSend) {
+      valid_send_rids.insert(rid.rid);
+    } else {
+      valid_recv_rids.insert(rid.rid);
+    }
+  }
+
   std::vector<SimulcastLayer> all_receive_layers =
       simulcast->receive_layers().GetAllLayers();
+  flat_set<absl::string_view> recv_rids;
+  recv_rids.reserve(all_receive_layers.size());
+  flat_set<absl::string_view> to_remove;
 
-  // If a rid appears in both send and receive directions, remove it from both.
-  // This algorithm runs in O(n^2) time, but for small n (as is the case with
-  // simulcast layers) it should still perform well.
-  for (const SimulcastLayer& send_layer : all_send_layers) {
-    if (absl::c_any_of(all_receive_layers,
-                       [&send_layer](const SimulcastLayer& layer) {
-                         return layer.rid == send_layer.rid;
-                       })) {
-      to_remove.insert(send_layer.rid);
-    }
-  }
-
-  // Add any rid that is not in the valid list to the remove set.
-  for (const SimulcastLayer& send_layer : all_send_layers) {
-    if (absl::c_none_of(valid_rids, [&send_layer](const RidDescription& rid) {
-          return send_layer.rid == rid.rid &&
-                 rid.direction == RidDirection::kSend;
-        })) {
-      to_remove.insert(send_layer.rid);
-    }
-  }
-
-  // Add any rid that is not in the valid list to the remove set.
+  // Collect receive RIDs, and mark invalid ones for removal.
   for (const SimulcastLayer& receive_layer : all_receive_layers) {
-    if (absl::c_none_of(valid_rids,
-                        [&receive_layer](const RidDescription& rid) {
-                          return receive_layer.rid == rid.rid &&
-                                 rid.direction == RidDirection::kReceive;
-                        })) {
+    recv_rids.insert(receive_layer.rid);
+    if (!valid_recv_rids.contains(receive_layer.rid)) {
       to_remove.insert(receive_layer.rid);
+    }
+  }
+
+  std::vector<SimulcastLayer> all_send_layers =
+      simulcast->send_layers().GetAllLayers();
+  // Mark send RIDs for removal if they are invalid, or if they also appear in
+  // the receive direction.
+  for (const SimulcastLayer& send_layer : all_send_layers) {
+    if (recv_rids.contains(send_layer.rid) ||
+        !valid_send_rids.contains(send_layer.rid)) {
+      to_remove.insert(send_layer.rid);
     }
   }
 
