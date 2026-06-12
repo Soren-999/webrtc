@@ -31,6 +31,10 @@ std::optional<RtxOsnLoggingStatus> GetRtxOsnLoggingStatus(
   // Loop over all video RTX streams, and then over packets within the streams.
   for (const ParsedRtcEventLog::LoggedRtpStreamIncoming& stream :
        parsed_log.incoming_rtp_packets_by_ssrc()) {
+    // Skip invalid SSRCs.
+    if (stream.ssrc == 0) {
+      continue;
+    }
     // Check for video.
     if (!parsed_log.incoming_video_ssrcs().contains(stream.ssrc)) {
       continue;
