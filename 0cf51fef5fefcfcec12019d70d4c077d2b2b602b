@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d49989_28a30bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:00:57Z",
+      "side": 1,
+      "message": "nice to see all the tests. lgtm from me, one question and a suggestion",
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99246c02_330d0c9f",
@@ -43,6 +60,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8533f3e1_ba726c9b",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:00:57Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: If the incoming `packet` has padding, `RtpPacket::SetPayload` will hit an `RTC_DCHECK_EQ(padding_size_, 0)` and crash.\n\nTo preserve padding and avoid the crash, you should temporarily clear the padding before updating the payload:\n\n```cpp\n  auto stripped \u003d std::make_unique\u003cRtpPacketReceived\u003e(packet);\n  const size_t padding \u003d stripped-\u003epadding_size();\n  if (padding \u003e 0) {\n    stripped-\u003eSetPadding(0);\n  }\n  stripped-\u003eSetPayload(packet.payload().subspan(SFrameDescriptor::kSize));\n  if (padding \u003e 0) {\n    stripped-\u003eSetPadding(padding);\n  }\n```\n\nHaving a test for this would also be nice.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "207e4ae3_37b58868",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  const size_t padding \u003d stripped-\u003epadding_size();\n  if (padding \u003e 0) {\n    stripped-\u003eSetPadding(0);\n  }\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  if (padding \u003e 0) {\n    stripped-\u003eSetPadding(padding);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d77e86_c7f2f50a",
         "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
         "patchSetId": 3
@@ -60,6 +128,57 @@
         "endLine": 27,
         "endChar": 74
       },
+      "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6783f303_c26baca9",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T10:00:57Z",
+      "side": 1,
+      "message": "would it make sense to return RTCErrorOr\u003cstd::unique_ptr\u003cSframeRtpPacketReceived\u003e\u003e instead of nullptr?",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a50bdb81_f650b264",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/rtc_error.h\"\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "// has had the descriptor byte stripped. Returns an RTCError if `packet` is not\n// a valid SFrame packet.\nRTCErrorOr\u003cstd::unique_ptr\u003cSframeRtpPacketReceived\u003e\u003e\nCreateSframeFromRtpPacketReceived(const RtpPacketReceived\u0026 packet);\n"
+            }
+          ]
+        }
+      ],
       "revId": "0cf51fef5fefcfcec12019d70d4c077d2b2b602b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
