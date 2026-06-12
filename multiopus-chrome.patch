@@ -1,0 +1,41 @@
+diff --git a/blink/renderer/platform/peerconnection/audio_codec_factory.cc b/blink/renderer/platform/peerconnection/audio_codec_factory.cc
+index 5770c8262c69..fac5a8af3c4f 100644
+--- a/blink/renderer/platform/peerconnection/audio_codec_factory.cc
++++ b/blink/renderer/platform/peerconnection/audio_codec_factory.cc
+@@ -15,9 +15,7 @@
+ #include "third_party/webrtc/api/audio_codecs/g711/audio_encoder_g711.h"
+ #include "third_party/webrtc/api/audio_codecs/g722/audio_decoder_g722.h"
+ #include "third_party/webrtc/api/audio_codecs/g722/audio_encoder_g722.h"
+-#include "third_party/webrtc/api/audio_codecs/opus/audio_decoder_multi_channel_opus.h"
+ #include "third_party/webrtc/api/audio_codecs/opus/audio_decoder_opus.h"
+-#include "third_party/webrtc/api/audio_codecs/opus/audio_encoder_multi_channel_opus.h"
+ #include "third_party/webrtc/api/audio_codecs/opus/audio_encoder_opus.h"
+ 
+ namespace blink {
+@@ -70,18 +68,22 @@ struct NotAdvertisedDecoder {
+ 
+ webrtc::scoped_refptr<webrtc::AudioEncoderFactory>
+ CreateWebrtcAudioEncoderFactory() {
++  // AudioEncoderOpus's SdpToConfig accepts both "opus" (mono/stereo) and
++  // "multiopus" (5.1/7.1) formats while AppendSupportedEncoders advertises
++  // only the mono/stereo form.
+   return webrtc::CreateAudioEncoderFactory<
+       webrtc::AudioEncoderOpus, webrtc::AudioEncoderG722,
+-      webrtc::AudioEncoderG711, NotAdvertisedEncoder<webrtc::AudioEncoderL16>,
+-      NotAdvertisedEncoder<webrtc::AudioEncoderMultiChannelOpus>>();
++      webrtc::AudioEncoderG711, NotAdvertisedEncoder<webrtc::AudioEncoderL16>>();
+ }
+ 
+ webrtc::scoped_refptr<webrtc::AudioDecoderFactory>
+ CreateWebrtcAudioDecoderFactory() {
++  // AudioDecoderOpus's SdpToConfig accepts both "opus" (mono/stereo) and
++  // "multiopus" (5.1/7.1) formats while AppendSupportedDecoders advertises
++  // only the mono/stereo form.
+   return webrtc::CreateAudioDecoderFactory<
+       webrtc::AudioDecoderOpus, webrtc::AudioDecoderG722,
+-      webrtc::AudioDecoderG711, NotAdvertisedDecoder<webrtc::AudioDecoderL16>,
+-      NotAdvertisedDecoder<webrtc::AudioDecoderMultiChannelOpus>>();
++      webrtc::AudioDecoderG711, NotAdvertisedDecoder<webrtc::AudioDecoderL16>>();
+ }
+ 
+ }  // namespace blink
