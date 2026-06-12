@@ -22,7 +22,6 @@
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/environment/environment_factory.h"
-#include "api/field_trials.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/units/time_delta.h"
@@ -33,6 +32,7 @@
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "test/create_test_field_trials.h"
 #include "test/time_controller/simulated_time_task_queue_controller.h"
 #include "video/timing/simulator/rtp_packet_simulator.h"
 #include "video/timing/simulator/rtt_simulator.h"
@@ -46,10 +46,9 @@ RtcEventLogDriver::RtcEventLogDriver(
     RtcEventLogDriver::StreamInterfaceFactory stream_factory)
     : config_(config),
       time_controller_(Timestamp::Zero()),
-      env_(CreateEnvironment(
-          std::make_unique<webrtc::FieldTrials>(field_trials_string),
-          time_controller_.GetClock(),
-          time_controller_.GetTaskQueueFactory())),
+      env_(CreateEnvironment(CreateTestFieldTrialsPtr(field_trials_string),
+                             time_controller_.GetClock(),
+                             time_controller_.GetTaskQueueFactory())),
       parsed_log_(*parsed_log),
       stream_factory_(std::move(stream_factory)),
       prev_log_timestamp_(std::nullopt),

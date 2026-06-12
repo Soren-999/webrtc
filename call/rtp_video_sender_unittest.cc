@@ -23,7 +23,6 @@
 #include "api/call/transport.h"
 #include "api/crypto/crypto_options.h"
 #include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
 #include "api/frame_transformer_interface.h"
 #include "api/make_ref_counted.h"
@@ -65,6 +64,7 @@
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/rate_limiter.h"
+#include "test/create_test_environment.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -181,9 +181,8 @@ class RtpVideoSenderTestFixture {
       absl::string_view field_trials = "")
       : field_trials_(CreateTestFieldTrials(field_trials)),
         time_controller_(Timestamp::Millis(1000000)),
-        env_(CreateEnvironment(&field_trials_,
-                               time_controller_.GetClock(),
-                               time_controller_.CreateTaskQueueFactory())),
+        env_(CreateTestEnvironment(
+            {.field_trials = &field_trials_, .time = &time_controller_})),
         config_(CreateVideoSendStreamConfig(&transport_,
                                             ssrcs,
                                             rtx_ssrcs,
@@ -1616,8 +1615,7 @@ TEST(RtpVideoSenderTest, PostTaskRaceDoesNotLeadToDanglingPointer) {
   NiceMock<MockRtcpIntraFrameObserver> encoder_feedback;
 
   GlobalSimulatedTimeController time_controller(Timestamp::Millis(1000000));
-  Environment env = CreateEnvironment(time_controller.GetClock(),
-                                      time_controller.CreateTaskQueueFactory());
+  Environment env = CreateTestEnvironment({.time = &time_controller});
 
   VideoSendStream::Config config(&transport);
   config.rtp.ssrcs = {kSsrc1};
