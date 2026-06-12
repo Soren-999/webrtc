@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dc7b07a_4c2bddfa",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c2c262_c46f7520",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b1cc39d_edc602be",
         "filename": "modules/sframe/sframe_encryptor.cc",
         "patchSetId": 2
@@ -90,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5780062_031b2859",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1cc39d_edc602be",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8b6b68f_2debcf63",
         "filename": "modules/sframe/sframe_encryptor.cc",
         "patchSetId": 2
@@ -119,6 +155,24 @@
           ]
         }
       ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7af595_09a145a1",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "I\u0027ve done it with builder pattern which i found in code, to avoid a case when message is nullptr to have error message like `Failed to set encryption key: `",
+      "parentUuid": "b8b6b68f_2debcf63",
       "revId": "24be570259f768ce475e56a78989f13d3b681b19",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -180,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cff39c6_bd3e2bfe",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d44a98_186cd1a5",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60aa2a36_869e2553",
         "filename": "modules/sframe/sframe_encryptor.cc",
         "patchSetId": 2
@@ -233,6 +305,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4453558_930b1bde",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "Got it",
+      "parentUuid": "3d4dff6d_4d334de5",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9510d16c_bd8612ff",
         "filename": "modules/sframe/sframe_encryptor.h",
         "patchSetId": 2
@@ -278,6 +368,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70c1d53a_91cb9ff1",
+        "filename": "modules/sframe/sframe_encryptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9510d16c_bd8612ff",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57fa9550_f92dee54",
         "filename": "modules/sframe/sframe_encryptor.h",
         "patchSetId": 2
@@ -307,6 +415,24 @@
           ]
         }
       ],
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcad79d5_58ed51a7",
+        "filename": "modules/sframe/sframe_encryptor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-12T14:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fa9550_f92dee54",
       "revId": "24be570259f768ce475e56a78989f13d3b681b19",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
