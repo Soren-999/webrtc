@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d4dff6d_4d334de5",
+        "filename": "modules/sframe/sframe_encryptor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-12T11:45:23Z",
+      "side": 1,
+      "message": "No need to add it. I just mentioned it here since there\u0027s mention of a proxy in the header file.",
+      "parentUuid": "5b3337b1_a6d079ec",
+      "revId": "24be570259f768ce475e56a78989f13d3b681b19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9510d16c_bd8612ff",
         "filename": "modules/sframe/sframe_encryptor.h",
         "patchSetId": 2
