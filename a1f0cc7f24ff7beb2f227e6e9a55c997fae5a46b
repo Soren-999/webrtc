@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e80396_28f03991",
+        "filename": "modules/audio_coding/neteq/neteq_decoder_plc_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-13T14:44:10Z",
+      "side": 1,
+      "message": "expand auto.\n```suggestion\n  FieldTrials field_trials \u003d CreateTestFieldTrials(\"\");\n```",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100c9988_684cc345",
+        "filename": "modules/audio_coding/neteq/neteq_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-13T14:44:10Z",
+      "side": 1,
+      "message": "```suggestion\n  FieldTrials field_trials \u003d CreateTestFieldTrials(\"\");\n```",
+      "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0785bb9_f4b449f0",
+        "filename": "modules/audio_device/audio_device_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-13T14:44:10Z",
+      "side": 1,
+      "message": "why disabled it on Linux (how is it related to the subject of this change?)",
+      "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
