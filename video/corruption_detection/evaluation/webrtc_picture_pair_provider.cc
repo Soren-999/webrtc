@@ -17,7 +17,7 @@
 #include <utility>
 #include <vector>
 
-#include "api/environment/environment_factory.h"
+#include "api/environment/environment.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/units/data_rate.h"
@@ -60,10 +60,11 @@ constexpr int kRtpTimestampFreq = 90'000;
 
 WebRtcEncoderDecoderPicturePairProvider::
     WebRtcEncoderDecoderPicturePairProvider(
+        const Environment& env,
         VideoCodecType type,
         std::unique_ptr<VideoEncoderFactory> encoder_factory,
         std::unique_ptr<VideoDecoderFactory> decoder_factory)
-    : env_(CreateEnvironment()),
+    : env_(env),
       type_(type),
       encoder_factory_(std::move(encoder_factory)),
       encoder_(encoder_factory_->Create(env_, GetSdpVideoFormat(type))),
