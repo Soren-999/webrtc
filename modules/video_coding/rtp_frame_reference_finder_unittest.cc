@@ -242,6 +242,36 @@ TEST_F(TestRtpFrameReferenceFinder, ClearTo) {
   EXPECT_EQ(3UL, frames_from_callback_.size());
 }
 
+// Regression test for the post-congestion video freeze (webrtc:516639936).
+//
+// cleared_to_seq_num_ is set to the last decoded frame's seq number and freezes
+// during a decode stall. After prolonged packet loss the 16-bit RTP sequence
+// number advances by more than half the range (wraps), so a fresh keyframe's
+// seq number appears \"behind\" cleared_to_seq_num_ to the AheadOf()
+// comparison. Before the fix, such keyframes were dropped, freezing video until
+// the receive seq number climbed back past cleared_to_seq_num_. A keyframe is
+// independently decodable and must never be dropped by this seq-num clear
+// check.
+TEST_F(TestRtpFrameReferenceFinder,
+       KeyFrameNotDroppedWhenSeqNumWrapsPastClearedTo) {
+  const uint16_t kClearedTo = 50000;
+  reference_finder_->ClearTo(kClearedTo);
+
+  // A delta frame genuinely behind cleared_to is still dropped:
+  // AheadOf(50000, 49900) is true (distance 100 < 32768).
+  InsertGeneric(kClearedTo - 100, kClearedTo - 99, /*keyframe=*/false);
+  EXPECT_EQ(0UL, frames_from_callback_.size());
+
+  // A fresh keyframe whose seq number has wrapped so it appears \"behind\"
+  // cleared_to: real seq 50000 + 40000 = 90000, which is 24464 as a uint16_t.
+  // AheadOf(50000, 24464) is true (distance 25536 < 32768) -- without the
+  // keyframe guard this would be dropped. It must be delivered.
+  const uint16_t kWrappedKeyframeSeq = 24464;
+  InsertGeneric(kWrappedKeyframeSeq, kWrappedKeyframeSeq + 1,
+                /*keyframe=*/true);
+  EXPECT_EQ(1UL, frames_from_callback_.size());
+}
+
 TEST_F(TestRtpFrameReferenceFinder, H264KeyFrameReferences) {
   uint16_t sn = Rand();
   InsertH264(sn, sn, true);

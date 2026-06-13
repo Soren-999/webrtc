@@ -162,8 +162,20 @@ RtpFrameReferenceFinder::~RtpFrameReferenceFinder() = default;
 
 RtpFrameReferenceFinder::ReturnVector RtpFrameReferenceFinder::ManageFrame(
     std::unique_ptr<RtpFrameObject> frame) {
-  // If we have cleared past this frame, drop it.
-  if (cleared_to_seq_num_ != -1 &&
+  // If we have cleared past this frame, drop it -- unless it is a keyframe.
+  //
+  // A keyframe is independently decodable and resets the reference chain, so it
+  // must never be discarded by the seq-num clear threshold. This matters after
+  // prolonged packet loss in an SFU topology where the sender does not back
+  // off: cleared_to_seq_num_ freezes at the last decoded frame while the 16-bit
+  // RTP sequence number keeps advancing. Once it advances more than half the
+  // range (a single wrap is enough), AheadOf() misjudges a fresh keyframe as
+  // \"already cleared\" and drops it -- before it is routed to a per-codec
+  // finder -- freezing video until the receive seq number climbs back past
+  // cleared_to_seq_num_. Letting keyframes through has no downside: the frame
+  // buffer dedups by frame id, so a genuinely-old retransmitted keyframe is
+  // ignored downstream.
+  if (cleared_to_seq_num_ != -1 && !frame->IsKey() &&
       AheadOf<uint16_t>(cleared_to_seq_num_, frame->first_seq_num())) {
     return {};
   }
