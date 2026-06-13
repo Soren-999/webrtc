@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520ed737_8c589aac",
+        "filename": "modules/audio_coding/neteq/neteq_decoder_plc_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-13T20:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e80396_28f03991",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "100c9988_684cc345",
@@ -41,6 +65,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fdc4bb_ae3bbe6c",
+        "filename": "modules/audio_coding/neteq/neteq_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-13T20:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "100c9988_684cc345",
+      "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0785bb9_f4b449f0",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-06-13T14:44:10Z",
       "side": 1,
       "message": "why disabled it on Linux (how is it related to the subject of this change?)",
+      "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854ea1af_14b291d7",
+        "filename": "modules/audio_device/audio_device_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-13T20:56:55Z",
+      "side": 1,
+      "message": "It failed (hung) during testing. Posibly due to the configuration of my cloudtop. Jetski decided that it was not important to keep it, and reading the comments, I tend to agree.\nAdded to comment.",
+      "parentUuid": "d0785bb9_f4b449f0",
       "revId": "a1f0cc7f24ff7beb2f227e6e9a55c997fae5a46b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
