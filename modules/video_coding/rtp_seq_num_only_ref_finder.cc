@@ -48,6 +48,16 @@ RtpFrameReferenceFinder::ReturnVector RtpSeqNumOnlyRefFinder::ManageFrame(
 RtpSeqNumOnlyRefFinder::FrameDecision
 RtpSeqNumOnlyRefFinder::ManageFrameInternal(RtpFrameObject* frame) {
   if (frame->IsKey()) {
+    // Remove stale GoPs that appear "ahead" of this keyframe in 16-bit space.
+    // After a large seq jump/wrap, such GoPs shadow upper_bound lookups causing
+    // delta frames to be dropped ("has no GoP") for 60-150s. webrtc:516639936.
+    for (auto it = last_seq_num_gop_.begin(); it != last_seq_num_gop_.end();) {
+      if (AheadOf<uint16_t>(it->first, frame->last_seq_num())) {
+        it = last_seq_num_gop_.erase(it);
+      } else {
+        ++it;
+      }
+    }
     last_seq_num_gop_.insert(std::make_pair(
         frame->last_seq_num(),
         std::make_pair(frame->last_seq_num(), frame->last_seq_num())));
