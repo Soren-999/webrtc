@@ -34,6 +34,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/audio_decoder_proxy_factory.h"
+#include "test/create_test_field_trials.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 
@@ -223,11 +224,13 @@ TestStatistics RunTest(int loss_cadence,
   // No callback objects.
   NetEqTest::Callbacks callbacks;
 
-  NetEqTest neteq_test(
-      config, /*decoder_factory=*/
-      make_ref_counted<test::AudioDecoderProxyFactory>(&dec),
-      /*codecs=*/decoders, /*text_log=*/nullptr, /*neteq_factory=*/nullptr,
-      /*input=*/std::move(lossy_input), std::move(output), callbacks);
+  auto field_trials = CreateTestFieldTrials("");
+  NetEqTest neteq_test(config, /*decoder_factory=*/
+                       make_ref_counted<test::AudioDecoderProxyFactory>(&dec),
+                       /*codecs=*/decoders, /*text_log=*/nullptr,
+                       /*neteq_factory=*/nullptr,
+                       /*input=*/std::move(lossy_input), std::move(output),
+                       callbacks, &field_trials);
   EXPECT_LE(kRunTimeMs, neteq_test.Run());
 
   auto lifetime_stats = neteq_test.LifetimeStats();
