@@ -39,7 +39,8 @@ std::unique_ptr<RtpFrameObject> CreateFrame(
     uint16_t seq_num_end,
     bool keyframe,
     VideoCodecType codec,
-    const RTPVideoTypeHeader& video_type_header) {
+    const RTPVideoTypeHeader& video_type_header,
+    uint32_t rtp_timestamp = 0) {
   RTPVideoHeader video_header;
   video_header.frame_type = keyframe ? VideoFrameType::kVideoFrameKey
                                      : VideoFrameType::kVideoFrameDelta;
@@ -53,7 +54,7 @@ std::unique_ptr<RtpFrameObject> CreateFrame(
       /*times_nacked=*/0,
       /*first_packet_received_time=*/std::nullopt,
       /*last_packet_received_time=*/std::nullopt,
-      /*rtp_timestamp=*/0,
+      /*rtp_timestamp=*/rtp_timestamp,
       /*ntp_time_ms=*/0,
       VideoSendTiming(),
       /*payload_type=*/0,
@@ -102,6 +103,11 @@ class TestRtpFrameReferenceFinder : public ::testing::Test {
                     RTPVideoTypeHeader());
 
     OnCompleteFrames(reference_finder_->ManageFrame(std::move(frame)));
+  }
+
+  void InsertGenericWithTimestamp(uint16_t a, uint16_t b, bool kf, uint32_t ts) {
+    OnCompleteFrames(reference_finder_->ManageFrame(
+        CreateFrame(a, b, kf, kVideoCodecGeneric, RTPVideoTypeHeader(), ts)));
   }
 
   void InsertH264(uint16_t seq_num_start, uint16_t seq_num_end, bool keyframe) {
@@ -240,6 +246,36 @@ TEST_F(TestRtpFrameReferenceFinder, ClearTo) {
 
   InsertGeneric(sn + 2, sn + 3, false);  // late, cleared past this frame.
   EXPECT_EQ(3UL, frames_from_callback_.size());
+}
+
+// Regression: timestamp hybrid prevents dropping wrapped-new frames (site 1).
+TEST_F(TestRtpFrameReferenceFinder, FrameNotDroppedWhenSeqWrapsButTimestampNewer) {
+  reference_finder_->ClearTo(50000, 1000000);
+  // Genuinely old: seq behind AND timestamp older -> dropped.
+  InsertGenericWithTimestamp(49900, 49901, true, 910000);
+  EXPECT_EQ(0UL, frames_from_callback_.size());
+  // Wrapped-new: seq appears behind but timestamp newer -> delivered.
+  InsertGenericWithTimestamp(24464, 24465, true, 1090000);
+  EXPECT_EQ(1UL, frames_from_callback_.size());
+}
+
+// Backwards-compat: seq-only ClearTo still drops.
+TEST_F(TestRtpFrameReferenceFinder, ClearToSeqNumOnlyWithoutTimestamp) {
+  reference_finder_->ClearTo(50000);
+  InsertGeneric(49900, 49901, true);
+  EXPECT_EQ(0UL, frames_from_callback_.size());
+}
+
+// Regression: stale GoP removal prevents delta drops after seq jump (site 2).
+TEST_F(TestRtpFrameReferenceFinder, DeltasNotDroppedByStaleGopAfterSeqNumJump) {
+  InsertGeneric(60000, 60000, true);
+  EXPECT_EQ(1UL, frames_from_callback_.size());
+  const uint16_t kKf = 34464;
+  InsertGeneric(kKf, kKf, true);
+  for (uint16_t i = 1; i <= 140; ++i) {
+    InsertGeneric(kKf + i, kKf + i, false);
+  }
+  EXPECT_EQ(142UL, frames_from_callback_.size());
 }
 
 TEST_F(TestRtpFrameReferenceFinder, H264KeyFrameReferences) {
