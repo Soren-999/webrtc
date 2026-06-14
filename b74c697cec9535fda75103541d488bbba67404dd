@@ -16,6 +16,23 @@
       "message": "looks like there are some merge conflicts - will you resolve those first?",
       "revId": "b74c697cec9535fda75103541d488bbba67404dd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4fec81_e158d6cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:53:11Z",
+      "side": 1,
+      "message": "Is this CL OBE?",
+      "revId": "b74c697cec9535fda75103541d488bbba67404dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
