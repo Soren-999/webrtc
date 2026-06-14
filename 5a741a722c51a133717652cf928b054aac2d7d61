@@ -1,0 +1,144 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8eddebc_3215de26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:16:18Z",
+      "side": 1,
+      "message": "Superficially, this looks like an elegant reuse of OnNegotiationNeeded. But that\u0027s not the starting point that caused ONN to be created.\n\nI\u0027d like to ship a version with something like \"generate a new description anyway; RTC_DCHECK(cache \u003d\u003d new desc)\" - ONN hasn\u0027t been used for this purpose before, so I\u0027m not sure that ONN will catch *all* the racy conditions that will cause an offer or answer to change.",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64cfa4c8_ba66a452",
+        "filename": "pc/peer_connection_signaling_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:16:18Z",
+      "side": 1,
+      "message": "Can\u0027t you do that by comparing the local_sdp strings of the two offers?",
+      "fixSuggestions": [
+        {
+          "fixId": "0b5f208b_efdb1bd0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_signaling_unittest.cc",
+              "range": {
+                "startLine": 1400,
+                "startChar": 0,
+                "endLine": 1405,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_signaling_unittest.cc",
+              "range": {
+                "startLine": 1412,
+                "startChar": 0,
+                "endLine": 1413,
+                "endChar": 0
+              },
+              "replacement": "  // Verify that the applied local description matches the last created offer.\n"
+            },
+            {
+              "path": "pc/peer_connection_signaling_unittest.cc",
+              "range": {
+                "startLine": 1419,
+                "startChar": 0,
+                "endLine": 1427,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(offer_sdp, local_sdp);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740212f8_65a6b4cd",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:16:18Z",
+      "side": 1,
+      "message": "I take it the purpose of this change is to reduce the overhead of dereferencing this_weak_ptr multiple times?",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f30731_9d961fff",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:16:18Z",
+      "side": 1,
+      "message": "Why is this check so late in the lambda?",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba7ca174_e12774ca",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:16:18Z",
+      "side": 1,
+      "message": "Is there a possibility of a race condition here where state_version_ is incremented between dispatching the CreateAnswer and accessing the copy from the lambda?",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1040f8a6_1be43988",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-14T19:16:18Z",
+      "side": 1,
+      "message": "Add a description of the purpose of these variables?",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
