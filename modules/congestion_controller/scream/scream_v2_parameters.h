@@ -150,6 +150,12 @@ struct ScreamV2Parameters {
   // Enable application-limited (ALR) state tracking.
   // In ALR, reference window can not increase, and RTT is updated slower.
   FieldTrialParameter<bool> enable_alr;
+
+  // The feedback gap threshold to trigger ALR prevention.
+  FieldTrialParameter<TimeDelta> alr_feedback_gap_threshold;
+
+  // The number of RTTs to prevent ALR after a feedback gap.
+  FieldTrialParameter<int> alr_prevent_duration_rtts;
 };
 
 }  // namespace webrtc

@@ -28,8 +28,6 @@
 
 namespace webrtc {
 
-
-
 ScreamV2::ScreamV2(const Environment& env)
     : env_(env),
       params_(env_.field_trials()),
@@ -66,8 +64,26 @@ void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
       std::max(max_data_in_flight_this_rtt_, feedback.data_in_flight);
 
   if (params_.enable_alr.Get()) {
+    TimeDelta time_since_last_feedback =
+        last_feedback_received_time_.IsFinite()
+            ? feedback.feedback_time - last_feedback_received_time_
+            : TimeDelta::PlusInfinity();
+    if (time_since_last_feedback > params_.alr_feedback_gap_threshold.Get()) {
+      // Prevent entering ALR if we haven't received feedback in some time in
+      // order to ensure delay and RTT measurements are updated quickly.
+      prevent_alr_until_ = feedback.feedback_time +
+                           params_.alr_prevent_duration_rtts.Get() *
+                               std::max(params_.virtual_rtt.Get(),
+                                        delay_based_congestion_control_.rtt());
+      max_data_in_flight_this_rtt_ = feedback.data_in_flight;
+    }
     is_application_limited_ = max_allowed_ref_window() < ref_window_;
+    if (is_application_limited_ &&
+        feedback.feedback_time < prevent_alr_until_) {
+      is_application_limited_ = false;
+    }
   }
+  last_feedback_received_time_ = feedback.feedback_time;
 
   delay_based_congestion_control_.Update(feedback, is_application_limited_);
 
