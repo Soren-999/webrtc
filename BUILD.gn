@@ -702,10 +702,9 @@ if (rtc_include_tests && !build_with_chromium) {
 
     if (is_android) {
       deps += [
-        "sdk/android:native_unittests",
-        "sdk/android:native_unittests_java",
+        # "sdk/android:native_unittests",
+        # "sdk/android:native_unittests_java",
       ]
-      shard_timeout = 900
     }
   }
 

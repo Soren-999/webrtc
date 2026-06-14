@@ -183,11 +183,6 @@
       'shards': 6,
     },
   },
-  'shards-8': {
-    'swarming': {
-      'shards': 8,
-    },
-  },
   'timeout-3h': {
     'swarming': {
       'hard_timeout': 10800,
