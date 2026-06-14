@@ -218,7 +218,9 @@ NetworkControlUpdate GoogCcNetworkController::OnProcessInterval(
   }
   bandwidth_estimation_.UpdateEstimate(msg.at_time);
   probe_controller_->SetAlrStartTime(
-      alr_detector_.GetApplicationLimitedRegionStartTime());
+      first_transport_feedback_received_
+          ? alr_detector_.GetApplicationLimitedRegionStartTime()
+          : std::nullopt);
 
   auto probes = probe_controller_->Process(msg.at_time);
   update.probe_cluster_configs.insert(update.probe_cluster_configs.end(),
