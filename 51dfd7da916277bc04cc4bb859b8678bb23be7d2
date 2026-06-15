@@ -33,6 +33,24 @@
       "message": "Hi, could I bump this so we could get it landed before it bitrots?",
       "revId": "51dfd7da916277bc04cc4bb859b8678bb23be7d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796e446c_87677f3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-06-15T06:23:01Z",
+      "side": 1,
+      "message": "Sorry, I missed this one.\n\nCan you address the merge conflict? After that I take one more pass and it can land.",
+      "parentUuid": "96ade6ae_38a134a5",
+      "revId": "51dfd7da916277bc04cc4bb859b8678bb23be7d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
