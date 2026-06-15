@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61957010_98752244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-15T11:23:45Z",
+      "side": 1,
+      "message": "do you mean having something like this?\n```\n#if RTC_DCHECK_IS_ON\nif (cache_valid) {\n  auto generated \u003d DoCreateDescription();\n  RTC_DCHECK_EQ(generated_sdp, cached_sdp);\n}\n#endif\n```",
+      "parentUuid": "d8eddebc_3215de26",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64cfa4c8_ba66a452",
@@ -75,6 +93,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "24761efb_366d5c07",
+        "filename": "pc/peer_connection_signaling_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-15T11:23:45Z",
+      "side": 1,
+      "message": "Yes, simpler. Done",
+      "parentUuid": "64cfa4c8_ba66a452",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "740212f8_65a6b4cd",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 8
@@ -86,6 +122,24 @@
       "writtenOn": "2026-06-14T19:16:18Z",
       "side": 1,
       "message": "I take it the purpose of this change is to reduce the overhead of dereferencing this_weak_ptr multiple times?",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68fd9f1_445129a0",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-15T11:23:45Z",
+      "side": 1,
+      "message": "yes - slightly helps keep the number of lines added down.",
+      "parentUuid": "740212f8_65a6b4cd",
       "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -107,6 +161,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbc937a_df797bf9",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-15T11:23:45Z",
+      "side": 1,
+      "message": "needs to be below the check for whether the `handler`/`this_weak_ptr` pointer is null or not.",
+      "parentUuid": "82f30731_9d961fff",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7ca174_e12774ca",
@@ -124,6 +196,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "886e53ef_a8c79039",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-15T11:23:45Z",
+      "side": 1,
+      "message": "no that\u0027s safe. Here\u0027s the breakdown:\n\n* In terms of threading, everything runs on the signaling thread.\n* When DoCreateAnswer is called, it captures the current state_version_ by value.\n* If the PeerConnection state changes before the callback runs, state_version_ is\n  incremented.\n* When the callback runs, it assigns last_created_answer_version_ \u003d state_version\n  (the captured old value).\n* Since last_created_answer_version_ is now less than the current state_version_,\n  the cached answer is correctly marked as stale, which is the intended behavior.",
+      "parentUuid": "ba7ca174_e12774ca",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1040f8a6_1be43988",
@@ -137,6 +227,24 @@
       "writtenOn": "2026-06-14T19:16:18Z",
       "side": 1,
       "message": "Add a description of the purpose of these variables?",
+      "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9529b54_a4d2e3b9",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-15T11:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1040f8a6_1be43988",
       "revId": "5a741a722c51a133717652cf928b054aac2d7d61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
