@@ -793,5 +793,166 @@ TEST(ScreamControllerTest, ReportsIsBandwidthLimitedEvenIfTargetRateClamped) {
   EXPECT_TRUE(alr_detected);
 }
 
+TEST(ScreamControllerTest, AlrStuckWhenFeedbackHoldTimeDecreasesAtLowRtt) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  // Disable periodic padding so it doesn't automatically kick in and prevent
+  // ALR.
+  Environment env = CreateTestEnvironment(
+      {.field_trials = "WebRTC-Bwe-ScreamV2/PaddingDuration:0s/",
+       .time = &clock});
+  NetworkControllerConfig config(env);
+  config.constraints.starting_rate = DataRate::KilobitsPerSec(2000);
+  config.constraints.min_data_rate = DataRate::KilobitsPerSec(100);
+  config.constraints.max_data_rate = DataRate::KilobitsPerSec(5000);
+  ScreamNetworkController scream_controller(config);
+
+  NetworkControlUpdate update = scream_controller.OnNetworkAvailability(
+      {.at_time = clock.CurrentTime(), .network_available = true});
+  ASSERT_TRUE(update.target_rate.has_value());
+  EXPECT_TRUE(update.target_rate->is_bandwidth_limited);
+  EXPECT_EQ(update.target_rate->target_rate, DataRate::KilobitsPerSec(2000));
+
+  CcFeedbackGenerator::Config fb_config;
+  // Queue delay of 10ms gives a one-way delay of 10ms, hence 20ms RTT.
+  fb_config.network_config.queue_delay_ms = 10;
+  fb_config.network_config.link_capacity = DataRate::KilobitsPerSec(5000);
+  fb_config.time_between_feedback = TimeDelta::Millis(50);
+  CcFeedbackGenerator feedback_generator(std::move(fb_config));
+
+  // Warm up to build up data in flight so that we are not application limited.
+  // We send at full capacity so that feedback_hold_time_ is updated to 50ms.
+  DataRate target_rate = DataRate::KilobitsPerSec(2000);
+  for (int i = 0; i < 20; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator.ProcessUntilNextFeedback(
+            target_rate, clock,
+            [&](SentPacket packet) { scream_controller.OnSentPacket(packet); });
+    update = scream_controller.OnTransportPacketsFeedback(feedback);
+    if (update.target_rate.has_value()) {
+      target_rate = update.target_rate->target_rate;
+      EXPECT_TRUE(update.target_rate->is_bandwidth_limited);
+    }
+  }
+
+  // Ensure we enter ALR by sending below capacity.
+  bool alr_detected = false;
+  for (int i = 0; i < 50; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator.ProcessUntilNextFeedback(
+            DataRate::KilobitsPerSec(100), clock,
+            [&](SentPacket packet) { scream_controller.OnSentPacket(packet); });
+    update = scream_controller.OnTransportPacketsFeedback(feedback);
+    if (update.target_rate.has_value()) {
+      target_rate = update.target_rate->target_rate;
+      if (!update.target_rate->is_bandwidth_limited) {
+        alr_detected = true;
+        break;
+      }
+    }
+  }
+  EXPECT_TRUE(alr_detected);
+
+  // Now receive feedback every 25ms and send at the target rate (simulating
+  // BWE probes / active sending).
+  // Notice that BWE does not increase to the target (5000 kbps) or recover
+  // and remains stuck in ALR.
+  feedback_generator.SetTimeBetweenFeedback(TimeDelta::Millis(25));
+
+  for (int i = 0; i < 50; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator.ProcessUntilNextFeedback(
+            target_rate, clock,
+            [&](SentPacket packet) { scream_controller.OnSentPacket(packet); });
+    update = scream_controller.OnTransportPacketsFeedback(feedback);
+    if (update.target_rate.has_value()) {
+      target_rate = update.target_rate->target_rate;
+      EXPECT_FALSE(update.target_rate->is_bandwidth_limited);
+    }
+  }
+
+  EXPECT_LT(target_rate, DataRate::KilobitsPerSec(5000));
+}
+
+TEST(ScreamControllerTest, AlrRecoversDuringPeriodicPadding) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  // Set periodic padding to trigger after 1.0s in ALR.
+  Environment env = CreateTestEnvironment(
+      {.field_trials = "WebRTC-Bwe-ScreamV2/PeriodicPadding:1.0s/",
+       .time = &clock});
+  NetworkControllerConfig config(env);
+  config.constraints.starting_rate = DataRate::KilobitsPerSec(2000);
+  config.constraints.min_data_rate = DataRate::KilobitsPerSec(100);
+  config.constraints.max_data_rate = DataRate::KilobitsPerSec(5000);
+  ScreamNetworkController scream_controller(config);
+
+  NetworkControlUpdate update = scream_controller.OnNetworkAvailability(
+      {.at_time = clock.CurrentTime(), .network_available = true});
+  ASSERT_TRUE(update.target_rate.has_value());
+  EXPECT_TRUE(update.target_rate->is_bandwidth_limited);
+  EXPECT_EQ(update.target_rate->target_rate, DataRate::KilobitsPerSec(2000));
+
+  CcFeedbackGenerator::Config fb_config;
+  // Queue delay of 10ms gives a one-way delay of 10ms, hence 20ms RTT.
+  fb_config.network_config.queue_delay_ms = 10;
+  fb_config.network_config.link_capacity = DataRate::KilobitsPerSec(5000);
+  fb_config.time_between_feedback = TimeDelta::Millis(50);
+  CcFeedbackGenerator feedback_generator(std::move(fb_config));
+
+  // Warm up to build up data in flight so that we are not application limited.
+  DataRate target_rate = DataRate::KilobitsPerSec(2000);
+  for (int i = 0; i < 20; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator.ProcessUntilNextFeedback(
+            target_rate, clock,
+            [&](SentPacket packet) { scream_controller.OnSentPacket(packet); });
+    update = scream_controller.OnTransportPacketsFeedback(feedback);
+    if (update.target_rate.has_value()) {
+      target_rate = update.target_rate->target_rate;
+      EXPECT_TRUE(update.target_rate->is_bandwidth_limited);
+    }
+  }
+
+  // Ensure we enter ALR by sending below capacity.
+  bool alr_detected = false;
+  for (int i = 0; i < 50; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator.ProcessUntilNextFeedback(
+            DataRate::KilobitsPerSec(100), clock,
+            [&](SentPacket packet) { scream_controller.OnSentPacket(packet); });
+    update = scream_controller.OnTransportPacketsFeedback(feedback);
+    if (update.target_rate.has_value()) {
+      target_rate = update.target_rate->target_rate;
+      if (!update.target_rate->is_bandwidth_limited) {
+        alr_detected = true;
+        break;
+      }
+    }
+  }
+  EXPECT_TRUE(alr_detected);
+
+  // Now receive feedback every 25ms and run for enough iterations to trigger
+  // periodic padding (0.5s = 20 iterations). Notice that BWE successfully
+  // recovers from ALR and ramps up to the target (5000 kbps).
+  feedback_generator.SetTimeBetweenFeedback(TimeDelta::Millis(25));
+
+  bool alr_recovered = false;
+  for (int i = 0; i < 150; ++i) {
+    TransportPacketsFeedback feedback =
+        feedback_generator.ProcessUntilNextFeedback(
+            target_rate, clock,
+            [&](SentPacket packet) { scream_controller.OnSentPacket(packet); });
+    update = scream_controller.OnTransportPacketsFeedback(feedback);
+    if (update.target_rate.has_value()) {
+      target_rate = update.target_rate->target_rate;
+      if (update.target_rate->is_bandwidth_limited) {
+        alr_recovered = true;
+      }
+    }
+  }
+
+  EXPECT_TRUE(alr_recovered);
+  EXPECT_GE(target_rate, DataRate::KilobitsPerSec(4500));
+}
+
 }  // namespace
 }  // namespace webrtc

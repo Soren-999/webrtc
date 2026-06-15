@@ -66,6 +66,10 @@ class CcFeedbackGenerator {
 
   static int CountCeMarks(const TransportPacketsFeedback& feedback);
 
+  void SetTimeBetweenFeedback(TimeDelta time_between_feedback) {
+    time_between_feedback_ = time_between_feedback;
+  }
+
  private:
   std::optional<SentPacket> MaybeSendPackets(Timestamp time,
                                              DataRate send_rate);
@@ -73,7 +77,7 @@ class CcFeedbackGenerator {
   std::optional<TransportPacketsFeedback> MaybeSendFeedback(Timestamp time);
 
   const DataSize packet_size_;
-  const TimeDelta time_between_feedback_;
+  TimeDelta time_between_feedback_;
   const TimeDelta one_way_delay_;
   const bool send_as_ect1_;
   SimulatedNetwork network_;

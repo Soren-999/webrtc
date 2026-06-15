@@ -139,7 +139,9 @@ NetworkControlUpdate ScreamNetworkController::OnRoundTripTimeUpdate(
 
 NetworkControlUpdate ScreamNetworkController::OnSentPacket(SentPacket msg) {
   scream_->OnPacketSent(msg.data_in_flight);
-  if (msg.data_in_flight > scream_->max_data_in_flight() ||
+  bool is_bandwidth_limited = !scream_->is_application_limited();
+  if (is_bandwidth_limited != reported_is_bandwidth_limited_ ||
+      msg.data_in_flight > scream_->max_data_in_flight() ||
       scream_->delay_based_congestion_control().IsQueueDelayDetected()) {
     return CreateUpdate(msg.send_time);
   }
@@ -250,6 +252,11 @@ std::optional<PacerConfig> ScreamNetworkController::MaybeCreatePacerConfig(
   } else if (now < padding_interval_end_time_) {
     // Stop padding immediately if a congestion event occurred recently.
     padding_interval_end_time_ = now;
+  }
+
+  if (now < padding_interval_end_time_ || now < initial_bwe_probe_end_time_) {
+    scream_->PreventAlrUntil(
+        std::max(padding_interval_end_time_, initial_bwe_probe_end_time_));
   }
 
   DataRate padding_rate = DataRate::Zero();

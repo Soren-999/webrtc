@@ -56,6 +56,10 @@ void ScreamV2::OnPacketSent(DataSize data_in_flight) {
       std::max(max_data_in_flight_this_rtt_, data_in_flight);
 }
 
+void ScreamV2::PreventAlrUntil(Timestamp until) {
+  prevent_alr_until_ = std::max(prevent_alr_until_, until);
+}
+
 void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
   ScreamFeedback feedback = ParseScreamFeedback(msg);
   if (feedback.num_received_packets == 0) {
