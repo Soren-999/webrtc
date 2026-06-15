@@ -252,6 +252,11 @@ std::optional<PacerConfig> ScreamNetworkController::MaybeCreatePacerConfig(
     padding_interval_end_time_ = now;
   }
 
+  if (now < padding_interval_end_time_ || now < initial_bwe_probe_end_time_) {
+    scream_->PreventAlrUntil(
+        std::max(padding_interval_end_time_, initial_bwe_probe_end_time_));
+  }
+
   DataRate padding_rate = DataRate::Zero();
   if (allow_padding) {
     // Padding is allowed.
