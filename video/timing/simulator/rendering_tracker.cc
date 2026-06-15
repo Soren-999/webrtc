@@ -85,7 +85,6 @@ RenderingTracker::RenderingTracker(const Environment& env,
   RTC_DCHECK(config.render_delay.IsFinite());
   // Setup.
   ResetVideoStreamBufferControllerObserverStats();
-  video_timing_->set_render_delay(config_.render_delay);
   video_stream_buffer_controller_.StartNextDecode(/*keyframe_required=*/true);
 }
 
@@ -115,6 +114,11 @@ void RenderingTracker::OnAssembledFrame(
                         << " (simulated_ts=" << env_.clock().CurrentTime()
                         << ")";
   }
+}
+
+void RenderingTracker::UpdateMaxRtt(TimeDelta max_rtt) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  video_stream_buffer_controller_.UpdateRtt(max_rtt.ms());
 }
 
 void RenderingTracker::OnEncodedFrame(
@@ -158,7 +162,10 @@ void RenderingTracker::OnEncodedFrame(
 
 void RenderingTracker::OnDecodableFrameTimeout(TimeDelta wait_time) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  RTC_LOG(LS_WARNING) << "VideoStreamBufferController timed out after wait_ms="
+  // Log as verbose because this timeout will periodically trigger when the
+  // stream has been deregistered. Unfortunately there is no log event for the
+  // deregistration, so the simulator will keep expecting packets forever.
+  RTC_LOG(LS_VERBOSE) << "VideoStreamBufferController timed out after wait_ms="
                       << wait_time << " on ssrc=" << config_.ssrc
                       << " (simulated_ts=" << env_.clock().CurrentTime() << ")";
   // TODO: b/423646186 - Consider adding this as a callback event.

@@ -417,6 +417,10 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
     static const int kAudioJitterBufferMaxPackets = 200;
     // ICE connection receiving timeout for aggressive configuration.
     static const int kAggressiveIceConnectionReceivingTimeout = 1000;
+    // Maximum number of certificates allowed in the configuration.
+    // Capped at 1000 which still provides ample headroom for interoperability
+    // of multiple key algorithms.
+    static const int kMaxCertificates = 1000;
 
     ////////////////////////////////////////////////////////////////////////
     // The below few fields mirror the standard RTCConfiguration dictionary:
@@ -694,6 +698,10 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
     // of the DcSctpOptions struct.
     int max_sctp_streams = kMaxSctpStreams;
 
+    // https://www.ietf.org/archive/id/draft-hancke-tsvwg-snap-00.html
+    // Option for origin trial / rollout.
+    bool enable_sctp_snap = false;
+
     //
     // Don't forget to update operator== if adding something.
     //
@@ -938,9 +946,10 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
   //
   // TODO(hbos): Deprecate and remove this when third parties have migrated to
   // the spec-compliant GetStats() API. https://crbug.com/822696
-  virtual bool GetStats(StatsObserver* observer,
-                        MediaStreamTrackInterface* track,  // Optional
-                        StatsOutputLevel level) = 0;
+  [[deprecated]] virtual bool GetStats(
+      StatsObserver* observer,
+      MediaStreamTrackInterface* track,  // Optional
+      StatsOutputLevel level) = 0;
   // The spec-compliant GetStats() API. This correspond to the promise-based
   // version of getStats() in JavaScript. Implementation status is described in
   // api/stats/rtcstats_objects.h. For more details on stats, see spec:
@@ -1516,7 +1525,7 @@ class RTC_EXPORT PeerConnectionFactoryInterface : public RefCountInterface {
     // Sets the maximum supported protocol version. The highest version
     // supported by both ends will be used for the connection, i.e. if one
     // party supports DTLS 1.0 and the other DTLS 1.2, DTLS 1.0 will be used.
-    SSLProtocolVersion ssl_max_version = SSL_PROTOCOL_DTLS_12;
+    SSLProtocolVersion ssl_max_version = SSL_PROTOCOL_DTLS_13;
   };
 
   // Set the options to be used for subsequently created PeerConnections.
@@ -1543,7 +1552,10 @@ class RTC_EXPORT PeerConnectionFactoryInterface : public RefCountInterface {
       const std::string& stream_id) = 0;
 
   // Creates an AudioSourceInterface.
-  // `options` decides audio processing settings.
+  // The `options` specified here are elevated and applied globally at the media
+  // engine level to configure global audio processing settings (like APM
+  // options for AEC, AGC, and NS). These options persist reliably across stream
+  // lifecycles.
   virtual scoped_refptr<AudioSourceInterface> CreateAudioSource(
       const AudioOptions& options) = 0;
 

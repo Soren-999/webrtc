@@ -37,6 +37,7 @@
 #include "api/rtp_sender_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/sframe/sframe_encryptor_interface.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video_codecs/video_encoder_factory.h"
@@ -45,7 +46,10 @@
 #include "media/base/media_channel.h"
 #include "pc/dtmf_sender.h"
 #include "pc/legacy_stats_collector_interface.h"
+#include "pc/scoped_operations_batcher.h"
+#include "pc/simulcast_description.h"
 #include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/system/plan_b_only.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -66,7 +70,10 @@ class RtpSenderInternal : public RtpSenderInterface {
   // If `ssrc` is 0, this indiates that the sender should disconnect from the
   // underlying transport (this occurs if the sender isn't seen in a local
   // description).
-  virtual void SetSsrc(uint32_t ssrc) = 0;
+  PLAN_B_ONLY virtual void SetSsrc(uint32_t ssrc) = 0;
+
+  [[nodiscard]] virtual ScopedOperationsBatcher::BatchTaskWithFinalizer
+  SetSsrcTask(uint32_t ssrc) = 0;
 
   virtual void set_stream_ids(const std::vector<std::string>& stream_ids) = 0;
   virtual void set_init_send_encodings(
@@ -85,10 +92,12 @@ class RtpSenderInternal : public RtpSenderInterface {
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
-  virtual RtpParameters GetParametersInternal() const = 0;
-  virtual void SetParametersInternal(const RtpParameters& parameters,
-                                     SetParametersCallback,
-                                     bool blocking) = 0;
+  virtual RtpParameters GetParametersInternal(bool may_use_cache,
+                                              bool with_all_layers) const = 0;
+  virtual RTCError SetParametersInternal(const RtpParameters& parameters,
+                                         SetParametersCallback,
+                                         bool blocking) = 0;
+  virtual void SetCachedParameters(std::optional<RtpParameters> parameters) = 0;
 
   // GetParameters and SetParameters will remove deactivated simulcast layers
   // and restore them on SetParameters. This is probably a Bad Idea, but we
@@ -113,6 +122,7 @@ class RtpSenderInternal : public RtpSenderInterface {
   virtual std::vector<Codec> GetSendCodecs() const = 0;
 
   virtual void NotifyFirstPacketSent() = 0;
+  virtual void OnParametersChanged() = 0;
 };
 
 // Shared implementation for RtpSenderInternal interface.
@@ -147,20 +157,28 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
-  RtpParameters GetParametersInternal() const override;
-  void SetParametersInternal(const RtpParameters& parameters,
-                             SetParametersCallback callback = nullptr,
-                             bool blocking = true) override;
+  RtpParameters GetParametersInternal(
+      bool may_use_cache = true,
+      bool with_all_layers = false) const override;
+  RTCError SetParametersInternal(const RtpParameters& parameters,
+                                 SetParametersCallback callback = nullptr,
+                                 bool blocking = true) override;
+  void SetCachedParameters(std::optional<RtpParameters> parameters) override;
   RTCError CheckSetParameters(const RtpParameters& parameters);
   RtpParameters GetParametersInternalWithAllLayers() const override;
   RTCError SetParametersInternalWithAllLayers(
       const RtpParameters& parameters) override;
+  std::optional<RTCError> ValidateAndMaybeUpdateInitParameters(
+      const RtpParameters& parameters) RTC_RUN_ON(signaling_thread_);
 
   // Used to set the SSRC of the sender, once a local description has been set.
   // If `ssrc` is 0, this indiates that the sender should disconnect from the
   // underlying transport (this occurs if the sender isn't seen in a local
   // description).
-  void SetSsrc(uint32_t ssrc) override;
+  PLAN_B_ONLY void SetSsrc(uint32_t ssrc) override;
+  ScopedOperationsBatcher::BatchTaskWithFinalizer SetSsrcTask(
+      uint32_t ssrc) override;
+
   uint32_t ssrc() const override {
     RTC_DCHECK_RUN_ON(signaling_thread_);
     return ssrc_;
@@ -217,8 +235,15 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  RTCErrorOr<scoped_refptr<SframeEncryptorInterface>>
+  CreateSframeEncryptorOrError(const SframeEncryptorInit& options) override;
+
   void SetEncoderSelector(
       std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>
+          encoder_selector) override;
+
+  void SetEncoderSelector(
+      scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>
           encoder_selector) override;
 
   void SetEncoderSelectorOnChannel();
@@ -229,9 +254,15 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   std::vector<Codec> GetSendCodecs() const override { return send_codecs_; }
 
   void NotifyFirstPacketSent() override;
+  void OnParametersChanged() override;
   void SetObserver(RtpSenderObserverInterface* observer) override;
 
  protected:
+  void InvalidateCache() {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    cached_parameters_.reset();
+  }
+
   // If `set_streams_observer` is not null, it is invoked when SetStreams()
   // is called. `set_streams_observer` is not owned by this object. If not
   // null, it must be valid at least until this sender becomes stopped.
@@ -241,7 +272,11 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
                 absl::string_view id,
                 MediaType media_type,
                 SetStreamsObserver* set_streams_observer,
-                MediaSendChannelInterface* media_channel);
+                absl::AnyInvocable<RTCError()> enable_sframe_at_owner,
+                MediaSendChannelInterface* media_channel,
+                std::vector<std::string> stream_ids,
+                std::vector<RtpEncodingParameters> init_send_encodings,
+                std::vector<Codec> send_codecs);
 
   // TODO(bugs.webrtc.org/8694): Since SSRC == 0 is technically valid, figure
   // out some other way to test if we have a valid SSRC.
@@ -256,8 +291,6 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // Disable sending on the media channel.
   virtual void ClearSend() = 0;
   virtual void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) = 0;
-  RTCError CheckCodecParameters(const RtpParameters& parameters)
-      RTC_RUN_ON(worker_thread_);
 
   // Template method pattern to allow subclasses to add custom behavior for
   // when tracks are attached, detached, and for adding tracks to statistics.
@@ -265,6 +298,11 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   virtual void DetachTrack() RTC_RUN_ON(signaling_thread_) {}
   virtual void AddTrackToStats() RTC_RUN_ON(signaling_thread_) {}
   virtual void RemoveTrackFromStats() RTC_RUN_ON(signaling_thread_) {}
+
+  // Special case for downstream code that calls into this code with a
+  // configuration where the signaling, worker and network threads are all
+  // configured to be the same thread.
+  RTCError SetParametersInternalWorkaround(const RtpParameters& parameters);
 
   const Environment env_;
   TaskQueueBase* const signaling_thread_;
@@ -279,6 +317,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   std::vector<std::string> stream_ids_;
   RtpParameters init_parameters_;
+  mutable std::optional<RtpParameters> cached_parameters_
+      RTC_GUARDED_BY(signaling_thread_);
   std::vector<Codec> send_codecs_;
 
   // TODO(tommi): Several member variables in this class (ssrc_, stopped_, etc)
@@ -310,12 +350,14 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   bool sent_first_packet_ = false;
 
   scoped_refptr<FrameTransformerInterface> frame_transformer_;
-  // Guard with RTC_GUARDED_BY(worker_thread_) after refactoring.
-  std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>
+  scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>
       encoder_selector_;
 
   scoped_refptr<PendingTaskSafetyFlag> worker_safety_;
   ScopedTaskSafety signaling_safety_;
+
+  absl::AnyInvocable<RTCError()> enable_sframe_at_owner_
+      RTC_GUARDED_BY(signaling_thread_);
 };
 
 // LocalAudioSinkAdapter receives data callback as a sink to the local
@@ -374,7 +416,12 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
       absl::string_view id,
       LegacyStatsCollectorInterface* stats,
       SetStreamsObserver* set_streams_observer,
-      MediaSendChannelInterface* media_channel);
+      absl::AnyInvocable<RTCError()> enable_sframe_at_owner,
+      MediaSendChannelInterface* media_channel,
+      std::vector<std::string> stream_ids = {},
+      std::vector<RtpEncodingParameters> init_send_encodings =
+          std::vector<RtpEncodingParameters>(1),
+      std::vector<Codec> send_codecs = {});
   ~AudioRtpSender() override;
 
   // DtmfSenderProvider implementation.
@@ -398,7 +445,11 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
                  absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
                  SetStreamsObserver* set_streams_observer,
-                 MediaSendChannelInterface* media_channel);
+                 absl::AnyInvocable<RTCError()> enable_sframe_at_owner,
+                 MediaSendChannelInterface* media_channel,
+                 std::vector<std::string> stream_ids,
+                 std::vector<RtpEncodingParameters> init_send_encodings,
+                 std::vector<Codec> send_codecs);
 
   void SetSend() override;
   void ClearSend() override;
@@ -438,13 +489,22 @@ class VideoRtpSender : public RtpSenderBase {
   // If `set_streams_observer` is not null, it is invoked when SetStreams()
   // is called. `set_streams_observer` is not owned by this object. If not
   // null, it must be valid at least until this sender becomes stopped.
+  // `initial_simulcast_layers` filters the initial encodings by RID and sets
+  // their active state. Works with `simulcast_rejected` to determine the final
+  // set of layers.
   static scoped_refptr<VideoRtpSender> Create(
       const Environment& env,
       Thread* signaling_thread,
       Thread* worker_thread,
       absl::string_view id,
       SetStreamsObserver* set_streams_observer,
-      MediaSendChannelInterface* media_channel);
+      absl::AnyInvocable<RTCError()> enable_sframe_at_owner,
+      MediaSendChannelInterface* media_channel,
+      const std::vector<RtpEncodingParameters>& init_send_encodings,
+      bool simulcast_rejected,
+      const std::vector<SimulcastLayer>& initial_simulcast_layers,
+      std::vector<std::string> stream_ids = {},
+      std::vector<Codec> send_codecs = {});
   ~VideoRtpSender() override;
 
   // ObserverInterface implementation
@@ -463,7 +523,13 @@ class VideoRtpSender : public RtpSenderBase {
                  Thread* worker_thread,
                  absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
-                 MediaSendChannelInterface* media_channel);
+                 absl::AnyInvocable<RTCError()> enable_sframe_at_owner,
+                 MediaSendChannelInterface* media_channel,
+                 const std::vector<RtpEncodingParameters>& init_send_encodings,
+                 bool simulcast_rejected,
+                 const std::vector<SimulcastLayer>& initial_simulcast_layers,
+                 std::vector<std::string> stream_ids,
+                 std::vector<Codec> send_codecs);
 
   void SetSend() override;
   void ClearSend() override;

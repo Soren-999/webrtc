@@ -15,10 +15,10 @@
 #include <map>
 #include <optional>
 #include <set>
+#include <span>
 #include <utility>
 #include <vector>
 
-#include "api/array_view.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "net/dcsctp/common/internal_types.h"
@@ -141,8 +141,11 @@ void OutstandingData::AckChunk(AckInfo& ack_info,
 
 OutstandingData::AckInfo OutstandingData::HandleSack(
     UnwrappedTSN cumulative_tsn_ack,
-    webrtc::ArrayView<const SackChunk::GapAckBlock> gap_ack_blocks,
+    std::span<const SackChunk::GapAckBlock> gap_ack_blocks,
     bool is_in_fast_recovery) {
+  bool cumulative_tsn_ack_advanced =
+      cumulative_tsn_ack > last_cumulative_tsn_ack_;
+
   OutstandingData::AckInfo ack_info(cumulative_tsn_ack);
   // Erase all items up to cumulative_tsn_ack.
   RemoveAcked(cumulative_tsn_ack, ack_info);
@@ -152,7 +155,7 @@ OutstandingData::AckInfo OutstandingData::HandleSack(
 
   // NACK and possibly mark for retransmit chunks that weren't acked.
   NackBetweenAckBlocks(cumulative_tsn_ack, gap_ack_blocks, is_in_fast_recovery,
-                       ack_info);
+                       cumulative_tsn_ack_advanced, ack_info);
 
   RTC_DCHECK(IsConsistent());
   return ack_info;
@@ -202,7 +205,7 @@ void OutstandingData::RemoveAcked(UnwrappedTSN cumulative_tsn_ack,
 
 void OutstandingData::AckGapBlocks(
     UnwrappedTSN cumulative_tsn_ack,
-    webrtc::ArrayView<const SackChunk::GapAckBlock> gap_ack_blocks,
+    std::span<const SackChunk::GapAckBlock> gap_ack_blocks,
     AckInfo& ack_info) {
   // Mark all non-gaps as ACKED (but they can't be removed) as (from RFC)
   // "SCTP considers the information carried in the Gap Ack Blocks in the
@@ -223,8 +226,9 @@ void OutstandingData::AckGapBlocks(
 
 void OutstandingData::NackBetweenAckBlocks(
     UnwrappedTSN cumulative_tsn_ack,
-    webrtc::ArrayView<const SackChunk::GapAckBlock> gap_ack_blocks,
+    std::span<const SackChunk::GapAckBlock> gap_ack_blocks,
     bool is_in_fast_recovery,
+    bool cumulative_tsn_acked_advanced,
     OutstandingData::AckInfo& ack_info) {
   // Mark everything between the blocks as NACKED/TO_BE_RETRANSMITTED.
   // https://tools.ietf.org/html/rfc4960#section-7.2.4
@@ -237,7 +241,7 @@ void OutstandingData::NackBetweenAckBlocks(
   // in-flight and between gaps should be nacked. This means that SCTP relies on
   // the T3-RTX-timer to re-send packets otherwise.
   UnwrappedTSN max_tsn_to_nack = ack_info.highest_tsn_acked;
-  if (is_in_fast_recovery && cumulative_tsn_ack > last_cumulative_tsn_ack_) {
+  if (is_in_fast_recovery && cumulative_tsn_acked_advanced) {
     // https://tools.ietf.org/html/rfc4960#section-7.2.4
     // "If an endpoint is in Fast Recovery and a SACK arrives that advances
     // the Cumulative TSN Ack Point, the miss indications are incremented for
@@ -252,7 +256,8 @@ void OutstandingData::NackBetweenAckBlocks(
     UnwrappedTSN cur_block_first_acked =
         UnwrappedTSN::AddTo(cumulative_tsn_ack, block.start);
     for (UnwrappedTSN tsn = prev_block_last_acked.next_value();
-         tsn < cur_block_first_acked && tsn <= max_tsn_to_nack;
+         tsn < cur_block_first_acked && tsn <= max_tsn_to_nack &&
+         tsn < next_tsn();
          tsn = tsn.next_value()) {
       ack_info.has_packet_loss |=
           NackItem(tsn, /*retransmit_now=*/false,
@@ -271,13 +276,21 @@ bool OutstandingData::NackItem(UnwrappedTSN tsn,
                                bool retransmit_now,
                                bool do_fast_retransmit) {
   Item& item = GetItem(tsn);
-  if (item.is_outstanding()) {
+  // Ignore NACKs for chunks that have already been acknowledged.
+  if (item.is_acked()) {
+    return false;
+  }
+  bool was_outstanding = item.is_outstanding();
+
+  Item::NackAction action = item.Nack(retransmit_now);
+
+  if (was_outstanding && !item.is_outstanding()) {
     unacked_payload_bytes_ -= item.data().size();
     unacked_packet_bytes_ -= GetSerializedChunkSize(item.data());
     --unacked_items_;
   }
 
-  switch (item.Nack(retransmit_now)) {
+  switch (action) {
     case Item::NackAction::kNothing:
       return false;
     case Item::NackAction::kRetransmit:
@@ -335,7 +348,13 @@ void OutstandingData::AbandonAllFor(const Item& item) {
         to_be_fast_retransmitted_.erase(tsn);
         to_be_retransmitted_.erase(tsn);
       }
+      bool was_outstanding = other.is_outstanding();
       other.Abandon();
+      if (was_outstanding) {
+        unacked_payload_bytes_ -= other.data().size();
+        unacked_packet_bytes_ -= GetSerializedChunkSize(other.data());
+        --unacked_items_;
+      }
     }
   }
 }
@@ -517,10 +536,12 @@ OutstandingData::GetChunkStatesForTesting() const {
       state = State::kToBeRetransmitted;
     } else if (item.is_acked()) {
       state = State::kAcked;
+    } else if (item.is_nacked()) {
+      state = State::kNacked;
     } else if (item.is_outstanding()) {
       state = State::kInFlight;
     } else {
-      state = State::kNacked;
+      RTC_CHECK_NOTREACHED();
     }
 
     states.emplace_back(tsn.Wrap(), state);
@@ -598,5 +619,69 @@ void OutstandingData::ResetSequenceNumbers(UnwrappedTSN last_cumulative_tsn) {
 
 void OutstandingData::BeginResetStreams() {
   stream_reset_breakpoint_tsns_.insert(next_tsn());
+}
+
+void OutstandingData::AddHandoverState(DcSctpSocketHandoverState& state,
+                                       webrtc::Timestamp now) const {
+  UnwrappedTSN tsn = last_cumulative_tsn_ack_;
+  for (const Item& item : outstanding_data_) {
+    tsn.Increment();
+    DcSctpSocketHandoverState::OutstandingData msg;
+    msg.tsn = tsn.value();
+    msg.mid = item.data().mid.value();
+    msg.stream_id = item.data().stream_id.value();
+    msg.ssn = item.data().ssn.value();
+    msg.fsn = item.data().fsn.value();
+    msg.ppid = item.data().ppid.value();
+    msg.payload.assign(item.data().payload.begin(), item.data().payload.end());
+    msg.expires_in_ms =
+        item.expires_at().IsInfinite()
+            ? -1
+            : std::max(int64_t{0}, (item.expires_at() - now).ms());
+    msg.max_retransmissions = item.max_retransmissions().value();
+    msg.is_beginning = item.data().is_beginning.value();
+    msg.is_end = item.data().is_end.value();
+    msg.is_unordered = item.data().is_unordered.value();
+    msg.lifecycle_id = item.lifecycle_id().value();
+    msg.time_since_sent_ms =
+        std::max(int64_t{0}, (now - item.time_sent()).ms());
+    msg.retransmission_count = item.num_retransmissions();
+    msg.acked = item.is_acked();
+    msg.message_id = item.message_id().value();
+    state.tx.outstanding_data.push_back(msg);
+  }
+}
+
+void OutstandingData::RestoreFromState(const DcSctpSocketHandoverState& state,
+                                       webrtc::Timestamp now,
+                                       UnwrappedTSN last_cumulative_tsn_ack) {
+  last_cumulative_tsn_ack_ = last_cumulative_tsn_ack;
+  outstanding_data_.clear();
+  unacked_payload_bytes_ = 0;
+  unacked_packet_bytes_ = 0;
+  unacked_items_ = 0;
+
+  for (const auto& msg : state.tx.outstanding_data) {
+    Data data(StreamID(msg.stream_id), SSN(msg.ssn), MID(msg.mid), FSN(msg.fsn),
+              PPID(msg.ppid), msg.payload, Data::IsBeginning(msg.is_beginning),
+              Data::IsEnd(msg.is_end), IsUnordered(msg.is_unordered));
+    size_t chunk_size = GetSerializedChunkSize(data);
+    if (!msg.acked) {
+      unacked_payload_bytes_ += data.size();
+      unacked_packet_bytes_ += chunk_size;
+      ++unacked_items_;
+    }
+    Item& item = outstanding_data_.emplace_back(
+        OutgoingMessageId(msg.message_id), std::move(data),
+        now - webrtc::TimeDelta::Millis(msg.time_since_sent_ms),
+        MaxRetransmits(msg.max_retransmissions),
+        msg.expires_in_ms == -1
+            ? Timestamp::PlusInfinity()
+            : now + webrtc::TimeDelta::Millis(msg.expires_in_ms),
+        LifecycleId(msg.lifecycle_id), msg.retransmission_count);
+    if (msg.acked) {
+      item.Ack();
+    }
+  }
 }
 }  // namespace dcsctp

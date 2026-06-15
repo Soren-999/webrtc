@@ -104,6 +104,7 @@ if (is_android) {
       ":generated_metrics_jni_java",
       ":libjingle_peerconnection_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -137,18 +138,21 @@ if (is_android) {
     ]
 
     deps = [
+      ":dav1d_av1_jni",
       ":internal_jni",
       ":libjingle_peerconnection_jni",
       ":libjingle_peerconnection_metrics_default_jni",
       ":native_api_jni",
       ":video_egl_jni",
-      "../../pc:libjingle_peerconnection",
       "../../rtc_base:checks",
       "../../rtc_base:logging",
       "../../rtc_base:ssl_adapter",
       "//third_party/jni_zero",
     ]
     output_extension = "so"
+
+    # All APKs that use this shared library must depend on this list of targets
+    java_targets = [ ":libjingle_peerconnection_metrics_default_java" ]
   }
 
   #######################
@@ -157,7 +161,8 @@ if (is_android) {
 
   # Core targets.
 
-  # TODO(sakal): Extract files from this target to releveant subtargets, video, audio etc.
+  # TODO(sakal): Extract files from this target to relevant subtargets, video,
+  # audio etc.
   rtc_android_library("base_java") {
     visibility = [ "*" ]
     sources = [
@@ -172,6 +177,7 @@ if (is_android) {
       "src/java/org/webrtc/RefCountDelegate.java",
       "src/java/org/webrtc/RtcError.java",
       "src/java/org/webrtc/RtcException.java",
+      "src/java/org/webrtc/UsedReflectively.java",
       "src/java/org/webrtc/WebRtcClassLoader.java",
     ]
 
@@ -183,6 +189,7 @@ if (is_android) {
       ":generated_rtcerror_jni_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -192,6 +199,7 @@ if (is_android) {
     deps = [
       ":generated_environment_jni_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -272,11 +280,13 @@ if (is_android) {
 
     deps = [
       ":base_java",
+      ":environment_java",
       ":generated_video_egl_jni_java",
       ":generated_video_jni_java",
       ":video_api_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -347,6 +357,7 @@ if (is_android) {
       ":environment_java",
       ":generated_base_jni_java",
       ":generated_peerconnection_jni_java",
+      ":generated_video_jni_java",
 
       #TODO(bugs.webrtc.org/7452): Make injection mandatory and remove this dep.
       ":java_audio_device_module_java",
@@ -356,6 +367,7 @@ if (is_android) {
       ":video_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
     srcjar_deps = [
       "//api:priority_enums",
@@ -443,10 +455,12 @@ if (is_android) {
 
     deps = [
       ":base_java",
+      ":generated_video_jni_java",
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -471,6 +485,7 @@ if (is_android) {
       ":generated_java_audio_jni_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -484,6 +499,7 @@ if (is_android) {
     deps = [
       ":audio_api_java",
       ":generated_builtin_audio_codecs_jni_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -526,6 +542,7 @@ if (is_android) {
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -541,6 +558,7 @@ if (is_android) {
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -553,6 +571,7 @@ if (is_android) {
       ":video_api_java",
       ":video_java",
       "../../rtc_base:base_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -562,6 +581,7 @@ if (is_android) {
     deps = [
       ":generated_dav1d_jni_java",
       ":video_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 
@@ -582,6 +602,7 @@ if (is_android) {
       ":video_java",
       "../../rtc_base:base_java",
       "//third_party/androidx:androidx_annotation_annotation_java",
+      "//third_party/jni_zero:jni_zero_java",
     ]
   }
 }
@@ -617,6 +638,7 @@ if (current_os == "linux" || is_android) {
       "../../api:scoped_refptr",
       "../../api:sequence_checker",
       "../../api/audio:audio_processing",
+      "../../api/environment",
       "../../api/task_queue:pending_task_safety_flag",
       "../../rtc_base:checks",
       "../../rtc_base:ip_address",
@@ -700,14 +722,14 @@ if (current_os == "linux" || is_android) {
       "src/jni/yuv_helper.cc",
     ]
 
+    allow_poison = [ "environment_construction" ]
     deps = [
       ":base_jni",
+      ":environment_jni",
       ":generated_video_jni",
       ":internal_jni",
       ":native_api_jni",
       ":videoframe_jni",
-      "../../api:array_view",
-      "../../api:libjingle_peerconnection_api",
       "../../api:make_ref_counted",
       "../../api:media_stream_interface",
       "../../api:scoped_refptr",
@@ -741,6 +763,7 @@ if (current_os == "linux" || is_android) {
       "../../rtc_base:timestamp_aligner",
       "../../rtc_base:timeutils",
       "../../rtc_base/synchronization:mutex",
+      "../../system_wrappers",
       "//third_party/abseil-cpp/absl/memory",
       "//third_party/jni_zero",
       "//third_party/libyuv",
@@ -760,8 +783,8 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("peerconnection_jni") {
     # Do not depend on this target externally unless you absolute have to. It is
-    # made public because we don't have a proper NDK yet. Header APIs here are not
-    # considered public and are subject to change.
+    # made public because we don't have a proper NDK yet. Header APIs here are
+    # not considered public and are subject to change.
     visibility = [ "*" ]
     allow_poison = [ "environment_construction" ]
 
@@ -831,23 +854,30 @@ if (current_os == "linux" || is_android) {
       "../../api:audio_options_api",
       "../../api:candidate",
       "../../api:create_modular_peer_connection_factory",
+      "../../api:data_channel_interface",
       "../../api:dtmf_sender_interface",
       "../../api:enable_media",
       "../../api:fec_controller_api",
       "../../api:jsep",
-      "../../api:libjingle_peerconnection_api",
+      "../../api:legacy_stats_types",
       "../../api:make_ref_counted",
       "../../api:media_stream_interface",
       "../../api:network_state_predictor_api",
+      "../../api:peer_connection_interface",
       "../../api:priority",
       "../../api:refcountedbase",
       "../../api:rtc_error",
       "../../api:rtc_event_log_output_file",
       "../../api:rtc_stats_api",
+      "../../api:rtp_header_extension_id",
       "../../api:rtp_parameters",
+      "../../api:rtp_receiver_interface",
       "../../api:rtp_sender_interface",
       "../../api:rtp_transceiver_direction",
+      "../../api:rtp_transceiver_interface",
       "../../api:scoped_refptr",
+      "../../api:set_local_description_observer_interface",
+      "../../api:set_remote_description_observer_interface",
       "../../api:turn_customizer",
       "../../api/audio:audio_device",
       "../../api/audio:audio_frame_processor",
@@ -859,6 +889,7 @@ if (current_os == "linux" || is_android) {
       "../../api/crypto:options",
       "../../api/environment",
       "../../api/environment:deprecated_global_field_trials",
+      "../../api/environment:environment_factory",
       "../../api/neteq:neteq_api",
       "../../api/rtc_event_log",
       "../../api/rtc_event_log:rtc_event_log_factory",
@@ -891,7 +922,6 @@ if (current_os == "linux" || is_android) {
       "../../rtc_base:stringutils",
       "../../rtc_base:threading",
       "../../rtc_base/system:plan_b_only",
-      "../../stats:rtc_stats",
       "//third_party/abseil-cpp/absl/memory",
       "//third_party/abseil-cpp/absl/strings",
       "//third_party/jni_zero",
@@ -930,7 +960,10 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("default_video_codec_factory_jni") {
     visibility = [ "*" ]
-    allow_poison = [ "software_video_codecs" ]
+    allow_poison = [
+      "software_video_codecs",
+      "environment_construction",
+    ]
     deps = [
       ":swcodecs_jni",
       ":video_jni",
@@ -939,7 +972,10 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("libvpx_vp8_jni") {
     visibility = [ "*" ]
-    allow_poison = [ "software_video_codecs" ]
+    allow_poison = [
+      "software_video_codecs",
+      "environment_construction",
+    ]
     sources = [ "src/jni/vp8_codec.cc" ]
     deps = [
       ":base_jni",
@@ -953,7 +989,10 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("libvpx_vp9_jni") {
     visibility = [ "*" ]
-    allow_poison = [ "software_video_codecs" ]
+    allow_poison = [
+      "software_video_codecs",
+      "environment_construction",
+    ]
     sources = [ "src/jni/vp9_codec.cc" ]
     deps = [
       ":base_jni",
@@ -967,7 +1006,10 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("libaom_av1_encoder_jni") {
     visibility = [ "*" ]
-    allow_poison = [ "software_video_codecs" ]
+    allow_poison = [
+      "software_video_codecs",
+      "environment_construction",
+    ]
     sources = [ "src/jni/libaom_av1_encoder.cc" ]
     deps = [
       ":base_jni",
@@ -981,7 +1023,10 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("dav1d_av1_jni") {
     visibility = [ "*" ]
-    allow_poison = [ "software_video_codecs" ]
+    allow_poison = [
+      "software_video_codecs",
+      "environment_construction",
+    ]
     sources = [ "src/jni/dav1d_codec.cc" ]
     deps = [
       ":base_jni",
@@ -993,7 +1038,10 @@ if (current_os == "linux" || is_android) {
 
   rtc_library("swcodecs_jni") {
     visibility = [ "*" ]
-    allow_poison = [ "software_video_codecs" ]
+    allow_poison = [
+      "software_video_codecs",
+      "environment_construction",
+    ]
     sources = [
       "src/jni/software_video_decoder_factory.cc",
       "src/jni/software_video_encoder_factory.cc",
@@ -1019,8 +1067,8 @@ if (current_os == "linux" || is_android) {
 
   # Core targets.
 
-  # JNI helpers that are also needed from internal JNI code. Cannot depend on any
-  # other JNI targets than internal_jni.
+  # JNI helpers that are also needed from internal JNI code. Cannot depend on
+  # any other JNI targets than internal_jni.
   rtc_library("native_api_jni") {
     visibility = [ "*" ]
     sources = [
@@ -1042,7 +1090,6 @@ if (current_os == "linux" || is_android) {
       ":generated_external_classes_jni",
       ":generated_native_api_jni",
       ":internal_jni",
-      "../../api:array_view",
       "../../api:sequence_checker",
       "../../rtc_base:checks",
       "//third_party/abseil-cpp/absl/strings:string_view",
@@ -1101,7 +1148,10 @@ if (current_os == "linux" || is_android) {
   # objects.
   rtc_library("native_api_codecs") {
     visibility = [ "*" ]
-    allow_poison = [ "audio_codecs" ]  # TODO(bugs.webrtc.org/8396): Remove.
+    allow_poison = [
+      "audio_codecs",  # TODO(bugs.webrtc.org/8396): Remove.
+      "environment_construction",
+    ]
     sources = [
       "native_api/codecs/wrapper.cc",
       "native_api/codecs/wrapper.h",
@@ -1144,8 +1194,9 @@ if (current_os == "linux" || is_android) {
       ":base_jni",
       ":peerconnection_jni",
       "../../api:jsep",
-      "../../api:libjingle_peerconnection_api",
+      "../../api:peer_connection_interface",
       "../../api:scoped_refptr",
+      "../../api/environment",
       "../../api/video_codecs:video_codecs_api",
       "../../rtc_base:socket_factory",
       "../../rtc_base:threading",
@@ -1173,7 +1224,10 @@ if (current_os == "linux" || is_android) {
   # video interfaces from their Java equivalents.
   rtc_library("native_api_video") {
     visibility = [ "*" ]
-    allow_poison = [ "audio_codecs" ]  # TODO(bugs.webrtc.org/8396): Remove.
+    allow_poison = [
+      "audio_codecs",  # TODO(bugs.webrtc.org/8396): Remove.
+      "environment_construction",
+    ]
     sources = [
       "native_api/video/video_source.cc",
       "native_api/video/video_source.h",
@@ -1184,15 +1238,16 @@ if (current_os == "linux" || is_android) {
       ":native_api_jni",
       ":video_jni",
       ":videoframe_jni",
-      "../../api:libjingle_peerconnection_api",
       "../../api:make_ref_counted",
       "../../api:media_stream_interface",
       "../../api:scoped_refptr",
+      "../../api/environment",
       "../../api/video:recordable_encoded_frame",
       "../../api/video:video_frame",
       "../../api/video:video_rtp_headers",
       "../../rtc_base:refcount",
       "../../rtc_base:threading",
+      "//third_party/abseil-cpp/absl/base:core_headers",
       "//third_party/jni_zero",
     ]
   }
@@ -1340,7 +1395,6 @@ if (current_os == "linux" || is_android) {
       deps = [
         ":audio_device_module_base",
         ":base_jni",
-        "../../api:array_view",
         "../../api:sequence_checker",
         "../../api/task_queue",
         "../../modules/audio_device",
@@ -1369,7 +1423,6 @@ if (current_os == "linux" || is_android) {
     deps = [
       ":audio_device_module_base",
       ":base_jni",
-      "../../api:array_view",
       "../../api:refcountedbase",
       "../../api:scoped_refptr",
       "../../api:sequence_checker",
@@ -1633,6 +1686,10 @@ if (is_android) {
         "instrumentationtests/src/org/webrtc/YuvHelperTest.java",
       ]
 
+      srcjar_deps = [
+        ":libjingle_peerconnection_instrumentationtests_so__jni_registration",
+      ]
+
       data = [ "../../sdk/android/instrumentationtests/src/org/webrtc/capturetestvideo.y4m" ]
 
       deps = [
@@ -1665,46 +1722,47 @@ if (is_android) {
         "../../sdk/android:libjingle_peerconnection_instrumentationtests_so",
       ]
     }
-  }
 
-  rtc_shared_library("libjingle_peerconnection_instrumentationtests_so") {
-    testonly = true
-    sources = [ "src/jni/jni_onload.cc" ]
+    rtc_shared_library("libjingle_peerconnection_instrumentationtests_so") {
+      testonly = true
+      sources = [ "src/jni/jni_onload.cc" ]
 
-    suppressed_configs += [ "//build/config/android:hide_all_but_jni_onload" ]
-    configs += [ "//build/config/android:hide_all_but_jni" ]
+      suppressed_configs += [ "//build/config/android:hide_all_but_jni_onload" ]
+      configs += [ "//build/config/android:hide_all_but_jni" ]
 
-    deps = [
-      ":instrumentationtests_jni",
-      ":internal_jni",
-      ":libjingle_peerconnection_jni",
-      ":libjingle_peerconnection_metrics_default_jni",
-      ":native_api_jni",
-      "../../pc:libjingle_peerconnection",
-      "../../rtc_base:checks",
-      "../../rtc_base:logging",
-      "../../rtc_base:ssl_adapter",
-    ]
-    output_extension = "so"
-  }
+      deps = [
+        ":instrumentationtests_jni",
+        ":internal_jni",
+        ":libjingle_peerconnection_jni",
+        ":libjingle_peerconnection_metrics_default_jni",
+        ":native_api_jni",
+        "../../rtc_base:checks",
+        "../../rtc_base:logging",
+        "../../rtc_base:ssl_adapter",
+      ]
+      output_extension = "so"
 
-  rtc_library("instrumentationtests_jni") {
-    testonly = true
-    sources = [
-      "instrumentationtests/loggable_test.cc",
-      "instrumentationtests/video_frame_buffer_test.cc",
-    ]
+      java_targets = [ ":android_instrumentation_test_apk" ]
+    }
 
-    deps = [
-      ":base_jni",
-      ":native_api_jni",
-      ":videoframe_jni",
-      "../../api:scoped_refptr",
-      "../../api/video:video_frame",
-      "../../rtc_base:checks",
-      "../../rtc_base:logging",
-      "//third_party/jni_zero",
-    ]
+    rtc_library("instrumentationtests_jni") {
+      testonly = true
+      sources = [
+        "instrumentationtests/loggable_test.cc",
+        "instrumentationtests/video_frame_buffer_test.cc",
+      ]
+
+      deps = [
+        ":base_jni",
+        ":native_api_jni",
+        ":videoframe_jni",
+        "../../api:scoped_refptr",
+        "../../api/video:video_frame",
+        "../../rtc_base:checks",
+        "../../rtc_base:logging",
+        "//third_party/jni_zero",
+      ]
+    }
   }
 
   rtc_library("native_test_jni_onload") {
@@ -1755,13 +1813,15 @@ if (is_android) {
       ":native_api_stacktrace",
       ":native_api_video",
       ":opensles_audio_device_module",
+      ":peerconnection_jni",
       ":video_jni",
       "../../api:create_modular_peer_connection_factory",
       "../../api:enable_media_with_defaults",
       "../../api:field_trials",
       "../../api:field_trials_view",
-      "../../api:libjingle_peerconnection_api",
+      "../../api:make_ref_counted",
       "../../api:media_stream_interface",
+      "../../api:peer_connection_interface",
       "../../api:scoped_refptr",
       "../../api/audio:audio_device",
       "../../api/environment",
@@ -1779,20 +1839,24 @@ if (is_android) {
       "../../modules/audio_device",
       "../../modules/audio_device:mock_audio_device",
       "../../modules/utility",
-      "../../pc:libjingle_peerconnection",
+      "../../modules/video_coding:video_codec_interface",
       "../../rtc_base:checks",
       "../../rtc_base:ip_address",
       "../../rtc_base:logging",
       "../../rtc_base:network_constants",
+      "../../rtc_base:null_socket_server",
       "../../rtc_base:platform_thread",
       "../../rtc_base:rtc_event",
+      "../../rtc_base:socket_server",
       "../../rtc_base:stringutils",
       "../../rtc_base:threading",
       "../../rtc_base:timeutils",
       "../../rtc_base/synchronization:mutex",
       "../../rtc_base/system:inline",
+      "../../test:create_test_environment",
       "../../test:create_test_field_trials",
       "../../test:fileutils",
+      "../../test:run_loop",
       "../../test:test_support",
       "../../testing/gtest",
       "//third_party/abseil-cpp/absl/memory",
