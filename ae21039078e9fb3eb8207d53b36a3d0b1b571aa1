@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe110bf_ac7e7645",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-15T18:34:34Z",
+      "side": 1,
+      "message": "Didn\u0027t know there was a way to both deprecate your implicit constructor and have an explicit one, but Gemini knew about one....",
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
