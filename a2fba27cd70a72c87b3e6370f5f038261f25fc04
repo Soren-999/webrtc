@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d198379_b85a075d",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Added a relative timestamp",
+      "parentUuid": "59bc138c_85449ea8",
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af71636c_c180adda",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-06-12T12:54:19Z",
       "side": 1,
       "message": "This should be unsigned; uint64_t",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649b5be6_2bab0f74",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af71636c_c180adda",
       "range": {
         "startLine": 59,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d35f7c_abc8a63b",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089c69de_01f33548",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d440f719_4a8f0110",
@@ -77,6 +143,54 @@
       "writtenOn": "2026-06-12T12:54:19Z",
       "side": 1,
       "message": "uint64_t",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e854717_fefff877",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d440f719_4a8f0110",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fed3466_3f905e9c",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d440f719_4a8f0110",
       "range": {
         "startLine": 84,
         "startChar": 4,
@@ -104,6 +218,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e673878_172c4d53",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de038bcb_5f0f14a8",
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "009f2ce7_bc307306",
@@ -117,6 +249,24 @@
       "writtenOn": "2026-06-12T12:54:19Z",
       "side": 1,
       "message": "I didn\u0027t even know this would compile 😊\n\nlast_cumulative_tsn_ack_ should be created from the tsn_unwrapper_ in RetransmissionQueue. How? I guess one option is to pass tsn_unwrapper_ into this method and use it here, or to unwrap it in RetransmissionQueue::RestoreFromHandoverState and pass in the UnwrappedTsn here (that\u0027s probably cleaner).",
+      "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca8ae49_fdbebbc0",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-06-15T18:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "009f2ce7_bc307306",
       "revId": "a2fba27cd70a72c87b3e6370f5f038261f25fc04",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
