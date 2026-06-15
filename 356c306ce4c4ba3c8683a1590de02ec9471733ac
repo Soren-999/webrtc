@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137d2d8a_aa71ab82",
+        "filename": "modules/congestion_controller/goog_cc/goog_cc_network_control.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-06-15T07:12:49Z",
+      "side": 1,
+      "message": "Why do we want to avoid ALR probing before first feedback? Maybe add a comment if this is important.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 40
+      },
+      "revId": "356c306ce4c4ba3c8683a1590de02ec9471733ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d32815_792df687",
+        "filename": "video/video_send_stream_tests.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-06-15T07:12:49Z",
+      "side": 1,
+      "message": "Remove empty namespace?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "356c306ce4c4ba3c8683a1590de02ec9471733ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
