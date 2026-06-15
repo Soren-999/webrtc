@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3084ad0_8b9b5e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-15T08:11:10Z",
+      "side": 1,
+      "message": "The main problem is that `VideoReceiveStreamInterface::Config::Rtp::rtx_ssrc` is not an optional, meaning that `0` is the sentinel value for `unset`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/call/video_receive_stream.h;l\u003d248;drc\u003d4a369267cbda6cb3dc9858f90eb8dd9b61317111\n\nEven unset values are recorded in the log parser however: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/logging/rtc_event_log/rtc_event_log_parser.cc;l\u003d1298;drc\u003d4a369267cbda6cb3dc9858f90eb8dd9b61317111\n\nMaybe we should filter there as well? +terelius",
+      "revId": "ed5d0db7749aeffe96936a84a0e54967da3d9ffe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
