@@ -125,6 +125,7 @@ class RetransmissionQueueTest : public testing::Test {
         on_clear_retransmission_counter_.AsStdFunction(), *timer_, options_,
         /*supports_partial_reliability=*/true,
         /*use_message_interleaving=*/false);
+    timer_->Stop();
     queue2->RestoreFromState(state);
     return queue2;
   }
@@ -1653,6 +1654,26 @@ TEST_F(RetransmissionQueueTest, UpdatesRwndFromSackAndUnackedPayloadBytes) {
               ElementsAre(Pair(TSN(12), State::kAcked)));
 
   EXPECT_EQ(queue.rwnd(), 2000u);
+}
+
+TEST_F(RetransmissionQueueTest, HandoverIncludesOutstandingData) {
+  options_.enable_handover_with_outstanding_data = true;
+  RetransmissionQueue queue = CreateQueue();
+  EXPECT_CALL(producer_, Produce)
+      .WillOnce(CreateChunk(OutgoingMessageId(0)))
+      .WillRepeatedly([](Timestamp, size_t) { return std::nullopt; });
+
+  EXPECT_THAT(GetSentPacketTSNs(queue), SizeIs(1));
+
+  DcSctpSocketHandoverState state;
+  queue.AddHandoverState(state);
+
+  EXPECT_THAT(state.tx.outstanding_data, SizeIs(1));
+
+  std::unique_ptr<RetransmissionQueue> handedover_queue =
+      CreateQueueByHandover(queue);
+
+  EXPECT_EQ(handedover_queue->unacked_items(), 1u);
 }
 
 }  // namespace
