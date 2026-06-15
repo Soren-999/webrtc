@@ -42,6 +42,7 @@ class ScreamV2 {
   void SetTargetBitrateConstraints(DataRate min, DataRate max, DataRate start);
 
   void OnPacketSent(DataSize data_in_flight);
+  void PreventAlrUntil(Timestamp until);
   void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg);
 
   DataRate target_rate() const {
@@ -180,6 +181,7 @@ class ScreamV2 {
   // support. This is done by checking if max_allowed_ref_window() <
   // ref_window_.
   bool is_application_limited_ = false;
+  Timestamp prevent_alr_until_ = Timestamp::MinusInfinity();
 };
 
 }  // namespace webrtc

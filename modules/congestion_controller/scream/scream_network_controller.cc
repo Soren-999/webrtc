@@ -236,7 +236,16 @@ std::optional<PacerConfig> ScreamNetworkController::MaybeCreatePacerConfig(
   if (params_.time_between_periodic_padding.Get().IsFinite() &&
       now - scream_->last_reference_window_decrease_time() >
           params_.allow_padding_after_last_congestion_time) {
-    if (now < padding_interval_end_time_) {
+    if (padding_interval_end_time_.IsInfinite()) {
+      if (params_.time_between_periodic_padding.Get() <
+          TimeDelta::Seconds(10)) {
+        padding_interval_end_time_ =
+            now + params_.periodic_padding_duration.Get();
+        allow_padding = true;
+      } else {
+        padding_interval_end_time_ = now;
+      }
+    } else if (now < padding_interval_end_time_) {
       // We are currently inside an active padding duration.
       allow_padding = true;
     } else if (now - padding_interval_end_time_ >=
@@ -250,6 +259,11 @@ std::optional<PacerConfig> ScreamNetworkController::MaybeCreatePacerConfig(
   } else if (now < padding_interval_end_time_) {
     // Stop padding immediately if a congestion event occurred recently.
     padding_interval_end_time_ = now;
+  }
+
+  if (now < padding_interval_end_time_ || now < initial_bwe_probe_end_time_) {
+    scream_->PreventAlrUntil(
+        std::max(padding_interval_end_time_, initial_bwe_probe_end_time_));
   }
 
   DataRate padding_rate = DataRate::Zero();
