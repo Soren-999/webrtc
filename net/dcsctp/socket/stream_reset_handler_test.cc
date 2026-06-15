@@ -18,6 +18,7 @@
 
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "net/dcsctp/common/handover_testing.h"
 #include "net/dcsctp/common/internal_types.h"
 #include "net/dcsctp/packet/chunk/forward_tsn_common.h"
@@ -195,7 +196,7 @@ class StreamResetHandlerTest : public testing::Test {
     data_tracker_->AddHandoverState(state);
     reasm_->AddHandoverState(state);
 
-    retransmission_queue_->AddHandoverState(state);
+    retransmission_queue_->AddHandoverState(state, webrtc::Timestamp::Zero());
 
     g_handover_state_transformer_for_test(&state);
 
@@ -209,7 +210,7 @@ class StreamResetHandlerTest : public testing::Test {
         [](TimeDelta /* rtt */) {}, []() {}, *t3_rtx_timer_, DcSctpOptions(),
         /*supports_partial_reliability=*/true,
         /*use_message_interleaving=*/false);
-    retransmission_queue_->RestoreFromState(state);
+    retransmission_queue_->RestoreFromState(state, webrtc::Timestamp::Zero());
     handler_ = std::make_unique<StreamResetHandler>(
         "log: ", &ctx_, &timer_manager_, data_tracker_.get(), reasm_.get(),
         retransmission_queue_.get(), &state);

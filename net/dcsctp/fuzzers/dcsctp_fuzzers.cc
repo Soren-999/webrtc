@@ -45,6 +45,7 @@
 #include "net/dcsctp/packet/parameter/parameter.h"
 #include "net/dcsctp/packet/parameter/state_cookie_parameter.h"
 #include "net/dcsctp/packet/sctp_packet.h"
+#include "net/dcsctp/public/dcsctp_handover_state.h"
 #include "net/dcsctp/public/dcsctp_message.h"
 #include "net/dcsctp/public/dcsctp_options.h"
 #include "net/dcsctp/public/dcsctp_socket.h"
@@ -471,6 +472,14 @@ void FuzzSocket(DcSctpSocketInterface& socket,
         std::optional<TimeoutID> timeout_id = cb.ExpireTimeout(timeout_idx);
         if (timeout_id.has_value()) {
           socket.HandleTimeout(*timeout_id);
+        }
+        break;
+      }
+      case 8: {
+        std::optional<DcSctpSocketHandoverState> handover_state =
+            socket.GetHandoverStateAndClose();
+        if (handover_state.has_value()) {
+          socket.RestoreFromState(*handover_state);
         }
         break;
       }
