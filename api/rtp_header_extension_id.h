@@ -11,6 +11,9 @@
 #ifndef API_RTP_HEADER_EXTENSION_ID_H_
 #define API_RTP_HEADER_EXTENSION_ID_H_
 
+#include <cstdint>
+#include <type_traits>
+
 #include "absl/base/macros.h"
 #include "absl/strings/str_format.h"
 #include "rtc_base/strong_alias.h"
@@ -42,12 +45,18 @@ class RtpHeaderExtensionId
   // Implicit conversion from and to int, required for downstream
   // during conversion.
   // TODO: bugs.webrtc.org/514817938 - make explicit when downstream fixed.
-  constexpr RtpHeaderExtensionId(int id)  // NOLINT: explicit
-      : StrongAlias(id) {
+  explicit constexpr RtpHeaderExtensionId(int id) : StrongAlias(id) {
     // TODO: bugs.webrtc.org/514817938 - enable these checks when tests fixed.
     // RTC_DCHECK_GE(id, kMinId.value());
     // RTC_DCHECK_LE(id, kMaxId.value());
   }
+  explicit constexpr RtpHeaderExtensionId(uint8_t id) : StrongAlias(id) {}
+  // Deprecated template constructor to allow implicit conversion downstream.
+  template <typename T,
+            typename = std::enable_if_t<std::is_integral_v<T>>>
+  [[deprecated("Use explicit conversion")]]
+  constexpr RtpHeaderExtensionId(T id)  // NOLINT: explicit
+      : StrongAlias(static_cast<int>(id)) {}
   // TODO: bugs.webrtc.org/514817938 - RTC_DCHECK(id is valid).
   [[deprecated]] ABSL_REFACTOR_INLINE  //
       constexpr
