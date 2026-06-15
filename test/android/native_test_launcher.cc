@@ -55,7 +55,25 @@ struct sigaction g_old_sa[NSIG];
 void SignalHandler(int sig, siginfo_t* info, void* reserved) {
   // Output the crash marker.
   write(STDOUT_FILENO, kCrashedMarker, sizeof(kCrashedMarker) - 1);
-  g_old_sa[sig].sa_sigaction(sig, info, reserved);
+
+  // Restore the old handler.
+  sigaction(sig, &g_old_sa[sig], nullptr);
+
+  // Forward to old handler.
+  if (g_old_sa[sig].sa_flags & SA_SIGINFO) {
+    if (g_old_sa[sig].sa_sigaction) {
+      g_old_sa[sig].sa_sigaction(sig, info, reserved);
+    }
+  } else {
+    if (g_old_sa[sig].sa_handler != SIG_DFL &&
+        g_old_sa[sig].sa_handler != SIG_IGN &&
+        g_old_sa[sig].sa_handler != nullptr) {
+      g_old_sa[sig].sa_handler(sig);
+    }
+  }
+
+  // Re-raise the signal so the default action occurs.
+  raise(sig);
 }
 
 }  // namespace
