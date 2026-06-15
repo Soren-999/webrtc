@@ -28,6 +28,8 @@
 #include "api/candidate.h"
 #include "api/create_peerconnection_factory.h"
 #include "api/crypto/crypto_options.h"
+#include "api/environment/force_test_environment.h"
+#include "api/field_trials.h"
 #include "api/jsep.h"
 #include "api/media_types.h"
 #include "api/peer_connection_interface.h"
@@ -96,6 +98,17 @@ std::unique_ptr<Thread> CreateAndStartThread() {
   return thread;
 }
 
+FieldTrials CreateCleanTestFieldTrials(absl::string_view s = "") {
+  AutoBypassTestEnvironmentCheck bypass;
+  return FieldTrials(s, /*is_test=*/true);
+}
+
+std::unique_ptr<FieldTrials> CreateCleanTestFieldTrialsPtr(
+    absl::string_view s = "") {
+  AutoBypassTestEnvironmentCheck bypass;
+  return std::make_unique<FieldTrials>(s, /*is_test=*/true);
+}
+
 }  // namespace
 
 class SdpMungingTest : public ::testing::Test {
@@ -124,7 +137,7 @@ class SdpMungingTest : public ::testing::Test {
             nullptr /* audio_mixer */,
             nullptr /* audio_processing */,
             nullptr /* audio_frame_processor */,
-            CreateTestFieldTrialsPtr())) {
+            CreateCleanTestFieldTrialsPtr())) {
     metrics::Reset();
   }
 
@@ -140,7 +153,7 @@ class SdpMungingTest : public ::testing::Test {
       absl::string_view field_trials) {
     auto observer = std::make_unique<MockPeerConnectionObserver>();
     PeerConnectionDependencies pc_deps(observer.get());
-    pc_deps.trials = CreateTestFieldTrialsPtr(field_trials);
+    pc_deps.trials = CreateCleanTestFieldTrialsPtr(field_trials);
     auto result =
         pc_factory_->CreatePeerConnectionOrError(config, std::move(pc_deps));
     EXPECT_TRUE(result.ok());
@@ -217,63 +230,67 @@ TEST_F(SdpMungingTest, DISABLED_ReportUMAMetricsWithNoMunging) {
 TEST_F(SdpMungingTest, AllowWithDenyListForRollout) {
   // Don't munge and you are good.
   EXPECT_TRUE(IsSdpMungingAllowed(SdpMungingType::kNoModification,
-                                  CreateTestFieldTrials()));
+                                  CreateCleanTestFieldTrials("")));
   // Empty string (default) means everything is allowed from the perspective of
   // the trial.
   EXPECT_TRUE(IsSdpMungingAllowed(SdpMungingType::kUnknownModification,
-                                  CreateTestFieldTrials()));
+                                  CreateCleanTestFieldTrials("")));
 
   // Deny list is set, modification on deny list is rejected.
   EXPECT_FALSE(IsSdpMungingAllowed(
       SdpMungingType::kUnknownModification /*=1*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1/")));
+      CreateCleanTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1/")));
 
   // Deny list is set, modification not on deny list is allowed.
   EXPECT_TRUE(IsSdpMungingAllowed(
       SdpMungingType::kWithoutCreateAnswer /*=2*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1/")));
+      CreateCleanTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1/")));
 
   // Split by comma.
   EXPECT_FALSE(IsSdpMungingAllowed(
       SdpMungingType::kUnknownModification /*=1*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1,2/")));
+      CreateCleanTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1,2/")));
   EXPECT_FALSE(IsSdpMungingAllowed(
       SdpMungingType::kWithoutCreateAnswer /*=2*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1,2/")));
+      CreateCleanTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1,2/")));
   EXPECT_TRUE(IsSdpMungingAllowed(
       SdpMungingType::kWithoutCreateOffer /*=3*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1,2,4/")));
+      CreateCleanTestFieldTrials("WebRTC-NoSdpMangleReject/Enabled,1,2,4/")));
 }
 
 TEST_F(SdpMungingTest, DenyWithAllowListForTesting) {
   // Don't munge and you are good.
   EXPECT_TRUE(IsSdpMungingAllowed(SdpMungingType::kNoModification,
-                                  CreateTestFieldTrials()));
+                                  CreateCleanTestFieldTrials("")));
   // Empty string (default) means everything is allowed from the perspective of
   // the trial.
   EXPECT_TRUE(IsSdpMungingAllowed(SdpMungingType::kUnknownModification,
-                                  CreateTestFieldTrials()));
+                                  CreateCleanTestFieldTrials("")));
 
   // Allow-list is set, modification is on allow list.
-  EXPECT_TRUE(IsSdpMungingAllowed(
-      SdpMungingType::kUnknownModification /*=1*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleAllowForTesting/Enabled,1/")));
+  EXPECT_TRUE(
+      IsSdpMungingAllowed(SdpMungingType::kUnknownModification /*=1*/,
+                          CreateCleanTestFieldTrials(
+                              "WebRTC-NoSdpMangleAllowForTesting/Enabled,1/")));
 
   // Allow-list is set, modification is not on allow list.
-  EXPECT_FALSE(IsSdpMungingAllowed(
-      SdpMungingType::kWithoutCreateAnswer /*=2*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleAllowForTesting/Enabled,1/")));
+  EXPECT_FALSE(
+      IsSdpMungingAllowed(SdpMungingType::kWithoutCreateAnswer /*=2*/,
+                          CreateCleanTestFieldTrials(
+                              "WebRTC-NoSdpMangleAllowForTesting/Enabled,1/")));
 
   // Split by comma.
   EXPECT_TRUE(IsSdpMungingAllowed(
       SdpMungingType::kUnknownModification /*=1*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleAllowForTesting/Enabled,1,2/")));
+      CreateCleanTestFieldTrials(
+          "WebRTC-NoSdpMangleAllowForTesting/Enabled,1,2/")));
   EXPECT_TRUE(IsSdpMungingAllowed(
       SdpMungingType::kWithoutCreateAnswer /*=2*/,
-      CreateTestFieldTrials("WebRTC-NoSdpMangleAllowForTesting/Enabled,1,2/")));
+      CreateCleanTestFieldTrials(
+          "WebRTC-NoSdpMangleAllowForTesting/Enabled,1,2/")));
   EXPECT_FALSE(IsSdpMungingAllowed(
       SdpMungingType::kWithoutCreateOffer /*=3*/,
-      CreateTestFieldTrials(
+      CreateCleanTestFieldTrials(
           "WebRTC-NoSdpMangleAllowForTesting/Enabled,1,2,4/")));
 }
 
