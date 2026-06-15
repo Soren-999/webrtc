@@ -763,6 +763,34 @@ TEST(ScreamTest, MaybeTest(RampupFastOnLinkCapacity50Mbit20MsRttNoEcn)) {
                                             DataRate::KilobitsPerSec(2500)));
 }
 
+TEST(ScreamTest, MaybeTest(ScreenCast50Mbit20MsRttNoEcn)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params{.test_duration = TimeDelta::Seconds(10)};
+  params.caller_to_callee_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(50000), TimeDelta::Millis(10));
+  params.callee_to_caller_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(50000), TimeDelta::Millis(10));
+
+  params.caller_video_conf = {
+      .generator = {.image_slides =
+                        test::FrameGeneratorCapturerConfig::ImageSlides{
+                            .change_interval = TimeDelta::Seconds(20)}},
+  };
+
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+
+  // Ignore estimate during rampup.
+  EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(1200),
+                                              DataRate::KilobitsPerSec(2500))));
+  // After 400ms.
+  EXPECT_THAT(result.caller_stats[3],
+              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(1200),
+                                            DataRate::KilobitsPerSec(2500)));
+}
+
 TEST(ScreamTest, MaybeTest(LinkCapacity100Kbit50msRttNoEcn)) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;

@@ -180,6 +180,9 @@ class ScreamV2 {
   // support. This is done by checking if max_allowed_ref_window() <
   // ref_window_.
   bool is_application_limited_ = false;
+
+  Timestamp last_feedback_received_time_ = Timestamp::MinusInfinity();
+  Timestamp prevent_alr_until_ = Timestamp::MinusInfinity();
 };
 
 }  // namespace webrtc
