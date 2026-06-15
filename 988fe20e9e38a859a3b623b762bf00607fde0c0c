@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a924688f_f2713d62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 8070
+      },
+      "writtenOn": "2026-06-15T19:56:28Z",
+      "side": 1,
+      "message": "Oh? Seems to work from Gerrit at least. Thought they were all one namespace now. Anyway, done.",
+      "parentUuid": "051330f9_8cbfbe7d",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "988fe20e9e38a859a3b623b762bf00607fde0c0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ef31c6a_e36295bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
