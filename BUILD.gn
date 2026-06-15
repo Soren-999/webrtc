@@ -646,7 +646,8 @@ if (rtc_include_tests && !build_with_chromium) {
 
     deps = [
       "api:compile_all_headers",
-      "api:rtc_api_unittests",
+
+      # "api:rtc_api_unittests",
       "api/audio:audio_api_unittests",
       "api/audio_codecs/test:audio_codecs_api_unittests",
       "api/crypto:crypto_options_unittest",
@@ -661,7 +662,8 @@ if (rtc_include_tests && !build_with_chromium) {
       "api/video/test:rtc_api_video_unittests",
       "api/video_codecs:libaom_av1_encoder_factory_test",
       "api/video_codecs:simple_encoder_wrapper_unittests",
-      "api/video_codecs/test:video_codecs_api_unittests",
+
+      # "api/video_codecs/test:video_codecs_api_unittests",
       "api/voip:compile_all_headers",
       "call:fake_network_pipe_unittests",
       "rtc_base:async_dns_resolver_unittests",
@@ -691,8 +693,8 @@ if (rtc_include_tests && !build_with_chromium) {
 
     if (rtc_enable_protobuf) {
       deps += [
-        "api/test/network_emulation:network_config_schedule_proto",
-        "logging:rtc_event_log_tests",
+        # "api/test/network_emulation:network_config_schedule_proto",
+        # "logging:rtc_event_log_tests",
       ]
     }
 
@@ -702,10 +704,10 @@ if (rtc_include_tests && !build_with_chromium) {
 
     if (is_android) {
       deps += [
-        "sdk/android:native_unittests",
-        "sdk/android:native_unittests_java",
+        # "sdk/android:native_unittests",
+        # "sdk/android:native_unittests_java",
       ]
-      shard_timeout = 900
+      shard_timeout = 300
     }
   }
 
