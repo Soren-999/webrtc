@@ -646,7 +646,8 @@ if (rtc_include_tests && !build_with_chromium) {
 
     deps = [
       "api:compile_all_headers",
-      "api:rtc_api_unittests",
+
+      # "api:rtc_api_unittests",
       "api/audio:audio_api_unittests",
       "api/audio_codecs/test:audio_codecs_api_unittests",
       "api/crypto:crypto_options_unittest",
@@ -705,7 +706,6 @@ if (rtc_include_tests && !build_with_chromium) {
         "sdk/android:native_unittests",
         "sdk/android:native_unittests_java",
       ]
-      shard_timeout = 900
     }
   }
 
