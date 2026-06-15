@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49977d5a_51097b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-15T10:03:37Z",
+      "side": 1,
+      "message": "Not sending this for review (yet), but it was an interesting exercise.\nWDYT - Philipp, was this what you expected when you designed the permission system?\nPer, the asymmetry involved in doing wildcard stuff may want remediation. Or not. WDYT?",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
