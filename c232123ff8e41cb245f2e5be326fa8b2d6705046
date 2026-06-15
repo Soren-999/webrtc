@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2087656_d30226fe",
+        "filename": "api/rtp_parameters_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-15T11:48:58Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#single-use-vars\n\n“Don\u0027t define a local variable just to use it, once, in a test assertion. The test assertion macros will print out the text of their arguments if they fail, but that\u0027s not very useful if the text is just actual.”",
+      "fixSuggestions": [
+        {
+          "fixId": "69ad6b9f_5ead6571",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_parameters_unittest.cc",
+              "range": {
+                "startLine": 398,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(ext.ToString(), \"{uri: http://example.com/test\\\\r\\\\n\\\\\\\\foo, id: 1}\");\n"
+            },
+            {
+              "path": "api/rtp_parameters_unittest.cc",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(absl::StrCat(ext), \"[1 http://example.com/test\\\\r\\\\n\\\\\\\\foo]\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c232123ff8e41cb245f2e5be326fa8b2d6705046",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f159fa_0e87b1c1",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-15T11:48:58Z",
+      "side": 1,
+      "message": "according to RFC8295, extmap uses the generic uri format:\nhttps://datatracker.ietf.org/doc/html/rfc8285#section-8\n“The syntax element \"URI\" is defined in [RFC3986] (only absolute URIs are   permitted here)”\n\nmay be call this helper \u0027IsValidUri\u0027 or \u0027IsValidAbsoluteUri\u0027",
+      "range": {
+        "startLine": 767,
+        "startChar": 5,
+        "endLine": 767,
+        "endChar": 21
+      },
+      "revId": "c232123ff8e41cb245f2e5be326fa8b2d6705046",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5000793_0bb2b74f",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-15T11:48:58Z",
+      "side": 1,
+      "message": "shorter way to write the same, if you wish to make it a bit shorter and avoid two-parameter std::span constructor that is considered unsafe by unsafe buffers project:\n\n```suggestion\n      char decoded[1];\n      if (hex_decode(decoded, uri.substr(i + 1, 2)) !\u003d 1) {\n```",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 80
+      },
+      "revId": "c232123ff8e41cb245f2e5be326fa8b2d6705046",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612aa93b_65d612e3",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3286,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-15T11:48:58Z",
+      "side": 1,
+      "message": "I would recommend to also add another scenario where percent encoding is malformed by not having enough symbols after percent and before the end of the string\n\n```suggestion\n  ExpectParseFailureWithNewLines(\"a\u003dmid:video_content_name\\r\\n\",\n                                 \"a\u003dextmap:1 http://example.com/%\\r\\n\",\n                                 \"a\u003dextmap:1 http://example.com/%\");\n  ExpectParseFailureWithNewLines(\"a\u003dmid:video_content_name\\r\\n\",\n                                 \"a\u003dextmap:1 http://example.com/%7\\r\\n\",\n                                 \"a\u003dextmap:1 http://example.com/%7\");\n```",
+      "range": {
+        "startLine": 3284,
+        "startChar": 0,
+        "endLine": 3286,
+        "endChar": 69
+      },
+      "revId": "c232123ff8e41cb245f2e5be326fa8b2d6705046",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d339c69c_d56f5de3",
+        "filename": "api/webrtc_sdp_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-15T11:48:58Z",
+      "side": 1,
+      "message": "add `using ::testing::NotNull` alias (if absent) and do not fully qualify here",
+      "range": {
+        "startLine": 3300,
+        "startChar": 54,
+        "endLine": 3300,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d59bf9ba_0be05b64",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/webrtc_sdp_unittest.cc",
+              "range": {
+                "startLine": 3300,
+                "startChar": 0,
+                "endLine": 3301,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(SdpDeserialize(sdp_with_valid_percent), NotNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c232123ff8e41cb245f2e5be326fa8b2d6705046",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
