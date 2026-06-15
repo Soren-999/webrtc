@@ -56,6 +56,10 @@ void ScreamV2::OnPacketSent(DataSize data_in_flight) {
       std::max(max_data_in_flight_this_rtt_, data_in_flight);
 }
 
+void ScreamV2::SetPreventAlr(bool prevent) {
+  prevent_alr_ = prevent;
+}
+
 void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
   ScreamFeedback feedback = ParseScreamFeedback(msg);
   if (feedback.num_received_packets == 0) {
@@ -67,6 +71,9 @@ void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
 
   if (params_.enable_alr.Get()) {
     is_application_limited_ = max_allowed_ref_window() < ref_window_;
+    if (is_application_limited_ && prevent_alr_) {
+      is_application_limited_ = false;
+    }
   }
 
   delay_based_congestion_control_.Update(feedback, is_application_limited_);

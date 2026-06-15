@@ -269,6 +269,11 @@ std::optional<PacerConfig> ScreamNetworkController::MaybeCreatePacerConfig(
         target_rate < max_padding_rate ? target_rate : DataRate::Zero();
   }
 
+  bool prevent_alr =
+      padding_rate > DataRate::Zero() &&
+      (now < padding_interval_end_time_ || now < initial_bwe_probe_end_time_);
+  scream_->SetPreventAlr(prevent_alr);
+
   DataRate pacing_rate = scream_->pacing_rate();
   if (padding_rate != reported_padding_rate_ ||
       pacing_rate != reported_pacing_rate_ ||
