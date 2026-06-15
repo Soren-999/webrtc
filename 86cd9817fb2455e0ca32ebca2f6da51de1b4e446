@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f95813_f880392e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-15T12:08:44Z",
+      "side": 1,
+      "message": "From the changes in this CL, I take it that implementing the check caught bugs :-)",
+      "revId": "86cd9817fb2455e0ca32ebca2f6da51de1b4e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96ac82e_7c234700",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-15T12:08:44Z",
+      "side": 1,
+      "message": "Would be interesting to have commentary on what causes errors when comparing the string form of the descriptions - from the fact that you wrote this, I take it that string form did not work.",
+      "revId": "86cd9817fb2455e0ca32ebca2f6da51de1b4e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
