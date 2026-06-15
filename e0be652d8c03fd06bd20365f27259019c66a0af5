@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679a85d1_69ac4ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-15T12:04:50Z",
+      "side": 1,
+      "message": "Nice! Let\u0027s add some comments, and an OWNERS file including you and me.",
+      "revId": "e0be652d8c03fd06bd20365f27259019c66a0af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a191acd5_3ad509e5",
+        "filename": "api/video/timing/video_jitter_timing_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-15T12:04:50Z",
+      "side": 1,
+      "message": "Let\u0027s add some brief comments (single sentence) to each member function.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d92d7a7_bcef0d69",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/timing/video_jitter_timing_interface.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Resets the timing state.\n"
+            },
+            {
+              "path": "api/video/timing/video_jitter_timing_interface.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Called when a complete frame has been received.\n"
+            },
+            {
+              "path": "api/video/timing/video_jitter_timing_interface.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Extrapolates the local time for a given RTP timestamp.\n"
+            },
+            {
+              "path": "api/video/timing/video_jitter_timing_interface.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Called when a decodable temporal unit is ready.\n"
+            },
+            {
+              "path": "api/video/timing/video_jitter_timing_interface.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Updates the current round trip time.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0be652d8c03fd06bd20365f27259019c66a0af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
