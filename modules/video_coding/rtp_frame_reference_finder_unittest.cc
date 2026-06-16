@@ -39,7 +39,8 @@ std::unique_ptr<RtpFrameObject> CreateFrame(
     uint16_t seq_num_end,
     bool keyframe,
     VideoCodecType codec,
-    const RTPVideoTypeHeader& video_type_header) {
+    const RTPVideoTypeHeader& video_type_header,
+    uint32_t rtp_timestamp) {
   RTPVideoHeader video_header;
   video_header.frame_type = keyframe ? VideoFrameType::kVideoFrameKey
                                      : VideoFrameType::kVideoFrameDelta;
@@ -53,7 +54,7 @@ std::unique_ptr<RtpFrameObject> CreateFrame(
       /*times_nacked=*/0,
       /*first_packet_received_time=*/std::nullopt,
       /*last_packet_received_time=*/std::nullopt,
-      /*rtp_timestamp=*/0,
+      /*rtp_timestamp=*/rtp_timestamp,
       /*ntp_time_ms=*/0,
       VideoSendTiming(),
       /*payload_type=*/0,
@@ -99,15 +100,24 @@ class TestRtpFrameReferenceFinder : public ::testing::Test {
                      bool keyframe) {
     std::unique_ptr<RtpFrameObject> frame =
         CreateFrame(seq_num_start, seq_num_end, keyframe, kVideoCodecGeneric,
-                    RTPVideoTypeHeader());
+                    RTPVideoTypeHeader(), /*rtp_timestamp=*/0);
 
     OnCompleteFrames(reference_finder_->ManageFrame(std::move(frame)));
+  }
+
+  void InsertGenericWithTimestamp(uint16_t seq_num_start,
+                                  uint16_t seq_num_end,
+                                  bool keyframe,
+                                  uint32_t rtp_timestamp) {
+    OnCompleteFrames(reference_finder_->ManageFrame(
+        CreateFrame(seq_num_start, seq_num_end, keyframe, kVideoCodecGeneric,
+                    RTPVideoTypeHeader(), rtp_timestamp)));
   }
 
   void InsertH264(uint16_t seq_num_start, uint16_t seq_num_end, bool keyframe) {
     std::unique_ptr<RtpFrameObject> frame =
         CreateFrame(seq_num_start, seq_num_end, keyframe, kVideoCodecH264,
-                    RTPVideoTypeHeader());
+                    RTPVideoTypeHeader(), /*rtp_timestamp=*/0);
     OnCompleteFrames(reference_finder_->ManageFrame(std::move(frame)));
   }
 
@@ -242,6 +252,53 @@ TEST_F(TestRtpFrameReferenceFinder, ClearTo) {
   EXPECT_EQ(3UL, frames_from_callback_.size());
 }
 
+// Regression: timestamp hybrid prevents dropping wrapped-new frames (site 1).
+TEST_F(TestRtpFrameReferenceFinder, FrameNotDroppedWhenSeqWrapsButTsNewer) {
+  reference_finder_->ClearTo(50000, 1000000);
+  // Genuinely old: seq behind AND timestamp older -> dropped.
+  InsertGenericWithTimestamp(49900, 49901, true, 910000);
+  EXPECT_EQ(0UL, frames_from_callback_.size());
+  // Wrapped-new: seq appears behind but timestamp newer -> delivered.
+  InsertGenericWithTimestamp(24464, 24465, true, 1090000);
+  EXPECT_EQ(1UL, frames_from_callback_.size());
+}
+
+// Backwards-compat: seq-only ClearTo still drops.
+TEST_F(TestRtpFrameReferenceFinder, ClearToSeqNumOnlyWithoutTimestamp) {
+  reference_finder_->ClearTo(50000);
+  InsertGeneric(49900, 49901, true);
+  EXPECT_EQ(0UL, frames_from_callback_.size());
+}
+
+// Regression: stale GoP removal prevents delta drops after seq jump (site 2).
+TEST_F(TestRtpFrameReferenceFinder, DeltasNotDroppedByStaleGopAfterSeqNumJump) {
+  InsertGeneric(60000, 60000, true);
+  EXPECT_EQ(1UL, frames_from_callback_.size());
+  const uint16_t kKf = 34464;
+  InsertGeneric(kKf, kKf, true);
+  for (uint16_t i = 1; i <= 140; ++i) {
+    InsertGeneric(kKf + i, kKf + i, false);
+  }
+  EXPECT_EQ(142UL, frames_from_callback_.size());
+}
+
+// Hardening: the stale-GoP removal (site 2) must only erase GoPs that are
+// *far* ahead. A legitimately reordered near-future keyframe is at most a few
+// hundred sequence numbers ahead and must be preserved so its deltas are not
+// dropped. webrtc:516639936.
+TEST_F(TestRtpFrameReferenceFinder, NearFutureReorderedGopNotErasedByHardening) {
+  // Keyframe G arrives slightly ahead.
+  InsertGeneric(2000, 2000, true);
+  // A reordered earlier keyframe K arrives just behind G. With the distance
+  // threshold, processing K must NOT erase the near-future GoP G (only 200
+  // sequence numbers ahead, well within kMaxGopReorderingDistance).
+  InsertGeneric(1800, 1800, true);
+  // Deltas belonging to G must still be delivered (G was not erased).
+  InsertGeneric(2001, 2001, false);
+  InsertGeneric(2002, 2002, false);
+  EXPECT_EQ(4UL, frames_from_callback_.size());
+}
+
 TEST_F(TestRtpFrameReferenceFinder, H264KeyFrameReferences) {
   uint16_t sn = Rand();
   InsertH264(sn, sn, true);
@@ -320,7 +377,7 @@ TEST_F(TestRtpFrameReferenceFinder, Av1FrameNoDependencyDescriptor) {
   uint16_t sn = 0xFFFF;
   std::unique_ptr<RtpFrameObject> frame =
       CreateFrame(/*seq_num_start=*/sn, /*seq_num_end=*/sn, /*keyframe=*/true,
-                  kVideoCodecAV1, RTPVideoTypeHeader());
+                  kVideoCodecAV1, RTPVideoTypeHeader(), /*rtp_timestamp=*/0);
 
   OnCompleteFrames(reference_finder_->ManageFrame(std::move(frame)));
 
