@@ -156,9 +156,6 @@ class JVM {
   // class. This method should be used by pure-C++ Android users that can't call
   // ContextUtils.initialize directly.
   static void Initialize(JavaVM* jvm, jobject context);
-  // Clears handles stored in Initialize(). Must be called on same thread as
-  // Initialize().
-  static void Uninitialize();
   // Gives access to the global Java VM interface pointer, which then can be
   // used to create a valid JNIEnvironment object or to get a JavaClass object.
   static JVM* GetInstance();

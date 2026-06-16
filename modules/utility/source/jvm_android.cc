@@ -23,7 +23,7 @@
 
 namespace webrtc {
 
-JVM* g_jvm;
+JVM* g_jvm = nullptr;
 
 // TODO(henrika): add more clases here if needed.
 struct {
@@ -215,7 +215,10 @@ std::string JNIEnvironment::JavaToStdString(const jstring& j_string) {
 // static
 void JVM::Initialize(JavaVM* jvm) {
   RTC_LOG(LS_INFO) << "JVM::Initialize";
-  RTC_CHECK(!g_jvm);
+  if (g_jvm != nullptr) {
+    RTC_CHECK_EQ(g_jvm->jvm(), jvm);
+    return;
+  }
   g_jvm = new JVM(jvm);
 }
 
@@ -228,14 +231,6 @@ void JVM::Initialize(JavaVM* jvm, jobject context) {
   jmethodID initialize_method = jni->GetStaticMethodID(
       context_utils, "initialize", "(Landroid/content/Context;)V");
   jni->CallStaticVoidMethod(context_utils, initialize_method, context);
-}
-
-// static
-void JVM::Uninitialize() {
-  RTC_LOG(LS_INFO) << "JVM::Uninitialize";
-  RTC_DCHECK(g_jvm);
-  delete g_jvm;
-  g_jvm = nullptr;
 }
 
 // static
