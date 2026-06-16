@@ -268,9 +268,6 @@ class RTC_EXPORT Port : public PortInterface {
 
   // Fired when candidates are discovered by the port. When all candidates
   // are discovered that belong to port SignalAddressReady is fired.
-  [[deprecated("Use SubscribeCandidateReadyCallback(const void* tag, ...)")]]
-  void SubscribeCandidateReadyCallback(
-      absl::AnyInvocable<void(Port*, const Candidate&)> callback);
   void SubscribeCandidateReadyCallback(
       const void* tag,
       absl::AnyInvocable<void(Port*, const Candidate&)> callback);
@@ -289,8 +286,6 @@ class RTC_EXPORT Port : public PortInterface {
 
   // SignalPortComplete is sent when port completes the task of candidates
   // allocation.
-  [[deprecated("Use SubscribePortComplete(const void* tag, ...)")]]
-  void SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback);
   void SubscribePortComplete(const void* tag,
                              absl::AnyInvocable<void(Port*)> callback);
   void NotifyPortComplete(Port* port) {
@@ -303,8 +298,6 @@ class RTC_EXPORT Port : public PortInterface {
   // and port fails to allocate one of the candidates, port shouldn't send
   // this signal as other candidates might be usefull in establishing the
   // connection.
-  [[deprecated("Use SubscribePortError(const void* tag, ...)")]]
-  void SubscribePortError(absl::AnyInvocable<void(Port*)> callback);
   void SubscribePortError(const void* tag,
                           absl::AnyInvocable<void(Port*)> callback);
   void NotifyPortError(Port* port) {
@@ -312,9 +305,6 @@ class RTC_EXPORT Port : public PortInterface {
     port_error_callback_list_.Send(this);
   }
 
-  [[deprecated("Use SubscribePortDestroyed(const void* tag, ...)")]]
-  void SubscribePortDestroyed(
-      std::function<void(PortInterface*)> callback) override;
   void SubscribePortDestroyed(
       const void* tag,
       std::function<void(PortInterface*)> callback) override;
@@ -417,14 +407,6 @@ class RTC_EXPORT Port : public PortInterface {
   void SubscribeRoleConflict(absl::AnyInvocable<void()> callback) override;
   void NotifyRoleConflict() override;
 
-  [[deprecated("Use SubscribeUnknownAddress(const void* tag, ...)")]]
-  void SubscribeUnknownAddress(
-      absl::AnyInvocable<void(PortInterface*,
-                              const SocketAddress&,
-                              ProtocolType,
-                              IceMessage*,
-                              const std::string&,
-                              bool)> callback) override;
   void SubscribeUnknownAddress(
       const void* tag,
       absl::AnyInvocable<void(PortInterface*,
@@ -442,11 +424,6 @@ class RTC_EXPORT Port : public PortInterface {
 
   // This function causes strange linker behavior if it's inlined,
   // otherwise it would have been ABSL_DEPRECATE_AND_INLINE.
-  [[deprecated("Use tagged version with span")]] void SubscribeReadPacket(
-      absl::AnyInvocable<
-          void(PortInterface*, const char*, size_t, const SocketAddress&)>
-          callback) override;
-
   void SubscribeReadPacket(
       const void* tag,
       absl::AnyInvocable<void(PortInterface*,
@@ -457,9 +434,6 @@ class RTC_EXPORT Port : public PortInterface {
                         std::span<const uint8_t> data,
                         const SocketAddress& remote_address) override;
 
-  [[deprecated("Use SubscribeSentPacket(const void* tag, ...)")]]
-  void SubscribeSentPacket(
-      absl::AnyInvocable<void(const SentPacketInfo&)> callback) override;
   void SubscribeSentPacket(
       const void* tag,
       absl::AnyInvocable<void(const SentPacketInfo&)> callback) override;

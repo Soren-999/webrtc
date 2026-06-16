@@ -26,9 +26,7 @@ namespace webrtc {
 class RandomGenerator {
  public:
   virtual ~RandomGenerator() = default;
-  [[deprecated]] virtual bool Init(const void* seed, size_t len) {
-    return true;
-  }
+
   virtual bool Generate(void* buf, size_t len) = 0;
 };
 
