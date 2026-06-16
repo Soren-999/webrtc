@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095620bc_97fd8c17",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-16T06:51:49Z",
+      "side": 1,
+      "message": "move magic number to params_",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cefd1932_f730e7c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "          params_.received_rate_update_interval.Get()) {\n"
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "            ? params_.received_rate_update_interval.Get()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92857768f5362612aa1bb2a1b9430ba61cfa278e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb8240e_26f7ccfd",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-16T06:51:49Z",
+      "side": 1,
+      "message": "same - move to params_",
+      "range": {
+        "startLine": 83,
+        "startChar": 47,
+        "endLine": 83,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "724c8b02_6c744fc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "                              received_rate_ \u003c\n                                  params_.alr_received_rate_factor * target_rate_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "92857768f5362612aa1bb2a1b9430ba61cfa278e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
