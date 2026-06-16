@@ -45,4 +45,25 @@ std::unique_ptr<TransformableVideoFrameInterface> CloneVideoFrame(
   return CloneSenderVideoFrame(original);
 }
 
+std::unique_ptr<TransformableAudioFrameInterface> CreateOutgoingAudioFrame(
+    TransformableAudioFrameInterface::FrameType frame_type,
+    uint8_t payload_type,
+    uint32_t rtp_timestamp,
+    const uint8_t* payload_data,
+    size_t payload_size,
+    std::optional<uint64_t> absolute_capture_timestamp_ms,
+    uint32_t ssrc,
+    const std::vector<uint32_t>& csrcs,
+    const std::string& codec_mime_type,
+    std::optional<uint16_t> sequence_number,
+    std::optional<uint8_t> audio_level_dbov) {
+  return CreateSenderAudioFrame(
+      frame_type, payload_type, rtp_timestamp, payload_data, payload_size,
+      absolute_capture_timestamp_ms, ssrc, csrcs, codec_mime_type,
+      sequence_number, audio_level_dbov,
+      /*is_missing_rtp_timestamp_offset*/ true);  // assume that externally
+                                                  // created frames can't know
+                                                  // the rtp offset
+}
+
 }  // namespace webrtc
