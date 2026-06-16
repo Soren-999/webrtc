@@ -16,6 +16,76 @@
       "message": "Just running my \"chore\" script again.",
       "revId": "27e24f120ab7176736cbeefec6d4f2660c4213cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66655cb8_7bb8358d",
+        "filename": "rtc_base/socket.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T15:27:07Z",
+      "side": 1,
+      "message": "it is possible to avoid whitespace only changes to files?",
+      "fixSuggestions": [
+        {
+          "fixId": "45438d48_63d2bfa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/socket.h",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 193,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "27e24f120ab7176736cbeefec6d4f2660c4213cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f018069d_8f1536da",
+        "filename": "rtc_base/virtual_socket_server.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T15:27:07Z",
+      "side": 1,
+      "message": "remove this empty line as comment above applies to function below",
+      "fixSuggestions": [
+        {
+          "fixId": "5fb2b1e2_725ef53e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/virtual_socket_server.h",
+              "range": {
+                "startLine": 385,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "27e24f120ab7176736cbeefec6d4f2660c4213cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

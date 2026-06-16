@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d879415b_fba5ada6",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4164,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T15:27:07Z",
+      "side": 0,
+      "message": "why this is removed rather than subscribed using different function? is it because the subscribed function is noop anyway? (why wasn\u0027t it removed earlier then?)",
+      "revId": "031d798a20cc5d9c867598a38632accb20c6effe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
