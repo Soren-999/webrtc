@@ -150,6 +150,12 @@ struct ScreamV2Parameters {
   // Enable application-limited (ALR) state tracking.
   // In ALR, reference window can not increase, and RTT is updated slower.
   FieldTrialParameter<bool> enable_alr;
+  // Threshold ratio of received_rate / target_rate below which an application
+  // is deemed application-limited.
+  FieldTrialParameter<double> alr_threshold;
+
+  // Window over which received rate is calculated.
+  FieldTrialParameter<TimeDelta> received_rate_window;
 };
 
 }  // namespace webrtc
