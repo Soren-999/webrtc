@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a581af4a_6060fd47",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-16T11:01:07Z",
+      "side": 1,
+      "message": "This code is a bit complex.\n\nSuggestion: remove the existing bool and set new_codec_ and update_sample_rate_and_channels in the loop instead.\n\nIn the loop, set the info.buffer_flush property directly in the partial and full flush cases. No need to remember the state from previous iterations.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 68
+      },
+      "revId": "34e4d293eab367db5f5fcb717fe3915f6a9ba969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec55c4e4_ab0aa421",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-16T11:01:07Z",
+      "side": 1,
+      "message": "This should only be false for full buffer flush (or !new_codec_). If we move setting new_codec_ into the loop for full flush, then we can just have it !new_codec_.",
+      "range": {
+        "startLine": 387,
+        "startChar": 15,
+        "endLine": 387,
+        "endChar": 34
+      },
+      "revId": "34e4d293eab367db5f5fcb717fe3915f6a9ba969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
