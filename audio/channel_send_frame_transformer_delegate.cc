@@ -78,7 +78,8 @@ class TransformableOutgoingAudioFrame
       std::vector<uint32_t> csrcs,
       const std::string& codec_mime_type,
       std::optional<uint16_t> sequence_number,
-      std::optional<uint8_t> audio_level_dbov)
+      std::optional<uint8_t> audio_level_dbov,
+      bool missing_rtp_timestamp_offset = false)
       : TransformableAudioFrameInterface(Passkey()),
         frame_type_(frame_type),
         payload_type_(payload_type),
@@ -89,7 +90,8 @@ class TransformableOutgoingAudioFrame
         csrcs_(std::move(csrcs)),
         codec_mime_type_(codec_mime_type),
         sequence_number_(sequence_number),
-        audio_level_dbov_(audio_level_dbov) {}
+        audio_level_dbov_(audio_level_dbov),
+        missing_rtp_timestamp_offset_(missing_rtp_timestamp_offset) {}
   ~TransformableOutgoingAudioFrame() override = default;
   std::span<const uint8_t> GetData() const override { return payload_; }
   void SetData(std::span<const uint8_t> data) override {
@@ -155,6 +157,10 @@ class TransformableOutgoingAudioFrame
     return std::nullopt;
   }
 
+  bool missingRtpTimestampOffset() const override {
+    return missing_rtp_timestamp_offset_;
+  }
+
  private:
   AudioFrameType frame_type_;
   uint8_t payload_type_;
@@ -166,6 +172,7 @@ class TransformableOutgoingAudioFrame
   std::string codec_mime_type_;
   std::optional<uint16_t> sequence_number_;
   std::optional<uint8_t> audio_level_dbov_;
+  const bool missing_rtp_timestamp_offset_ = false;
 };
 
 ChannelSendFrameTransformerDelegate::ChannelSendFrameTransformerDelegate(
@@ -251,7 +258,8 @@ void ChannelSendFrameTransformerDelegate::SendFrame(
           ? *transformed_frame->AbsoluteCaptureTimestamp()
           : 0,
       transformed_frame->GetContributingSources(),
-      transformed_frame->AudioLevel());
+      transformed_frame->AudioLevel(),
+      transformed_frame->missingRtpTimestampOffset());
 }
 
 std::unique_ptr<TransformableAudioFrameInterface> CloneSenderAudioFrame(
@@ -266,6 +274,26 @@ std::unique_ptr<TransformableAudioFrameInterface> CloneSenderAudioFrame(
       original->AbsoluteCaptureTimestamp(), original->GetSsrc(),
       std::move(csrcs), original->GetMimeType(), original->SequenceNumber(),
       original->AudioLevel());
+}
+
+std::unique_ptr<TransformableAudioFrameInterface> CreateSenderAudioFrame(
+    TransformableAudioFrameInterface::FrameType frame_type,
+    uint8_t payload_type,
+    uint32_t rtp_timestamp,
+    const uint8_t* payload_data,
+    size_t payload_size,
+    std::optional<uint64_t> absolute_capture_timestamp_ms,
+    uint32_t ssrc,
+    const std::vector<uint32_t>& csrcs,
+    const std::string& codec_mime_type,
+    std::optional<uint16_t> sequence_number,
+    std::optional<uint8_t> audio_level_dbov,
+    bool missing_rtp_timestamp_offset) {
+  return std::make_unique<TransformableOutgoingAudioFrame>(
+      InterfaceFrameTypeToInternalFrameType(frame_type), payload_type,
+      rtp_timestamp, payload_data, payload_size, absolute_capture_timestamp_ms,
+      ssrc, csrcs, codec_mime_type, sequence_number, audio_level_dbov,
+      missing_rtp_timestamp_offset);
 }
 
 }  // namespace webrtc

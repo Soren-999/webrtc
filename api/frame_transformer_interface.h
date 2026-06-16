@@ -107,6 +107,12 @@ class TransformableFrameInterface {
   // Accessible only if the absolute capture timestamp header extension is
   // enabled.
   virtual std::optional<TimeDelta> SenderCaptureTimeOffset() const = 0;
+
+  // The RTPtimestamp is exposed through this interface with and added value,
+  // held by the RTPSender object. When constructing a new TransformableFrame
+  // (externally from webrtc) we allow the value of the offset to be unknown,
+  // setting this flag to true makes it possible to add it later.
+  virtual bool missingRtpTimestampOffset() const { return false; }
 };
 
 class TransformableVideoFrameInterface : public TransformableFrameInterface {

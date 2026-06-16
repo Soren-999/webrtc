@@ -60,5 +60,29 @@ TEST(FrameTransformerFactory, CloneVideoFrame) {
   EXPECT_EQ(cloned_frame->Metadata().GetCsrcs(), csrcs);
 }
 
+TEST(FrameTransformerFactory, CreateAudioSenderFrame) {
+  uint8_t data[] = {1, 2, 3, 4};
+  std::vector<uint32_t> csrcs{123, 321};
+  auto frame = CreateAudioSenderFrame(
+      TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech, 111, 222,
+      data, sizeof(data), /*absolute_capture_timestamp_ms=*/333, /*ssrc=*/444,
+      csrcs, "audio/opus", /*sequence_number=*/555, /*audio_level_dbov=*/67);
+
+  ASSERT_TRUE(frame);
+  EXPECT_EQ(frame->Type(),
+            TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech);
+  EXPECT_EQ(frame->GetPayloadType(), 111u);
+  EXPECT_EQ(frame->GetTimestamp(), 222u);
+  EXPECT_THAT(frame->GetData(), ElementsAreArray(data));
+  EXPECT_EQ(frame->AbsoluteCaptureTimestamp(),
+            std::make_optional<uint64_t>(333));
+  EXPECT_EQ(frame->GetSsrc(), 444u);
+  EXPECT_THAT(frame->GetContributingSources(), ElementsAreArray(csrcs));
+  EXPECT_EQ(frame->GetMimeType(), "audio/opus");
+  EXPECT_EQ(frame->SequenceNumber(), std::make_optional<uint16_t>(555));
+  EXPECT_EQ(frame->AudioLevel(), std::make_optional<uint8_t>(67));
+  EXPECT_TRUE(frame->missingRtpTimestampOffset());
+}
+
 }  // namespace
 }  // namespace webrtc
