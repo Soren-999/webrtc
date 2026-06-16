@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "233bb378_32fb417a",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-16T15:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5ef1e3_5d9dd58a",
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21545b5_765bee10",
@@ -73,6 +91,30 @@
           ]
         }
       ],
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0217ad6_014c8e0c",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-16T15:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21545b5_765bee10",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 11
+      },
       "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
