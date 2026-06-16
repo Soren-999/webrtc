@@ -16,6 +16,24 @@
       "message": "but, if there are two calls to Initialize, wouldn\u0027t be there two calls to Uninitialize?",
       "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75bdf40_dbb249ab",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-16T14:52:14Z",
+      "side": 1,
+      "message": "fair point ! \n\nseems JVM::Uninitialize is never called... should i make it idempotent as well (don\u0027t really feel like tracking the life cycle of the jvm to uninitialize it only once per initialize) ?",
+      "parentUuid": "8081e37a_2ed96dfd",
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
