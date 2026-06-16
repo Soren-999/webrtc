@@ -984,8 +984,15 @@ void ChannelSend::InitFrameTransformerDelegate(
              std::span<const uint8_t> payload,
              int64_t absolute_capture_timestamp_ms,
              std::span<const uint32_t> csrcs,
-             std::optional<uint8_t> audio_level_dbov) {
+             std::optional<uint8_t> audio_level_dbov,
+             bool is_missing_rtp_timestamp_offset) {
         RTC_DCHECK_RUN_ON(worker_thread_);
+        if (is_missing_rtp_timestamp_offset) {
+          return SendRtpAudio(
+              frameType, payloadType,
+              rtp_timestamp_with_offset /*no need to remove base offset*/,
+              payload, absolute_capture_timestamp_ms, csrcs, audio_level_dbov);
+        }
         return SendRtpAudio(
             frameType, payloadType,
             rtp_timestamp_with_offset - rtp_rtcp_->StartTimestamp(), payload,

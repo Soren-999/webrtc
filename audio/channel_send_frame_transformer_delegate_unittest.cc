@@ -54,16 +54,19 @@ class MockChannelSend {
                std::span<const uint8_t> payload,
                int64_t absolute_capture_timestamp_ms,
                std::span<const uint32_t> csrcs,
-               std::optional<uint8_t> audio_level_dbov));
+               std::optional<uint8_t> audio_level_dbov,
+               bool is_missing_rtp_timestamp_offset));
 
   ChannelSendFrameTransformerDelegate::SendFrameCallback callback() {
     return [this](AudioFrameType frameType, uint8_t payloadType,
                   uint32_t rtp_timestamp, std::span<const uint8_t> payload,
                   int64_t absolute_capture_timestamp_ms,
                   std::span<const uint32_t> csrcs,
-                  std::optional<uint8_t> audio_level_dbov) {
+                  std::optional<uint8_t> audio_level_dbov,
+                  bool is_missing_rtp_timestamp_offset) {
       return SendFrame(frameType, payloadType, rtp_timestamp, payload,
-                       absolute_capture_timestamp_ms, csrcs, audio_level_dbov);
+                       absolute_capture_timestamp_ms, csrcs, audio_level_dbov,
+                       is_missing_rtp_timestamp_offset);
     };
   }
 };
@@ -186,7 +189,8 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   EXPECT_CALL(mock_channel, SendFrame).Times(0);
   EXPECT_CALL(mock_channel,
               SendFrame(_, 0, 0, ElementsAreArray(mock_data), _,
-                        ElementsAreArray(csrcs), Optional(audio_level_dbov)));
+                        ElementsAreArray(csrcs), Optional(audio_level_dbov),
+                        /*is_missing_rtp_timestamp_offset=*/false));
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&](std::unique_ptr<TransformableFrameInterface> /* frame */) {
@@ -219,7 +223,8 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 
   std::vector<uint32_t> csrcs = {123, 234, 345, 456};
   EXPECT_CALL(mock_channel,
-              SendFrame(_, _, _, _, _, ElementsAreArray(csrcs), _));
+              SendFrame(_, _, _, _, _, ElementsAreArray(csrcs), _,
+                        /*is_missing_rtp_timestamp_offset=*/false));
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&callback](std::unique_ptr<TransformableFrameInterface> frame) {
@@ -246,7 +251,8 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   std::vector<uint32_t> csrcs = {123, 234, 345, 456};
   delegate->StartShortCircuiting();
   EXPECT_CALL(mock_channel,
-              SendFrame(_, _, _, _, _, ElementsAreArray(csrcs), _));
+              SendFrame(_, _, _, _, _, ElementsAreArray(csrcs), _,
+                        /*is_missing_rtp_timestamp_offset=*/false));
   delegate->Transform(
       AudioFrameType::kEmptyFrame, 0, 0, mock_data, sizeof(mock_data), 0,
       /*ssrc=*/0, /*mimeType=*/"audio/opus", /*audio_level_dbov=*/31, csrcs);
@@ -362,6 +368,99 @@ TEST(ChannelSendFrameTransformerDelegateTest, SetAudioLevelIsClamped) {
   EXPECT_TRUE(frame->CanSetAudioLevel());
   frame->SetAudioLevel(128u);
   EXPECT_EQ(frame->AudioLevel(), 127u);
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     TransformPropagatesMissingRtpTimestampOffsetTrue) {
+  TaskQueueForTest channel_queue("channel_queue");
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<NiceMock<MockFrameTransformer>>();
+  MockChannelSend mock_channel;
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+      make_ref_counted<ChannelSendFrameTransformerDelegate>(
+          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+
+  EXPECT_CALL(mock_channel,
+              SendFrame(_, _, _, _, _, _, _,
+                        /*is_missing_rtp_timestamp_offset=*/true));
+
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0, 0,
+          mock_data, sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt,
+          /*is_missing_rtp_timestamp_offset=*/true);
+
+  delegate->OnTransformedFrame(std::move(frame));
+  channel_queue.WaitForPreviouslyPostedTasks();
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     TransformPropagatesMissingRtpTimestampOffsetFalse) {
+  TaskQueueForTest channel_queue("channel_queue");
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<NiceMock<MockFrameTransformer>>();
+  MockChannelSend mock_channel;
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+      make_ref_counted<ChannelSendFrameTransformerDelegate>(
+          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+
+  EXPECT_CALL(mock_channel,
+              SendFrame(_, _, _, _, _, _, _,
+                        /*is_missing_rtp_timestamp_offset=*/false));
+
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0, 0,
+          mock_data, sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt,
+          /*is_missing_rtp_timestamp_offset=*/false);
+
+  delegate->OnTransformedFrame(std::move(frame));
+  channel_queue.WaitForPreviouslyPostedTasks();
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     CreateSenderAudioFrameFieldsMatch) {
+  uint8_t data[] = {10, 20, 30, 40};
+  std::vector<uint32_t> csrcs{12, 34};
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech, 12,
+          12345, data, sizeof(data),
+          /*absolute_capture_timestamp_ms=*/67890, /*ssrc=*/13579, csrcs,
+          /*codec_mime_type=*/"mime/type", /*sequence_number=*/9876,
+          /*audio_level_dbov=*/45,
+          /*is_missing_rtp_timestamp_offset=*/true);
+
+  ASSERT_TRUE(frame);
+  EXPECT_EQ(frame->Type(),
+            TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech);
+  EXPECT_EQ(frame->GetPayloadType(), 12u);
+  EXPECT_EQ(frame->GetTimestamp(), 12345u);
+  EXPECT_THAT(frame->GetData(), ElementsAreArray(data));
+  EXPECT_EQ(frame->AbsoluteCaptureTimestamp(),
+            std::make_optional<uint64_t>(67890));
+  EXPECT_EQ(frame->GetSsrc(), 13579u);
+  EXPECT_THAT(frame->GetContributingSources(), ElementsAreArray(csrcs));
+  EXPECT_EQ(frame->GetMimeType(), "mime/type");
+  EXPECT_EQ(frame->SequenceNumber(), std::make_optional<uint16_t>(9876));
+  EXPECT_EQ(frame->AudioLevel(), std::make_optional<uint8_t>(45));
+  EXPECT_TRUE(frame->IsMissingRtpTimestampOffset());
+
+  std::unique_ptr<TransformableAudioFrameInterface> frame_false =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0, 0,
+          mock_data, sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt,
+          /*is_missing_rtp_timestamp_offset=*/false);
+  EXPECT_FALSE(frame_false->IsMissingRtpTimestampOffset());
 }
 
 }  // namespace
