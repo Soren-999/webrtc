@@ -20,16 +20,6 @@
 
 namespace webrtc {
 
-std::unique_ptr<TransformableVideoFrameInterface> CreateVideoSenderFrame() {
-  RTC_CHECK_NOTREACHED();
-  return nullptr;
-}
-
-std::unique_ptr<TransformableVideoFrameInterface> CreateVideoReceiverFrame() {
-  RTC_CHECK_NOTREACHED();
-  return nullptr;
-}
-
 std::unique_ptr<TransformableAudioFrameInterface> CloneAudioFrame(
     TransformableAudioFrameInterface* original) {
   if (original->GetDirection() ==
