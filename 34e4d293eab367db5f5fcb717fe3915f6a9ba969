@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a00246b_8d51b949",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 11641
+      },
+      "writtenOn": "2026-06-16T22:31:48Z",
+      "side": 1,
+      "message": "Thanks. Good suggestion.",
+      "parentUuid": "a581af4a_6060fd47",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 68
+      },
+      "revId": "34e4d293eab367db5f5fcb717fe3915f6a9ba969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec55c4e4_ab0aa421",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-06-16T11:01:07Z",
       "side": 1,
       "message": "This should only be false for full buffer flush (or !new_codec_). If we move setting new_codec_ into the loop for full flush, then we can just have it !new_codec_.",
+      "range": {
+        "startLine": 387,
+        "startChar": 15,
+        "endLine": 387,
+        "endChar": 34
+      },
+      "revId": "34e4d293eab367db5f5fcb717fe3915f6a9ba969",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1669466_2b638702",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 11641
+      },
+      "writtenOn": "2026-06-16T22:31:48Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "ec55c4e4_ab0aa421",
       "range": {
         "startLine": 387,
         "startChar": 15,
