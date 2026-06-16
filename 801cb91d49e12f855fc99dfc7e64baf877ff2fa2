@@ -3,6 +3,82 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f5ef1e3_5d9dd58a",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T15:00:42Z",
+      "side": 1,
+      "message": "could the issue be that this global variable is not set to nullptr by default?",
+      "fixSuggestions": [
+        {
+          "fixId": "e4efaf25_4dd214d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/utility/source/jvm_android.cc",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "JVM* g_jvm \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21545b5_765bee10",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T15:00:42Z",
+      "side": 1,
+      "message": "btw, \nhttps://abseil.io/tips/141\n\n“Compare pointer types to nullptr”",
+      "range": {
+        "startLine": 218,
+        "startChar": 6,
+        "endLine": 218,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "491d6bf5_6ca3d084",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/utility/source/jvm_android.cc",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "  if (g_jvm !\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8081e37a_2ed96dfd",
         "filename": "modules/utility/source/jvm_android.cc",
         "patchSetId": 2
