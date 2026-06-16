@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a7fa71_74374484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T13:05:33Z",
+      "side": 1,
+      "message": "This looks reasonable. Are you sure you need all the layers?",
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c758230_71c32462",
+        "filename": "modules/sframe/sframe_encryptor_decryptor_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T13:05:33Z",
+      "side": 1,
+      "message": "I assume that you\u0027ll be extending this class with a decryptor and couple them together in a later CL. It is good to put a TODO in so that people looking at the code can see the reason for the choice of name (normally we name the unittest after the module it is testing).",
+      "fixSuggestions": [
+        {
+          "fixId": "3ccb64c5_18402f2d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor_decryptor_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/362229982): Add SframeDecryptor and couple it with the encryptor.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dff7385_5b5d932e",
+        "filename": "modules/sframe/sframe_encryptor_decryptor_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T13:05:33Z",
+      "side": 1,
+      "message": "Should you verify that the two ciphertexts are different?",
+      "fixSuggestions": [
+        {
+          "fixId": "eb32f7a6_0d5a9383",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_encryptor_decryptor_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_NE(ct1, ct2);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d188b28_d74aa9c4",
+        "filename": "modules/sframe/sframe_media_encryptor_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T13:05:33Z",
+      "side": 1,
+      "message": "Do you envision ever having more than one implementation of this interface?\nAdding extra levels of indirection increases the cognitive load, so we should not do it unless we foresee that it will be needed later.\n\n(Writing mocks is one valid reason for having these kinds of interfaces.)",
+      "fixSuggestions": [
+        {
+          "fixId": "b5754a5f_6dbfa22d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/sframe/sframe_media_encryptor_interface.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "// interface with the actual encrypt operation. This interface allows for\n// mocking in tests, even if there is only one primary implementation.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
