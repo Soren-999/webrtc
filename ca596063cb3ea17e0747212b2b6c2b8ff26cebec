@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f7ee99_fda25564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T08:26:36Z",
+      "side": 1,
+      "message": "There are internal compile errors, and I don\u0027t understand how they can possibly be related :-(",
+      "revId": "ca596063cb3ea17e0747212b2b6c2b8ff26cebec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
