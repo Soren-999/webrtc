@@ -16,6 +16,105 @@
       "message": "Didn\u0027t know there was a way to both deprecate your implicit constructor and have an explicit one, but Gemini knew about one....",
       "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3cd2e2_7d8ea922",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T08:14:21Z",
+      "side": 1,
+      "message": "right now it looks like int and uint8_t constructors are explicit,\nwhile constructor from all other intergral types is implicit and deprecated.\n\nmay be add a TODO to remove this constructor once template below is removed.",
+      "fixSuggestions": [
+        {
+          "fixId": "82a05fda_614b0157",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_header_extension_id.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: bugs.webrtc.org/514817938 - Consider removing this constructor\n  // once the deprecated template constructor is removed, as it might become\n  // redundant with the explicit int constructor.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e911f4fd_b60a79c3",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T08:14:21Z",
+      "side": 1,
+      "message": "This looks pre-c++20\nNow you can write about the same with concepts:\n```suggestion\n  template \u003ctypename T\u003e\n  requires (std::is_integral\u003cT\u003e)\n```\n\nhttps://google.github.io/styleguide/cppguide.html#Concepts\n\n“prefer modern constraint syntax (via requires(Condition)). Avoid legacy template metaprogramming constructs (such as std::enable_if\u003cCondition\u003e)”",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f12384_b9ff6cc1",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-16T08:14:21Z",
+      "side": 1,
+      "message": "nit: with the new type, this comment now looks redundant.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9594dc9f_f394b8c2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
