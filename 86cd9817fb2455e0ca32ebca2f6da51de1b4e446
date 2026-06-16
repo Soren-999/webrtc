@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b1a317_3ee2a7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-16T10:19:54Z",
+      "side": 1,
+      "message": "yes - well, it was you pointing out the gaps and then inspecting where those gaps could be. The tests passed without it though, so I think we need some more coverage",
+      "parentUuid": "42f95813_f880392e",
+      "revId": "86cd9817fb2455e0ca32ebca2f6da51de1b4e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96ac82e_7c234700",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-06-15T12:08:44Z",
       "side": 1,
       "message": "Would be interesting to have commentary on what causes errors when comparing the string form of the descriptions - from the fact that you wrote this, I take it that string form did not work.",
+      "revId": "86cd9817fb2455e0ca32ebca2f6da51de1b4e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643a1429_b8300f87",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-16T10:19:54Z",
+      "side": 1,
+      "message": "It\u0027s because the temporary description that\u0027s created for comparison purposes, has different session version, passwords etc",
+      "parentUuid": "f96ac82e_7c234700",
       "revId": "86cd9817fb2455e0ca32ebca2f6da51de1b4e446",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
