@@ -66,32 +66,32 @@ void RtcpRttCalculator::OnOutgoingExtendedReports(
       SentReportValue{.sent_time = now};
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::OnIncomingSenderReport(
-    const rtcp::SenderReport& sr,
-    Timestamp now) {
+std::vector<RtcpRttCalculator::StreamRtt>
+RtcpRttCalculator::OnIncomingSenderReport(const rtcp::SenderReport& sr,
+                                          Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(now.IsFinite());
   CleanOldReports(now);
   return ProcessReportBlocks(sr.report_blocks(), now);
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::OnIncomingReceiverReport(
-    const rtcp::ReceiverReport& rr,
-    Timestamp now) {
+std::vector<RtcpRttCalculator::StreamRtt>
+RtcpRttCalculator::OnIncomingReceiverReport(const rtcp::ReceiverReport& rr,
+                                            Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(now.IsFinite());
   CleanOldReports(now);
   return ProcessReportBlocks(rr.report_blocks(), now);
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::OnIncomingExtendedReports(
-    const rtcp::ExtendedReports& xr,
-    Timestamp now) {
+std::vector<RtcpRttCalculator::StreamRtt>
+RtcpRttCalculator::OnIncomingExtendedReports(const rtcp::ExtendedReports& xr,
+                                             Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(now.IsFinite());
   CleanOldReports(now);
-  std::vector<TimeDelta> rtt_samples;
-  rtt_samples.reserve(xr.dlrr().sub_blocks().size());
+  std::vector<StreamRtt> stream_rtts;
+  stream_rtts.reserve(xr.dlrr().sub_blocks().size());
   for (const auto& block : xr.dlrr().sub_blocks()) {
     uint32_t sender_ssrc = block.ssrc;
     uint32_t last_rr = block.last_rr;
@@ -116,19 +116,20 @@ std::vector<TimeDelta> RtcpRttCalculator::OnIncomingExtendedReports(
                          << delay_since_last_rr.ms() << ")";
         continue;
       }
-      rtt_samples.push_back(rtt);
+      stream_rtts.push_back({.ssrc = sender_ssrc, .rtt = rtt});
     }
   }
-  return rtt_samples;
+  return stream_rtts;
 }
 
-std::vector<TimeDelta> RtcpRttCalculator::ProcessReportBlocks(
+std::vector<RtcpRttCalculator::StreamRtt>
+RtcpRttCalculator::ProcessReportBlocks(
     const std::vector<rtcp::ReportBlock>& report_blocks,
     Timestamp now) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(now.IsFinite());
-  std::vector<TimeDelta> rtt_samples;
-  rtt_samples.reserve(report_blocks.size());
+  std::vector<StreamRtt> stream_rtts;
+  stream_rtts.reserve(report_blocks.size());
   for (const auto& block : report_blocks) {
     uint32_t sender_ssrc = block.source_ssrc();
     uint32_t last_sr = block.last_sr();
@@ -153,10 +154,10 @@ std::vector<TimeDelta> RtcpRttCalculator::ProcessReportBlocks(
                          << delay_since_last_sr.ms() << ")";
         continue;
       }
-      rtt_samples.push_back(rtt);
+      stream_rtts.push_back({.ssrc = sender_ssrc, .rtt = rtt});
     }
   }
-  return rtt_samples;
+  return stream_rtts;
 }
 
 void RtcpRttCalculator::CleanOldReports(Timestamp now) {
