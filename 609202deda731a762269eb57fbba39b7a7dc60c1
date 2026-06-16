@@ -1,0 +1,156 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c65f22f_e8adc279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-16T13:14:54Z",
+      "side": 1,
+      "message": "Thanks for contributing, and sorry for the slow response. Been a bit swamped.\n\nCould elaborate more on how we would end up in this situation. It sounds like one problem in the described situation is that the bandwidth estimator has failed spectacularly... An integration test demonstrating the problem would go a long way.",
+      "revId": "609202deda731a762269eb57fbba39b7a7dc60c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee30856_d0db711a",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-16T13:14:54Z",
+      "side": 1,
+      "message": "avoid using default arguments",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7492ee32_1d779070",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "    uint32_t rtp_timestamp) {\n"
+            },
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "                    RTPVideoTypeHeader(), /*rtp_timestamp\u003d*/0);\n"
+            },
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "                    RTPVideoTypeHeader(), /*rtp_timestamp\u003d*/0);\n"
+            },
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 361,
+                "endChar": 0
+              },
+              "replacement": "                  kVideoCodecAV1, RTPVideoTypeHeader(), /*rtp_timestamp\u003d*/0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "609202deda731a762269eb57fbba39b7a7dc60c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e6de6a_fa5cb9d8",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-16T13:14:54Z",
+      "side": 1,
+      "message": "don\u0027t abbreviate the argument names",
+      "range": {
+        "startLine": 108,
+        "startChar": 34,
+        "endLine": 109,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aaac3a4b_34a11160",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "  void InsertGenericWithTimestamp(uint16_t seq_num_start,\n                                  uint16_t seq_num_end,\n                                  bool keyframe,\n                                  uint32_t rtp_timestamp) {\n    OnCompleteFrames(reference_finder_-\u003eManageFrame(CreateFrame(\n        seq_num_start, seq_num_end, keyframe, kVideoCodecGeneric,\n        RTPVideoTypeHeader(), rtp_timestamp)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "609202deda731a762269eb57fbba39b7a7dc60c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7677084d_1759fe0d",
+        "filename": "modules/video_coding/rtp_seq_num_only_ref_finder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-16T13:14:54Z",
+      "side": 1,
+      "message": "I\u0027ll need to think some more about if this could have other unintended side effects. I feel like the change is a bit risky.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "609202deda731a762269eb57fbba39b7a7dc60c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
