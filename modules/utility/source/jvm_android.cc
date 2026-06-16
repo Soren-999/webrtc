@@ -215,7 +215,10 @@ std::string JNIEnvironment::JavaToStdString(const jstring& j_string) {
 // static
 void JVM::Initialize(JavaVM* jvm) {
   RTC_LOG(LS_INFO) << "JVM::Initialize";
-  RTC_CHECK(!g_jvm);
+  if (g_jvm) {
+    RTC_CHECK_EQ(g_jvm->jvm(), jvm);
+    return;
+  }
   g_jvm = new JVM(jvm);
 }
 
