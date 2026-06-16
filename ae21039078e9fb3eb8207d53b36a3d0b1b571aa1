@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f67ac6_28b2f5a8",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T08:45:03Z",
+      "side": 1,
+      "message": "My plan was to leave this as int, and let it take all types that autoconvert to int. Explicit calls with other int types may hit the template constructor, which may create spurious warnings, but should otherwise do no harm.\nUpdated the comments.",
+      "parentUuid": "7d3cd2e2_7d8ea922",
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e911f4fd_b60a79c3",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-06-16T08:14:21Z",
       "side": 1,
       "message": "This looks pre-c++20\nNow you can write about the same with concepts:\n```suggestion\n  template \u003ctypename T\u003e\n  requires (std::is_integral\u003cT\u003e)\n```\n\nhttps://google.github.io/styleguide/cppguide.html#Concepts\n\n“prefer modern constraint syntax (via requires(Condition)). Avoid legacy template metaprogramming constructs (such as std::enable_if\u003cCondition\u003e)”",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802c51b6_65a807e4",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T08:45:03Z",
+      "side": 1,
+      "message": "I haven\u0027t wrapped my brain around concepts yet, so thanks for pointing this out!\n\nSyntax required a bit of tweaking.",
+      "parentUuid": "e911f4fd_b60a79c3",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -113,6 +155,30 @@
           ]
         }
       ],
+      "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916a7e08_1fa39fee",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T08:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f12384_b9ff6cc1",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 28
+      },
       "revId": "ae21039078e9fb3eb8207d53b36a3d0b1b571aa1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
