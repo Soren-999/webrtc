@@ -189,6 +189,7 @@ class RTC_EXPORT Socket {
       absl::AnyInvocable<void(Socket*)> callback) {
     connect_event_callbacks_.AddReceiver(std::move(callback));
   }
+
   void NotifyConnectEvent(Socket* socket) {
     connect_event_callbacks_.Send(socket);
   }
@@ -204,6 +205,7 @@ class RTC_EXPORT Socket {
       absl::AnyInvocable<void(Socket*, int)> callback) {
     close_event_callbacks_.AddReceiver(std::move(callback));
   }
+
   void NotifyCloseEvent(Socket* socket, int error) {
     close_event_callbacks_.Send(socket, error);
   }
