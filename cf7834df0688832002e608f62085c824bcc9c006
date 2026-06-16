@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f38fbba_387792f3",
+        "filename": "pc/sctp_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-16T17:14:12Z",
+      "side": 1,
+      "message": "should this check if dtls_transport_ is null or equal?",
+      "revId": "cf7834df0688832002e608f62085c824bcc9c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
