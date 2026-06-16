@@ -16,6 +16,23 @@
       "message": "Ptal",
       "revId": "caf824195f277c8634216b5e3b87ba61894ae83d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603c76d7_6917ab31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-16T06:07:21Z",
+      "side": 1,
+      "message": "or maybe it would be better to simply look at the receive rate during a fixed time interval.  ALR if receive rate \u003c 0.9 of target rate and data_in_flight \u003c needed for ref_window_increase",
+      "revId": "caf824195f277c8634216b5e3b87ba61894ae83d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
