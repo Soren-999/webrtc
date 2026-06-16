@@ -3128,11 +3128,14 @@ void SdpOfferAnswerHandler::DoCreateOffer(
   GetOptionsForOffer(options, &session_options);
   auto observer_wrapper =
       make_ref_counted<CreateDescriptionObserverWrapperWithCreationCallback>(
-          [this, state_version = state_version_](
-              std::unique_ptr<SessionDescriptionInterface> desc) {
+          [this, state_version = state_version_,
+           options](std::unique_ptr<SessionDescriptionInterface> desc) {
             RTC_DCHECK_RUN_ON(signaling_thread());
             last_created_offer_ = std::move(desc);
             last_created_offer_version_ = state_version;
+#if RTC_DCHECK_IS_ON
+            last_created_offer_options_ = options;
+#endif
           },
           std::move(observer));
   webrtc_session_desc_factory_->CreateOffer(observer_wrapper.get(), options,
@@ -3225,11 +3228,14 @@ void SdpOfferAnswerHandler::DoCreateAnswer(
   GetOptionsForAnswer(options, &session_options);
   auto observer_wrapper =
       make_ref_counted<CreateDescriptionObserverWrapperWithCreationCallback>(
-          [this, state_version = state_version_](
-              std::unique_ptr<SessionDescriptionInterface> desc) {
+          [this, state_version = state_version_,
+           options](std::unique_ptr<SessionDescriptionInterface> desc) {
             RTC_DCHECK_RUN_ON(signaling_thread());
             last_created_answer_ = std::move(desc);
             last_created_answer_version_ = state_version;
+#if RTC_DCHECK_IS_ON
+            last_created_answer_options_ = options;
+#endif
           },
           std::move(observer));
   webrtc_session_desc_factory_->CreateAnswer(observer_wrapper.get(),
@@ -3960,11 +3966,9 @@ void SdpOfferAnswerHandler::VerifyCachedOffer() {
       make_ref_counted<CreateSessionDescriptionObserverVerify>(
           last_created_offer_->Clone());
   MediaSessionOptions session_options;
-  GetOptionsForOffer(PeerConnectionInterface::RTCOfferAnswerOptions(),
-                     &session_options);
+  GetOptionsForOffer(last_created_offer_options_, &session_options);
   webrtc_session_desc_factory_->CreateOffer(
-      verify_observer.get(), PeerConnectionInterface::RTCOfferAnswerOptions(),
-      session_options);
+      verify_observer.get(), last_created_offer_options_, session_options);
 }
 
 void SdpOfferAnswerHandler::VerifyCachedAnswer() {
@@ -3974,8 +3978,7 @@ void SdpOfferAnswerHandler::VerifyCachedAnswer() {
       make_ref_counted<CreateSessionDescriptionObserverVerify>(
           last_created_answer_->Clone());
   MediaSessionOptions session_options;
-  GetOptionsForAnswer(PeerConnectionInterface::RTCOfferAnswerOptions(),
-                      &session_options);
+  GetOptionsForAnswer(last_created_answer_options_, &session_options);
   webrtc_session_desc_factory_->CreateAnswer(verify_observer.get(),
                                              session_options);
 }
