@@ -466,6 +466,7 @@ class FakeSSLStreamAdapter : public SSLStreamAdapter {
   void SetServerRole(SSLRole role) override { impl_->SetServerRole(role); }
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
   void SetMode(SSLMode mode) override { impl_->SetMode(mode); }
   SSLProtocolVersion GetSslVersion() const override {
     return impl_->GetSslVersion();
