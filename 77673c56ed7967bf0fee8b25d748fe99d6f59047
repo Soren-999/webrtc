@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca887d01_4e384676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T12:23:31Z",
+      "side": 1,
+      "message": "After discussing with webrtc-core, this seems OK to land.",
+      "revId": "77673c56ed7967bf0fee8b25d748fe99d6f59047",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
