@@ -121,6 +121,24 @@
       ],
       "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88d2003_f95947e4",
+        "filename": "modules/sframe/sframe_media_encryptor_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-16T14:10:23Z",
+      "side": 1,
+      "message": "So that\u0027s all about the future shape how we will want to inject encryptor and sframe_required flag from transceiver to the underlying media pipeline.\nSince we will need to pass both flags downstream, i was thinking about merging it into single object like `SframeSendSomething` (didnt come up with a good name for it) that will wrap both - sframe_required flag, and encryptor.\n(Similar thing for the receive path).\nThanks to this we will pass down single object instead passing around two params.\n\nSo in such case, this `SframeSendSomething` would also implement `SframeMediaEncryptorInterface` and just do the passthrough to the encryptor.",
+      "parentUuid": "6d188b28_d74aa9c4",
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
