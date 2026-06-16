@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88d8898_ef53cd83",
+        "filename": "rtc_base/socket.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T15:38:43Z",
+      "side": 1,
+      "message": "I can certainly revert this file - this is where a deprecated function was removed and then added back because of downstream usage.",
+      "parentUuid": "66655cb8_7bb8358d",
+      "revId": "27e24f120ab7176736cbeefec6d4f2660c4213cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f018069d_8f1536da",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "27e24f120ab7176736cbeefec6d4f2660c4213cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f5d2a1_e9db0cef",
+        "filename": "rtc_base/virtual_socket_server.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T15:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f018069d_8f1536da",
       "revId": "27e24f120ab7176736cbeefec6d4f2660c4213cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

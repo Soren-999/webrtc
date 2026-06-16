@@ -16,6 +16,24 @@
       "message": "why this is removed rather than subscribed using different function? is it because the subscribed function is noop anyway? (why wasn\u0027t it removed earlier then?)",
       "revId": "031d798a20cc5d9c867598a38632accb20c6effe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214eaab5_0a7839cb",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4164,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T15:38:43Z",
+      "side": 0,
+      "message": "This is a compile-time test, so it\u0027s doing nothing. The error it tested for was a rather tricky one involving a downstream class that extended this one, but added a new function that either shadowed or did not shadow a function of the API - I don\u0027t remember the details. It\u0027s possible that this can be deleted now, but I don\u0027t dare to do it in this CL.",
+      "parentUuid": "d879415b_fba5ada6",
+      "revId": "031d798a20cc5d9c867598a38632accb20c6effe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

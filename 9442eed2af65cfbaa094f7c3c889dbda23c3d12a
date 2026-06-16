@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2944cd01_f52fba28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-16T15:38:43Z",
+      "side": 1,
+      "message": "Thanks! Cleaned up blank lines.",
+      "revId": "9442eed2af65cfbaa094f7c3c889dbda23c3d12a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
