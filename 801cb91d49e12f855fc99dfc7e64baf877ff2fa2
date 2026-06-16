@@ -128,6 +128,24 @@
       "parentUuid": "a75bdf40_dbb249ab",
       "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67dbc6e_45238097",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-16T15:30:59Z",
+      "side": 1,
+      "message": "removing uninitialized SGTM\nfrom what i understand the jvm is initialized here[1] and here[2] again\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/examples/androidnativeapi/jni/onload.cc;l\u003d22\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/jni/pc/peer_connection_factory.cc;l\u003d201",
+      "parentUuid": "23da2467_ec4831f6",
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
