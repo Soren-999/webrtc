@@ -110,6 +110,7 @@
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/plan_b_only.h"
+#include "rtc_base/system/unused.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/trace_event.h"
 #include "rtc_base/weak_ptr.h"
@@ -1252,12 +1253,14 @@ bool SessionDescriptionStructureEquals(
 class CreateSessionDescriptionObserverVerify
     : public CreateSessionDescriptionObserver {
  public:
-  explicit CreateSessionDescriptionObserverVerify(
-      std::unique_ptr<SessionDescriptionInterface> expected)
-      : expected_(std::move(expected)) {}
+  CreateSessionDescriptionObserverVerify(
+      std::unique_ptr<SessionDescriptionInterface> expected,
+      absl::AnyInvocable<void() &&> on_verified)
+      : expected_(std::move(expected)), on_verified_(std::move(on_verified)) {}
   void OnSuccess(SessionDescriptionInterface* desc) override {
     std::unique_ptr<SessionDescriptionInterface> generated(desc);
     RTC_DCHECK(SessionDescriptionStructureEquals(*expected_, *generated));
+    std::move(on_verified_)();
   }
   void OnFailure(RTCError error) override {
     RTC_DCHECK_NOTREACHED() << "Cache verification failed: " << error.message();
@@ -1265,6 +1268,7 @@ class CreateSessionDescriptionObserverVerify
 
  private:
   std::unique_ptr<SessionDescriptionInterface> expected_;
+  absl::AnyInvocable<void() &&> on_verified_;
 };
 #endif
 
@@ -2113,12 +2117,17 @@ void SdpOfferAnswerHandler::SetLocalDescription(
             if (handler->last_created_offer_ != nullptr &&
                 handler->last_created_offer_version_ ==
                     handler->state_version_) {
-#if RTC_DCHECK_IS_ON
-              handler->VerifyCachedOffer();
-#endif
               std::unique_ptr<SessionDescriptionInterface> desc_copy =
                   handler->last_created_offer_->Clone();
+#if RTC_DCHECK_IS_ON
+              handler->VerifyCachedOffer(
+                  [create_sdp_observer,
+                   desc_copy = std::move(desc_copy)]() mutable {
+                    create_sdp_observer->OnSuccess(desc_copy.release());
+                  });
+#else
               create_sdp_observer->OnSuccess(desc_copy.release());
+#endif
             } else {
               handler->DoCreateOffer(
                   PeerConnectionInterface::RTCOfferAnswerOptions(),
@@ -2130,12 +2139,17 @@ void SdpOfferAnswerHandler::SetLocalDescription(
             if (handler->last_created_answer_ != nullptr &&
                 handler->last_created_answer_version_ ==
                     handler->state_version_) {
-#if RTC_DCHECK_IS_ON
-              handler->VerifyCachedAnswer();
-#endif
               std::unique_ptr<SessionDescriptionInterface> desc_copy =
                   handler->last_created_answer_->Clone();
+#if RTC_DCHECK_IS_ON
+              handler->VerifyCachedAnswer(
+                  [create_sdp_observer,
+                   desc_copy = std::move(desc_copy)]() mutable {
+                    create_sdp_observer->OnSuccess(desc_copy.release());
+                  });
+#else
               create_sdp_observer->OnSuccess(desc_copy.release());
+#endif
             } else {
               handler->DoCreateAnswer(
                   PeerConnectionInterface::RTCOfferAnswerOptions(),
@@ -3128,11 +3142,16 @@ void SdpOfferAnswerHandler::DoCreateOffer(
   GetOptionsForOffer(options, &session_options);
   auto observer_wrapper =
       make_ref_counted<CreateDescriptionObserverWrapperWithCreationCallback>(
-          [this, state_version = state_version_](
-              std::unique_ptr<SessionDescriptionInterface> desc) {
+          [this, state_version = state_version_,
+           options](std::unique_ptr<SessionDescriptionInterface> desc) {
             RTC_DCHECK_RUN_ON(signaling_thread());
             last_created_offer_ = std::move(desc);
             last_created_offer_version_ = state_version;
+#if RTC_DCHECK_IS_ON
+            last_created_offer_options_ = options;
+#else
+            RTC_UNUSED(options);
+#endif
           },
           std::move(observer));
   webrtc_session_desc_factory_->CreateOffer(observer_wrapper.get(), options,
@@ -3225,11 +3244,16 @@ void SdpOfferAnswerHandler::DoCreateAnswer(
   GetOptionsForAnswer(options, &session_options);
   auto observer_wrapper =
       make_ref_counted<CreateDescriptionObserverWrapperWithCreationCallback>(
-          [this, state_version = state_version_](
-              std::unique_ptr<SessionDescriptionInterface> desc) {
+          [this, state_version = state_version_,
+           options](std::unique_ptr<SessionDescriptionInterface> desc) {
             RTC_DCHECK_RUN_ON(signaling_thread());
             last_created_answer_ = std::move(desc);
             last_created_answer_version_ = state_version;
+#if RTC_DCHECK_IS_ON
+            last_created_answer_options_ = options;
+#else
+            RTC_UNUSED(options);
+#endif
           },
           std::move(observer));
   webrtc_session_desc_factory_->CreateAnswer(observer_wrapper.get(),
@@ -3953,29 +3977,28 @@ std::optional<SSLRole> SdpOfferAnswerHandler::GetDtlsRole(
 }
 
 #if RTC_DCHECK_IS_ON
-void SdpOfferAnswerHandler::VerifyCachedOffer() {
+void SdpOfferAnswerHandler::VerifyCachedOffer(
+    absl::AnyInvocable<void() &&> on_verified) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(last_created_offer_);
   auto verify_observer =
       make_ref_counted<CreateSessionDescriptionObserverVerify>(
-          last_created_offer_->Clone());
+          last_created_offer_->Clone(), std::move(on_verified));
   MediaSessionOptions session_options;
-  GetOptionsForOffer(PeerConnectionInterface::RTCOfferAnswerOptions(),
-                     &session_options);
+  GetOptionsForOffer(last_created_offer_options_, &session_options);
   webrtc_session_desc_factory_->CreateOffer(
-      verify_observer.get(), PeerConnectionInterface::RTCOfferAnswerOptions(),
-      session_options);
+      verify_observer.get(), last_created_offer_options_, session_options);
 }
 
-void SdpOfferAnswerHandler::VerifyCachedAnswer() {
+void SdpOfferAnswerHandler::VerifyCachedAnswer(
+    absl::AnyInvocable<void() &&> on_verified) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(last_created_answer_);
   auto verify_observer =
       make_ref_counted<CreateSessionDescriptionObserverVerify>(
-          last_created_answer_->Clone());
+          last_created_answer_->Clone(), std::move(on_verified));
   MediaSessionOptions session_options;
-  GetOptionsForAnswer(PeerConnectionInterface::RTCOfferAnswerOptions(),
-                      &session_options);
+  GetOptionsForAnswer(last_created_answer_options_, &session_options);
   webrtc_session_desc_factory_->CreateAnswer(verify_observer.get(),
                                              session_options);
 }
