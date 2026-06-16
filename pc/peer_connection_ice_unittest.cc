@@ -28,38 +28,8 @@
 #include "api/peer_connection_interface.h"
 #include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
-#include "api/units/time_delta.h"
-#include "p2p/base/ice_transport_internal.h"
-#include "p2p/base/p2p_constants.h"
-#include "p2p/base/port_allocator.h"
-#include "p2p/base/transport_description.h"
-#include "p2p/base/transport_info.h"
-#include "p2p/test/fake_port_allocator.h"
-#include "pc/dtls_transport.h"
-#include "pc/media_session.h"
-#include "pc/peer_connection.h"
-#include "pc/peer_connection_wrapper.h"
-#include "pc/rtp_transceiver.h"
-#include "pc/session_description.h"
-#include "rtc_base/checks.h"
-#include "rtc_base/internal/default_socket_server.h"
-#include "rtc_base/ip_address.h"
-#include "rtc_base/logging.h"
-#include "rtc_base/net_helper.h"
-#include "rtc_base/socket_address.h"
-#include "rtc_base/socket_server.h"
-#include "rtc_base/thread.h"
-#include "test/create_test_environment.h"
-#include "test/create_test_field_trials.h"
-#include "test/gtest.h"
-#include "test/run_loop.h"
-#ifdef WEBRTC_ANDROID
-#include "pc/test/android_test_initializer.h"
-#endif
-#include "api/audio_codecs/builtin_audio_decoder_factory.h"
-#include "api/audio_codecs/builtin_audio_encoder_factory.h"
-#include "api/create_peerconnection_factory.h"
 #include "api/uma_metrics.h"
+#include "api/units/time_delta.h"
 #include "api/video_codecs/video_decoder_factory_template.h"
 #include "api/video_codecs/video_decoder_factory_template_dav1d_adapter.h"
 #include "api/video_codecs/video_decoder_factory_template_libvpx_vp8_adapter.h"
@@ -70,14 +40,41 @@
 #include "api/video_codecs/video_encoder_factory_template_libvpx_vp8_adapter.h"
 #include "api/video_codecs/video_encoder_factory_template_libvpx_vp9_adapter.h"
 #include "api/video_codecs/video_encoder_factory_template_open_h264_adapter.h"
+#include "p2p/base/ice_transport_internal.h"
+#include "p2p/base/p2p_constants.h"
+#include "p2p/base/port_allocator.h"
+#include "p2p/base/transport_description.h"
+#include "p2p/base/transport_info.h"
+#include "p2p/test/fake_port_allocator.h"
+#include "pc/dtls_transport.h"
+#include "pc/media_session.h"
+#include "pc/peer_connection.h"
 #include "pc/peer_connection_proxy.h"
+#include "pc/peer_connection_wrapper.h"
+#include "pc/rtp_transceiver.h"
+#include "pc/session_description.h"
 #include "pc/test/fake_audio_capture_module.h"
 #include "pc/test/mock_peer_connection_observers.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/fake_network.h"
+#include "rtc_base/internal/default_socket_server.h"
+#include "rtc_base/ip_address.h"
+#include "rtc_base/logging.h"
+#include "rtc_base/net_helper.h"
+#include "rtc_base/socket_address.h"
+#include "rtc_base/socket_server.h"
 #include "rtc_base/strings/string_builder.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "system_wrappers/include/metrics.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
+#include "test/gtest.h"
+#include "test/run_loop.h"
+
+#ifdef WEBRTC_ANDROID
+#include "pc/test/android_test_initializer.h"
+#endif
 
 namespace webrtc {
 
@@ -1472,23 +1469,20 @@ class PeerConnectionIceConfigTest : public ::testing::Test {
 
  protected:
   void SetUp() override {
-    pc_factory_ = CreatePeerConnectionFactory(
-        network_thread_.get(), worker_thread_.get(), Thread::Current(),
-        FakeAudioCaptureModule::Create(), CreateBuiltinAudioEncoderFactory(),
-        CreateBuiltinAudioDecoderFactory(),
-        std::make_unique<VideoEncoderFactoryTemplate<
-            LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,
-            OpenH264EncoderTemplateAdapter, LibaomAv1EncoderTemplateAdapter>>(),
-        std::make_unique<VideoDecoderFactoryTemplate<
-            LibvpxVp8DecoderTemplateAdapter, LibvpxVp9DecoderTemplateAdapter,
-            OpenH264DecoderTemplateAdapter, Dav1dDecoderTemplateAdapter>>(),
-        nullptr /* audio_mixer */, nullptr /* audio_processing */,
-        nullptr /* audio_frame_processor */, CreateTestFieldTrialsPtr());
+    PeerConnectionFactoryDependencies deps;
+    deps.env = env_;
+    deps.signaling_thread = Thread::Current();
+    deps.worker_thread = worker_thread_.get();
+    deps.network_thread = network_thread_.get();
+    deps.socket_factory = socket_server_.get();
+    deps.adm = FakeAudioCaptureModule::Create();
+    EnableMediaWithDefaults(deps);
+
+    pc_factory_ = CreateModularPeerConnectionFactory(std::move(deps));
   }
   void CreatePeerConnection(const RTCConfiguration& config) {
     auto port_allocator = network_thread_->BlockingCall([&] {
-      return std::make_unique<FakePortAllocator>(CreateTestEnvironment(),
-                                                 socket_server_.get());
+      return std::make_unique<FakePortAllocator>(env_, socket_server_.get());
     });
     port_allocator_ = port_allocator.get();
     PeerConnectionDependencies pc_dependencies(&observer_);
@@ -1500,6 +1494,7 @@ class PeerConnectionIceConfigTest : public ::testing::Test {
   }
 
   test::RunLoop main_thread_;
+  const Environment env_ = CreateTestEnvironment();
   std::unique_ptr<Thread> worker_thread_;
   std::unique_ptr<SocketServer> socket_server_;
   std::unique_ptr<Thread> network_thread_;

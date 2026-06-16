@@ -24,7 +24,6 @@
 #include "api/audio_codecs/builtin_audio_encoder_factory.h"
 #include "api/audio_options.h"
 #include "api/create_modular_peer_connection_factory.h"
-#include "api/create_peerconnection_factory.h"
 #include "api/data_channel_interface.h"
 #include "api/enable_media.h"
 #include "api/enable_media_with_defaults.h"
@@ -155,25 +154,23 @@ class PeerConnectionFactoryTest : public ::testing::Test {
 #ifdef WEBRTC_ANDROID
     InitializeAndroidObjects();
 #endif
+    Environment env = CreateTestEnvironment();
+    PeerConnectionFactoryDependencies deps;
+    deps.env = env;
+    deps.signaling_thread = Thread::Current();
+    deps.worker_thread = Thread::Current();
+    deps.network_thread = Thread::Current();
+    deps.socket_factory = socket_server_.get();
     // Use fake audio device module since we're only testing the interface
     // level, and using a real one could make tests flaky e.g. when run in
     // parallel.
-    factory_ = CreatePeerConnectionFactory(
-        Thread::Current(), Thread::Current(), Thread::Current(),
-        scoped_refptr<AudioDeviceModule>(FakeAudioCaptureModule::Create()),
-        CreateBuiltinAudioEncoderFactory(), CreateBuiltinAudioDecoderFactory(),
-        std::make_unique<VideoEncoderFactoryTemplate<
-            LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,
-            OpenH264EncoderTemplateAdapter, LibaomAv1EncoderTemplateAdapter>>(),
-        std::make_unique<VideoDecoderFactoryTemplate<
-            LibvpxVp8DecoderTemplateAdapter, LibvpxVp9DecoderTemplateAdapter,
-            OpenH264DecoderTemplateAdapter, Dav1dDecoderTemplateAdapter>>(),
-        nullptr /* audio_mixer */, nullptr /* audio_processing */,
-        nullptr /* audio_frame_processor */, CreateTestFieldTrialsPtr());
+    deps.adm = FakeAudioCaptureModule::Create();
+    EnableMediaWithDefaults(deps);
+    factory_ = CreateModularPeerConnectionFactory(std::move(deps));
 
-    ASSERT_TRUE(factory_.get() != nullptr);
-    port_allocator_ = std::make_unique<FakePortAllocator>(
-        CreateTestEnvironment(), socket_server_.get());
+    ASSERT_TRUE(factory_ != nullptr);
+    port_allocator_ =
+        std::make_unique<FakePortAllocator>(env, socket_server_.get());
     raw_port_allocator_ = port_allocator_.get();
   }
 
@@ -319,16 +316,14 @@ TEST(PeerConnectionFactoryTestInternal, DISABLED_CreatePCUsingInternalModules) {
   InitializeAndroidObjects();
 #endif
 
-  scoped_refptr<PeerConnectionFactoryInterface> factory(
-      CreatePeerConnectionFactory(
-          nullptr /* network_thread */, nullptr /* worker_thread */,
-          nullptr /* signaling_thread */, nullptr /* default_adm */,
-          CreateBuiltinAudioEncoderFactory(),
-          CreateBuiltinAudioDecoderFactory(),
-          nullptr /* video_encoder_factory */,
-          nullptr /* video_decoder_factory */, nullptr /* audio_mixer */,
-          nullptr /* audio_processing */, nullptr /* audio_frame_processor */,
-          CreateTestFieldTrialsPtr()));
+  PeerConnectionFactoryDependencies pcf_deps;
+  pcf_deps.env = CreateTestEnvironment();
+  pcf_deps.audio_encoder_factory = CreateBuiltinAudioEncoderFactory();
+  pcf_deps.audio_decoder_factory = CreateBuiltinAudioDecoderFactory();
+  EnableMedia(pcf_deps);
+
+  scoped_refptr<PeerConnectionFactoryInterface> factory =
+      CreateModularPeerConnectionFactory(std::move(pcf_deps));
 
   NullPeerConnectionObserver observer;
   PeerConnectionInterface::RTCConfiguration config;

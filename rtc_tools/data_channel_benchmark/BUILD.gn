@@ -46,8 +46,9 @@ rtc_executable("data_channel_benchmark") {
   deps = [
     ":grpc_signaling",
     ":signaling_interface",
-    "../../api:create_peerconnection_factory",
+    "../../api:create_modular_peer_connection_factory",
     "../../api:data_channel_interface",
+    "../../api:enable_media_with_defaults",
     "../../api:field_trials",
     "../../api:field_trials_view",
     "../../api:jsep",
@@ -58,6 +59,7 @@ rtc_executable("data_channel_benchmark") {
     "../../api:set_remote_description_observer_interface",
     "../../api/audio_codecs:builtin_audio_decoder_factory",
     "../../api/audio_codecs:builtin_audio_encoder_factory",
+    "../../api/environment:environment_factory",
     "../../api/video_codecs:video_decoder_factory_template",
     "../../api/video_codecs:video_decoder_factory_template_dav1d_adapter",
     "../../api/video_codecs:video_decoder_factory_template_libvpx_vp8_adapter",
