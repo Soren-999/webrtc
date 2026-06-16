@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '983fc1fa9307cb7e0db8f80e1d044349dd8680aa',
+  'chromium_revision': 'b485406fcef31f373be62721cf4e189af0cf4344',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@5d19fbfe8ed9334ae171f1b7c0439adc615c0cbc',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@216cea54dbe445c6865526068af163021141d7b2',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@763e0624835c13fc3c0b12b50d6739b7311fbe19',
+    'https://chromium.googlesource.com/chromium/src/testing@6ef07739938be1aa6f86b4e48aeab5310c6e6f01',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@9b555a78a2592369dda807e46e96e71080199eee',
+    'https://chromium.googlesource.com/chromium/src/third_party@1327b95eec8e0b944701f543c9266e9fc341b29f',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -500,7 +500,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@d90231ae9bf6cf30a0d9d8ab13dc5c5784b7693f',
+    'https://boringssl.googlesource.com/boringssl.git@0815444e43dd9e2bb94bf23c7434559eb25cc819',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@432f6631bd2aa59079158b3d2e6b0c51f1e3838a',
   'src/third_party/catapult':
@@ -523,7 +523,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@12cac079580b31def3e76f13e50946256604c983',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@c3b4c8f47cf52fa48d1ebfbfe1c5e8583db316c3',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -543,7 +543,7 @@ deps = {
   'src/third_party/gtest-parallel':
     'https://chromium.googlesource.com/external/github.com/google/gtest-parallel@cd488bdedc1d2cffb98201a17afc1b298b0b90f1',
   'src/third_party/google-truth/src': {
-      'url': 'https://chromium.googlesource.com/external/github.com/google/truth.git@2b500d6f97654261163e6cc7848cb826bbec21c1',
+      'url': 'https://chromium.googlesource.com/external/github.com/google/truth.git@3aff8b1e9f8806bb5041062cad8f84c2ccae361c',
       'condition': 'checkout_android',
   },
   'src/third_party/googletest/src':
@@ -683,7 +683,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@ce9991a69346518844cd512410e7e82c1a24f06d',
+    'https://chromium.googlesource.com/chromium/src/tools@9a26f496447ae4170d426c8bc347e8d4ede242a6',
 
   'src/third_party/espresso': {
       'packages': [
