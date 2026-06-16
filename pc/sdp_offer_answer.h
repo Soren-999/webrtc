@@ -20,6 +20,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_options.h"
 #include "api/candidate.h"
@@ -659,6 +660,12 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   // matches the current state version).
   uint64_t last_created_offer_version_ RTC_GUARDED_BY(signaling_thread()) = 0;
   uint64_t last_created_answer_version_ RTC_GUARDED_BY(signaling_thread()) = 0;
+#if RTC_DCHECK_IS_ON
+  PeerConnectionInterface::RTCOfferAnswerOptions last_created_offer_options_
+      RTC_GUARDED_BY(signaling_thread());
+  PeerConnectionInterface::RTCOfferAnswerOptions last_created_answer_options_
+      RTC_GUARDED_BY(signaling_thread());
+#endif
   SdpMungingType last_sdp_munging_type_ = SdpMungingType::kNoModification;
 
   PeerConnectionInterface::SignalingState signaling_state_
@@ -758,10 +765,12 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
 #if RTC_DCHECK_IS_ON
   // Generates a new offer in the background and structurally compares it with
   // the cached `last_created_offer_` to verify cache validity.
-  void VerifyCachedOffer() RTC_RUN_ON(signaling_thread());
+  void VerifyCachedOffer(absl::AnyInvocable<void() &&> on_verified)
+      RTC_RUN_ON(signaling_thread());
   // Generates a new answer in the background and structurally compares it with
   // the cached `last_created_answer_` to verify cache validity.
-  void VerifyCachedAnswer() RTC_RUN_ON(signaling_thread());
+  void VerifyCachedAnswer(absl::AnyInvocable<void() &&> on_verified)
+      RTC_RUN_ON(signaling_thread());
 #endif
 
   WeakPtrFactory<SdpOfferAnswerHandler> weak_ptr_factory_
