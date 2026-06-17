@@ -198,7 +198,9 @@ jobject NativeToJavaPeerConnectionFactory(
 
 static void JNI_PeerConnectionFactory_InitializeAndroidGlobals(JNIEnv* jni) {
   if (!factory_static_initialized) {
-    JVM::Initialize(GetJVM());
+    if (!JVM::IsInitialized()) {
+      JVM::Initialize(GetJVM());
+    }
     factory_static_initialized = true;
   }
 }
