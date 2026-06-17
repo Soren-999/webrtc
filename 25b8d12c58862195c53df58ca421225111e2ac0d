@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a303fef9_df9ca191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-17T09:31:55Z",
+      "side": 1,
+      "message": "Reassigning my responsibility for .md documents in webrtc. Main victims to reviewer, other victims to CC.\n\nI asked jetski to check if the documentation was still correct, but most of the changes are due to reformatting (which we now enforce).",
+      "revId": "25b8d12c58862195c53df58ca421225111e2ac0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
