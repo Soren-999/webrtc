@@ -21,6 +21,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e0c231e3_e55dcf81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-17T20:17:18Z",
+      "side": 1,
+      "message": "You need two reviewers. Adding a second reviewer (Danil, who is at the moment being handed all things network-related).",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d19899d5_af003bb3",
         "filename": "api/webrtc_sdp.cc",
         "patchSetId": 5
