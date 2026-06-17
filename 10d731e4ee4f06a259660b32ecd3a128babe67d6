@@ -16,6 +16,69 @@
       "message": "The conclusion seems to be that the priority-of-templates trick did not work. Jetski came up with another one based on partition of constraints (more specific preferred over less specific), and now I have a test for it that passes.\n\nAll this machinery can be deleted once the use of implicit constructors is removed downstream.",
       "revId": "10d731e4ee4f06a259660b32ecd3a128babe67d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d8d12e_af8e67a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T14:29:49Z",
+      "side": 1,
+      "message": "This does work, but I do not understand why it works, and that makes me worry a bit.\nFor example, seeing two constructors \"is_enum \u0026\u0026 something\" and \"is_enum \u0026\u0026 !samething\" doing the same thing I\u0027ve tried to merged them into single \"is_enum\", but that doesn\u0027t work.... Do you understand why?\n\nMy personal preference would be to follow\n\nhttps://google.github.io/styleguide/cppguide.html#Template_metaprogramming\n“Avoid complicated template programming.”\n\nin this case, instead just let implicit constructor live a bit longer until downstream is migrated rather than deprecate it with complicated templates.\nBecause I do not understand how it woks, I also do not understand when it works and when it doesn\u0027t. \n\nOn the other hand this code is considered (very) temporary, so I\u0027m not too worried. Leaving it up to you to decide if you want to check it in.",
+      "revId": "10d731e4ee4f06a259660b32ecd3a128babe67d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bb385d_d8882686",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T14:29:49Z",
+      "side": 1,
+      "message": "These concepts are used (almost) once, so seems better to inline them.\n\nhttps://google.github.io/styleguide/cppguide.html#Concepts\n“New concept declarations should be rare”\n\n\n\n```suggestion\n\n// This class represents the ID of an RTP header extension, as\n// defined in RFC 8285 section 4.\n// It is a number between 1 and 255, and needs to have a consistent\n// association with an URI for all RTP packets in an RTP session,\n// such as that defined by a BUNDLE.\n// We allow the value 0 to mean \"not set\".\n// TODO: bugs.webrtc.org/514817938 - change to underlying \"uint8_t\"\n// once initialization prevents creation of illegal values.\nclass RtpHeaderExtensionId\n    : public StrongAlias\u003cclass RtpHeaderExtensionIdTag, int\u003e {\n public:\n  static const RtpHeaderExtensionId kMinId;\n  static const RtpHeaderExtensionId kMaxId;\n  static const RtpHeaderExtensionId kOneByteHeaderExtensionMaxId;\n\n  // Factory function for the NotSet value.\n  static constexpr RtpHeaderExtensionId NotSet() {\n    return RtpHeaderExtensionId();\n  }\n\n  // The default constructor makes a NotSet.\n  constexpr RtpHeaderExtensionId() : StrongAlias(0) {}\n  // This constructor is finagled via templates to allow declaring\n  // both an explicit and an implicit variant, deprecating the\n  // implicit one. When it is no longer needed, it should just be:\n  // explicit constexpr RtpHeaderExtensionId(int id)\n  //      : StrongAlias(id) {\n  // TODO: bugs.webrtc.org/514817938 - enable these checks when tests fixed.\n  //   RTC_DCHECK_GE(id, kMinId.value());\n  //   RTC_DCHECK_LE(id, kMaxId.value());\n  // }\n  template \u003ctypename T\u003e\n    requires std::integral\u003cT\u003e \u0026\u0026 std::convertible_to\u003cT, int\u003e\n  explicit constexpr RtpHeaderExtensionId(T id)\n      : StrongAlias(static_cast\u003cint\u003e(id)) {}\n\n  template \u003ctypename T\u003e\n    requires std::is_enum_v\u003cT\u003e \u0026\u0026 std::convertible_to\u003cT, int\u003e\n  explicit constexpr RtpHeaderExtensionId(T id)\n      : StrongAlias(static_cast\u003cint\u003e(id)) {}\n\n  template \u003ctypename T\u003e\n    requires(std::is_enum_v\u003cT\u003e \u0026\u0026 !std::convertible_to\u003cT, int\u003e)\n  explicit constexpr RtpHeaderExtensionId(T id)\n      : StrongAlias(static_cast\u003cint\u003e(id)) {}\n\n  template \u003ctypename T\u003e\n    requires(std::convertible_to\u003cT, int\u003e \u0026\u0026 !std::integral\u003cT\u003e \u0026\u0026\n             !std::is_enum_v\u003cT\u003e)\n  explicit constexpr RtpHeaderExtensionId(T id)\n      : StrongAlias(static_cast\u003cint\u003e(id)) {}\n\n  template \u003ctypename T \u003d void\u003e\n    requires deprecation_helpers::ConvertibleToInt\u003cT\u003e\n  [[deprecated(\"Use explicit conversion\")]]\n  constexpr RtpHeaderExtensionId(T id)  // NOLINT: explicit\n      : StrongAlias(static_cast\u003cint\u003e(id)) {}\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "10d731e4ee4f06a259660b32ecd3a128babe67d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef68a499_172f4bb5",
+        "filename": "api/rtp_header_extension_id_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T14:29:49Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Casting\n\n“Use C++-style casts..., or brace initialization for conversion of arithmetic types like int64_t y \u003d int64_t{1} \u003c\u003c 42. Do not use cast formats like (int)x unless the cast is to void.”\n\n\n```suggestion\n  RtpHeaderExtensionId t2(uint8_t{5});          // Explicit uint8_t\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "10d731e4ee4f06a259660b32ecd3a128babe67d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
