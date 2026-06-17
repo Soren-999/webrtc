@@ -43,7 +43,8 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
                             std::span<const uint8_t> payload,
                             int64_t absolute_capture_timestamp_ms,
                             std::span<const uint32_t> csrcs,
-                            std::optional<uint8_t> audio_level_dbov)>;
+                            std::optional<uint8_t> audio_level_dbov,
+                            bool is_missing_rtp_timestamp_offset)>;
   ChannelSendFrameTransformerDelegate(
       SendFrameCallback send_frame_callback,
       scoped_refptr<FrameTransformerInterface> frame_transformer,
@@ -94,6 +95,18 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
 
 std::unique_ptr<TransformableAudioFrameInterface> CloneSenderAudioFrame(
     TransformableAudioFrameInterface* original);
-
+std::unique_ptr<TransformableAudioFrameInterface> CreateSenderAudioFrame(
+    TransformableAudioFrameInterface::FrameType frame_type,
+    uint8_t payload_type,
+    uint32_t rtp_timestamp,
+    const uint8_t* payload_data,
+    size_t payload_size,
+    std::optional<uint64_t> absolute_capture_timestamp_ms,
+    uint32_t ssrc,
+    const std::vector<uint32_t>& csrcs,
+    const std::string& codec_mime_type,
+    std::optional<uint16_t> sequence_number,
+    std::optional<uint8_t> audio_level_dbov,
+    bool is_missing_rtp_timestamp_offset = false);
 }  // namespace webrtc
 #endif  // AUDIO_CHANNEL_SEND_FRAME_TRANSFORMER_DELEGATE_H_
