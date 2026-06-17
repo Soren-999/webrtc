@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ff5a6f_6593065b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-17T21:32:41Z",
+      "side": 1,
+      "message": "Alright, this approach seems good to me then. Thanks!\nI like this better than trying to reset the decoder state entirely (like the earlier patch set).\nPlease go ahead and resolve all open comments as it seems they have been addressed already.",
+      "revId": "2e8aebe4e734c1338e63aa34af17eccc489b4d72",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
