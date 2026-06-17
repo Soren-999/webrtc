@@ -39,12 +39,12 @@ constexpr Frequency k25Fps = Frequency::Hertz(25);
 constexpr TimeDelta kDecodeTime = TimeDelta::Millis(20);
 constexpr TimeDelta kRenderDelay = TimeDelta::Millis(15);
 
-void UpdateDecodeTimer(VCMTiming& timing,
-                       SimulatedClock& clock,
-                       TimeDelta decode_time) {
+void UpdateDecodeTime(VCMTiming& timing,
+                      SimulatedClock& clock,
+                      TimeDelta decode_time) {
   for (int i = 0; i < k25Fps.hertz(); ++i) {
     clock.AdvanceTime(decode_time);
-    timing.StopDecodeTimer(decode_time, clock.CurrentTime());
+    timing.OnDecodedFrame(decode_time, clock.CurrentTime());
     clock.AdvanceTime(1 / k25Fps - decode_time);
   }
 }
@@ -294,7 +294,7 @@ TEST(FrameDecodeTimingMaxWaitingTimeTest, WithVaryingRenderTimes) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials, kRenderDelay);
-  UpdateDecodeTimer(timing, clock, kDecodeTime);
+  UpdateDecodeTime(timing, clock, kDecodeTime);
   FrameDecodeTiming decode_timing(&clock, &timing, field_trials);
 
   Timestamp on_time = clock.CurrentTime() + kDecodeTime + kRenderDelay;

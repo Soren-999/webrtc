@@ -85,12 +85,12 @@ MATCHER(HasConsistentVideoDelayTimings, "") {
   return p && m;
 }
 
-void UpdateDecodeTimer(VCMTiming& timing,
-                       SimulatedClock& clock,
-                       TimeDelta decode_time) {
+void UpdateDecodeTime(VCMTiming& timing,
+                      SimulatedClock& clock,
+                      TimeDelta decode_time) {
   for (int i = 0; i < k25Fps.hertz(); ++i) {
     clock.AdvanceTime(decode_time);
-    timing.StopDecodeTimer(decode_time, clock.CurrentTime());
+    timing.OnDecodedFrame(decode_time, clock.CurrentTime());
     clock.AdvanceTime(1 / k25Fps - decode_time);
   }
 }
@@ -164,17 +164,17 @@ TEST(VCMTimingTest, UpdateCurrentDelayCapsWhenOffByMicroseconds) {
   // EXPECT_THAT(timing.GetTimings(), HasConsistentVideoDelayTimings());
 }
 
-TEST(VCMTimingTest, StopDecodeTimerClearsOldEstimates) {
+TEST(VCMTimingTest, OnDecodedFrameClearsOldEstimates) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials, kRenderDelay);
 
-  UpdateDecodeTimer(timing, clock, kDecodeTime);
+  UpdateDecodeTime(timing, clock, kDecodeTime);
   EXPECT_EQ(timing.GetTimings().estimated_max_decode_time, kDecodeTime);
 
   // Advance time beyond the filter window, old estimates should be cleared.
   clock.AdvanceTime(TimeDelta::Seconds(30));
-  timing.StopDecodeTimer(TimeDelta::Millis(3), clock.CurrentTime());
+  timing.OnDecodedFrame(TimeDelta::Millis(3), clock.CurrentTime());
   EXPECT_EQ(timing.GetTimings().estimated_max_decode_time,
             TimeDelta::Millis(3));
 }
@@ -227,7 +227,7 @@ TEST(VCMTimingTest, GetTimings) {
   clock.AdvanceTimeMilliseconds(100);
 
   // On decoded.
-  UpdateDecodeTimer(timing, clock, kDecodeTime);
+  UpdateDecodeTime(timing, clock, kDecodeTime);
 
   VCMTiming::VideoDelayTimings timings = timing.GetTimings();
   EXPECT_GT(timings.num_decoded_frames, 0u);
@@ -259,7 +259,7 @@ TEST(VCMTimingTest, Reset) {
   timing.UpdateCurrentDelay(render_time, clock.CurrentTime());
 
   // On decoded.
-  UpdateDecodeTimer(timing, clock, kDecodeTime);
+  UpdateDecodeTime(timing, clock, kDecodeTime);
 
   timing.Reset();
 
@@ -465,7 +465,7 @@ TEST(VCMTimingTest, IncreasesCurrentDelayWhenFrameIsLateWithDecodeTime) {
   SimulatedClock clock(0);
   VCMTiming timing(&clock, field_trials, kRenderDelay);
   timing.SetMinimumDelay(kMinimumDelay);
-  UpdateDecodeTimer(timing, clock, kDecodeTime);
+  UpdateDecodeTime(timing, clock, kDecodeTime);
 
   // Current delay is initialized to minimum delay.
   EXPECT_EQ(timing.GetTimings().current_delay, kMinimumDelay);
