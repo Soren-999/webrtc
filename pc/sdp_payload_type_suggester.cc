@@ -13,7 +13,9 @@
 #include <map>
 #include <string>
 #include <utility>
+#include <vector>
 
+#include "absl/algorithm/container.h"
 #include "absl/strings/string_view.h"
 #include "api/jsep.h"
 #include "api/payload_type.h"
@@ -120,6 +122,12 @@ RTCError SdpPayloadTypeSuggester::AddRtpHeaderExtensionMapping(
       extension.id, extension.uri, extension.encrypt);
 }
 
+void SdpPayloadTypeSuggester::SetProposedBundleGroups(
+    std::vector<std::vector<std::string>> bundle_groups) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  proposed_bundle_groups_ = std::move(bundle_groups);
+}
+
 RTCError SdpPayloadTypeSuggester::Update(const SessionDescription* description,
                                          bool local,
                                          SdpType type) {
@@ -168,15 +176,32 @@ PayloadTypeRecorder& SdpPayloadTypeSuggester::LookupRecorder(
 
 SdpPayloadTypeSuggester::BundleTypeRecorder&
 SdpPayloadTypeSuggester::LookupBundleRecorder(absl::string_view mid) {
-  const ContentGroup* group = bundle_manager_.LookupGroupByMid(mid);
   std::string transport_mapped_name;
-  if (group) {
-    const std::string* group_name = group->FirstContentName();
-    RTC_CHECK(group_name);  // empty groups should be impossible here
-    transport_mapped_name = *group_name;
-  } else {
-    // Not in a group.
-    transport_mapped_name = mid;
+  // Prefer the grouping proposed by an offer/answer that is currently being
+  // generated over the committed grouping. During offer generation the
+  // committed grouping does not yet include an m= section being added to an
+  // existing BUNDLE group, so without this the new section would get its own
+  // recorder and could reuse a payload type already assigned to a different
+  // codec on the group.
+  bool found_in_proposed = false;
+  for (const std::vector<std::string>& group : proposed_bundle_groups_) {
+    if (absl::c_linear_search(group, mid)) {
+      RTC_DCHECK(!group.empty());
+      transport_mapped_name = group.front();
+      found_in_proposed = true;
+      break;
+    }
+  }
+  if (!found_in_proposed) {
+    const ContentGroup* group = bundle_manager_.LookupGroupByMid(mid);
+    if (group) {
+      const std::string* group_name = group->FirstContentName();
+      RTC_CHECK(group_name);  // empty groups should be impossible here
+      transport_mapped_name = *group_name;
+    } else {
+      // Not in a group.
+      transport_mapped_name = mid;
+    }
   }
   if (!recorder_by_mid_.contains(transport_mapped_name)) {
     recorder_by_mid_.emplace(std::make_pair(

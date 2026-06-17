@@ -100,5 +100,53 @@ TEST_F(SdpPayloadTypeSuggesterTest,
   EXPECT_NE(other_pt.value(), remote_opus_pt);
 }
 
+// Reproduces the BUNDLE codec collision (sdp_offer_answer.cc) that happens when
+// an m= section being added to an already-established BUNDLE group is allowed
+// to reuse a payload type that the group has bound to a different codec. While
+// an offer is being generated the new section is not yet part of the committed
+// grouping, so the suggester is told about it through the proposed grouping.
+TEST_F(SdpPayloadTypeSuggesterTest,
+       ProposedBundleGroupPreventsPayloadTypeCollision) {
+  // During the original offer the established section "v0" advertised VP8 on
+  // PT 103, so the picker learns that 103 can map to VP8.
+  Codec vp8 = CreateVideoCodec(PayloadType(103), kVp8CodecName);
+  ASSERT_TRUE(suggester_.AddLocalMapping("v0", PayloadType(103), vp8).ok());
+  // A later renegotiation rebinds PT 103 on "v0" to a different codec (VP9).
+  Codec vp9 = CreateVideoCodec(PayloadType(103), kVp9CodecName);
+  ASSERT_TRUE(suggester_.AddLocalMapping("v0", PayloadType(103), vp9).ok());
+
+  // A new section "v1" is being added to the same BUNDLE group as "v0". Because
+  // the offer is still being generated, this grouping is only visible through
+  // the proposed bundle groups.
+  suggester_.SetProposedBundleGroups({{"v0", "v1"}});
+
+  // Suggesting VP8 for "v1" must not reuse PT 103: it is bound to VP9 on "v0"
+  // and both sections share one payload type space within the BUNDLE group.
+  Codec vp8_query = CreateVideoCodec(PayloadType::NotSet(), kVp8CodecName);
+  RTCErrorOr<PayloadType> pt = suggester_.SuggestPayloadType("v1", vp8_query);
+  ASSERT_TRUE(pt.ok());
+  EXPECT_NE(pt.value(), PayloadType(103));
+}
+
+// Once offer/answer generation finishes the proposed grouping is cleared by
+// passing an empty list; after that an unrelated, uncommitted mid keeps its own
+// payload type space again.
+TEST_F(SdpPayloadTypeSuggesterTest,
+       ClearingProposedBundleGroupsRestoresIndependentMids) {
+  Codec vp8 = CreateVideoCodec(PayloadType(103), kVp8CodecName);
+  ASSERT_TRUE(suggester_.AddLocalMapping("v0", PayloadType(103), vp8).ok());
+
+  // "v1" is grouped with "v0" while the offer is generated, then cleared.
+  suggester_.SetProposedBundleGroups({{"v0", "v1"}});
+  suggester_.SetProposedBundleGroups({});
+
+  // With no proposed grouping and nothing committed, "v1" has its own payload
+  // type space and may reuse PT 103 for VP8.
+  Codec vp8_query = CreateVideoCodec(PayloadType::NotSet(), kVp8CodecName);
+  RTCErrorOr<PayloadType> pt = suggester_.SuggestPayloadType("v1", vp8_query);
+  ASSERT_TRUE(pt.ok());
+  EXPECT_EQ(pt.value(), PayloadType(103));
+}
+
 }  // namespace
 }  // namespace webrtc

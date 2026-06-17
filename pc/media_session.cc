@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/cleanup/cleanup.h"
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/crypto/crypto_options.h"
@@ -792,6 +793,37 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
           session_options.media_description_options);
 
   auto offer = std::make_unique<SessionDescription>();
+
+  // Tell the payload type suggester which m= sections this offer will BUNDLE
+  // together before any payload types are assigned below. When BUNDLE is
+  // enabled every active m= section is bundled into a single group, so an m=
+  // section being added to an already-established BUNDLE group must observe the
+  // payload types already assigned on that group; otherwise it could reuse a
+  // payload type for a different codec and cause a collision within the group.
+  // The committed grouping known to the suggester does not yet include the
+  // newly added section, hence the proposed grouping is supplied here. It is
+  // cleared again when this method returns.
+  PayloadTypeSuggester* const pt_suggester =
+      codec_lookup_helper_->PayloadTypeSuggester();
+  absl::Cleanup clear_proposed_bundle_groups = [pt_suggester] {
+    if (pt_suggester) {
+      pt_suggester->SetProposedBundleGroups({});
+    }
+  };
+  if (pt_suggester && session_options.bundle_enabled) {
+    std::vector<std::string> bundle_mids;
+    for (const MediaDescriptionOptions& media_description_options :
+         session_options.media_description_options) {
+      if (!media_description_options.stopped) {
+        bundle_mids.push_back(media_description_options.mid);
+      }
+    }
+    if (!bundle_mids.empty()) {
+      std::vector<std::vector<std::string>> proposed_bundle_groups;
+      proposed_bundle_groups.push_back(std::move(bundle_mids));
+      pt_suggester->SetProposedBundleGroups(std::move(proposed_bundle_groups));
+    }
+  }
 
   // Iterate through the media description options, matching with existing media
   // descriptions in `current_description`.

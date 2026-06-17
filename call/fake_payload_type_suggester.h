@@ -78,6 +78,11 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
     bundle_groups_ = bundle_groups;
   }
 
+  void SetProposedBundleGroups(
+      std::vector<std::vector<std::string>> bundle_groups) override {
+    proposed_bundle_groups_ = std::move(bundle_groups);
+  }
+
   bool HasMapping(absl::string_view mid, PayloadType payload_type) const {
     const PayloadTypeRecorder* recorder = LookupRecorderConst(mid);
     if (recorder) {
@@ -133,13 +138,7 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
   const PayloadTypeRecorder* LookupRecorderConst(absl::string_view mid) const {
     if (mid.empty())
       return nullptr;
-    std::string transport_mapped_name = std::string(mid);
-    for (const std::vector<std::string>& group : bundle_groups_) {
-      if (std::find(group.begin(), group.end(), mid) != group.end()) {
-        transport_mapped_name = group[0];
-        break;
-      }
-    }
+    std::string transport_mapped_name = TransportMappedName(mid);
     auto it = recorders_.find(transport_mapped_name);
     if (it == recorders_.end()) {
       return nullptr;
@@ -147,15 +146,25 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
     return it->second.get();
   }
 
-  PayloadTypeRecorder& LookupRecorder(absl::string_view mid) {
-    RTC_CHECK(!mid.empty());
-    std::string transport_mapped_name = std::string(mid);
-    for (const std::vector<std::string>& group : bundle_groups_) {
+  std::string TransportMappedName(absl::string_view mid) const {
+    // Consult the proposed grouping before the committed grouping, matching
+    // SdpPayloadTypeSuggester.
+    for (const std::vector<std::string>& group : proposed_bundle_groups_) {
       if (std::find(group.begin(), group.end(), mid) != group.end()) {
-        transport_mapped_name = group[0];
-        break;
+        return group[0];
       }
     }
+    for (const std::vector<std::string>& group : bundle_groups_) {
+      if (std::find(group.begin(), group.end(), mid) != group.end()) {
+        return group[0];
+      }
+    }
+    return std::string(mid);
+  }
+
+  PayloadTypeRecorder& LookupRecorder(absl::string_view mid) {
+    RTC_CHECK(!mid.empty());
+    std::string transport_mapped_name = TransportMappedName(mid);
     auto it = recorders_.find(transport_mapped_name);
     if (it == recorders_.end()) {
       it = recorders_
@@ -172,6 +181,7 @@ class FakePayloadTypeSuggester : public PayloadTypeSuggester {
       fallback_suggestions_;
   flat_map<std::string, std::unique_ptr<PayloadTypeRecorder>> recorders_;
   std::vector<std::vector<std::string>> bundle_groups_;
+  std::vector<std::vector<std::string>> proposed_bundle_groups_;
 };
 
 }  // namespace webrtc
