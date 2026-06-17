@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf616bb_5e2462ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T08:43:49Z",
+      "side": 1,
+      "message": "This looks safer, rather than making all Initialize idempotent you are reducing scope to PeerConnectionFactory call where you know that matching Uninitialize is not called.\n\nLooks like it shouldn\u0027t harm (though still might hide rather than fix a problem).\n\nIf possible, may be add a warning log when \u0027Initialize\u0027 is called while JVM is already initialize to leave a trace of the issue if it happens [and trigger some other issue]",
+      "revId": "29774e096a0e9e6ed06bcf3b4b5b0b9e9e4838b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5707c03e_ac4068bc",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T08:43:49Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#static-comments",
+      "fixSuggestions": [
+        {
+          "fixId": "cd5a15d4_ec00baf6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/utility/source/jvm_android.cc",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 216,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/utility/source/jvm_android.cc",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/utility/source/jvm_android.cc",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/utility/source/jvm_android.cc",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "29774e096a0e9e6ed06bcf3b4b5b0b9e9e4838b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
