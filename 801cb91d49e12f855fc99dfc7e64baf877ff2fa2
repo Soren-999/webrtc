@@ -188,6 +188,24 @@
       "parentUuid": "23da2467_ec4831f6",
       "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66e5102_a97b54b8",
+        "filename": "modules/utility/source/jvm_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-17T05:30:17Z",
+      "side": 1,
+      "message": "turns out uninitialized is used downstream, added a IsInitialized method instead of making initialize idempotent, WDYT ?",
+      "parentUuid": "b67dbc6e_45238097",
+      "revId": "801cb91d49e12f855fc99dfc7e64baf877ff2fa2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
