@@ -1096,8 +1096,19 @@ class PeerConnectionIntegrationBaseTest
   test::RunLoop run_loop_;
 };
 
+class SimulatedTimeControllerHolder {
+ public:
+  explicit SimulatedTimeControllerHolder(
+      std::unique_ptr<GlobalSimulatedTimeController> time_controller)
+      : time_controller_(std::move(time_controller)) {}
+
+ protected:
+  std::unique_ptr<GlobalSimulatedTimeController> time_controller_;
+};
+
 class PeerConnectionIntegrationTestWithSimulatedTime
-    : public internal::PeerConnectionIntegrationTestBase {
+    : public SimulatedTimeControllerHolder,
+      public internal::PeerConnectionIntegrationTestBase {
  public:
   explicit PeerConnectionIntegrationTestWithSimulatedTime(
       SdpSemantics sdp_semantics);
@@ -1115,9 +1126,6 @@ class PeerConnectionIntegrationTestWithSimulatedTime
   PeerConnectionIntegrationTestWithSimulatedTime(
       SdpSemantics sdp_semantics,
       std::unique_ptr<GlobalSimulatedTimeController> time_controller);
-
- protected:
-  std::unique_ptr<GlobalSimulatedTimeController> time_controller_;
 };
 
 template <typename Base>

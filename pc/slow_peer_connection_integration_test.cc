@@ -228,9 +228,6 @@ using PeerConnectionIntegrationIceStatesTestWithFakeClock =
     PeerConnectionIntegrationIceStatesTestBase<
         PeerConnectionIntegrationTestWithSimulatedTime>;
 
-#if !defined(THREAD_SANITIZER)
-// This test provokes TSAN errors. bugs.webrtc.org/11282
-
 // Tests that the PeerConnection goes through all the ICE gathering/connection
 // states over the duration of the call. This includes Disconnected and Failed
 // states, induced by putting a firewall between the peers and waiting for them
@@ -349,7 +346,6 @@ TEST_P(PeerConnectionIntegrationIceStatesTestWithFakeClock, VerifyIceStates) {
                 {.timeout = kConsentTimeout, .clock = fake_clock}),
       IsRtcOk());
 }
-#endif
 
 // This test sets up a call that's transferred to a new caller with a different
 // DTLS fingerprint.

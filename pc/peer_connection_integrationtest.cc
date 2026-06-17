@@ -1967,9 +1967,6 @@ using PeerConnectionIntegrationIceStatesTestWithFakeClock =
     PeerConnectionIntegrationIceStatesTestBase<
         PeerConnectionIntegrationTestWithSimulatedTime>;
 
-#if !defined(THREAD_SANITIZER)
-// This test provokes TSAN errors. bugs.webrtc.org/11282
-
 // Tests that if the connection doesn't get set up properly we eventually reach
 // the "failed" iceConnectionState.
 TEST_P(PeerConnectionIntegrationIceStatesTestWithFakeClock,
@@ -2000,8 +1997,6 @@ TEST_P(PeerConnectionIntegrationIceStatesTestWithFakeClock,
                  .clock = time_controller_.get()}),
       IsRtcOk());
 }
-
-#endif  // !defined(THREAD_SANITIZER)
 
 // Tests that the best connection is set to the appropriate IPv4/IPv6 connection
 // and that the statistics in the metric observers are updated correctly.
@@ -2406,9 +2401,6 @@ TEST_F(PeerConnectionIntegrationTestPlanB, CanSendRemoteVideoTrack) {
   ASSERT_TRUE(ExpectNewFrames(media_expectations));
 }
 
-#if !defined(THREAD_SANITIZER)
-// This test provokes TSAN errors. bugs.webrtc.org/11282
-
 // Test that we achieve the expected end-to-end connection time, using a
 // fake clock and simulated latency on the media and signaling paths.
 // We use a TURN<->TURN connection because this is usually the quickest to
@@ -2570,8 +2562,6 @@ TEST_P(PeerConnectionIntegrationTestWithFakeClock,
   // explicitly invalidated.
   EXPECT_EQ(first_report->timestamp(), second_report->timestamp());
 }
-
-#endif  // !defined(THREAD_SANITIZER)
 
 // Verify that a TurnCustomizer passed in through RTCConfiguration
 // is actually used by the underlying TURN candidate pair.
