@@ -236,10 +236,10 @@ bool DxgiOutputDuplicator::Duplicate(Context* context,
     // reinitialization by the |DxgiDuplicatorController|.
     if (!source.size().equals(unrotated_size_)) {
       RTC_LOG(LS_WARNING) << "Captured frame size " << source.size().width()
-                        << "x" << source.size().height()
-                        << " does not match expected size "
-                        << unrotated_size_.width() << "x"
-                        << unrotated_size_.height();
+                          << "x" << source.size().height()
+                          << " does not match expected size "
+                          << unrotated_size_.width() << "x"
+                          << unrotated_size_.height();
       return false;
     }
     if (rotation_ != Rotation::CLOCK_WISE_0) {
