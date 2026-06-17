@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c0e216_2d9eeaa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Addressed in PS13/14 (see reply above). Thanks!",
+      "parentUuid": "4c65f22f_e8adc279",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee7b75a_65411e44",
+        "filename": "modules/video_coding/rtp_frame_reference_finder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - using .has_value().",
+      "parentUuid": "be31420e_20e48d84",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c0cf96_af88404b",
+        "filename": "modules/video_coding/rtp_frame_reference_finder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - referenced issues.webrtc.org/516639936.",
+      "parentUuid": "ba02db20_9f7f4f9d",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb098b1a_86777717",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - annotated the arguments.",
+      "parentUuid": "23868506_2f7176b3",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52be04bd_57e0cc1a",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - switched to EXPECT_THAT IsEmpty()/SizeIs().",
+      "parentUuid": "ea913ecc_14e6e36a",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e86944_e12c7a25",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - spelled out the parameter names.",
+      "parentUuid": "b7e6de6a_fa5cb9d8",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743f95fe_47351248",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - removed the default argument.",
+      "parentUuid": "3ee30856_d0db711a",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee79961_189ad452",
+        "filename": "modules/video_coding/rtp_seq_num_only_ref_finder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Bounded with a distance threshold (kMaxGopReorderingDistance) so only far-ahead stale GoPs are removed; NearFutureReorderedGopNotErased guards reordered keyframes. Resolving per your PS13 note.",
+      "parentUuid": "7677084d_1759fe0d",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f7914e_e14f30aa",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-17T23:38:16Z",
+      "side": 1,
+      "message": "Done - omitted the matcher.",
+      "parentUuid": "6ec63ba8_5ae2c439",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
