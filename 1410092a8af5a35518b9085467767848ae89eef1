@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cd905c_75e131e2",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioRecord.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-06-17T07:58:29Z",
+      "side": 1,
+      "message": "Same question as for the output part",
+      "fixSuggestions": [
+        {
+          "fixId": "c16ce9ee_d22ec5e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioRecord.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    } finally {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1410092a8af5a35518b9085467767848ae89eef1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be5b833_aa43dbd3",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-06-17T07:58:29Z",
+      "side": 1,
+      "message": "Why is there a threadChecker here but not on the recording side?",
+      "fixSuggestions": [
+        {
+          "fixId": "a10749fc_7ebb72ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    threadChecker.checkIsOnValidThread();\n"
+            },
+            {
+              "path": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    threadChecker.checkIsOnValidThread();\n"
+            },
+            {
+              "path": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    threadChecker.checkIsOnValidThread();\n"
+            },
+            {
+              "path": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    threadChecker.checkIsOnValidThread();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1410092a8af5a35518b9085467767848ae89eef1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5628f0_ba23cebd",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-06-17T07:58:29Z",
+      "side": 1,
+      "message": "How do you know that you will not get e.g. RuntimeException here?",
+      "fixSuggestions": [
+        {
+          "fixId": "162f6916_7bf2c315",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "    } catch (OutOfMemoryError | RuntimeException e) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1410092a8af5a35518b9085467767848ae89eef1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
