@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a79563c_849a57ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-17T16:09:34Z",
+      "side": 1,
+      "message": "I think this is _probably_ ok, but I\u0027m uneasy with the assumption that timestamps and rtp sequence numbers increase in lock-step. B-frames would definitely break that assumption, but we don\u0027t support those at this time. I\u0027m wondering if there are other cases though. E.g. SVC where spatial layers can be sent out-of-order with the respect to each-other..?\n\nWould internally unwrapping the sequence numbers (with the last _seen_ sequence number being used as reference rather than last cleared) be an option?\n\nI\u0027ll be OOO for a few days FYI.\n\n+danilchap@ who has more jitterbuffer experience than I do. Wdyt?",
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
