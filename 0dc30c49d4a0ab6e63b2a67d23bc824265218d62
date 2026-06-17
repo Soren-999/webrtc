@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee58e06_cb58d168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-17T10:12:13Z",
+      "side": 1,
+      "message": "Updated the links to the latest revision. Hope that works well.",
+      "revId": "0dc30c49d4a0ab6e63b2a67d23bc824265218d62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
