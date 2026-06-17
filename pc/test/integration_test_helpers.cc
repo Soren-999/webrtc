@@ -1435,8 +1435,7 @@ TestTurnServer* PeerConnectionIntegrationTestBase::CreateTurnServer(
   std::unique_ptr<TestTurnServer> turn_server;
   SendTask(network_thread(), [&] {
     turn_server = std::make_unique<TestTurnServer>(
-        CreateTestEnvironment(), thread, socket_factory, internal_address,
-        external_address, type,
+        env_, thread, socket_factory, internal_address, external_address, type,
         /*ignore_bad_certs=*/true, common_name);
   });
   turn_servers_.push_back(std::move(turn_server));
@@ -1763,7 +1762,11 @@ PeerConnectionIntegrationTestWithSimulatedTime::
     ~PeerConnectionIntegrationTestWithSimulatedTime() {
   DestroyPeerConnections();
   DestroyTurnServers();
-  time_controller_->AdvanceTime(TimeDelta::Zero());
+  // Ensure all pending tasks are processed before destroying the threads
+  // and time_controller. This is needed to avoid potential race conditions
+  // where threads are destroyed while there are still pending tasks that
+  // reference the time_controller.
+  time_controller_->AdvanceTime(TimeDelta::Seconds(20));
   // Explicitly destroy threads before time_controller_ is destroyed.
   // Simulated threads hold a pointer to the time controller and will
   // attempt to unregister from it in their destructor. Since time_controller_
@@ -1795,15 +1798,15 @@ PeerConnectionIntegrationTestWithSimulatedTime::
     PeerConnectionIntegrationTestWithSimulatedTime(
         SdpSemantics sdp_semantics,
         std::unique_ptr<GlobalSimulatedTimeController> time_controller)
-    : internal::PeerConnectionIntegrationTestBase(
+    : SimulatedTimeControllerHolder(std::move(time_controller)),
+      internal::PeerConnectionIntegrationTestBase(
           [](TimeController* tc) {
             CreateTestEnvironmentOptions options;
             options.time = tc;
             return CreateTestEnvironment(std::move(options));
-          }(time_controller.get()),
+          }(time_controller_.get()),
           sdp_semantics,
-          time_controller.get()),
-      time_controller_(std::move(time_controller)) {}
+          time_controller_.get()) {}
 
 // Tests whether a parameter set contains duplicate payload types.
 // Copied from sdp_offer_answer.cc
