@@ -16,6 +16,326 @@
       "message": "I think this is _probably_ ok, but I\u0027m uneasy with the assumption that timestamps and rtp sequence numbers increase in lock-step. B-frames would definitely break that assumption, but we don\u0027t support those at this time. I\u0027m wondering if there are other cases though. E.g. SVC where spatial layers can be sent out-of-order with the respect to each-other..?\n\nWould internally unwrapping the sequence numbers (with the last _seen_ sequence number being used as reference rather than last cleared) be an option?\n\nI\u0027ll be OOO for a few days FYI.\n\n+danilchap@ who has more jitterbuffer experience than I do. Wdyt?",
       "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4f47dc_188393bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "I\u0027m not aware of a scenario where timestamp would move in different direction than rtp sequence numbers - both follow decode order.\nIndeed we do not support B-frames, and they might break few assumptions.\nin SVC different spatial layers of the same temporal unit (aka picture) should use the same RTP timestamp.",
+      "parentUuid": "6a79563c_849a57ad",
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b61caa_e7ba62fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "Generally approach looks good to me, I\u0027ve left some readability comments.\n\nI\u0027m familiar with this scenario, but elsewhere we are using a different approach to resolve it: if there is large wallclock time gap since last packet (several seconds), reset the receiver state. Then new packets, and new key frames specifically, won\u0027t be discarded.\n\nBut watching RTP timestamp I think works too, though there might be more corner cases.",
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba02db20_9f7f4f9d",
+        "filename": "modules/video_coding/rtp_frame_reference_finder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "Prefer refer issues making clearer how to get there\n```suggestion\n  // sequence-number wrap after prolonged decode stalls (issues.webrtc.org/516639936).\n```",
+      "range": {
+        "startLine": 168,
+        "startChar": 57,
+        "endLine": 168,
+        "endChar": 73
+      },
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be31420e_20e48d84",
+        "filename": "modules/video_coding/rtp_frame_reference_finder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Test container emptiness with boolean functions like std::optional\u003cT\u003e::has_value() (especially if the contained type is implicitly convertible to bool)”",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0be29c19_e8431098",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "      (!cleared_to_timestamp_.has_value() ||\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23868506_2f7176b3",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "calling function with 3 numbers looks cryptic - the meaning of this numbers is 100 lines away.\nCan you please annotate names of the parameters to make it clearer.",
+      "range": {
+        "startLine": 259,
+        "startChar": 29,
+        "endLine": 259,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ceee1b56_00643802",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "  InsertGenericWithTimestamp(/*seq_num_start\u003d*/49900, /*seq_num_end\u003d*/49901,\n                             /*keyframe\u003d*/true, /*rtp_timestamp\u003d*/910000);\n"
+            },
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "  InsertGenericWithTimestamp(/*seq_num_start\u003d*/24464, /*seq_num_end\u003d*/24465,\n                             /*keyframe\u003d*/true, /*rtp_timestamp\u003d*/1090000);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea913ecc_14e6e36a",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "using ::testing::IsEmpty;\nusing ::testing::SizeIs;\n\nEXPECT_THAT(frames_from_callback_, IsEmpty());\n...\nEXPECT_THAT(frames_from_callback_, SizeIs(1));",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4bf2ea31_0b5aae61",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"testing/base/public/gmock.h\"\n"
+            },
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\nusing ::testing::IsEmpty;\nusing ::testing::SizeIs;\n\n"
+            },
+            {
+              "path": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(frames_from_callback_, IsEmpty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60fd3654_b10c65be",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "fill free to use constructor that takes a string\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/rtc_base/copy_on_write_buffer.h#52\n\n\n```suggestion\n  const CopyOnWriteBuffer data(\"1234\");\n```",
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec63ba8_5ae2c439",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "when all parameters are wildcards, then can be omitted.",
+      "range": {
+        "startLine": 774,
+        "startChar": 65,
+        "endLine": 774,
+        "endChar": 68
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af050cff_238fb0b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/rtp_video_stream_receiver2_unittest.cc",
+              "range": {
+                "startLine": 774,
+                "startChar": 0,
+                "endLine": 775,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame).Times(145);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3d71d2_920f6eb0",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:09:55Z",
+      "side": 1,
+      "message": "please add thousand separators as many zeros in a row are harder to read.",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4f2105e2_2f76a471",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/rtp_video_stream_receiver2_unittest.cc",
+              "range": {
+                "startLine": 781,
+                "startChar": 0,
+                "endLine": 783,
+                "endChar": 0
+              },
+              "replacement": "  uint16_t seq \u003d 60\u0027000;\n  uint32_t ts \u003d 90\u0027000;\n"
+            },
+            {
+              "path": "video/rtp_video_stream_receiver2_unittest.cc",
+              "range": {
+                "startLine": 792,
+                "startChar": 0,
+                "endLine": 794,
+                "endChar": 0
+              },
+              "replacement": "  seq +\u003d 40\u0027000;\n  ts +\u003d 40\u0027000u * 3\u0027000u;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cb51e9a32babbdde60633da3f177580908ef6334",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
