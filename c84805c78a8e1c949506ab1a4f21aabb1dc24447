@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecfa744_320af763",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T17:13:05Z",
+      "side": 1,
+      "message": "should ok to reset after ssl_ctx_ is freed - it is that one that holds the reference to the clock.",
+      "revId": "c84805c78a8e1c949506ab1a4f21aabb1dc24447",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
