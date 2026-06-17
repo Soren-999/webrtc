@@ -11,6 +11,8 @@
 #ifndef API_RTP_HEADER_EXTENSION_ID_H_
 #define API_RTP_HEADER_EXTENSION_ID_H_
 
+#include <concepts>
+
 #include "absl/base/macros.h"
 #include "absl/strings/str_format.h"
 #include "rtc_base/strong_alias.h"
@@ -34,21 +36,28 @@ class RtpHeaderExtensionId
 
   // Factory function for the NotSet value.
   static constexpr RtpHeaderExtensionId NotSet() {
-    return RtpHeaderExtensionId(Internal{}, 0);
+    return RtpHeaderExtensionId();
   }
 
   // The default constructor makes a NotSet.
   constexpr RtpHeaderExtensionId() : StrongAlias(0) {}
-  // Implicit conversion from and to int, required for downstream
-  // during conversion.
-  // TODO: bugs.webrtc.org/514817938 - make explicit when downstream fixed.
-  constexpr RtpHeaderExtensionId(int id)  // NOLINT: explicit
-      : StrongAlias(id) {
-    // TODO: bugs.webrtc.org/514817938 - enable these checks when tests fixed.
-    // RTC_DCHECK_GE(id, kMinId.value());
-    // RTC_DCHECK_LE(id, kMaxId.value());
-  }
-  // TODO: bugs.webrtc.org/514817938 - RTC_DCHECK(id is valid).
+  // This constructor is finagled via templates to allow declaring
+  // both an explicit and an implicit variant, deprecating the
+  // implicit one. When it is no longer needed, it should just be:
+  // explicit constexpr RtpHeaderExtensionId(int id)
+  //      : StrongAlias(id) {
+  // TODO: bugs.webrtc.org/514817938 - enable these checks when tests fixed.
+  //   RTC_DCHECK_GE(id, kMinId.value());
+  //   RTC_DCHECK_LE(id, kMaxId.value());
+  // }
+  template <typename T = void>
+    requires std::convertible_to<T, int>
+  constexpr RtpHeaderExtensionId(T id)  // NOLINT: explicit
+      : RtpHeaderExtensionId(id, NotDeprecated{}) {}
+
+  // Deprecated operator to allow implicit conversion to int in
+  // downstream code.
+  // TODO: bugs.webrtc.org/514817938 - remove when downstream fixed.
   [[deprecated]] ABSL_REFACTOR_INLINE  //
       constexpr
       operator int() const& {  // NOLINT: explicit
@@ -68,18 +77,25 @@ class RtpHeaderExtensionId
   }
 
  private:
-  class Internal {};
-  explicit constexpr RtpHeaderExtensionId(Internal tag, int id)
-      : StrongAlias(id) {}
+  // Machinery to deprecate the implicit constructor from int
+  class ToBeDeprecated {};
+  class NotDeprecated : public ToBeDeprecated {};
+  template <typename T>
+  explicit constexpr RtpHeaderExtensionId(T id, NotDeprecated)
+      : StrongAlias(static_cast<int>(id)) {}
+  template <typename T>
+  [[deprecated("Use explicit conversion, not implicit")]]
+  constexpr RtpHeaderExtensionId(T id, ToBeDeprecated)  // NOLINT: explicit
+      : StrongAlias(static_cast<int>(id)) {}
 };
 
 inline constexpr RtpHeaderExtensionId RtpHeaderExtensionId::kMinId =
-    RtpHeaderExtensionId(Internal{}, 1);
+    RtpHeaderExtensionId(1);
 inline constexpr RtpHeaderExtensionId RtpHeaderExtensionId::kMaxId =
-    RtpHeaderExtensionId(Internal{}, 255);
+    RtpHeaderExtensionId(255);
 inline constexpr RtpHeaderExtensionId
     RtpHeaderExtensionId::kOneByteHeaderExtensionMaxId =
-        RtpHeaderExtensionId(Internal{}, 14);
+        RtpHeaderExtensionId(14);
 
 }  // namespace webrtc
 
