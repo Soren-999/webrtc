@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8604273a_fada875a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T08:45:22Z",
+      "side": 1,
+      "message": "but may be this is too early, and WebRTC logging system is not initialized yet.",
+      "parentUuid": "3bf616bb_5e2462ff",
+      "revId": "29774e096a0e9e6ed06bcf3b4b5b0b9e9e4838b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5707c03e_ac4068bc",
         "filename": "modules/utility/source/jvm_android.cc",
         "patchSetId": 7
