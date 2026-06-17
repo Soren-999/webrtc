@@ -22,6 +22,30 @@
       },
       "revId": "83fc7e844df83c4af456657d8aa8757121e6af38",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42d1259_8ca877c1",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 11641
+      },
+      "writtenOn": "2026-06-17T17:09:28Z",
+      "side": 1,
+      "message": "Thanks for finding that. It seems like more thorough check is needed.",
+      "parentUuid": "495712ac_fd706eda",
+      "range": {
+        "startLine": 381,
+        "startChar": 11,
+        "endLine": 381,
+        "endChar": 23
+      },
+      "revId": "83fc7e844df83c4af456657d8aa8757121e6af38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
