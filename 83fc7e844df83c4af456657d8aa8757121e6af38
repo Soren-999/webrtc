@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495712ac_fd706eda",
+        "filename": "modules/audio_coding/neteq/neteq_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-17T13:16:47Z",
+      "side": 1,
+      "message": "I think you need to set this to false for the other cases. Either do that in ToPacketArrivedInfo or right after it is created.",
+      "range": {
+        "startLine": 381,
+        "startChar": 11,
+        "endLine": 381,
+        "endChar": 23
+      },
+      "revId": "83fc7e844df83c4af456657d8aa8757121e6af38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
