@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '71f564d3738abcf2d76eb8ee2cbafd6efd4f1837',
+  'chromium_revision': '6f62d97e29b95f702d2554e39d3f114e67ae50d3',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@c3df8a6ea5001c4809095e137c17ec106b676d37',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@16708fc5c4347822134ee29917dd63f9209aa5ab',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@5d8b0cfe0008d4e5d7a3d182fccfe7ec243d103b',
+    'https://chromium.googlesource.com/chromium/src/testing@a8f7019baf1defe6cd5b2248875c924644c5da08',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@acd7a3d156253b954f073e6f5522b0acbcc2ec39',
+    'https://chromium.googlesource.com/chromium/src/third_party@ced9c0372e6ae4a8da71540b2d5387ca5d786f1f',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -576,7 +576,7 @@ deps = {
       'dep_type': 'cipd',
   },
  'src/third_party/jsoncpp/source':
-    'https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp.git@11279616cf96c81d57542d5ddabc49d4ad79a0ac', # from svn 248
+    'https://chromium.googlesource.com/external/github.com/open-source-parsers/jsoncpp.git@22c7ec3a05beb55810dda4e5d79b9763a21a8ddf', # from svn 248
   'src/third_party/junit/src': {
     'url': 'https://chromium.googlesource.com/external/junit.git@0eb5ce72848d730da5bd6d42902fdd6a8a42055d',
     'condition': 'checkout_android',
@@ -683,7 +683,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@bdb323cdddc6bacee412d7fb49e664475812d4ae',
+    'https://chromium.googlesource.com/chromium/src/tools@9806d41bda0e3d8f236cfd813d41e9fcb9353fb9',
 
   'src/third_party/espresso': {
       'packages': [
@@ -760,7 +760,7 @@ deps = {
           },
           {
               'package': 'chromium/third_party/android_sdk/public/cmdline-tools/linux',
-              'version': 'LZa8CWNVWS6UUQgQ7IJdFCqRV1Bmx2-alTNqEDJpJkcC',
+              'version': 'SQn_d_SRBd0UVmvwPIxRfe0eqk13464obO8MZzuGD-kC',
           },
       ],
       'condition': 'checkout_android',
