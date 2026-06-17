@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59906df9_8da096d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-17T13:36:23Z",
+      "side": 1,
+      "message": "The conclusion seems to be that the priority-of-templates trick did not work. Jetski came up with another one based on partition of constraints (more specific preferred over less specific), and now I have a test for it that passes.\n\nAll this machinery can be deleted once the use of implicit constructors is removed downstream.",
+      "revId": "10d731e4ee4f06a259660b32ecd3a128babe67d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
