@@ -16,6 +16,29 @@
       "message": "I think I got something workable now....",
       "revId": "d12b6ef2f3d89e4ae8e206b0c389005e48e33cf5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d718e15_45e90ee7",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T12:51:51Z",
+      "side": 1,
+      "message": "I do not see a (public) explicit constructor, only an implicit one.\n\nThis implicit constructor always calls internal explicit constructor (and since it calls it explicitly, everything should just work)\n\nCan you help me understand how this machinary deprecates implicit constructor?\n\nI tried this small code sample, and it still compiles without a deprecation warning:\n```\nint DoSomething(RtpHeaderExtensionId id) {\n  return id.value();\n}\n\nTEST(...) {\n  EXPECT_EQ(DoSomething(5), 5);\n}\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "d12b6ef2f3d89e4ae8e206b0c389005e48e33cf5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
