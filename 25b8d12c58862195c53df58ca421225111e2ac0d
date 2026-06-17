@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b911ca_4611efdf",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T10:34:26Z",
+      "side": 1,
+      "message": "it is not an addition - jetski, or rather md-format reordered reference links to be below all other text.",
+      "parentUuid": "d4e19d9e_330235a4",
+      "revId": "25b8d12c58862195c53df58ca421225111e2ac0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91b19e87_03d76582",
