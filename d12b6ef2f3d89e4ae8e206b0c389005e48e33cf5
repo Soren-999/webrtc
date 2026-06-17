@@ -39,6 +39,30 @@
       },
       "revId": "d12b6ef2f3d89e4ae8e206b0c389005e48e33cf5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2be1c6_8d3abf1f",
+        "filename": "api/rtp_header_extension_id.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-17T12:59:26Z",
+      "side": 1,
+      "message": "Hm. What was supposed to happen (what Gemini said would happen) is that when the constructor is looked for, the compiler knows whether the context is explicit or implicit. It should try to expand the NotDeprecated one and use that if it\u0027s explicit; if it is implicit, it should discard it and pick the one that\u0027s deprecated. But your example seems to indicate that the info on explicitness gets discarded, probably because the delegation is an explicit delegation.\n\nI\u0027ll go write a test.",
+      "parentUuid": "3d718e15_45e90ee7",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "d12b6ef2f3d89e4ae8e206b0c389005e48e33cf5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
