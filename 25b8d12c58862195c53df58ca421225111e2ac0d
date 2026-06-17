@@ -16,6 +16,75 @@
       "message": "Reassigning my responsibility for .md documents in webrtc. Main victims to reviewer, other victims to CC.\n\nI asked jetski to check if the documentation was still correct, but most of the changes are due to reformatting (which we now enforce).",
       "revId": "25b8d12c58862195c53df58ca421225111e2ac0d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b19e87_03d76582",
+        "filename": "pc/g3doc/dtls_transport.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T09:49:37Z",
+      "side": 1,
+      "message": "line number without specific revision might start to point to some completely different code.\n\nPrefer not to remove the revision or update it to the latest one.",
+      "range": {
+        "startLine": 49,
+        "startChar": 101,
+        "endLine": 49,
+        "endChar": 105
+      },
+      "revId": "25b8d12c58862195c53df58ca421225111e2ac0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117c8845_7e04bb31",
+        "filename": "pc/g3doc/sctp_transport.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T09:49:37Z",
+      "side": 1,
+      "message": "please do not have line numbers without revision. head moves.\nkeeping `q\u003d` clause is alternative to revisions way to keep the link accurate.",
+      "range": {
+        "startLine": 10,
+        "startChar": 121,
+        "endLine": 10,
+        "endChar": 126
+      },
+      "revId": "25b8d12c58862195c53df58ca421225111e2ac0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9805266_03bf8f00",
+        "filename": "pc/g3doc/sctp_transport.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-17T09:49:37Z",
+      "side": 1,
+      "message": "here \u0027q\u003d\u0027 would be more stable than \u0027l\u003d\u0027, please keep \u0027q\u003d\u0027 or add `drc\u003d`",
+      "range": {
+        "startLine": 18,
+        "startChar": 142,
+        "endLine": 18,
+        "endChar": 148
+      },
+      "revId": "25b8d12c58862195c53df58ca421225111e2ac0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
