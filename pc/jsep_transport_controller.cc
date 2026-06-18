@@ -800,6 +800,11 @@ RTCError JsepTransportController::ApplyDescription_n(
           << "Failed to apply the description for m= section with mid='"
           << content_info.mid() << "': " << error.message());
     }
+
+    if (local && transport->SctpTransport()) {
+      transport->SctpTransport()->SetDtlsTransport(
+          transport->RtpDtlsTransport());
+    }
   }
   if (type == SdpType::kAnswer) {
     transports_.CommitTransports();

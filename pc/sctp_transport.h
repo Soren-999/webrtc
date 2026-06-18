@@ -40,8 +40,7 @@ namespace webrtc {
 class SctpTransport : public SctpTransportInterface,
                       public DataChannelTransportInterface {
  public:
-  SctpTransport(std::unique_ptr<SctpTransportInternal> internal,
-                scoped_refptr<DtlsTransport> dtls_transport);
+  explicit SctpTransport(std::unique_ptr<SctpTransportInternal> internal);
 
   // SctpTransportInterface
   scoped_refptr<DtlsTransportInterface> dtls_transport() const override;
@@ -65,6 +64,10 @@ class SctpTransport : public SctpTransportInterface,
 
   // Internal functions
   void Clear();
+  // Attaches the DtlsTransport that backs this SCTP transport after the
+  // local description has been set.
+  void SetDtlsTransport(
+      scoped_refptr<DtlsTransport> absl_nonnull dtls_transport);
   // Initialize the webrtc::SctpTransport. This must be called from
   // the signaling thread.
   bool Start(const SctpOptions& options);
