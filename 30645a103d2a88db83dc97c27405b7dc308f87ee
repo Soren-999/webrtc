@@ -74,6 +74,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "30062802_ffd525fd",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T10:53:42Z",
+      "side": 1,
+      "message": "Do you want to validate that value is correct \"(all|sender)(:\\d+)?\" instead of accepting any value? or prefer to keep it simpler [at least for now] and accept any value, including empty one.",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be3ca280_185b2665",
         "filename": "api/webrtc_sdp_unittest.cc",
         "patchSetId": 5
@@ -86,6 +103,29 @@
       "side": 1,
       "message": "Done -- switched both to EXPECT_THAT(reserialized, HasSubstr(...)).",
       "parentUuid": "7e519a95_e8fa4c41",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced04a20_93091cb4",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T10:53:42Z",
+      "side": 1,
+      "message": "In the future prefer to check smart pointers for nullability differently, like you already do in webrtc_sdp_unittests.cc\n\n```suggestion\n  ASSERT_THAT(offer, NotNull());\n```\n\nhttps://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-smartptr-get.html\nhttps://abseil.io/tips/141 “Compare pointer types to nullptr”",
+      "range": {
+        "startLine": 1057,
+        "startChar": 0,
+        "endLine": 1057,
+        "endChar": 27
+      },
       "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
