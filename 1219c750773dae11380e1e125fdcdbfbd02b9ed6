@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830d4d98_f03ea3b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Thanks for the thorough review! Addressed all of them in the new patchset.",
+      "parentUuid": "43c04d4c_fb7ecaa3",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea24cb4c_d3d1e8e8",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3981,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Done -- trimmed to the current-state comment.",
+      "parentUuid": "1776ce17_0a7abc3c",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9615a9_959a7678",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Good call -- removed the stream-level enable_non_sender_rtt_ member and the ctor parameter. config_.rtp.rtcp_xr.receiver_reference_time_report is now the single source of truth: the channel sets it on the Config at AddRecvStream time from the negotiated value, and SetNonSenderRttMeasurement updates it directly afterwards. I also dropped the codec-reconfig handling of it, since it is owned by construction + the setter now, not by the codec.",
+      "parentUuid": "d7f243eb_b7fc5570",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ff68e8_361d5873",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Done -- using constexpr TimeDelta kMaxWait \u003d TimeDelta::Seconds(10).",
+      "parentUuid": "97381ed7_26f71e94",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34aff734_02f01563",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Done -- switched to the boolean-condition WaitUntil form.",
+      "parentUuid": "177b627f_f36a85c7",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46209bcd_7b1255f3",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Done -- made the TODO self-sufficient and switched both TODOs to the bugs.webrtc.org/516205747 format.",
+      "parentUuid": "b5a963fa_560c6c96",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eddedc05_da64fa06",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:17Z",
+      "side": 1,
+      "message": "Done -- boolean-condition form here too.",
+      "parentUuid": "5c3fa59f_15ab6468",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
