@@ -21,6 +21,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bada0b71_e8272a34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T20:45:02Z",
+      "side": 1,
+      "message": "The failure note that all field trials should be registered in `experiments/field_trials.py`\n\n```\n#\n# Fatal error in: ../../api/field_trials_registry.cc, line 27\n# last system error: 0\n# Check failed: absl::c_linear_search(kRegisteredFieldTrials, key) || test_keys_.contains(key)\n# WebRTC-RtcpXrReceiverReferenceTime is not registered, see g3doc/field-trials.md.*** SIGABRT received at time\u003d1781786010 on cpu 7 ***\n```\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/field-trials.md#creating-a-field-trial\n\nYou can try to reproduce it locally by adding a gn argument \n`rtc_strict_field_trials \u003d \"dcheck\"`",
+      "revId": "1219c750773dae11380e1e125fdcdbfbd02b9ed6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea24cb4c_d3d1e8e8",
         "filename": "media/engine/webrtc_video_engine.cc",
         "patchSetId": 10
