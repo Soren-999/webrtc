@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3f927a_12819664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T21:02:04Z",
+      "side": 1,
+      "message": "Thank you -- you are right, this was not flake. The new field trial WebRTC-RtcpXrReceiverReferenceTime was not registered, so the field_trials_registry DCHECK aborted under rtc_strict_field_trials (which cascaded into the ~6 suites). I registered it in experiments/field_trials.py (in the parent CL, where the trial is introduced) and confirmed with rtc_strict_field_trials\u003d\"dcheck\": MediaProtocolTest.TestAudioVideoAcceptance and our SDP tests now pass. Thanks for the precise diagnosis and the repro recipe.",
+      "parentUuid": "bada0b71_e8272a34",
+      "revId": "f8f21af80e2ddd739bee264c3c5d4eaeeab0c26f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
