@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1f24e5_3180548a",
+        "filename": "modules/sframe/sframe_encryptor_decryptor_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T12:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e82603cb_bc87a034",
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dff7385_5b5d932e",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3dff7385_5b5d932e",
+      "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4b55a9_c65bb1f6",
+        "filename": "modules/sframe/sframe_encryptor_decryptor_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T12:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506edba8_12999858",
       "revId": "d1ffda555c2c1d6059c155847a6ab64c9b1f815e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
