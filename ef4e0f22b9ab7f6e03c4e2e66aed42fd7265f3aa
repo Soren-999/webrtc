@@ -16,6 +16,74 @@
       "message": "I\u0027m dumping SDP munging on Fredrik\u0027s lap for now. Asked Jetski to format the plans in a way that I can commit to the repo.",
       "revId": "ef4e0f22b9ab7f6e03c4e2e66aed42fd7265f3aa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c69f205_14d6d54e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T09:48:05Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "ef4e0f22b9ab7f6e03c4e2e66aed42fd7265f3aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977e6cf8_0fe2898b",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T09:48:05Z",
+      "side": 1,
+      "message": "maybe a note that the \"no string manipulation\" the spec requires is less feasible since it also covers very common reordering?",
+      "revId": "ef4e0f22b9ab7f6e03c4e2e66aed42fd7265f3aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d91afe8_3bd44e59",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T09:48:05Z",
+      "side": 1,
+      "message": "nit: stray \\.",
+      "revId": "ef4e0f22b9ab7f6e03c4e2e66aed42fd7265f3aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ade0cc2_5070b2ac",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T09:48:05Z",
+      "side": 1,
+      "message": "we never figured out chrome deprecation warnings. I am looking at you, RTCIceServer.url!",
+      "revId": "ef4e0f22b9ab7f6e03c4e2e66aed42fd7265f3aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
