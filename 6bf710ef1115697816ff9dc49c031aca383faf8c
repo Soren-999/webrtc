@@ -16,6 +16,23 @@
       "message": "The bug was approved for M144 LTS. PTAL.",
       "revId": "6bf710ef1115697816ff9dc49c031aca383faf8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4579e61_fe77dac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6610
+      },
+      "writtenOn": "2026-06-18T17:13:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6bf710ef1115697816ff9dc49c031aca383faf8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
