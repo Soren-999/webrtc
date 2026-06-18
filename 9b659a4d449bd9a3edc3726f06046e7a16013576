@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adbe4814_6fc91ec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T08:50:38Z",
+      "side": 1,
+      "message": "Which munging was this? (comment came in without a line attached)",
+      "parentUuid": "112404bf_32e9c1d7",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "225a410f_fffa4d29",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2026-06-18T08:11:14Z",
       "side": 1,
       "message": "nit: `Munging allowed`? We never figured out which word to use!",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bd1153_254bf5bf",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T08:50:38Z",
+      "side": 1,
+      "message": "It seems to have picked up mangle from \"NoSdpManglesAllowedForTesting\". I told it to use \"Munging allowed\".",
+      "parentUuid": "225a410f_fffa4d29",
       "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
