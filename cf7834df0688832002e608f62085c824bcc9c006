@@ -16,6 +16,24 @@
       "message": "should this check if dtls_transport_ is null or equal?",
       "revId": "cf7834df0688832002e608f62085c824bcc9c006",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8ce3a3_f12f76bf",
+        "filename": "pc/sctp_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T12:41:50Z",
+      "side": 1,
+      "message": "checking for equality may be good (avoids an increment/decrement cycle, I think). equality shouldn\u0027t matter otherwise.\n(Note that setting it to null may cause object destruction, since it\u0027s a scoped_refptr, so RTC_DCHECK(not null) may make sense here, to document that we don\u0027t expect null to be usable. In which case ... add absl_nonnull to the declaration, too.\n\nThis change makes dtls_transport non-const (it wasn\u0027t marked const before). Should it be immutable-once-set? (current code will reassign it on every O/A).",
+      "parentUuid": "6f38fbba_387792f3",
+      "revId": "cf7834df0688832002e608f62085c824bcc9c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
