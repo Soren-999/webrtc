@@ -97,6 +97,30 @@
       ],
       "revId": "e0be652d8c03fd06bd20365f27259019c66a0af5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff3c3b6_0509f534",
+        "filename": "api/video/timing/video_jitter_timing_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2026-06-18T07:18:06Z",
+      "side": 1,
+      "message": "Add some comments (will revisit later).",
+      "parentUuid": "a191acd5_3ad509e5",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "e0be652d8c03fd06bd20365f27259019c66a0af5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
