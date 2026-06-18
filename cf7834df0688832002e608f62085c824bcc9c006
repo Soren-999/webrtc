@@ -52,6 +52,24 @@
       "parentUuid": "ad8ce3a3_f12f76bf",
       "revId": "cf7834df0688832002e608f62085c824bcc9c006",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40803552_0f236bc1",
+        "filename": "pc/sctp_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T21:35:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4bda489f_bb34fb7c",
+      "revId": "cf7834df0688832002e608f62085c824bcc9c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
