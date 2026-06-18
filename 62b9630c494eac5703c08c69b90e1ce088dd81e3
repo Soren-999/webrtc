@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dad7d9c_4b8283a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:39:26Z",
+      "side": 1,
+      "message": "Up to you what name you prefer, but this looks like a step away from recommended practice.",
+      "revId": "62b9630c494eac5703c08c69b90e1ce088dd81e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764a4ba2_45a98828",
+        "filename": "modules/video_coding/timing/timing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:39:26Z",
+      "side": 1,
+      "message": "May be call it \u0027UpdateDecodeTimeEstimate\u0027.\n\nhttps://testing.googleblog.com/2024/03/whats-in-name.html\n“Describe behavior. Encourage naming based on what functions do rather than when the functions are called. Avoid prefixes like “handle” or “on””",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6df33772_6741c823",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/timing/timing.h",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "  void UpdateDecodeTimeEstimate(TimeDelta decode_time, Timestamp now);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "62b9630c494eac5703c08c69b90e1ce088dd81e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
