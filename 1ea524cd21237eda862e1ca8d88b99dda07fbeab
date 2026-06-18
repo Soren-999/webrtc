@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2cd4ca_d95235e0",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 11641
+      },
+      "writtenOn": "2026-06-18T20:26:15Z",
+      "side": 1,
+      "message": "I used git cl format which used related java library which made such change. I had some problem with it as it insisted 4 space tab instead of 2 as used here.",
+      "parentUuid": "35b94fc0_8dd8c83e",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "1ea524cd21237eda862e1ca8d88b99dda07fbeab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32835d15_10a5f4cf",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-06-18T07:20:03Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: The `sampleRate` variable was accidentally removed from this log message. It should be:\n`\"initPlayout(sampleRate\u003d\" + sampleRate + \", channels\u003d\" + channels`",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "1ea524cd21237eda862e1ca8d88b99dda07fbeab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9098a0e_4d044c7f",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 11641
+      },
+      "writtenOn": "2026-06-18T20:26:15Z",
+      "side": 1,
+      "message": "Sorry, this was my error on manually correcting java format on tab issue.",
+      "parentUuid": "32835d15_10a5f4cf",
       "range": {
         "startLine": 193,
         "startChar": 0,
