@@ -56,6 +56,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43c04d4c_fb7ecaa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "overall looks good, but I\u0027ve got some clarity questions and suggestions.",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a7b1805b_779b626f",
         "filename": "media/base/media_channel.h",
         "patchSetId": 9
@@ -92,6 +109,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1776ce17_0a7abc3c",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3981,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "Not sure the last sentence is good to keep in the code - it describes current code transition rather that current state.\n\n```suggestion\n  // audio path.\n```",
+      "range": {
+        "startLine": 3981,
+        "startChar": 17,
+        "endLine": 3981,
+        "endChar": 68
+      },
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ec260fd_6683525d",
         "filename": "media/engine/webrtc_video_engine.h",
         "patchSetId": 9
@@ -104,6 +144,24 @@
       "side": 1,
       "message": "Same answer as on media_channel.h: the value can change after construction (recvonly streams are created before the receive params are finalized), so it cannot live purely in the construction-time Config; it is applied via the setter like the voice channel. The Toggle test covers the after-start transitions.",
       "parentUuid": "402b24bd_e801b991",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f243eb_b7fc5570",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "I do not understand why this is the same as in \u0027media_channel.h\u0027\n\nOk, I understand that it might need to change after construction, and that why extra setter exists, but why add a new boolean when VideoReceiveStreamInterface::Config already has a boolean that represents the same thing.\n\nCan caller modify that boolean instead of adding a new parameter?\nLooking at WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::\n    SetNonSenderRttMeasurement function I see it already ensures those two booleans have the same value, so it seems natural to keep just one.",
+      "parentUuid": "9ec260fd_6683525d",
       "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -157,6 +215,92 @@
       "side": 1,
       "message": "Good question. After the negotiation CL (479240) the legacy rtcp-fb rrtr is folded into the single receive_non_sender_rtt flag by the SDP layer and is no longer stored as a codec feedback param, so HasRrtr()/SenderNonSenderRttEnabled() is always false now -- the audio || SenderNonSenderRttEnabled() was vestigial. Removed it so audio and video are symmetric (both drive off content-\u003ereceive_non_sender_rtt()), and also removed the now-dead HasRrtr from the video engine enablement.",
       "parentUuid": "d513a390_3c2d6c79",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97381ed7_26f71e94",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "instead of having int constant that you a bit later convert to TimeDelta, prefer to use TimeDelta directly [in new code].\n\n```\nconstexpr TimeDelta kMaxWait \u003d TimeDelta::Seconds(10);\n...\n{.timeout \u003d kMaxWait}\n```",
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177b627f_f36a85c7",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "consider waiting for boolean condition which is a bit simpler\n\n\n```suggestion\n  EXPECT_TRUE(\n      WaitUntil(\n          [\u0026] {\n            report \u003d GetStatsFromCallee();\n            for (const auto* stats :\n                 report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n              if (stats-\u003eround_trip_time_measurements.value_or(0) \u003e 0u) {\n                return true;\n              }\n            }\n            return false;\n          }, {.timeout \u003d kMaxWait}));\n```",
+      "range": {
+        "startLine": 1123,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 17
+      },
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a963fa_560c6c96",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "prefer to be a bit more verbose (someone might delete test just above, making this comment hard to understand, and generally it is better if comment more self-sufficient.\n\n\n```suggestion\n  // TODO: bugs.webrtc.og/516205747 - Switch to a simulated clock when the fixture\n  // supports it. See the audio test above for more details.\n```\n\nside note: `webrtc:\u003cnumber\u003e` format is discouraged in todos:\nhttps://webrtc.googlesource.com/src/+/HEAD/g3doc/style-guide.md#comments\n“The short form used in commit messages, e.g. webrtc:12345, is discouraged.”",
+      "range": {
+        "startLine": 1161,
+        "startChar": 29,
+        "endLine": 1161,
+        "endChar": 66
+      },
+      "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c3fa59f_15ab6468",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T11:32:08Z",
+      "side": 1,
+      "message": "here you can wait for boolean condition too.\n\n\n```suggestion\n  EXPECT_TRUE(\n      WaitUntil(\n          [\u0026] {\n            report \u003d GetStatsFromCallee();\n            int with_rtt \u003d 0;\n            for (const auto* stats :\n                 report-\u003eGetStatsOfType\u003cRTCRemoteOutboundRtpStreamStats\u003e()) {\n              if (stats-\u003eround_trip_time_measurements.value_or(0) \u003e 0u) {\n                ++with_rtt;\n              }\n            }\n            return with_rtt \u003e\u003d 2;\n          }, {.timeout \u003d kMaxWait}));\n```",
+      "range": {
+        "startLine": 1166,
+        "startChar": 0,
+        "endLine": 1180,
+        "endChar": 17
+      },
       "revId": "3cfd10e00c69062492985dac8380334acdbfb90e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
