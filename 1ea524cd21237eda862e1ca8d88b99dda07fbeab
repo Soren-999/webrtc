@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b94fc0_8dd8c83e",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-06-18T07:20:03Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: This import shuffling seems unrelated to the PR. Generally, it\u0027s best to avoid moving imports unless necessary to maintain consistency or follow project style guides. Standard Google/Android style usually keeps `java.*` imports at the top or in their own block.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "1ea524cd21237eda862e1ca8d88b99dda07fbeab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32835d15_10a5f4cf",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-06-18T07:20:03Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: The `sampleRate` variable was accidentally removed from this log message. It should be:\n`\"initPlayout(sampleRate\u003d\" + sampleRate + \", channels\u003d\" + channels`",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "1ea524cd21237eda862e1ca8d88b99dda07fbeab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
