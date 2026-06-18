@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb62abf_a0563078",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T22:50:04Z",
+      "side": 1,
+      "message": "Thanks for catching that -- 12529 is the old monorail id and redirects to an unrelated issue in the new tracker. Updated to 516205747, the issue tracking this non-sender RTT work (the same one referenced in the integration-test TODOs in the follow-up CL).",
+      "parentUuid": "c24c42e5_416f5633",
+      "revId": "5d12160d1acde08acdd6a16d1131a6e38e0d7ffe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
