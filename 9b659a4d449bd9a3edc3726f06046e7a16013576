@@ -16,6 +16,40 @@
       "message": "Not sending this for review (yet), but it was an interesting exercise.\nWDYT - Philipp, was this what you expected when you designed the permission system?\nPer, the asymmetry involved in doing wildcard stuff may want remediation. Or not. WDYT?",
       "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112404bf_32e9c1d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T08:11:14Z",
+      "side": 1,
+      "message": "we will probably have to allow this particular munging. Can you please add it to the allow list with a comment that this is due to the expansion of the wildcard?",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225a410f_fffa4d29",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T08:11:14Z",
+      "side": 1,
+      "message": "nit: `Munging allowed`? We never figured out which word to use!",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
