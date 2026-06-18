@@ -34,6 +34,24 @@
       "parentUuid": "6f38fbba_387792f3",
       "revId": "cf7834df0688832002e608f62085c824bcc9c006",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bda489f_bb34fb7c",
+        "filename": "pc/sctp_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-18T16:50:00Z",
+      "side": 1,
+      "message": "Bailing out if equal makes sense (and is easier than having the callers check)\n\nI *think* it can change with a complete dtls restart. That is one of the weird areas in the spec that nobody really thought through and everything works and nobody want to try.",
+      "parentUuid": "ad8ce3a3_f12f76bf",
+      "revId": "cf7834df0688832002e608f62085c824bcc9c006",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
