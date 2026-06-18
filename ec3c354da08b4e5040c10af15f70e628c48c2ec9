@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bde2bb_86916d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T09:33:27Z",
+      "side": 1,
+      "message": "I\u0027ll leave this effort to solenberg to manage/reassign, but he\u0027s out this week, so adding another reviewer.",
+      "revId": "ec3c354da08b4e5040c10af15f70e628c48c2ec9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
