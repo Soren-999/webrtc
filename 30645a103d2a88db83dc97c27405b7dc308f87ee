@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7a9108d1_db8eec8a",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:21Z",
+      "side": 1,
+      "message": "Keeping it lenient for now: we only use the presence of the rcvr-rtt attribute to enable the RRTR/DLRR exchange -- the value (all vs sender, and the optional max count) does not change our behaviour, since the receiver replies with DLRR regardless. Accepting any value is also the most interoperable (we will not reject a peer that sends a variant we did not anticipate). The rcvr-rtt\u003d prefix check already rejects unrelated tokens. Happy to tighten to (all|sender)(:\\\\d+)? in a follow-up if you would prefer strict validation.",
+      "parentUuid": "30062802_ffd525fd",
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be3ca280_185b2665",
         "filename": "api/webrtc_sdp_unittest.cc",
         "patchSetId": 5
@@ -126,6 +144,24 @@
         "endLine": 1057,
         "endChar": 27
       },
+      "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b678a1d_e12ab901",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-06-18T11:59:21Z",
+      "side": 1,
+      "message": "Thanks -- agreed, ASSERT_THAT(offer, NotNull()) is the better idiom. I will adopt it going forward; leaving this CL as-is to avoid resetting the approvals now that it is ready to land.",
+      "parentUuid": "ced04a20_93091cb4",
       "revId": "30645a103d2a88db83dc97c27405b7dc308f87ee",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
