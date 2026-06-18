@@ -50,7 +50,7 @@ class MockChannelSend {
               SendFrame,
               (AudioFrameType frameType,
                uint8_t payloadType,
-               uint32_t rtp_timestamp,
+               RtpTimestamp rtp_timestamp,
                std::span<const uint8_t> payload,
                int64_t absolute_capture_timestamp_ms,
                std::span<const uint32_t> csrcs,
@@ -58,7 +58,7 @@ class MockChannelSend {
 
   ChannelSendFrameTransformerDelegate::SendFrameCallback callback() {
     return [this](AudioFrameType frameType, uint8_t payloadType,
-                  uint32_t rtp_timestamp, std::span<const uint8_t> payload,
+                  RtpTimestamp rtp_timestamp, std::span<const uint8_t> payload,
                   int64_t absolute_capture_timestamp_ms,
                   std::span<const uint32_t> csrcs,
                   std::optional<uint8_t> audio_level_dbov) {
@@ -185,8 +185,9 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   const uint8_t audio_level_dbov = 17;
   EXPECT_CALL(mock_channel, SendFrame).Times(0);
   EXPECT_CALL(mock_channel,
-              SendFrame(_, 0, 0, ElementsAreArray(mock_data), _,
-                        ElementsAreArray(csrcs), Optional(audio_level_dbov)));
+              SendFrame(_, 0, RtpTimestamp(RtpTimestampWithOffset{0u}),
+                        ElementsAreArray(mock_data), _, ElementsAreArray(csrcs),
+                        Optional(audio_level_dbov)));
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&](std::unique_ptr<TransformableFrameInterface> /* frame */) {
@@ -362,6 +363,155 @@ TEST(ChannelSendFrameTransformerDelegateTest, SetAudioLevelIsClamped) {
   EXPECT_TRUE(frame->CanSetAudioLevel());
   frame->SetAudioLevel(128u);
   EXPECT_EQ(frame->AudioLevel(), 127u);
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     TransformPropagatesRtpTimestampRaw) {
+  TaskQueueForTest channel_queue("channel_queue");
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<NiceMock<MockFrameTransformer>>();
+  MockChannelSend mock_channel;
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+      make_ref_counted<ChannelSendFrameTransformerDelegate>(
+          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+
+  EXPECT_CALL(
+      mock_channel,
+      SendFrame(_, _, RtpTimestamp(RtpTimestampRaw{1234u}), _, _, _, _));
+
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0,
+          RtpTimestamp(RtpTimestampRaw{1234u}), mock_data, sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt);
+
+  delegate->OnTransformedFrame(std::move(frame));
+  channel_queue.WaitForPreviouslyPostedTasks();
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     TransformPropagatesRtpTimestampWithOffset) {
+  TaskQueueForTest channel_queue("channel_queue");
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<NiceMock<MockFrameTransformer>>();
+  MockChannelSend mock_channel;
+  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
+      make_ref_counted<ChannelSendFrameTransformerDelegate>(
+          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+
+  EXPECT_CALL(
+      mock_channel,
+      SendFrame(_, _, RtpTimestamp(RtpTimestampWithOffset{4321u}), _, _, _, _));
+
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0,
+          RtpTimestamp(RtpTimestampWithOffset{4321u}), mock_data,
+          sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt);
+
+  delegate->OnTransformedFrame(std::move(frame));
+  channel_queue.WaitForPreviouslyPostedTasks();
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     CreateSenderAudioFrameFieldsMatch) {
+  uint8_t data[] = {10, 20, 30, 40};
+  std::vector<uint32_t> csrcs{12, 34};
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech, 12,
+          RtpTimestamp(RtpTimestampRaw{12345u}), data, sizeof(data),
+          /*absolute_capture_timestamp_ms=*/67890, /*ssrc=*/13579, csrcs,
+          /*codec_mime_type=*/"mime/type", /*sequence_number=*/9876,
+          /*audio_level_dbov=*/45);
+
+  ASSERT_TRUE(frame);
+  EXPECT_EQ(frame->Type(),
+            TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech);
+  EXPECT_EQ(frame->GetPayloadType(), 12u);
+  // since the timestamp is missing the offset we return 0. Soon to be
+  // deprecated.
+  EXPECT_EQ(frame->GetTimestamp(), 0u);
+  EXPECT_THAT(frame->GetData(), ElementsAreArray(data));
+  EXPECT_EQ(frame->AbsoluteCaptureTimestamp(),
+            std::make_optional<uint64_t>(67890));
+  EXPECT_EQ(frame->GetSsrc(), 13579u);
+  EXPECT_THAT(frame->GetContributingSources(), ElementsAreArray(csrcs));
+  EXPECT_EQ(frame->GetMimeType(), "mime/type");
+  EXPECT_EQ(frame->SequenceNumber(), std::make_optional<uint16_t>(9876));
+  EXPECT_EQ(frame->AudioLevel(), std::make_optional<uint8_t>(45));
+  EXPECT_TRUE(
+      std::holds_alternative<RtpTimestampRaw>(frame->GetRtpTimestamp()));
+  EXPECT_EQ(std::get<RtpTimestampRaw>(frame->GetRtpTimestamp()), 12345u);
+
+  std::unique_ptr<TransformableAudioFrameInterface> frame_false =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0,
+          RtpTimestamp(RtpTimestampWithOffset{12345u}), mock_data,
+          sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt);
+  EXPECT_TRUE(std::holds_alternative<RtpTimestampWithOffset>(
+      frame_false->GetRtpTimestamp()));
+  EXPECT_EQ(std::get<RtpTimestampWithOffset>(frame_false->GetRtpTimestamp()),
+            12345u);
+  EXPECT_EQ(frame_false->GetTimestamp(), 12345u);
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     AddRtpTimestampOffsetAddsOffsetToRawFrame) {
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0,
+          RtpTimestamp(RtpTimestampRaw{1000u}), mock_data, sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt);
+
+  // Expect raw type initially.
+  ASSERT_TRUE(
+      std::holds_alternative<RtpTimestampRaw>(frame->GetRtpTimestamp()));
+  EXPECT_EQ(std::get<RtpTimestampRaw>(frame->GetRtpTimestamp()), 1000u);
+
+  // Call AddRtpTimestampOffset: should succeed.
+  EXPECT_TRUE(frame->AddRtpTimestampOffset(500u));
+
+  // Expect type changed to offsetted type, and value is 1000 + 500 = 1500.
+  EXPECT_TRUE(
+      std::holds_alternative<RtpTimestampWithOffset>(frame->GetRtpTimestamp()));
+  EXPECT_EQ(std::get<RtpTimestampWithOffset>(frame->GetRtpTimestamp()), 1500u);
+
+  // Second call should fail.
+  EXPECT_FALSE(frame->AddRtpTimestampOffset(500u));
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest,
+     AddRtpTimestampOffsetDoesNotAddOffsetToFrameWithOffset) {
+  std::unique_ptr<TransformableAudioFrameInterface> frame =
+      CreateSenderAudioFrame(
+          TransformableAudioFrameInterface::FrameType::kEmptyFrame, 0,
+          RtpTimestamp(RtpTimestampWithOffset{1000u}), mock_data,
+          sizeof(mock_data),
+          /*absolute_capture_timestamp_ms=*/0, /*ssrc=*/0, /*csrcs=*/{},
+          /*codec_mime_type=*/"audio/opus", /*sequence_number=*/std::nullopt,
+          /*audio_level_dbov=*/std::nullopt);
+
+  // Expect offsetted type initially.
+  ASSERT_TRUE(
+      std::holds_alternative<RtpTimestampWithOffset>(frame->GetRtpTimestamp()));
+  EXPECT_EQ(std::get<RtpTimestampWithOffset>(frame->GetRtpTimestamp()), 1000u);
+
+  // Call AddRtpTimestampOffset: should fail since it's already present.
+  EXPECT_FALSE(frame->AddRtpTimestampOffset(500u));
+
+  // Expect value unchanged.
+  EXPECT_EQ(std::get<RtpTimestampWithOffset>(frame->GetRtpTimestamp()), 1000u);
 }
 
 }  // namespace
