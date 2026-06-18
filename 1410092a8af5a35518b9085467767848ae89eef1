@@ -137,6 +137,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0800001_be174b57",
+        "filename": "sdk/android/src/java/org/webrtc/audio/WebRtcAudioTrack.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-06-18T07:17:41Z",
+      "side": 1,
+      "message": "It would be nice if both used the same pattern but this is not a blocker. If you can fix that in a follow-up it would be great.",
+      "parentUuid": "b9705699_b4f9e16f",
+      "revId": "1410092a8af5a35518b9085467767848ae89eef1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e5628f0_ba23cebd",
