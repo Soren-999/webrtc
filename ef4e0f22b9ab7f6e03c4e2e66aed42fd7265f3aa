@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a843500_0e279712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T09:29:29Z",
+      "side": 1,
+      "message": "I\u0027m dumping SDP munging on Fredrik\u0027s lap for now. Asked Jetski to format the plans in a way that I can commit to the repo.",
+      "revId": "ef4e0f22b9ab7f6e03c4e2e66aed42fd7265f3aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
