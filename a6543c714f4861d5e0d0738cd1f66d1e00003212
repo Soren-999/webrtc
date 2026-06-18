@@ -21,6 +21,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "21374c04_2f9e6ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:16:27Z",
+      "side": 1,
+      "message": "few more readability nits.",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ee7b75a_65411e44",
         "filename": "modules/video_coding/rtp_frame_reference_finder.cc",
         "patchSetId": 14
@@ -127,6 +144,52 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07ebaa6_fcc306e6",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:16:27Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/119\n\n“Declare namespace aliases and using-declarations inside the innermost namespace, whether named or anonymous.”\n\n\n\n```suggestion\nnamespace webrtc {\nnamespace {\n\nusing ::testing::IsEmpty;\nusing ::testing::SizeIs;\n\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0924c332_4bd15d6f",
+        "filename": "modules/video_coding/rtp_frame_reference_finder_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:16:27Z",
+      "side": 1,
+      "message": "this name looks cryptic to me.\ngiven the limited scope it doesn\u0027t need to be long, but still better to make it clearer. Either remove meaning completely, or expand it.\n\nfor example\n```\nuint16_t seq_num \u003d 34\u0027464;\nInsertGeneric(/*seq_num_start\u003d*/seq_num, /*seq_num_end\u003d*/seq_num, /*keyframe\u003d*/true);\nfor (uint16_t i \u003d 1; i \u003c\u003d 140; ++i) {\n  ++seq_num;\n  InsertGeneric(/*seq_num_start\u003d*/seq_num, /*seq_num_end\u003d*/seq_num,\n                /*keyframe\u003d*/false);\n}\n```\n\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules\n\n“Do not worry about saving horizontal space as it is far more important to make your code immediately understandable by a new reader.”\n“Minimize the use of abbreviations that would likely be unknown to someone outside your project”",
+      "range": {
+        "startLine": 285,
+        "startChar": 17,
+        "endLine": 285,
+        "endChar": 20
+      },
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dee79961_189ad452",
@@ -145,6 +208,29 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa390e5_1b18a86b",
+        "filename": "modules/video_coding/rtp_seq_num_only_ref_finder.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:16:27Z",
+      "side": 1,
+      "message": "```suggestion\n    // erased. issues.webrtc.org/516639936.\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e9f7914e_e14f30aa",
@@ -159,6 +245,29 @@
       "side": 1,
       "message": "Done - omitted the matcher.",
       "parentUuid": "6ec63ba8_5ae2c439",
+      "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72edcc0b_e040116a",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-06-18T09:16:27Z",
+      "side": 1,
+      "message": "```suggestion\n// issues.webrtc.org/516639936.\n```",
+      "range": {
+        "startLine": 746,
+        "startChar": 3,
+        "endLine": 746,
+        "endChar": 10
+      },
       "revId": "a6543c714f4861d5e0d0738cd1f66d1e00003212",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
