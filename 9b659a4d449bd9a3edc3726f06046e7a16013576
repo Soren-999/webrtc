@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc89b31c_acc3aec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T11:47:04Z",
+      "side": 1,
+      "message": "Added caveat to the documentation file instead.",
+      "parentUuid": "a9adee42_e4421a2f",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "225a410f_fffa4d29",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "It seems to have picked up mangle from \"NoSdpManglesAllowedForTesting\". I told it to use \"Munging allowed\".",
       "parentUuid": "225a410f_fffa4d29",
+      "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d79d0cf_534cf3c4",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-18T11:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bd1153_254bf5bf",
       "revId": "9b659a4d449bd9a3edc3726f06046e7a16013576",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
