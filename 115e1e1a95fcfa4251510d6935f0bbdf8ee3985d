@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825049a3_9f535af7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-19T07:27:01Z",
+      "side": 1,
+      "message": "link doesn\u0027t link - a working link seems to be https://w3c.github.io/webrtc-encoded-transform/#sframetransformerrorevent",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2dcbba_6959c140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-19T07:27:01Z",
+      "side": 1,
+      "message": "Looks like this got away too early - callback is not wired to anything, and there\u0027s no unit test that it\u0027s invoked when relevant.",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938f2dd4_f39c6cc3",
+        "filename": "api/sframe/sframe_decryptor_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-19T07:27:01Z",
+      "side": 1,
+      "message": "Add link to spec.\nThis is not \"error details\", it is the error.",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa1b0c9_20bef09d",
+        "filename": "api/sframe/sframe_decryptor_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-19T07:27:01Z",
+      "side": 1,
+      "message": "The firing limitation makes sense from a DDoS perspective, but it\u0027s not in the spec. Add a comment linking to the PR or bug that adds it.",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c50f7d_ae7f6ba0",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-19T07:27:01Z",
+      "side": 1,
+      "message": "I don\u0027t see any usage of the parameter here.",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
