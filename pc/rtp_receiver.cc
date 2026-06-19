@@ -93,7 +93,9 @@ void RtpReceiverBase::SetFrameTransformer(
 }
 
 RTCErrorOr<scoped_refptr<SframeDecryptorInterface>>
-RtpReceiverBase::CreateSframeDecryptorOrError(SframeCipherSuite cipher_suite) {
+RtpReceiverBase::CreateSframeDecryptorOrError(
+    SframeCipherSuite cipher_suite,
+    SframeDecryptErrorCallback error_callback) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
 
   if (!enable_sframe_at_owner_) {
@@ -105,6 +107,8 @@ RtpReceiverBase::CreateSframeDecryptorOrError(SframeCipherSuite cipher_suite) {
   if (!error.ok()) {
     return error;
   }
+
+  sframe_decrypt_error_callback_ = std::move(error_callback);
 
   // TODO(bugs.webrtc.org/479862368): Create the internal Sframe decryption
   // pipeline and return a key management handle.

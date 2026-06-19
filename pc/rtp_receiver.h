@@ -114,7 +114,9 @@ class RtpReceiverInternal : public RtpReceiverInterface {
 class RtpReceiverBase : public RtpReceiverInternal {
  public:
   RTCErrorOr<scoped_refptr<SframeDecryptorInterface>>
-  CreateSframeDecryptorOrError(SframeCipherSuite cipher_suite) override;
+  CreateSframeDecryptorOrError(
+      SframeCipherSuite cipher_suite,
+      SframeDecryptErrorCallback error_callback) override;
 
   std::optional<uint32_t> ssrc() const override;
 
@@ -140,6 +142,8 @@ class RtpReceiverBase : public RtpReceiverInternal {
 
  private:
   absl::AnyInvocable<RTCError()> enable_sframe_at_owner_
+      RTC_GUARDED_BY(signaling_thread_checker_);
+  SframeDecryptErrorCallback sframe_decrypt_error_callback_
       RTC_GUARDED_BY(signaling_thread_checker_);
 };
 
