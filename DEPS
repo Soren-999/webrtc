@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '44ca1e5fe9d537ee769321f1596de7e6af975f66',
+  'chromium_revision': 'a7fa3deee5607da205c4aa1286ef1f72a2695744',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@ab1db1ea42b251c2b54841cfee476c8948cad08b',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@0d11fb2873d8fc18bd91dcaacb6e0372ba06ca03',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@e48d98b6879136c181ba836b7adf96334da2b459',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@da26611edde4cdcc026a888911ed78c7eb97d1f1',
+    'https://chromium.googlesource.com/chromium/src/third_party@54f3912672ef77dd2975dc5bb764e00ab7506683',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -469,7 +469,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/lint',
-               'version': '_kwz3GsV8mMRqm8y5-Dc7FarTJI47q9eUIQP_hUFBHEC',
+               'version': '5vMphkIINx1l0n14aUl1PDQSLN04EyXUSYfbB-8ZhWcC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
@@ -585,7 +585,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlin_stdlib',
-              'version': 'Txl5_fPKdqBa5jOHVYQ8e6FAYb6KqQHfuJ8dyK5BH3QC',
+              'version': 'vxSXXwFEZlvis5sB5DCupP-Bk7HTj92OBwRiC9jAbZIC',
           },
       ],
       'condition': 'checkout_android',
@@ -683,7 +683,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@359fd29c5dde70dff971e9cdb1d6ebe6a7259830',
+    'https://chromium.googlesource.com/chromium/src/tools@a9f1482d0af695a6ebb44f6a0f1976dc3b0da88e',
 
   'src/third_party/espresso': {
       'packages': [
@@ -733,7 +733,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/manifest_merger',
-               'version': 'VNIJyRlUyF_oL8EblICu22J1STsPt_KSaS0nMo4mOG0C',
+               'version': 'QH-W4tlwQQHgbQxkNFkZB6Mk0nJtBse3pnuOfu8l7DcC',
           },
       ],
       'condition': 'checkout_android',
