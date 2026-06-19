@@ -16,6 +16,7 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
@@ -63,6 +64,8 @@ class SdpPayloadTypeSuggester : public PayloadTypeSuggester {
       absl::string_view mid,
       const RtpExtension& extension,
       bool local) override;
+  void SetProposedBundleGroups(
+      std::vector<std::vector<std::string>> bundle_groups) override;
   // Updating the bundle mappings and recording PT assignments
   RTCError Update(const SessionDescription* description,
                   bool local,
@@ -99,6 +102,12 @@ class SdpPayloadTypeSuggester : public PayloadTypeSuggester {
   // Record of bundle groups, used for looking up payload type suggesters.
   // This class also exists on the network thread, in JsepTransportController.
   BundleManager bundle_manager_;
+  // Bundle grouping proposed by an offer/answer that is currently being
+  // generated but has not yet been applied. Consulted before `bundle_manager_`
+  // when resolving the recorder for a mid, so that an m= section being added to
+  // an existing BUNDLE group shares that group's payload type space. Each inner
+  // vector is one BUNDLE group whose first element is the group's tagged mid.
+  std::vector<std::vector<std::string>> proposed_bundle_groups_;
   std::map<std::string, BundleTypeRecorder> recorder_by_mid_;
 };
 

@@ -11,6 +11,8 @@
 #ifndef CALL_PAYLOAD_TYPE_H_
 #define CALL_PAYLOAD_TYPE_H_
 
+#include <string>
+#include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/payload_type.h"
@@ -54,6 +56,18 @@ class PayloadTypeSuggester {
       absl::string_view mid,
       const RtpExtension& extension,
       bool local) = 0;
+
+  // Informs the suggester of the BUNDLE grouping proposed by an offer or
+  // answer that is currently being generated, before it has been applied.
+  // During offer/answer generation the committed grouping does not yet include
+  // an m= section that is being added to an already-established BUNDLE group,
+  // so without this knowledge such a section would get its own payload type
+  // space and could reuse a payload type already assigned to a different codec
+  // on the group. Each inner vector describes one BUNDLE group, with the
+  // group's tagged (first) m= section as its first element. Passing an empty
+  // list clears any previously set proposed grouping.
+  virtual void SetProposedBundleGroups(
+      std::vector<std::vector<std::string>> bundle_groups) = 0;
 };
 
 }  // namespace webrtc

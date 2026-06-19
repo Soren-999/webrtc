@@ -190,6 +190,7 @@ class MediaSessionDescriptionFactory {
   SctpTransportFactoryInterface* sctp_factory_;
   CodecLookupHelper* codec_lookup_helper_;
   bool payload_types_in_transport_trial_enabled_;
+  const bool sdp_bundle_pt_collision_check_enabled_;
   const Environment env_;
 };
 
