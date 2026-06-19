@@ -16,6 +16,7 @@
 #include <optional>
 #include <utility>
 
+#include "absl/base/nullability.h"
 #include "api/dtls_transport_interface.h"
 #include "api/priority.h"
 #include "api/rtc_error.h"
@@ -34,18 +35,15 @@
 
 namespace webrtc {
 
-SctpTransport::SctpTransport(std::unique_ptr<SctpTransportInternal> internal,
-                             scoped_refptr<DtlsTransport> dtls_transport)
+SctpTransport::SctpTransport(std::unique_ptr<SctpTransportInternal> internal)
     : owner_thread_(Thread::Current()),
       info_(SctpTransportState::kConnecting,
-            dtls_transport,
+            /*dtls_transport=*/nullptr,
             /*max_message_size=*/std::nullopt,
             /*max_channels=*/std::nullopt),
-      internal_sctp_transport_(std::move(internal)),
-      dtls_transport_(dtls_transport) {
+      internal_sctp_transport_(std::move(internal)) {
   RTC_DCHECK(internal_sctp_transport_.get());
   RTC_DCHECK(internal_sctp_transport_->dtls_transport());
-  RTC_DCHECK(dtls_transport_.get());
 
   internal_sctp_transport_->dtls_transport()->SubscribeDtlsTransportState(
       this, [this](DtlsTransportInternal* transport, DtlsTransportState state) {
@@ -157,6 +155,17 @@ std::optional<SSLRole> SctpTransport::DtlsRole() {
 scoped_refptr<DtlsTransportInterface> SctpTransport::dtls_transport() const {
   RTC_DCHECK_RUN_ON(owner_thread_);
   return dtls_transport_;
+}
+
+void SctpTransport::SetDtlsTransport(
+    scoped_refptr<DtlsTransport> absl_nonnull dtls_transport) {
+  RTC_DCHECK_RUN_ON(owner_thread_);
+  if (dtls_transport_ == dtls_transport) {
+    return;
+  }
+  dtls_transport_ = dtls_transport;
+  info_ = SctpTransportInformation(info_.state(), dtls_transport_,
+                                   info_.MaxMessageSize(), info_.MaxChannels());
 }
 
 // Internal functions

@@ -95,8 +95,7 @@ JsepTransport::JsepTransport(
       rtp_dtls_transport_(std::move(rtp_dtls_transport)),
       sctp_transport_(sctp_transport
                           ? make_ref_counted<::webrtc::SctpTransport>(
-                                std::move(sctp_transport),
-                                rtp_dtls_transport_)
+                                std::move(sctp_transport))
                           : nullptr),
       rtcp_mux_active_callback_(std::move(rtcp_mux_active_callback)),
       cryptex_policy_(cryptex_policy) {

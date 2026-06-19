@@ -145,8 +145,9 @@ class SctpTransportTest : public ::testing::Test {
 
     auto sctp_transport_internal = absl::WrapUnique(
         new FakeSctpTransportInternal(internal_transport_.get()));
-    transport_ = make_ref_counted<SctpTransport>(
-        std::move(sctp_transport_internal), dtls_transport_);
+    transport_ =
+        make_ref_counted<SctpTransport>(std::move(sctp_transport_internal));
+    transport_->SetDtlsTransport(dtls_transport_);
   }
 
   void CompleteSctpHandshake() {
@@ -177,8 +178,9 @@ TEST(SctpTransportSimpleTest, CreateClearDelete) {
 
   std::unique_ptr<SctpTransportInternal> fake_sctp_transport_internal =
       absl::WrapUnique(new FakeSctpTransportInternal(internal_transport.get()));
-  scoped_refptr<SctpTransport> sctp_transport = make_ref_counted<SctpTransport>(
-      std::move(fake_sctp_transport_internal), dtls_transport);
+  scoped_refptr<SctpTransport> sctp_transport =
+      make_ref_counted<SctpTransport>(std::move(fake_sctp_transport_internal));
+  sctp_transport->SetDtlsTransport(dtls_transport);
   ASSERT_TRUE(sctp_transport->internal());
   ASSERT_EQ(SctpTransportState::kConnecting,
             sctp_transport->Information().state());
