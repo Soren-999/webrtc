@@ -84,6 +84,24 @@
       "message": "I don\u0027t see any usage of the parameter here.",
       "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1e2aa5_210bb623",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-19T08:01:26Z",
+      "side": 1,
+      "message": "It\u0027s about to be used in the following CL with decryptor (once encryptor will get merged).\nIf you think there is no point in splitting it into separate CL\u0027s. I can merge those two. Add callback and wire it up directly to it.",
+      "parentUuid": "11c50f7d_ae7f6ba0",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
