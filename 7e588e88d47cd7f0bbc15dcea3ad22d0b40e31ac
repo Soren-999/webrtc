@@ -16,6 +16,23 @@
       "message": "IWYU got in the way...",
       "revId": "7e588e88d47cd7f0bbc15dcea3ad22d0b40e31ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3138a61c_ce4bc581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-19T05:15:47Z",
+      "side": 1,
+      "message": "Unfortunately there was an internal failure.\n\nCall stack:\n\nI0618 14:42:47.155287    2865 sdp_offer_answer.cc:3423] Session: 5408210335759092530 Old state: stable New state: have-remote-offer\nW0618 14:42:47.155297    2865 stun_signalling.cc:122] New state: have-remote-offer\nI0618 14:42:47.155304    2865 stun_signalling.cc:143] Connecting to PeerConnection\nI0618 14:42:47.155360    2865 pacing_controller.cc:121] PacedSender paused.\n*** SIGILL received at time\u003d1781818967 on cpu 81 ***\nPC: @     0x7fe61edcd656  (unknown)  absl::internal_any_invocable::LocalInvoker\u003c\u003e()\n    @     0x7fe43e4cb448        192  absl::AbslFailureSignalHandler()\n    @     0x7fec761afc60  240558272  (unknown)\n    @     0x7fe502c17a7d        144  webrtc::Thread::Dispatch()\n    @     0x7fe502c15906        144  webrtc::Thread::ProcessMessages()\n    @     0x7fe8b413d79f         80  webrtc::SimulatedThread::RunReady()\n    @     0x7fe8b413d8cd         80  webrtc::SimulatedThread::BlockingCallImpl()\n    @     0x7fe6775b9d24        336  webrtc::SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState()\n    @     0x7fe6775a92cb        544  webrtc::SdpOfferAnswerHandler::PushdownMediaDescription()\n    @     0x7fe677593f8a         96  webrtc::SdpOfferAnswerHandler::UpdateSessionState()\n    @     0x7fe6775979bc         80  webrtc::SdpOfferAnswerHandler::RemoteDescriptionOperation::UpdateSessionState()\n    @     0x7fe67759670e        448  webrtc::SdpOfferAnswerHandler::ApplyRemoteDescription()\n    @     0x7fe6775a6169        224  webrtc::SdpOfferAnswerHandler::DoSetRemoteDescription()\n    @     0x7fe6775cd89b        176  webrtc::rtc_operations_chain_internal::OperationWithFunctor\u003c\u003e::Run()\n    @     0x7fe677596209        144  \n\nTrying again on patch set #5.",
+      "revId": "7e588e88d47cd7f0bbc15dcea3ad22d0b40e31ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
