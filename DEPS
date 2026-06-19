@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '839ebb83c6f0d36c6d4b767eb80a79da81308d26',
+  'chromium_revision': 'e8e34d3b74254ec1aa983723488d70e9fad3c875',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -86,7 +86,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@e48d98b6879136c181ba836b7adf96334da2b459',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@42c0daeb6c52e346c2b41f621b56f10b303532aa',
+    'https://chromium.googlesource.com/chromium/src/third_party@0cbba80915a3c6966322fb4282e76a9773d6c6c0',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -500,7 +500,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@63893acb3684fc756ddfa1ca4c6bab9e7b924e53',
+    'https://boringssl.googlesource.com/boringssl.git@606d3a344dae49672ea567f6719e1fc092a4ae6a',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@432f6631bd2aa59079158b3d2e6b0c51f1e3838a',
   'src/third_party/catapult':
@@ -683,7 +683,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@c829ced2d63eda91343aac16384998d678af320e',
+    'https://chromium.googlesource.com/chromium/src/tools@79a5d2bfef4cc529846224b5511ff1774bab45c2',
 
   'src/third_party/espresso': {
       'packages': [
