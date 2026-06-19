@@ -12,12 +12,35 @@
 #define API_SFRAME_SFRAME_DECRYPTOR_INTERFACE_H_
 
 #include <cstdint>
+#include <memory>
+#include <optional>
 #include <span>
 
+#include "absl/functional/any_invocable.h"
+#include "api/frame_transformer_interface.h"
 #include "api/ref_count.h"
 #include "api/rtc_error.h"
 
 namespace webrtc {
+
+enum class SframeDecryptErrorType {
+  kAuthentication,  // Authentication tag validation failed.
+  kKeyId,           // Unknown key identifier in the Sframe header.
+  kSyntax,          // Payload does not follow the Sframe format.
+};
+
+// Native counterpart of `SFrameTransformErrorEvent`. Passed to
+// SframeDecryptErrorCallback when Sframe decryption fails.
+struct SframeDecrypError {
+  SframeDecryptErrorType error_type;
+  // Key identifier parsed from the Sframe header. Set only when `error_type`
+  // is kKeyId; otherwise nullopt.
+  std::optional<uint64_t> key_id;
+  // Encoded frame that failed decryption.
+  std::unique_ptr<TransformableFrameInterface> frame;
+};
+
+using SframeDecryptErrorCallback = absl::AnyInvocable<void(SframeDecrypError)>;
 
 // Key management handle for Sframe receiver decryption.
 class SframeDecryptorInterface : public RefCountInterface {

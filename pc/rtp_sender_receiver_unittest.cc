@@ -31,6 +31,7 @@
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_decryptor_interface.h"
 #include "api/sframe/sframe_encryptor_interface.h"
 #include "api/sframe/sframe_types.h"
 #include "api/task_queue/task_queue_base.h"
@@ -2211,7 +2212,7 @@ TEST_F(RtpSenderReceiverTest,
       });
 
   receiver->CreateSframeDecryptorOrError(
-      SframeCipherSuite::kAes128GcmSha256_128);
+      SframeCipherSuite::kAes128GcmSha256_128, [](SframeDecrypError) {});
   EXPECT_TRUE(callback_called);
 }
 
@@ -2226,7 +2227,7 @@ TEST_F(RtpSenderReceiverTest,
       });
 
   receiver->CreateSframeDecryptorOrError(
-      SframeCipherSuite::kAes128GcmSha256_128);
+      SframeCipherSuite::kAes128GcmSha256_128, [](SframeDecrypError) {});
   EXPECT_TRUE(callback_called);
 }
 
@@ -2240,7 +2241,7 @@ TEST_F(RtpSenderReceiverTest,
       });
 
   auto result = receiver->CreateSframeDecryptorOrError(
-      SframeCipherSuite::kAes128GcmSha256_128);
+      SframeCipherSuite::kAes128GcmSha256_128, [](SframeDecrypError) {});
   EXPECT_FALSE(result.ok());
   EXPECT_EQ(result.error().type(), RTCErrorType::UNSUPPORTED_OPERATION);
   EXPECT_STREQ(result.error().message(), "Rejected for testing");
@@ -2253,7 +2254,7 @@ TEST_F(RtpSenderReceiverTest,
       /*enable_sframe_at_owner=*/nullptr);
 
   auto result = receiver->CreateSframeDecryptorOrError(
-      SframeCipherSuite::kAes128GcmSha256_128);
+      SframeCipherSuite::kAes128GcmSha256_128, [](SframeDecrypError) {});
   EXPECT_FALSE(result.ok());
   EXPECT_EQ(result.error().type(), RTCErrorType::INTERNAL_ERROR);
 }
