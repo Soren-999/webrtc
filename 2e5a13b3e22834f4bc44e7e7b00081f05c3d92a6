@@ -22,6 +22,30 @@
       },
       "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc5c661_aa1790d1",
+        "filename": "media/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-21T14:41:47Z",
+      "side": 1,
+      "message": "The more specialized they are, the more I feel that they should be in the exception list not the \"visibility *\" list. But this is video, so @sprang should be the judge of that going forward.",
+      "parentUuid": "0a910b21_f4c616c6",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
