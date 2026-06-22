@@ -25,7 +25,11 @@ namespace webrtc {
 
 class MockTransformableAudioFrame : public TransformableAudioFrameInterface {
  public:
-  MockTransformableAudioFrame() : TransformableAudioFrameInterface(Passkey()) {}
+  MockTransformableAudioFrame() : TransformableAudioFrameInterface(Passkey()) {
+    ON_CALL(*this, GetRtpTimestamp).WillByDefault([this]() {
+      return TransformableAudioFrameInterface::GetRtpTimestamp();
+    });
+  }
 
   MOCK_METHOD(std::span<const uint8_t>, GetData, (), (const, override));
   MOCK_METHOD(void, SetData, (std::span<const uint8_t>), (override));
@@ -68,6 +72,8 @@ class MockTransformableAudioFrame : public TransformableAudioFrameInterface {
               SenderCaptureTimeOffset,
               (),
               (const, override));
+  MOCK_METHOD(RtpTimestamp, GetRtpTimestamp, (), (const, override));
+  MOCK_METHOD(bool, AddRtpTimestampOffset, (uint32_t), (override));
 };
 
 }  // namespace webrtc
