@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 #include "api/audio_codecs/L16/audio_decoder_L16.h"
 #include "api/audio_codecs/L16/audio_encoder_L16.h"
 #include "api/audio_codecs/audio_codec_pair_id.h"
@@ -33,6 +34,7 @@
 #include "api/audio_options.h"
 #include "api/data_channel_interface.h"
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_error.h"
@@ -43,9 +45,11 @@
 #include "api/units/time_delta.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/physical_socket_server.h"
 #include "rtc_base/thread.h"
 #include "test/create_test_environment.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
@@ -77,6 +81,29 @@ namespace {
 
 constexpr int kMaxWait = 25000;
 
+// Fails the test if dcSCTP logs an invalid verification tag (logged at LS_ERROR
+// by DcSctpTransport::OnError).
+class InvalidVerificationTagLogSink : public LogSink {
+ public:
+  void OnLogMessage(const std::string& message) override {
+    if (message.find("Packet has invalid verification tag") !=
+        std::string::npos) {
+      found_ = true;
+    }
+  }
+  bool found() const { return found_; }
+
+ private:
+  bool found_ = false;
+};
+
+std::unique_ptr<FieldTrialsView> CreateFieldTrialsView() {
+  std::string field_trials_string;
+  absl::StrAppend(&field_trials_string, "WebRTC-Sctp-Snap/Enabled/");
+  absl::StrAppend(&field_trials_string, "WebRTC-IceHandshakeDtls/Enabled/");
+  return CreateTestFieldTrialsPtr(field_trials_string);
+}
+
 class PeerConnectionEndToEndBaseTest : public ::testing::Test {
  public:
   typedef std::vector<scoped_refptr<DataChannelInterface>> DataChannelList;
@@ -87,6 +114,7 @@ class PeerConnectionEndToEndBaseTest : public ::testing::Test {
         worker_thread_(Thread::Create()) {
     RTC_CHECK(network_thread_->Start());
     RTC_CHECK(worker_thread_->Start());
+    LogMessage::AddLogToStream(&log_sink_, LS_ERROR);
     caller_ = make_ref_counted<PeerConnectionTestWrapper>(
         "caller", env_, &pss_, network_thread_.get(), worker_thread_.get());
     callee_ = make_ref_counted<PeerConnectionTestWrapper>(
@@ -103,14 +131,22 @@ class PeerConnectionEndToEndBaseTest : public ::testing::Test {
 #endif
   }
 
+  ~PeerConnectionEndToEndBaseTest() override {
+    LogMessage::RemoveLogToStream(&log_sink_);
+    EXPECT_FALSE(log_sink_.found())
+        << "Encountered 'Packet has invalid verification tag' in the log.";
+  }
+
   void CreatePcs(scoped_refptr<AudioEncoderFactory> audio_encoder_factory1,
                  scoped_refptr<AudioDecoderFactory> audio_decoder_factory1,
                  scoped_refptr<AudioEncoderFactory> audio_encoder_factory2,
                  scoped_refptr<AudioDecoderFactory> audio_decoder_factory2) {
     EXPECT_TRUE(caller_->CreatePc(caller_config_, audio_encoder_factory1,
-                                  audio_decoder_factory1));
+                                  audio_decoder_factory1,
+                                  CreateFieldTrialsView()));
     EXPECT_TRUE(callee_->CreatePc(callee_config_, audio_encoder_factory2,
-                                  audio_decoder_factory2));
+                                  audio_decoder_factory2,
+                                  CreateFieldTrialsView()));
     PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
 
     caller_->SubscribeOnDataChannel(this,
@@ -258,6 +294,7 @@ class PeerConnectionEndToEndBaseTest : public ::testing::Test {
   DataChannelList callee_signaled_data_channels_;
   PeerConnectionInterface::RTCConfiguration caller_config_;
   PeerConnectionInterface::RTCConfiguration callee_config_;
+  InvalidVerificationTagLogSink log_sink_;
 };
 
 class PeerConnectionEndToEndTest
