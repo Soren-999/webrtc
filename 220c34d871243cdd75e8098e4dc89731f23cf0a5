@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e73968f_78a41707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-22T17:51:25Z",
+      "side": 1,
+      "message": "dct@ found log spam which turned out to be a nasty race condition. Surprised that the perf tests did not spot it. Might exist only with a RTT zero but good to cover anyway.\n\nThree patch sets:\n1/ verbose logging and e2e test (unrelated e2e test now fails) and failing unit test\n2/ the actual fix which builds on https://webrtc-review.googlesource.com/c/src/+/478160\n3/ clean up the unit test (which could only infer timing) and verbose logging",
+      "revId": "220c34d871243cdd75e8098e4dc89731f23cf0a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc923ab_83980edf",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-22T17:51:25Z",
+      "side": 1,
+      "message": "This turned out to be very convoluted. Pre-SNAP that was not a problem. Now it is! Here is Claude\u0027s take on it:\n\nhere\u0027s the full map. Both the readable and writable signals the SCTP layer keys on originate in one place, DtlsTransportInternalImpl::OnDtlsEvent\n  (p2p/dtls/dtls_transport.cc:967), driven by the SSL stream adapter firing SE_OPEN/SE_READ:\n\n  Writable (what Start/connect is keyed on):\n  - dtls_transport.cc:971 SE_OPEN \u003d handshake complete, then dtls_transport.cc:982-983: set_dtls_state(kConnected) plus set_writable(true).\n  - But set_writable (dtls_transport.cc:1105) defers it. At dtls_transport.cc:1109-1116, if (writable \u0026\u0026 !ice_has_been_writable_) { ... return; } (the \"defer\n  set_writable(true) until ICE has become writable once\" log). Only when ICE has already been writable does it reach dtls_transport.cc:1125\n  NotifyWritableState(this).\n  - That NotifyWritableState is what DcSctpTransport subscribed to: ConnectTransportSignals calls SubscribeWritableState, which routes to OnTransportWritableState,\n  then MaybeConnectSocket, which gates on transport_-\u003ewritable() before calling ConnectWithConnectionToken.\n\n  Readable (delivers the decrypted SCTP packet):\n  - dtls_transport.cc:986 SE_READ, then dtls_transport.cc:994-1001: dtls_-\u003eRead(...) to NotifyPacketReceived(ReceivedIpPacket(…, kDtlsDecrypted)).\n  - That NotifyPacketReceived is what DcSctpTransport subscribed to: RegisterReceivedPacketCallback routes to OnTransportReadPacket. It is not gated on\n  ice_has_been_writable_.\n\n  The divergence (the bug window): both fire from the same OnDtlsEvent, but on the very first event the SSL adapter typically signals SE_OPEN | SE_READ together.\n  SE_READ to NotifyPacketReceived delivers the peer\u0027s SCTP DATA immediately, while SE_OPEN to set_writable(true) is swallowed by the !ice_has_been_writable_ guard\n  at line 1109. So OnTransportReadPacket runs (packet hits the still-kClosed socket) before MaybeConnectSocket ever sees writable()\u003d\u003dtrue. The deferred writable\n  only fires later, when ICE writability re-invokes set_writable (dtls_transport.cc:~814/828, on the ICE writable-state change), which is exactly when\n  ConnectWithConnectionToken finally runs.\n\n  That asymmetry, readable ungated versus writable deferred behind ICE, is the root cause your part-2 fix accommodates by buffering until the socket actually\n  connects.",
+      "revId": "220c34d871243cdd75e8098e4dc89731f23cf0a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
