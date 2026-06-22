@@ -130,6 +130,7 @@ rtc_library("rtc_media_base") {
 }
 
 rtc_library("adapted_video_track_source") {
+  visibility = [ "*" ]
   sources = [
     "base/adapted_video_track_source.cc",
     "base/adapted_video_track_source.h",
@@ -156,6 +157,7 @@ rtc_source_set("audio_source") {
 }
 
 rtc_library("video_adapter") {
+  visibility = [ "*" ]
   sources = [
     "base/video_adapter.cc",
     "base/video_adapter.h",
@@ -191,6 +193,7 @@ rtc_library("video_source_base") {
 }
 
 rtc_library("video_broadcaster") {
+  visibility = [ "*" ]
   sources = [
     "base/video_broadcaster.cc",
     "base/video_broadcaster.h",  # Used downstream
@@ -212,6 +215,7 @@ rtc_library("video_broadcaster") {
 }
 
 rtc_library("video_common") {
+  visibility = [ "*" ]
   sources = [
     "base/video_common.cc",
     "base/video_common.h",
