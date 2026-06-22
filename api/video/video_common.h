@@ -10,8 +10,8 @@
 
 // Common definition for video, including fourcc and VideoFormat.
 
-#ifndef MEDIA_BASE_VIDEO_COMMON_H_
-#define MEDIA_BASE_VIDEO_COMMON_H_
+#ifndef API_VIDEO_VIDEO_COMMON_H_
+#define API_VIDEO_VIDEO_COMMON_H_
 
 #include <stdint.h>
 
@@ -215,5 +215,4 @@ struct RTC_EXPORT VideoFormat : VideoFormatPod {
 
 }  //  namespace webrtc
 
-
-#endif  // MEDIA_BASE_VIDEO_COMMON_H_
+#endif  // API_VIDEO_VIDEO_COMMON_H_
