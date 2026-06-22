@@ -16,6 +16,23 @@
       "message": "finding the right owners... ;-)",
       "revId": "d72383750ede3cc0dc72940303654bbfcc102633",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb09616_d2602c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-22T08:23:35Z",
+      "side": 1,
+      "message": "ping!",
+      "revId": "d72383750ede3cc0dc72940303654bbfcc102633",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
