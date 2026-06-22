@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef MEDIA_BASE_VIDEO_ADAPTER_H_
-#define MEDIA_BASE_VIDEO_ADAPTER_H_
+#ifndef API_VIDEO_VIDEO_ADAPTER_H_
+#define API_VIDEO_VIDEO_ADAPTER_H_
 
 #include <stdint.h>
 
@@ -18,9 +18,9 @@
 #include <utility>
 
 #include "api/video/resolution.h"
+#include "api/video/video_common.h"
 #include "api/video/video_source_interface.h"
 #include "common_video/framerate_controller.h"
-#include "media/base/video_common.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/thread_annotations.h"
@@ -169,5 +169,4 @@ class RTC_EXPORT VideoAdapter {
 
 }  //  namespace webrtc
 
-
-#endif  // MEDIA_BASE_VIDEO_ADAPTER_H_
+#endif  // API_VIDEO_VIDEO_ADAPTER_H_

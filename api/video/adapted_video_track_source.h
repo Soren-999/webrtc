@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef MEDIA_BASE_ADAPTED_VIDEO_TRACK_SOURCE_H_
-#define MEDIA_BASE_ADAPTED_VIDEO_TRACK_SOURCE_H_
+#ifndef API_VIDEO_ADAPTED_VIDEO_TRACK_SOURCE_H_
+#define API_VIDEO_ADAPTED_VIDEO_TRACK_SOURCE_H_
 
 #include <stdint.h>
 
@@ -18,12 +18,12 @@
 #include "api/media_stream_interface.h"
 #include "api/notifier.h"
 #include "api/video/recordable_encoded_frame.h"
+#include "api/video/video_adapter.h"
+#include "api/video/video_broadcaster.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
 #include "api/video_track_source_constraints.h"
-#include "media/base/video_adapter.h"
-#include "media/base/video_broadcaster.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/thread_annotations.h"
@@ -104,5 +104,4 @@ class RTC_EXPORT AdaptedVideoTrackSource
 
 }  //  namespace webrtc
 
-
-#endif  // MEDIA_BASE_ADAPTED_VIDEO_TRACK_SOURCE_H_
+#endif  // API_VIDEO_ADAPTED_VIDEO_TRACK_SOURCE_H_

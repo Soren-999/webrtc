@@ -8,8 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef MEDIA_BASE_VIDEO_BROADCASTER_H_
-#define MEDIA_BASE_VIDEO_BROADCASTER_H_
+#ifndef API_VIDEO_VIDEO_BROADCASTER_H_
+#define API_VIDEO_VIDEO_BROADCASTER_H_
 
 #include <optional>
 
@@ -81,5 +81,4 @@ class VideoBroadcaster : public VideoSourceBase,
 
 }  //  namespace webrtc
 
-
-#endif  // MEDIA_BASE_VIDEO_BROADCASTER_H_
+#endif  // API_VIDEO_VIDEO_BROADCASTER_H_
