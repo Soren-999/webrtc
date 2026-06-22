@@ -46,6 +46,30 @@
       },
       "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70273c8a_8f0deb28",
+        "filename": "media/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-22T06:48:18Z",
+      "side": 1,
+      "message": "Comment removed by: Jeremy Leconte; Reason: wrong link",
+      "parentUuid": "9bc5c661_aa1790d1",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
