@@ -16,6 +16,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <variant>
 
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
@@ -26,6 +27,16 @@
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
+
+struct RtpTimestampRaw {
+  uint32_t value;
+  operator uint32_t() const { return value; }
+};
+struct RtpTimestampWithOffset {
+  uint32_t value;
+  operator uint32_t() const { return value; }
+};
+using RtpTimestamp = std::variant<RtpTimestampRaw, RtpTimestampWithOffset>;
 
 // Owns the frame payload data.
 class TransformableFrameInterface {
@@ -55,6 +66,12 @@ class TransformableFrameInterface {
   virtual bool CanSetPayloadType() const { return false; }
   virtual void SetPayloadType(uint8_t payload_type) { RTC_DCHECK_NOTREACHED(); }
   virtual uint32_t GetSsrc() const = 0;
+  // TODO(https://bugs.webrtc.org/XXXX) This method may return a timestamp that
+  // does not include the rtp offset since the external constructor was added.
+  // Previous implicit behaviour was that the timestamp always included the rtp
+  // offset.
+  // TODO file the bug and deprecate the function.
+  //[[deprecated("Use GetRtpTimestamp instead")]]
   virtual uint32_t GetTimestamp() const = 0;
   virtual void SetRTPTimestamp(uint32_t timestamp) = 0;
 
@@ -107,6 +124,16 @@ class TransformableFrameInterface {
   // Accessible only if the absolute capture timestamp header extension is
   // enabled.
   virtual std::optional<TimeDelta> SenderCaptureTimeOffset() const = 0;
+
+  // Returns RtpTimestampRaw if the offset is missing
+  // (e.g. externally created frames).
+  virtual RtpTimestamp GetRtpTimestamp() const {
+    return RtpTimestampWithOffset{GetTimestamp()};
+  }
+
+  // Adds the RTP timestamp offset. Returns true if the offset was added,
+  // false if it was already present.
+  virtual bool AddRtpTimestampOffset(uint32_t offset) { return false; }
 };
 
 class TransformableVideoFrameInterface : public TransformableFrameInterface {
