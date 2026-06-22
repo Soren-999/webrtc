@@ -118,6 +118,30 @@
       },
       "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c5e3b7_0a66b9bd",
+        "filename": "media/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-06-22T09:26:44Z",
+      "side": 1,
+      "message": "It\u0027s used by webrtc c++ users like chrome. So I think it makes sense to move it to api.",
+      "parentUuid": "ee1fb0ee_260f7d27",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
