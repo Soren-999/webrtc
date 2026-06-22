@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "5c2f189c7a7447c2334937663703ef58b8ff2a7a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d646b227_218cb4ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-06-22T23:06:30Z",
+      "side": 1,
+      "message": "@ilya can you stamp this cherry-pick since Mark is OOO?",
+      "revId": "5c2f189c7a7447c2334937663703ef58b8ff2a7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
