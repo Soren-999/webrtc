@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd241a5b_57e891d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-06-22T14:57:04Z",
+      "side": 1,
+      "message": "We can\u0027t just move adapted_video_track_source.h, it\u0027s used downstream:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/peerconnection/webrtc_video_track_source.h;l\u003d17;drc\u003dc550253dfa0571d25c979719865e0e3a93d7d0dc\n\nPlease add a temporary bridge in place of the moved file.",
+      "revId": "f689ba248fd994988a1e600b51d248c1b12db0ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
