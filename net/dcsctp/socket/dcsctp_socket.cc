@@ -384,6 +384,14 @@ bool DcSctpSocket::ConnectWithConnectionToken(
       peer_init->initiate_tag(), peer_init->initial_tsn(), peer_init->a_rwnd(),
       MakeTieTag(callbacks_));
 
+  RTC_LOG(LS_INFO) << log_prefix()
+                   << webrtc::StringFormat(
+                          "ConnectWithConnectionToken: my_verification_tag="
+                          "%08x, peer_verification_tag=%08x, "
+                          "connect_params_.verification_tag=%08x",
+                          *my_init->initiate_tag(), *peer_init->initiate_tag(),
+                          *connect_params_.verification_tag);
+
   SetState(State::kEstablished, "Finished out of bands connect");
   callbacks_.OnConnected();
 
@@ -773,6 +781,12 @@ bool DcSctpSocket::ValidatePacket(const SctpPacket& packet) {
     if (header.verification_tag == connect_params_.verification_tag) {
       return true;
     }
+    RTC_LOG(LS_WARNING)
+        << log_prefix()
+        << webrtc::StringFormat(
+               "InitAck packet has invalid verification tag: %08x, expected "
+               "connect_params_.verification_tag=%08x",
+               *header.verification_tag, *connect_params_.verification_tag);
     callbacks_.OnError(
         ErrorKind::kParseFailed,
         webrtc::StringFormat(
@@ -818,6 +832,16 @@ bool DcSctpSocket::ValidatePacket(const SctpPacket& packet) {
     return true;
   }
 
+  for (const auto& desc : packet.descriptors()) {
+    RTC_LOG(LS_WARNING) << log_prefix()
+                        << webrtc::StringFormat(
+                               "Packet has invalid verification tag: %08x, "
+                               "expected my_verification_tag=%08x (tcb_=%d), "
+                               "rejected chunk type=%u: ",
+                               *header.verification_tag, *my_verification_tag,
+                               tcb_ != nullptr, desc.type)
+                        << DebugConvertChunkToString(desc.data);
+  }
   callbacks_.OnError(
       ErrorKind::kParseFailed,
       webrtc::StringFormat(

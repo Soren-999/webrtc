@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/strings/match.h"
+#include "absl/strings/str_cat.h"
 #include "api/audio_codecs/L16/audio_decoder_L16.h"
 #include "api/audio_codecs/L16/audio_encoder_L16.h"
 #include "api/audio_codecs/audio_codec_pair_id.h"
@@ -33,6 +34,7 @@
 #include "api/audio_options.h"
 #include "api/data_channel_interface.h"
 #include "api/environment/environment.h"
+#include "api/field_trials_view.h"
 #include "api/make_ref_counted.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_error.h"
@@ -46,6 +48,7 @@
 #include "rtc_base/physical_socket_server.h"
 #include "rtc_base/thread.h"
 #include "test/create_test_environment.h"
+#include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
@@ -76,6 +79,13 @@ namespace webrtc {
 namespace {
 
 constexpr int kMaxWait = 25000;
+
+std::unique_ptr<FieldTrialsView> CreateFieldTrialsView() {
+  std::string field_trials_string;
+  absl::StrAppend(&field_trials_string, "WebRTC-Sctp-Snap/Enabled/");
+  absl::StrAppend(&field_trials_string, "WebRTC-IceHandshakeDtls/Enabled/");
+  return CreateTestFieldTrialsPtr(field_trials_string);
+}
 
 class PeerConnectionEndToEndBaseTest : public ::testing::Test {
  public:
@@ -108,9 +118,11 @@ class PeerConnectionEndToEndBaseTest : public ::testing::Test {
                  scoped_refptr<AudioEncoderFactory> audio_encoder_factory2,
                  scoped_refptr<AudioDecoderFactory> audio_decoder_factory2) {
     EXPECT_TRUE(caller_->CreatePc(caller_config_, audio_encoder_factory1,
-                                  audio_decoder_factory1));
+                                  audio_decoder_factory1,
+                                  CreateFieldTrialsView()));
     EXPECT_TRUE(callee_->CreatePc(callee_config_, audio_encoder_factory2,
-                                  audio_decoder_factory2));
+                                  audio_decoder_factory2,
+                                  CreateFieldTrialsView()));
     PeerConnectionTestWrapper::Connect(caller_.get(), callee_.get());
 
     caller_->SubscribeOnDataChannel(this,
