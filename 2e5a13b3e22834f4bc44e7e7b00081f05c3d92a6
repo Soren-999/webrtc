@@ -70,6 +70,30 @@
       },
       "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c0da4f_b22e439b",
+        "filename": "media/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-22T06:52:19Z",
+      "side": 1,
+      "message": "sprang@webrtc.org, any preferences here ?\nthese are new targets meant to replace the multitarget \u0027rtc_media_base\u0027.\nAre these \"the good stuff\" that should be moved to api https://github.com/signalapp/webrtc/blob/main/native-api.md ?",
+      "parentUuid": "70273c8a_8f0deb28",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "2e5a13b3e22834f4bc44e7e7b00081f05c3d92a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
