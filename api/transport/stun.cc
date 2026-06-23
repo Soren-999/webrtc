@@ -110,7 +110,6 @@ const char STUN_ERROR_REASON_SERVER_ERROR[] = "Server Error";
 
 const char EMPTY_TRANSACTION_ID[] = "0000000000000000";
 const uint32_t STUN_FINGERPRINT_XOR_VALUE = 0x5354554E;
-const int SERVER_NOT_REACHABLE_ERROR = 701;
 
 // StunMessage
 
@@ -693,9 +692,6 @@ StunMessage* StunMessage::CreateNew() const {
   return new StunMessage();
 }
 
-void StunMessage::SetStunMagicCookie(uint32_t val) {
-  stun_magic_cookie_ = val;
-}
 
 void StunMessage::SetTransactionIdForTesting(absl::string_view transaction_id) {
   RTC_DCHECK(IsValidTransactionId(transaction_id));
