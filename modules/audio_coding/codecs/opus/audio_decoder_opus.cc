@@ -13,25 +13,31 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/field_trials_view.h"
 #include "modules/audio_coding/codecs/opus/audio_coder_opus_common.h"
+#include "modules/audio_coding/codecs/opus/e2e_latency_header.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
 
-AudioDecoderOpusImpl::AudioDecoderOpusImpl(const FieldTrialsView& field_trials,
-                                           size_t num_channels,
-                                           int sample_rate_hz)
+AudioDecoderOpusImpl::AudioDecoderOpusImpl(
+    const FieldTrialsView& field_trials,
+    size_t num_channels,
+    int sample_rate_hz,
+    absl::AnyInvocable<void(std::span<const uint8_t>)> on_latency_metadata)
     : channels_(num_channels),
       sample_rate_hz_(sample_rate_hz),
-      generate_plc_(field_trials.IsEnabled("WebRTC-Audio-OpusGeneratePlc")) {
+      generate_plc_(field_trials.IsEnabled("WebRTC-Audio-OpusGeneratePlc")),
+      on_latency_metadata_(std::move(on_latency_metadata)) {
   RTC_DCHECK(num_channels == 1 || num_channels == 2);
   RTC_DCHECK(sample_rate_hz == 16000 || sample_rate_hz == 48000);
   const int error =
@@ -70,6 +76,8 @@ int AudioDecoderOpusImpl::DecodeInternal(const uint8_t* encoded,
                                          int16_t* decoded,
                                          SpeechType* speech_type) {
   RTC_DCHECK_EQ(sample_rate_hz, sample_rate_hz_);
+  MaybeCallOnLatencyMetadata(std::span<const uint8_t>(encoded, encoded_len));
+
   int16_t temp_type = 1;  // Default is speech.
   int ret =
       WebRtcOpus_Decode(dec_state_, encoded, encoded_len, decoded, &temp_type);
@@ -91,6 +99,8 @@ int AudioDecoderOpusImpl::DecodeRedundantInternal(const uint8_t* encoded,
   }
 
   RTC_DCHECK_EQ(sample_rate_hz, sample_rate_hz_);
+  MaybeCallOnLatencyMetadata(std::span<const uint8_t>(encoded, encoded_len));
+
   int16_t temp_type = 1;  // Default is speech.
   int ret = WebRtcOpus_DecodeFec(dec_state_, encoded, encoded_len, decoded,
                                  &temp_type);
@@ -98,6 +108,20 @@ int AudioDecoderOpusImpl::DecodeRedundantInternal(const uint8_t* encoded,
     ret *= static_cast<int>(channels_);  // Return total number of samples.
   *speech_type = ConvertSpeechType(temp_type);
   return ret;
+}
+
+void AudioDecoderOpusImpl::MaybeCallOnLatencyMetadata(
+    std::span<const uint8_t> encoded) {
+  if (!on_latency_metadata_) {
+    return;
+  }
+  std::optional<E2ELatencyHeader> metadata = E2ELatencyHeader::Parse(encoded);
+  if (metadata) {
+    size_t body_len = encoded[encoded.size() - 2];
+    size_t total_len = body_len + 2;
+    on_latency_metadata_(
+        encoded.subspan(encoded.size() - total_len, total_len));
+  }
 }
 
 void AudioDecoderOpusImpl::Reset() {

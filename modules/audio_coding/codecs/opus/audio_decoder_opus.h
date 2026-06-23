@@ -14,8 +14,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <span>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/field_trials_view.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
@@ -25,9 +27,12 @@ namespace webrtc {
 
 class AudioDecoderOpusImpl final : public AudioDecoder {
  public:
-  explicit AudioDecoderOpusImpl(const FieldTrialsView& field_trails,
-                                size_t num_channels,
-                                int sample_rate_hz);
+  explicit AudioDecoderOpusImpl(
+      const FieldTrialsView& field_trails,
+      size_t num_channels,
+      int sample_rate_hz,
+      absl::AnyInvocable<void(std::span<const uint8_t>)> on_latency_metadata =
+          nullptr);
 
   ~AudioDecoderOpusImpl() override;
 
@@ -57,12 +62,14 @@ class AudioDecoderOpusImpl final : public AudioDecoder {
                               int sample_rate_hz,
                               int16_t* decoded,
                               SpeechType* speech_type) override;
+  void MaybeCallOnLatencyMetadata(std::span<const uint8_t> encoded);
 
  private:
   OpusDecInst* dec_state_;
   const size_t channels_;
   const int sample_rate_hz_;
   const bool generate_plc_;
+  absl::AnyInvocable<void(std::span<const uint8_t>)> on_latency_metadata_;
 };
 
 }  // namespace webrtc
