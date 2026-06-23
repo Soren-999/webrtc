@@ -46,11 +46,11 @@ class MockAsyncDnsResolverFactory : public AsyncDnsResolverFactoryInterface {
  public:
   MOCK_METHOD(std::unique_ptr<AsyncDnsResolverInterface>,
               CreateAndResolve,
-              (const SocketAddress&, absl::AnyInvocable<void()>),
+              (const SocketAddress&, absl::AnyInvocable<void() &&>),
               (override));
   MOCK_METHOD(std::unique_ptr<AsyncDnsResolverInterface>,
               CreateAndResolve,
-              (const SocketAddress&, int, absl::AnyInvocable<void()>),
+              (const SocketAddress&, int, absl::AnyInvocable<void() &&>),
               (override));
   MOCK_METHOD(std::unique_ptr<AsyncDnsResolverInterface>,
               Create,

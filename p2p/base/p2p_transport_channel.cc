@@ -1196,8 +1196,8 @@ void P2PTransportChannel::ResolveHostnameCandidate(const Candidate& candidate) {
   auto resolver = async_dns_resolver_factory_->Create();
   auto resptr = resolver.get();
   resolvers_.emplace_back(candidate, std::move(resolver));
-  resptr->Start(candidate.address(),
-                [this, resptr]() { OnCandidateResolved(resptr); });
+  resptr->Resolve(candidate.address(),
+                  [this, resptr]() { OnCandidateResolved(resptr); });
   RTC_LOG(LS_INFO) << "Asynchronously resolving ICE candidate hostname "
                    << candidate.address().HostAsSensitiveURIString();
 }

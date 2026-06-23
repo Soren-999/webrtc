@@ -12,6 +12,8 @@
 #define API_ASYNC_DNS_RESOLVER_H_
 
 #include <memory>
+#include <optional>
+#include <utility>
 
 #include "absl/functional/any_invocable.h"
 #include "rtc_base/socket_address.h"
@@ -58,9 +60,25 @@ class RTC_EXPORT AsyncDnsResolverInterface {
   virtual ~AsyncDnsResolverInterface() = default;
 
   // Start address resolution of the hostname in `addr`.
+  virtual void Resolve(const SocketAddress& addr,
+                       absl::AnyInvocable<void() &&> callback,
+                       std::optional<int> family = std::nullopt) {
+    absl::AnyInvocable<void()> cb = [callback = std::move(callback)]() mutable {
+      std::move(callback)();
+    };
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    family.has_value() ? Start(addr, family.value(), std::move(cb))
+                       : Start(addr, std::move(cb));
+#pragma clang diagnostic pop
+  }
+
+  [[deprecated]]
   virtual void Start(const SocketAddress& addr,
                      absl::AnyInvocable<void()> callback) = 0;
+
   // Start address resolution of the hostname in `addr` matching `family`.
+  [[deprecated]]
   virtual void Start(const SocketAddress& addr,
                      int family,
                      absl::AnyInvocable<void()> callback) = 0;
@@ -79,7 +97,7 @@ class AsyncDnsResolverFactoryInterface {
   // The callback will be called on the sequence that the caller runs on.
   virtual std::unique_ptr<AsyncDnsResolverInterface> CreateAndResolve(
       const SocketAddress& addr,
-      absl::AnyInvocable<void()> callback) = 0;
+      absl::AnyInvocable<void() &&> callback) = 0;
   // Creates an AsyncDnsResolver and starts resolving the name to an address
   // matching the specified family. The callback will be called when resolution
   // is finished. The callback will be called on the sequence that the caller
@@ -87,7 +105,7 @@ class AsyncDnsResolverFactoryInterface {
   virtual std::unique_ptr<AsyncDnsResolverInterface> CreateAndResolve(
       const SocketAddress& addr,
       int family,
-      absl::AnyInvocable<void()> callback) = 0;
+      absl::AnyInvocable<void() &&> callback) = 0;
   // Creates an AsyncDnsResolver and does not start it.
   // For backwards compatibility, will be deprecated and removed.
   // One has to do a separate Start() call on the

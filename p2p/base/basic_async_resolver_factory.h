@@ -27,12 +27,12 @@ class BasicAsyncDnsResolverFactory final
 
   std::unique_ptr<AsyncDnsResolverInterface> CreateAndResolve(
       const SocketAddress& addr,
-      absl::AnyInvocable<void()> callback) override;
+      absl::AnyInvocable<void() &&> callback) override;
 
   std::unique_ptr<AsyncDnsResolverInterface> CreateAndResolve(
       const SocketAddress& addr,
       int family,
-      absl::AnyInvocable<void()> callback) override;
+      absl::AnyInvocable<void() &&> callback) override;
 
   std::unique_ptr<AsyncDnsResolverInterface> Create() override;
 };
