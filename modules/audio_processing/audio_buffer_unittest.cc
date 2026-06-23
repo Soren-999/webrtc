@@ -276,7 +276,7 @@ TEST_P(AudioBufferChannelCountAndOneRateTest, DeinterleavedView) {
   // Verify that the DeinterleavedView correctly maps to channels.
   DeinterleavedView<float> view = ab.view();
   ASSERT_EQ(view.num_channels(), ab.num_channels());
-  float* const* channels = ab.channels();
+  auto channels = ab.channels();
   for (size_t c = 0; c < view.num_channels(); ++c) {
     MonoView<float> channel = view[c];
     EXPECT_EQ(SamplesPerChannel(channel), ab.num_frames());

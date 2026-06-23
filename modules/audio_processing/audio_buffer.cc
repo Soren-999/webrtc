@@ -16,6 +16,7 @@
 #include <memory>
 
 #include "api/audio/audio_processing.h"
+#include "api/audio/audio_view.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/resampler/push_sinc_resampler.h"
@@ -165,8 +166,9 @@ void AudioBuffer::CopyFrom(const float* const* stacked_data,
       }
     }
 
-    capture_mixer_.Mix(buffer_num_channels_, {&channels()[0][0], num_frames()},
-                       {&channels()[1][0], num_frames()});
+    capture_mixer_.Mix(buffer_num_channels_,
+                       {data_->channels()[0], num_frames()},
+                       {data_->channels()[1], num_frames()});
     set_num_channels(buffer_num_channels_);
     return;
   }
@@ -245,22 +247,23 @@ void AudioBuffer::CopyTo(AudioBuffer* buffer) const {
   RTC_DCHECK_EQ(buffer->num_frames(), output_num_frames_);
 
   const bool resampling_needed = output_num_frames_ != buffer_num_frames_;
+  DeinterleavedView<float> destination = buffer->channels();
   if (resampling_needed) {
     for (size_t i = 0; i < num_channels_; ++i) {
-      output_resamplers_[i]->Resample(data_->channels()[i], buffer_num_frames_,
-                                      buffer->channels()[i],
-                                      buffer->num_frames());
+      output_resamplers_[i]->Resample(data_->channels_v()[i], destination[i]);
     }
   } else {
     for (size_t i = 0; i < num_channels_; ++i) {
-      memcpy(buffer->channels()[i], data_->channels()[i],
-             buffer_num_frames_ * sizeof(**buffer->channels()));
+      MonoView<float> channel = destination[i];
+      CopySamples(channel, data_->channels_v()[i]);
     }
   }
 
-  for (size_t i = num_channels_; i < buffer->num_channels(); ++i) {
-    memcpy(buffer->channels()[i], buffer->channels()[0],
-           output_num_frames_ * sizeof(**buffer->channels()));
+  // If our source, `data_`, didn't have enough channels, fill the remaining
+  // destination channels with the first destination channel.
+  for (size_t i = num_channels_; i < NumChannels(destination); ++i) {
+    MonoView<float> channel = destination[i];
+    CopySamples(channel, destination[0]);
   }
 }
 
@@ -326,8 +329,9 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
       }
     }
 
-    capture_mixer_.Mix(buffer_num_channels_, {&channels()[0][0], num_frames()},
-                       {&channels()[1][0], num_frames()});
+    capture_mixer_.Mix(buffer_num_channels_,
+                       {data_->channels()[0], num_frames()},
+                       {data_->channels()[1], num_frames()});
     set_num_channels(buffer_num_channels_);
     return;
   }
