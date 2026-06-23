@@ -21,6 +21,7 @@
 #include "api/rtp_packet_infos.h"
 #include "api/video/encoded_frame.h"
 #include "api/video/encoded_image.h"
+#include "api/video/video_codec_constants.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame_type.h"
@@ -398,6 +399,32 @@ TEST_F(TestRtpFrameReferenceFinder, Av1FrameNoDependencyDescriptor) {
 
   ASSERT_EQ(1UL, frames_from_callback_.size());
   CheckReferencesGeneric(sn);
+}
+
+TEST_F(TestRtpFrameReferenceFinder, TemporalIndexTooHighDropsFrame) {
+  RTPVideoHeader video_header;
+  video_header.frame_type = VideoFrameType::kVideoFrameKey;
+  video_header.generic.emplace();
+  video_header.generic->frame_id = 1;
+  video_header.generic->spatial_index = 0;
+  video_header.generic->temporal_index = kMaxTemporalStreams;
+
+  std::unique_ptr<RtpFrameObject> frame = std::make_unique<RtpFrameObject>(
+      /*first_seq_num=*/1,
+      /*last_seq_num=*/1,
+      /*markerBit=*/true,
+      /*times_nacked=*/0,
+      /*first_packet_received_time=*/std::nullopt,
+      /*last_packet_received_time=*/std::nullopt,
+      /*rtp_timestamp=*/0,
+      /*ntp_time_ms=*/0, VideoSendTiming(),
+      /*payload_type=*/0, kVideoCodecGeneric, kVideoRotation_0,
+      VideoContentType::UNSPECIFIED, video_header,
+      /*color_space=*/std::nullopt,
+      /*frame_instrumentation_data=*/std::nullopt, RtpPacketInfos(),
+      EncodedImageBuffer::Create(/*size=*/0));
+
+  EXPECT_THAT(reference_finder_->ManageFrame(std::move(frame)), IsEmpty());
 }
 
 }  // namespace webrtc

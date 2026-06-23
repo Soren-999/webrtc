@@ -39,8 +39,15 @@ RtpFrameReferenceFinder::ReturnVector RtpGenericFrameRefFinder::ManageFrame(
   // them here.
   frame->SetId(descriptor.frame_id);
   frame->SetSpatialIndex(descriptor.spatial_index);
-  if (descriptor.temporal_index != kNoTemporalIdx)
+  if (descriptor.temporal_index != kNoTemporalIdx) {
+    if (checked_cast<size_t>(descriptor.temporal_index) >=
+        kMaxTemporalStreams) {
+      RTC_LOG(LS_WARNING) << "Temporal index " << descriptor.temporal_index
+                          << " is unsupported.";
+      return res;
+    }
     frame->SetTemporalIndex(descriptor.temporal_index);
+  }
 
   if (EncodedFrame::kMaxFrameReferences < descriptor.dependencies.size()) {
     RTC_LOG(LS_WARNING) << "Too many dependencies in generic descriptor.";
