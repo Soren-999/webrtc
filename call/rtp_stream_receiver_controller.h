@@ -15,6 +15,7 @@
 
 #include "absl/base/nullability.h"
 #include "api/scoped_refptr.h"
+#include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "call/rtp_demuxer.h"
@@ -66,12 +67,10 @@ class RtpStreamReceiverController : public RtpStreamReceiverControllerInterface,
 
   RtpPacketSinkInterface* ResolveSink(const RtpPacketReceived& packet);
 
-  // TODO(bugs.webrtc.org/7135): Not yet responsible for parsing.
-  bool OnRtpPacket(const RtpPacketReceived& packet);
-
   // Implements RecoveredPacketReceiver.
   // Responsible for demuxing recovered FLEXFEC packets.
-  void OnRecoveredPacket(const RtpPacketReceived& packet) override;
+  void OnRecoveredPacket(const RtpPacketReceived& packet) override
+      RTC_RUN_ON(worker_thread_);
 
   void DisconnectFromNetworkThread();
   void DestroyReceiverNetworkState(uint32_t ssrc);

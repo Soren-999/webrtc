@@ -15,7 +15,6 @@
 #include <utility>
 
 #include "absl/base/nullability.h"
-#include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -113,13 +112,9 @@ RtpPacketSinkInterface* RtpStreamReceiverController::ResolveSink(
   return demuxer_.ResolveSink(packet);
 }
 
-bool RtpStreamReceiverController::OnRtpPacket(const RtpPacketReceived& packet) {
-  RTC_DCHECK_RUN_ON(network_thread_);
-  return demuxer_.OnRtpPacket(packet);
-}
-
 void RtpStreamReceiverController::OnRecoveredPacket(
     const RtpPacketReceived& packet) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
   auto demux_and_post = [this, packet]() mutable {
     RTC_DCHECK_RUN_ON(network_thread_);
     if (RtpPacketSinkInterface* sink = demuxer_.ResolveSink(packet)) {
