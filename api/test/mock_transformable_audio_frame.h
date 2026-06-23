@@ -68,6 +68,8 @@ class MockTransformableAudioFrame : public TransformableAudioFrameInterface {
               SenderCaptureTimeOffset,
               (),
               (const, override));
+  MOCK_METHOD(RtpTimestampInfo, GetRtpTimestampInfo, (), (const, override));
+  MOCK_METHOD(bool, AddRtpTimestampOffset, (uint32_t), (override));
 };
 
 }  // namespace webrtc
