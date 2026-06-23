@@ -205,7 +205,8 @@ TEST_F(ChannelSendTest, FrameTransformerGetsCorrectTimestamp) {
   int64_t transformable_frame_timestamp = -1;
   EXPECT_CALL(*mock_frame_transformer, Transform)
       .WillOnce([&](std::unique_ptr<TransformableFrameInterface> frame) {
-        transformable_frame_timestamp = frame->GetTimestamp();
+        transformable_frame_timestamp =
+            std::get<RtpTimestampWithOffset>(frame->GetRtpTimestampInfo());
         callback->OnTransformedFrame(std::move(frame));
       });
   // Insert two frames which should trigger a new packet.
@@ -444,8 +445,8 @@ std::unique_ptr<TransformableAudioFrameInterface> CreateMockFrameWithCsrcs(
       frame_template->GetData().begin(), frame_template->GetData().end());
   ON_CALL(*mock_frame, GetData).WillByDefault(Return(frame_data));
 
-  ON_CALL(*mock_frame, GetTimestamp)
-      .WillByDefault(Return(frame_template->GetTimestamp()));
+  ON_CALL(*mock_frame, GetRtpTimestampInfo)
+      .WillByDefault(Return(frame_template->GetRtpTimestampInfo()));
   ON_CALL(*mock_frame, GetPayloadType)
       .WillByDefault(Return(frame_template->GetPayloadType()));
   ON_CALL(*mock_frame, GetSsrc)
@@ -518,6 +519,96 @@ TEST_F(ChannelSendTest, FrameTransformerTakesPrecedenceOverSetCsrcs) {
   EXPECT_EQ(sent_csrcs, csrcs_output_by_frame_transformer)
       << "CSRCs provided by the frame transformer should propagate to the RTP "
          "packet.";
+}
+
+TEST_F(ChannelSendTest, CallbackOnFrameWithRtpOffset) {
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<MockFrameTransformer>();
+  channel_->SetEncoderToPacketizerFrameTransformer(mock_frame_transformer);
+
+  scoped_refptr<TransformedFrameCallback> callback;
+  EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
+      .WillOnce(SaveArg<0>(&callback));
+  EXPECT_CALL(*mock_frame_transformer, UnregisterTransformedFrameCallback);
+
+  std::optional<uint32_t> sent_timestamp;
+  auto send_rtp = [&](std::span<const uint8_t> data,
+                      const PacketOptions& /* options */) {
+    RtpPacketReceived packet;
+    packet.Parse(data);
+    sent_timestamp = packet.Timestamp();
+    return true;
+  };
+  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(send_rtp);
+
+  channel_->StartSend();
+  // Wait for transformer delegate initialization and registration task to run.
+  EXPECT_THAT(WaitUntil([&] { return callback; }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
+
+  // Call with missing_rtp_timestamp_offset = false (offset is subtracted and
+  // then added)
+  auto mock_frame = std::make_unique<NiceMock<MockTransformableAudioFrame>>();
+  ON_CALL(*mock_frame, GetRtpTimestampInfo)
+      .WillByDefault(Return(RtpTimestampInfo{RtpTimestampWithOffset{1234u}}));
+  uint8_t payload[10] = {0};
+  ON_CALL(*mock_frame, GetData)
+      .WillByDefault(Return(std::span<const uint8_t>(&payload[0], 10)));
+  callback->OnTransformedFrame(std::move(mock_frame));
+
+  EXPECT_THAT(WaitUntil([&] { return sent_timestamp; }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
+  // Packet: offset is subtracted, then added => final timestamp is 1234
+  EXPECT_EQ(*sent_timestamp, 1234u);
+}
+
+TEST_F(ChannelSendTest, CallbackOnFrameWithNoRtpOffset) {
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<MockFrameTransformer>();
+  channel_->SetEncoderToPacketizerFrameTransformer(mock_frame_transformer);
+
+  scoped_refptr<TransformedFrameCallback> callback;
+  EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
+      .WillOnce(SaveArg<0>(&callback));
+  EXPECT_CALL(*mock_frame_transformer, UnregisterTransformedFrameCallback);
+
+  std::optional<uint32_t> sent_timestamp;
+  auto send_rtp = [&](std::span<const uint8_t> data,
+                      const PacketOptions& /* options */) {
+    RtpPacketReceived packet;
+    packet.Parse(data);
+    sent_timestamp = packet.Timestamp();
+    return true;
+  };
+  EXPECT_CALL(transport_, SendRtp).WillRepeatedly(send_rtp);
+
+  channel_->StartSend();
+  // Wait for transformer delegate initialization and registration task to run.
+  EXPECT_THAT(WaitUntil([&] { return callback; }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
+
+  uint32_t start_timestamp = channel_->GetRtpRtcp()->StartTimestamp();
+
+  // Call with missing_rtp_timestamp_offset = true (offset is NOT subtracted,
+  // but still added)
+  auto mock_frame = std::make_unique<NiceMock<MockTransformableAudioFrame>>();
+  ON_CALL(*mock_frame, GetRtpTimestampInfo)
+      .WillByDefault(
+          Return(RtpTimestampInfo{RtpTimestampWithoutOffset{5678u}}));
+  uint8_t payload[10] = {0};
+  ON_CALL(*mock_frame, GetData)
+      .WillByDefault(Return(std::span<const uint8_t>(&payload[0], 10)));
+  callback->OnTransformedFrame(std::move(mock_frame));
+
+  EXPECT_THAT(WaitUntil([&] { return sent_timestamp; }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
+  // Packet: offset is NOT subtracted, but added => final timestamp is 5678 +
+  // start_timestamp
+  EXPECT_EQ(*sent_timestamp, 5678u + start_timestamp);
 }
 
 }  // namespace
