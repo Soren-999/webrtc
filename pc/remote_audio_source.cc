@@ -67,6 +67,7 @@ RemoteAudioSource::RemoteAudioSource(
 }
 
 RemoteAudioSource::~RemoteAudioSource() {
+  RTC_DCHECK_RUN_ON(main_thread_);
   RTC_DCHECK(audio_observers_.empty());
   if (!sinks_.empty()) {
     RTC_LOG(LS_WARNING)
@@ -175,11 +176,10 @@ void RemoteAudioSource::OnAudioChannelGone() {
   // processed (because the task queue was destroyed shortly after this call),
   // but that is fine because the task queue destructor will take care of
   // destroying task which will release the reference on RemoteAudioSource.
-  scoped_refptr<RemoteAudioSource> thiz(this);
-  main_thread_->PostTask([thiz = std::move(thiz)] {
-    thiz->sinks_.clear();
-    thiz->SetState(MediaSourceInterface::kEnded);
-  });
+  main_thread_->PostTask(SafeTask(signaling_safety_.flag(), [this] {
+    sinks_.clear();
+    SetState(MediaSourceInterface::kEnded);
+  }));
 }
 
 }  // namespace webrtc

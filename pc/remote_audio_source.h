@@ -19,6 +19,7 @@
 #include "api/call/audio_sink.h"
 #include "api/media_stream_interface.h"
 #include "api/notifier.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "media/base/media_channel.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -83,6 +84,7 @@ class RemoteAudioSource : public Notifier<AudioSourceInterface> {
   Mutex sink_lock_;
   std::list<AudioTrackSinkInterface*> sinks_;
   SourceState state_;
+  ScopedTaskSafety signaling_safety_;
 };
 
 }  // namespace webrtc
