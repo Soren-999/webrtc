@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "absl/base/nullability.h"
+#include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -32,7 +33,8 @@ RtpStreamReceiverController::Receiver::Receiver(
     RtpPacketSinkInterface* sink)
     : controller_(controller), sink_(sink) {
   controller_->sink_validator_->OnSinkAdded(sink_);
-  auto add_sink =
+  auto add_sink = SafeTask(
+      controller_->network_safety_,
       [controller = controller_, ssrc, sink = sink_] {
         RTC_DCHECK_RUN_ON(controller->network_thread_);
         if (!controller->AddSink(ssrc, sink)) {
@@ -41,12 +43,11 @@ RtpStreamReceiverController::Receiver::Receiver(
                  "could not be added for SSRC="
               << ssrc << ".";
         }
-      };
+      });
   if (controller_->network_thread_->IsCurrent()) {
-    add_sink();
+    std::move(add_sink)();
   } else {
-    controller_->network_thread_->PostTask(
-        SafeTask(controller_->network_safety_, std::move(add_sink)));
+    controller_->network_thread_->PostTask(std::move(add_sink));
   }
 }
 
@@ -90,6 +91,15 @@ void RtpStreamReceiverController::DisconnectFromNetworkThread() {
   RTC_DCHECK_RUN_ON(network_thread_);
   demuxer_.RemoveAllSinks();
   network_safety_->SetNotAlive();
+}
+
+void RtpStreamReceiverController::DestroyReceiverNetworkState(uint32_t ssrc) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  RtpPacketSinkInterface* sink = demuxer_.GetSinkBySsrc(ssrc);
+  if (sink) {
+    demuxer_.RemoveSink(sink);
+    sink->DisconnectFromNetworkThread();
+  }
 }
 
 bool RtpStreamReceiverController::IsEmpty() const {

@@ -436,6 +436,7 @@ class FakeCall final : public Call, public PacketReceiver {
   }
 
   void DisconnectFromNetworkThread() override {}
+  void DestroyAudioReceiveStreamNetworkState(uint32_t ssrc) override {}
 
  private:
   AudioSendStream* CreateAudioSendStream(

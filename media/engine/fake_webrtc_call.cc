@@ -677,8 +677,10 @@ void FakeCall::DeliverRtpPacket(
   if (!DeliverPacketInternal(media_type, packet.Ssrc(), packet.Buffer(),
                              packet.arrival_time())) {
     if (undemuxable_packet_handler(packet)) {
-      DeliverPacketInternal(media_type, packet.Ssrc(), packet.Buffer(),
-                            packet.arrival_time());
+      if (media_type != MediaType::AUDIO) {
+        DeliverPacketInternal(media_type, packet.Ssrc(), packet.Buffer(),
+                              packet.arrival_time());
+      }
     }
   }
   last_received_rtp_packet_ = packet;

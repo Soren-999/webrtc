@@ -1034,11 +1034,8 @@ RTCError BaseChannel::UpdateRemoteStreams_w(
     }
   }
 
-  // Check for new streams.
+  // Now add the new streams on the worker thread.
   for (const StreamParams& new_stream : streams) {
-    // We allow a StreamParams with an empty list of SSRCs, in which case the
-    // MediaChannel will cache the parameters and use them for any unsignaled
-    // stream received later.
     if ((!new_stream.has_ssrcs() && !old_has_unsignaled_ssrcs) ||
         !GetStreamBySsrc(remote_streams_, new_stream.first_ssrc())) {
       if (media_receive_channel()->AddRecvStream(new_stream)) {
