@@ -16,6 +16,41 @@
       "message": "Marking everything \"done\" and approving.",
       "revId": "2455f43f603354ed3bb21f8740e2b2d1528bb6cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e098fceb_55ec4e96",
+        "filename": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-23T09:44:13Z",
+      "side": 1,
+      "message": "use `RTCError::InvalidParameter()`",
+      "fixSuggestions": [
+        {
+          "fixId": "5f0358a2_15ecf410",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_depacketizer_sframe.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    return RTCError::InvalidParameter(\n        \"RTP payload too short for Sframe descriptor\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2455f43f603354ed3bb21f8740e2b2d1528bb6cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
