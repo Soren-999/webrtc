@@ -16,6 +16,24 @@
       "message": "video_adapter_unittests.cc needs an update in unsafe_buffers_paths.txt (or a rewrite).",
       "revId": "1968b4e4e40567ee596205e005590611a697ad2d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080b34de_b9f7c0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-06-23T05:06:46Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "c971cf5f_aaa28dc9",
+      "revId": "1968b4e4e40567ee596205e005590611a697ad2d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
