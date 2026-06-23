@@ -112,6 +112,9 @@ class ChannelReceiveInterface : public RtpPacketSinkInterface {
 
   virtual void SetChannelOutputVolumeScaling(float scaling) = 0;
   virtual int GetSpeechOutputLevelFullRange() const = 0;
+  // Returns the current audio level for a remote source or std::nullopt if no
+  // data exists (e.g has expired or hasn't been received).
+  virtual std::optional<uint8_t> GetAudioLevel(uint32_t ssrc) const = 0;
   // See description of "totalAudioEnergy" in the WebRTC stats spec:
   // https://w3c.github.io/webrtc-stats/#dom-rtcmediastreamtrackstats-totalaudioenergy
   virtual double GetTotalOutputEnergy() const = 0;
