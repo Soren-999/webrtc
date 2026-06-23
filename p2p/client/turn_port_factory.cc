@@ -23,9 +23,9 @@ namespace webrtc {
 
 TurnPortFactory::~TurnPortFactory() {}
 
-std::unique_ptr<Port> TurnPortFactory::Create(const CreateRelayPortArgs& args,
+std::unique_ptr<Port> TurnPortFactory::Create(CreateRelayPortArgs args,
                                               AsyncPacketSocket* udp_socket) {
-  auto port = TurnPort::Create(args, udp_socket);
+  auto port = TurnPort::Create(std::move(args), udp_socket);
   if (!port)
     return nullptr;
   port->SetTlsCertPolicy(args.config->tls_cert_policy);
@@ -33,10 +33,10 @@ std::unique_ptr<Port> TurnPortFactory::Create(const CreateRelayPortArgs& args,
   return std::move(port);
 }
 
-std::unique_ptr<Port> TurnPortFactory::Create(const CreateRelayPortArgs& args,
+std::unique_ptr<Port> TurnPortFactory::Create(CreateRelayPortArgs args,
                                               int min_port,
                                               int max_port) {
-  auto port = TurnPort::Create(args, min_port, max_port);
+  auto port = TurnPort::Create(std::move(args), min_port, max_port);
   if (!port)
     return nullptr;
   port->SetTlsCertPolicy(args.config->tls_cert_policy);

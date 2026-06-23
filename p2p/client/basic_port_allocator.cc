@@ -920,20 +920,6 @@ void BasicPortAllocatorSession::AddAllocatedPort(Port* port,
 
   ports_.emplace_back(port, seq);
 
-  port->SubscribeCandidateReadyCallback(
-      this,
-      [this](Port* port, const Candidate& c) { OnCandidateReady(port, c); });
-  port->SubscribeCandidateError(
-      this, [this](Port* port, const IceCandidateErrorEvent& event) {
-        OnCandidateError(port, event);
-      });
-  port->SubscribePortComplete(this,
-                              [this](Port* port) { OnPortComplete(port); });
-  port->SubscribePortDestroyed(
-      this, [this](PortInterface* port) { OnPortDestroyed(port); });
-
-  port->SubscribePortError(this, [this](Port* port) { OnPortError(port); });
-
   RTC_LOG(LS_INFO) << port->ToString() << ": Added port to allocator";
 
   port->PrepareAddress();
@@ -1448,34 +1434,44 @@ void AllocationSequence::CreateUDPPorts() {
   std::unique_ptr<UDPPort> port;
   bool emit_local_candidate_for_anyaddress =
       !IsFlagSet(PORTALLOCATOR_DISABLE_DEFAULT_LOCAL_CANDIDATE);
+  Port::Callbacks callbacks;
+  auto* session = session_;
+  callbacks.candidate_ready =
+      std::make_pair(session, [session](Port* port, const Candidate& c) {
+        session->OnCandidateReady(port, c);
+      });
+  callbacks.candidate_error = std::make_pair(
+      session, [session](Port* port, const IceCandidateErrorEvent& event) {
+        session->OnCandidateError(port, event);
+      });
+  callbacks.port_complete = std::make_pair(
+      session, [session](Port* port) { session->OnPortComplete(port); });
+  callbacks.port_destroyed = std::make_pair(
+      session,
+      [session](PortInterface* port) { session->OnPortDestroyed(port); });
+  callbacks.port_error = std::make_pair(
+      session, [session](Port* port) { session->OnPortError(port); });
+
+  Port::PortParametersRef args = {
+      .env = session_->allocator()->env(),
+      .network_thread = session_->network_thread(),
+      .socket_factory = session_->socket_factory(),
+      .network = network_,
+      .ice_username_fragment = session_->username(),
+      .ice_password = session_->password(),
+      .content_name = session_->content_name(),
+      .lna_permission_factory = session_->allocator()->lna_permission_factory(),
+      .ice_tiebreaker = session_->allocator()->ice_tiebreaker(),
+      .callbacks = std::move(callbacks)};
+
   if (IsFlagSet(PORTALLOCATOR_ENABLE_SHARED_SOCKET) && udp_socket_) {
     port = UDPPort::Create(
-        {.env = session_->allocator()->env(),
-         .network_thread = session_->network_thread(),
-         .socket_factory = session_->socket_factory(),
-         .network = network_,
-         .ice_username_fragment = session_->username(),
-         .ice_password = session_->password(),
-         .content_name = session_->content_name(),
-         .lna_permission_factory =
-             session_->allocator()->lna_permission_factory(),
-         .ice_tiebreaker = session_->allocator()->ice_tiebreaker()},
-        udp_socket_.get(), emit_local_candidate_for_anyaddress,
+        std::move(args), udp_socket_.get(), emit_local_candidate_for_anyaddress,
         session_->allocator()->stun_candidate_keepalive_interval());
   } else {
     port = UDPPort::Create(
-        {.env = session_->allocator()->env(),
-         .network_thread = session_->network_thread(),
-         .socket_factory = session_->socket_factory(),
-         .network = network_,
-         .ice_username_fragment = session_->username(),
-         .ice_password = session_->password(),
-         .content_name = session_->content_name(),
-         .lna_permission_factory =
-             session_->allocator()->lna_permission_factory(),
-         .ice_tiebreaker = session_->allocator()->ice_tiebreaker()},
-        session_->allocator()->min_port(), session_->allocator()->max_port(),
-        emit_local_candidate_for_anyaddress,
+        std::move(args), session_->allocator()->min_port(),
+        session_->allocator()->max_port(), emit_local_candidate_for_anyaddress,
         session_->allocator()->stun_candidate_keepalive_interval());
   }
 
@@ -1507,6 +1503,24 @@ void AllocationSequence::CreateTCPPorts() {
     return;
   }
 
+  Port::Callbacks callbacks;
+  auto* session = session_;
+  callbacks.candidate_ready =
+      std::make_pair(session, [session](Port* port, const Candidate& c) {
+        session->OnCandidateReady(port, c);
+      });
+  callbacks.candidate_error = std::make_pair(
+      session, [session](Port* port, const IceCandidateErrorEvent& event) {
+        session->OnCandidateError(port, event);
+      });
+  callbacks.port_complete = std::make_pair(
+      session, [session](Port* port) { session->OnPortComplete(port); });
+  callbacks.port_destroyed = std::make_pair(
+      session,
+      [session](PortInterface* port) { session->OnPortDestroyed(port); });
+  callbacks.port_error = std::make_pair(
+      session, [session](Port* port) { session->OnPortError(port); });
+
   std::unique_ptr<Port> port = TCPPort::Create(
       {.env = session_->allocator()->env(),
        .network_thread = session_->network_thread(),
@@ -1515,7 +1529,8 @@ void AllocationSequence::CreateTCPPorts() {
        .ice_username_fragment = session_->username(),
        .ice_password = session_->password(),
        .content_name = session_->content_name(),
-       .ice_tiebreaker = session_->allocator()->ice_tiebreaker()},
+       .ice_tiebreaker = session_->allocator()->ice_tiebreaker(),
+       .callbacks = std::move(callbacks)},
       session_->allocator()->min_port(), session_->allocator()->max_port(),
       session_->allocator()->allow_tcp_listen());
   if (port) {
@@ -1541,6 +1556,24 @@ void AllocationSequence::CreateStunPorts() {
     return;
   }
 
+  Port::Callbacks callbacks;
+  auto* session = session_;
+  callbacks.candidate_ready =
+      std::make_pair(session, [session](Port* port, const Candidate& c) {
+        session->OnCandidateReady(port, c);
+      });
+  callbacks.candidate_error = std::make_pair(
+      session, [session](Port* port, const IceCandidateErrorEvent& event) {
+        session->OnCandidateError(port, event);
+      });
+  callbacks.port_complete = std::make_pair(
+      session, [session](Port* port) { session->OnPortComplete(port); });
+  callbacks.port_destroyed = std::make_pair(
+      session,
+      [session](PortInterface* port) { session->OnPortDestroyed(port); });
+  callbacks.port_error = std::make_pair(
+      session, [session](Port* port) { session->OnPortError(port); });
+
   std::unique_ptr<StunPort> port = StunPort::Create(
       {.env = session_->allocator()->env(),
        .network_thread = session_->network_thread(),
@@ -1551,7 +1584,8 @@ void AllocationSequence::CreateStunPorts() {
        .content_name = session_->content_name(),
        .lna_permission_factory =
            session_->allocator()->lna_permission_factory(),
-       .ice_tiebreaker = session_->allocator()->ice_tiebreaker()},
+       .ice_tiebreaker = session_->allocator()->ice_tiebreaker(),
+       .callbacks = std::move(callbacks)},
       session_->allocator()->min_port(), session_->allocator()->max_port(),
       config_->StunServers(),
       session_->allocator()->stun_candidate_keepalive_interval());
@@ -1612,6 +1646,24 @@ void AllocationSequence::CreateTurnPort(const RelayServerConfig& config,
       continue;
     }
 
+    Port::Callbacks callbacks;
+    auto* session = session_;
+    callbacks.candidate_ready =
+        std::make_pair(session, [session](Port* port, const Candidate& c) {
+          session->OnCandidateReady(port, c);
+        });
+    callbacks.candidate_error = std::make_pair(
+        session, [session](Port* port, const IceCandidateErrorEvent& event) {
+          session->OnCandidateError(port, event);
+        });
+    callbacks.port_complete = std::make_pair(
+        session, [session](Port* port) { session->OnPortComplete(port); });
+    callbacks.port_destroyed = std::make_pair(
+        session,
+        [session](PortInterface* port) { session->OnPortDestroyed(port); });
+    callbacks.port_error = std::make_pair(
+        session, [session](Port* port) { session->OnPortError(port); });
+
     CreateRelayPortArgs args = {.env = session_->allocator()->env()};
     args.network_thread = session_->network_thread();
     args.socket_factory = session_->socket_factory();
@@ -1619,6 +1671,7 @@ void AllocationSequence::CreateTurnPort(const RelayServerConfig& config,
     args.username = session_->username();
     args.password = session_->password();
     args.content_name = session_->content_name();
+    args.callbacks = std::move(callbacks);
     args.server_address = &(*relay_port);
     args.config = &config;
     args.turn_customizer = session_->allocator()->turn_customizer();
@@ -1635,7 +1688,7 @@ void AllocationSequence::CreateTurnPort(const RelayServerConfig& config,
     if (IsFlagSet(PORTALLOCATOR_ENABLE_SHARED_SOCKET) &&
         relay_port->proto == PROTO_UDP && udp_socket_) {
       port = session_->allocator()->relay_port_factory()->Create(
-          args, udp_socket_.get());
+          std::move(args), udp_socket_.get());
 
       if (!port) {
         RTC_LOG(LS_WARNING) << "Failed to create relay port with "
@@ -1650,7 +1703,7 @@ void AllocationSequence::CreateTurnPort(const RelayServerConfig& config,
           this, [this](PortInterface* port) { OnPortDestroyed(port); });
     } else {
       port = session_->allocator()->relay_port_factory()->Create(
-          args, session_->allocator()->min_port(),
+          std::move(args), session_->allocator()->min_port(),
           session_->allocator()->max_port());
 
       if (!port) {

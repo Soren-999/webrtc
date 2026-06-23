@@ -152,6 +152,27 @@ typedef std::set<SocketAddress> ServerAddresses;
 // one add support for specific mechanisms like local UDP ports.
 class RTC_EXPORT Port : public PortInterface {
  public:
+  // Port callbacks. Each pair contains an optional removal tag and the
+  // callable.
+  struct Callbacks {
+    std::pair<const void*, absl::AnyInvocable<void(Port*, const Candidate&)>>
+        candidate_ready;
+    std::pair<const void*,
+              absl::AnyInvocable<void(Port*, const IceCandidateErrorEvent&)>>
+        candidate_error;
+    std::pair<const void*, absl::AnyInvocable<void(Port*)>> port_complete;
+    std::pair<const void*, absl::AnyInvocable<void(PortInterface*)>>
+        port_destroyed;
+    std::pair<const void*, absl::AnyInvocable<void(Port*)>> port_error;
+    std::pair<const void*,
+              absl::AnyInvocable<void(PortInterface*,
+                                      const SocketAddress&,
+                                      ProtocolType,
+                                      IceMessage*,
+                                      const std::string&,
+                                      bool)>>
+        unknown_address;
+  };
   // A struct containing common arguments to creating a port. See also
   // CreateRelayPortArgs.
   struct PortParametersRef {
@@ -165,12 +186,13 @@ class RTC_EXPORT Port : public PortInterface {
     LocalNetworkAccessPermissionFactoryInterface* lna_permission_factory =
         nullptr;
     uint64_t ice_tiebreaker;
+    Callbacks callbacks;
   };
 
  protected:
   // Constructors for use only by via constructors in derived classes.
-  Port(const PortParametersRef& args, IceCandidateType type);
-  Port(const PortParametersRef& args,
+  Port(PortParametersRef args, IceCandidateType type);
+  Port(PortParametersRef args,
        IceCandidateType type,
        uint16_t min_port,
        uint16_t max_port,
@@ -268,6 +290,7 @@ class RTC_EXPORT Port : public PortInterface {
 
   // Fired when candidates are discovered by the port. When all candidates
   // are discovered that belong to port SignalAddressReady is fired.
+  [[deprecated("Use PortParametersRef callbacks instead")]]
   void SubscribeCandidateReadyCallback(
       const void* tag,
       absl::AnyInvocable<void(Port*, const Candidate&)> callback);
@@ -278,7 +301,7 @@ class RTC_EXPORT Port : public PortInterface {
   // Provides all of the above information in one handy object.
   const std::vector<Candidate>& Candidates() const override;
   // Fired when candidate discovery failed using certain server.
-
+  [[deprecated("Use PortParametersRef callbacks instead")]]
   void SubscribeCandidateError(
       const void* tag,
       std::function<void(Port*, const IceCandidateErrorEvent&)> callback);
@@ -298,6 +321,7 @@ class RTC_EXPORT Port : public PortInterface {
   // and port fails to allocate one of the candidates, port shouldn't send
   // this signal as other candidates might be usefull in establishing the
   // connection.
+  [[deprecated("Use PortParametersRef callbacks instead")]]
   void SubscribePortError(const void* tag,
                           absl::AnyInvocable<void(Port*)> callback);
   void NotifyPortError(Port* port) {
