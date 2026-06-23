@@ -161,13 +161,13 @@ class FakeAsyncDnsResolverResult : public AsyncDnsResolverResult {
 class FakeAsyncDnsResolver : public AsyncDnsResolverInterface {
  public:
   void Start(const SocketAddress& addr,
-             absl::AnyInvocable<void()> callback) override {
+             absl::AnyInvocable<void() &&> callback) override {
     StartInternal(addr, AF_UNSPEC, std::move(callback));
   }
 
   void Start(const SocketAddress& addr,
              int family,
-             absl::AnyInvocable<void()> callback) override {
+             absl::AnyInvocable<void() &&> callback) override {
     StartInternal(addr, family, std::move(callback));
   }
 
@@ -179,7 +179,7 @@ class FakeAsyncDnsResolver : public AsyncDnsResolverInterface {
  private:
   void StartInternal(const SocketAddress& addr,
                      int family,
-                     absl::AnyInvocable<void()> callback) {
+                     absl::AnyInvocable<void() &&> callback) {
     SocketAddress resolved = addr;
     int error = 0;
     if (addr.hostname() == "localhost") {

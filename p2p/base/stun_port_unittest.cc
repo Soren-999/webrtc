@@ -414,7 +414,9 @@ TEST_F(StunPortWithMockDnsResolverTest, TestPrepareAddressHostname) {
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kValidHostnameAddr, /*family=*/AF_INET, _))
         .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
 
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
@@ -439,7 +441,9 @@ TEST_F(StunPortWithMockDnsResolverTest,
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kValidHostnameAddr, /*family=*/AF_INET, _))
         .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
     EXPECT_CALL(*resolver_result, GetError).WillOnce(Return(0));
@@ -464,7 +468,9 @@ TEST_F(StunPortWithMockDnsResolverTest, TestPrepareAddressHostnameFail) {
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kBadHostnameAddr, /*family=*/AF_INET, _))
         .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
 
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
@@ -514,7 +520,9 @@ TEST_F(StunPortWithMockDnsResolverTest,
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kBadHostnameAddr, /*family=*/AF_INET, _))
         .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
 
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
@@ -682,7 +690,9 @@ TEST_P(StunPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
     EXPECT_CALL(*resolver, Start(SocketAddress("localhost", 5000),
                                  /*family=*/AF_INET, _))
         .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
 
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
@@ -845,7 +855,9 @@ TEST_F(StunIPv6PortTestWithMockDnsResolver, TestPrepareAddressHostnameFail) {
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kBadHostnameAddr, /*family=*/AF_INET6, _))
         .WillOnce([](const SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
 
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
@@ -865,7 +877,9 @@ TEST_F(StunIPv6PortTestWithMockDnsResolver, TestPrepareAddressHostname) {
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kValidHostnameAddr, /*family=*/AF_INET6, _))
         .WillOnce([](const SocketAddress& addr, int family,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
 
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
@@ -892,7 +906,9 @@ TEST_F(StunIPv6PortTestWithMockDnsResolver,
                                 MockAsyncDnsResolverResult* resolver_result) {
     EXPECT_CALL(*resolver, Start(kValidHostnameAddr, /*family=*/AF_INET6, _))
         .WillOnce([](const SocketAddress& addr, int family,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+                     absl::AnyInvocable<void() &&> callback) {
+          std::move(callback)();
+        });
     EXPECT_CALL(*resolver, result)
         .WillRepeatedly(ReturnPointee(resolver_result));
     EXPECT_CALL(*resolver_result, GetError).WillOnce(Return(0));

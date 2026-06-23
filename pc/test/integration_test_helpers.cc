@@ -1097,7 +1097,9 @@ void PeerConnectionIntegrationWrapper::OnIceCandidate(
       remote_async_dns_resolved_addr_.SetResolvedIP(resolved_ip);
       EXPECT_CALL(*remote_async_dns_resolver_, Start(_, _))
           .WillOnce([](const SocketAddress& addr,
-                       absl::AnyInvocable<void()> callback) { callback(); });
+                       absl::AnyInvocable<void() &&> callback) {
+            std::move(callback)();
+          });
       EXPECT_CALL(*remote_async_dns_resolver_, result())
           .WillOnce(ReturnRef(remote_async_dns_resolver_result_));
       EXPECT_CALL(remote_async_dns_resolver_result_, GetResolvedAddress(_, _))
