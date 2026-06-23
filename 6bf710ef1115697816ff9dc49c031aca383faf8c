@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "6bf710ef1115697816ff9dc49c031aca383faf8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c101ab_7ebfab74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-06-23T09:03:40Z",
+      "side": 1,
+      "message": "The bots are red but I suspect that the failures are false positives.\nDanil, can you double check?\n\nIf so, then you (Gyuyoung) can modify the CL description to skip the trybots. Add `No-try: true` to it and then submit.",
+      "revId": "6bf710ef1115697816ff9dc49c031aca383faf8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
