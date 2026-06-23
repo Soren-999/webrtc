@@ -107,6 +107,11 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
   webrtc::AudioReceiveStreamInterface::Stats GetStats(
       bool get_and_clear_legacy_stats) const override;
   void SetSink(AudioSinkInterface* sink) override;
+  void SetAudioLevelCallback(
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback() override;
   void SetGain(float gain) override;
   void SetJitterBufferMaxPackets(size_t max_packets) override;
   void SetJitterBufferFastAccelerate(bool fast_accelerate) override;

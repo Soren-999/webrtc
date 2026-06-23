@@ -22,6 +22,7 @@
 #include "absl/functional/any_invocable.h"
 #include "api/rtp_headers.h"
 #include "api/rtp_packet_infos.h"
+#include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/rtp/rtp_source.h"
 #include "api/units/time_delta.h"
@@ -73,6 +74,14 @@ class SourceTracker {
   // the last `kTimeoutMs` milliseconds. Entries appear in reverse chronological
   // order (i.e. with the most recently updated entries appearing first).
   std::vector<RtpSource> GetSources() const;
+
+  void SetAudioLevelCallback(
+      uint32_t ssrc,
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+          level_callback);
+
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback(uint32_t ssrc);
 
  private:
   void ShouldFireOnSoourceChangedCallback(bool ssrc_changed, bool csrc_changed);
@@ -144,13 +153,25 @@ class SourceTracker {
   // pruning in getters.
   void PruneEntries(Timestamp now) const;
 
+  void FireAudioLevelCallback(const SourceKey& key,
+                              const SourceEntry& entry) const
+      RTC_RUN_ON(worker_thread_);
+
+  TaskQueueBase* const worker_thread_ = TaskQueueBase::Current();
   Clock* const clock_;
 
   // Entries are stored in reverse chronological order (i.e. with the most
   // recently updated entries appearing first). Mutability is needed for timeout
   // pruning in const functions.
-  mutable SourceList list_;
-  mutable SourceMap map_;
+  mutable SourceList list_ RTC_GUARDED_BY(worker_thread_);
+  mutable SourceMap map_ RTC_GUARDED_BY(worker_thread_);
+  mutable std::unordered_map<
+      SourceKey,
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>,
+      SourceKeyHasher,
+      SourceKeyComparator>
+      level_callbacks_ RTC_GUARDED_BY(worker_thread_);
+  ScopedTaskSafety worker_safety_;
   std::optional<uint32_t> last_received_ssrc_;
   std::vector<uint32_t> last_received_csrcs_;
   // Arguments: `bool ssrc_changed, bool csrcs_changed`

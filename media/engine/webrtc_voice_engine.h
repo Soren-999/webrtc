@@ -392,6 +392,10 @@ class WebRtcVoiceReceiveChannel final
   // current. Only one stream at a time will use the sink.
   void SetDefaultRawAudioSink(
       std::unique_ptr<AudioSinkInterface> sink) override;
+  void SetAudioLevelCallback(
+      std::optional<uint32_t> ssrc,
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
 
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
 
@@ -458,6 +462,8 @@ class WebRtcVoiceReceiveChannel final
   // Sink for latest unsignaled stream - may be set before the stream exists.
   std::unique_ptr<AudioSinkInterface> default_sink_
       RTC_GUARDED_BY(worker_thread_);
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+      default_level_callback_ RTC_GUARDED_BY(worker_thread_);
   std::string mid_ RTC_GUARDED_BY(worker_thread_);
 
   class WebRtcAudioReceiveStream;

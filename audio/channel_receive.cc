@@ -234,6 +234,12 @@ class ChannelReceive : public ChannelReceiveInterface,
 
   uint32_t remote_ssrc() const override;
 
+  void SetAudioLevelCallback(
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback)
+      override;
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback() override;
+
   void RtcpPacketTypesCounterUpdated(
       uint32_t ssrc,
       const RtcpPacketTypeCounter& packet_counter) override;
@@ -968,6 +974,18 @@ void ChannelReceive::SetFrameDecryptor(
     scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   frame_decryptor_ = std::move(frame_decryptor);
+}
+
+void ChannelReceive::SetAudioLevelCallback(
+    absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  source_tracker_.SetAudioLevelCallback(remote_ssrc_, std::move(callback));
+}
+
+absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+ChannelReceive::RemoveAudioLevelCallback() {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return source_tracker_.RemoveAudioLevelCallback(remote_ssrc_);
 }
 
 NetworkStatistics ChannelReceive::GetNetworkStatistics(

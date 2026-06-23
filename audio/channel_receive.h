@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "absl/base/nullability.h"
+#include "absl/functional/any_invocable.h"
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_mixer.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
@@ -165,6 +166,11 @@ class ChannelReceiveInterface : public RtpPacketSinkInterface {
       scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) = 0;
 
   virtual uint32_t remote_ssrc() const = 0;
+
+  virtual void SetAudioLevelCallback(
+      absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback) = 0;
+  virtual absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>
+  RemoveAudioLevelCallback() = 0;
 };
 
 std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(

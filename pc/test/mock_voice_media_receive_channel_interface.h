@@ -70,6 +70,12 @@ class MockVoiceMediaReceiveChannelInterface
               SetDefaultRawAudioSink,
               (std::unique_ptr<AudioSinkInterface> sink),
               (override));
+  MOCK_METHOD(
+      void,
+      SetAudioLevelCallback,
+      (std::optional<uint32_t> ssrc,
+       absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback),
+      (override));
   MOCK_METHOD(bool,
               GetStats,
               (webrtc::VoiceMediaReceiveInfo * stats, bool reset_legacy),

@@ -33,13 +33,14 @@ AudioTrack::AudioTrack(absl::string_view label,
     : MediaStreamTrack<AudioTrackInterface>(label), audio_source_(source) {
   if (audio_source_) {
     audio_source_->RegisterObserver(this);
+    muted_ = (audio_source_->state() == MediaSourceInterface::kMuted);
     OnChanged();
   }
 }
 
 AudioTrack::~AudioTrack() {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
-  set_state(MediaStreamTrackInterface::kEnded);
+  MediaStreamTrack<AudioTrackInterface>::set_ended();
   if (audio_source_)
     audio_source_->UnregisterObserver(this);
 }
@@ -67,10 +68,17 @@ void AudioTrack::RemoveSink(AudioTrackSinkInterface* sink) {
 
 void AudioTrack::OnChanged() {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
-  if (audio_source_->state() == MediaSourceInterface::kEnded) {
-    set_state(kEnded);
+  auto source_state = audio_source_->state();
+  if (source_state == MediaSourceInterface::kEnded) {
+    MediaStreamTrack<AudioTrackInterface>::set_ended();
   } else {
-    set_state(kLive);
+    bool was_muted = muted_;
+    muted_ = (source_state == MediaSourceInterface::kMuted);
+    if (state() != kLive) {
+      MediaStreamTrack<AudioTrackInterface>::set_state(kLive);
+    } else if (was_muted != muted_) {
+      Notifier<AudioTrackInterface>::FireOnChanged();
+    }
   }
 }
 

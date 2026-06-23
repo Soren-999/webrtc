@@ -124,6 +124,15 @@ class MockChannelReceive : public voe::ChannelReceiveInterface {
       SetFrameDecryptor,
       (webrtc::scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor),
       (override));
+  MOCK_METHOD(
+      void,
+      SetAudioLevelCallback,
+      (absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> callback),
+      (override));
+  MOCK_METHOD(absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)>,
+              RemoveAudioLevelCallback,
+              (),
+              (override));
   MOCK_METHOD(void, SetMaximumBufferPackets, (size_t max_packets), (override));
   MOCK_METHOD(void, SetFastAccelerate, (bool enable), (override));
   MOCK_METHOD(uint32_t, remote_ssrc, (), (const, override));

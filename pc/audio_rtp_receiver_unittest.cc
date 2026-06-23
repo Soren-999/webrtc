@@ -12,6 +12,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <string>
 #include <utility>
@@ -27,11 +28,14 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
+#include "test/time_controller/simulated_time_controller.h"
 #include "test/wait_until.h"
 
 using ::testing::_;
 using ::testing::Eq;
 using ::testing::InvokeWithoutArgs;
+using ::testing::IsNull;
+using ::testing::NotNull;
 
 static const int kTimeOut = 100;
 static const double kDefaultVolume = 1;
@@ -50,7 +54,8 @@ class AudioRtpReceiverTest : public ::testing::Test {
             std::vector<std::string>(),
             /*enable_sframe_at_owner=*/nullptr)) {
     worker_thread_->Start();
-    EXPECT_CALL(receive_channel_, SetRawAudioSink(kSsrc, _));
+    EXPECT_CALL(receive_channel_, SetRawAudioSink(kSsrc, NotNull()));
+    EXPECT_CALL(receive_channel_, SetRawAudioSink(kSsrc, IsNull()));
     EXPECT_CALL(receive_channel_, SetBaseMinimumPlayoutDelayMs(kSsrc, _));
   }
 
@@ -127,7 +132,8 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
       worker_thread.get(), std::string(), std::vector<std::string>(),
       /*enable_sframe_at_owner=*/nullptr, &receive_channel);
 
-  EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(_)).Times(1);
+  EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(IsNull())).Times(1);
+  EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(NotNull())).Times(1);
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kDefaultVolume)).Times(1);
   auto setup_task = receiver->GetSetupForUnsignaledMediaChannel();
   worker_thread->BlockingCall([&]() { std::move(setup_task)(); });
@@ -146,6 +152,104 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
 
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kVolumeMuted)).Times(1);
   worker_thread->BlockingCall([&]() { receiver->SetMediaChannel(nullptr); });
+}
+
+TEST(AudioRtpReceiver, SourceStateMutedWhenNoPacketsArrive) {
+  // Start the clock close to max uint32_t and run the tests twice, once before
+  // wrap-around and once with wrap-around considered.
+  webrtc::GlobalSimulatedTimeController time_controller(
+      Timestamp::Millis(std::numeric_limits<uint32_t>::max() - 2000));
+  MockVoiceMediaReceiveChannelInterface media_channel;
+  auto receiver = make_ref_counted<AudioRtpReceiver>(
+      time_controller.GetMainThread(), std::string(),
+      std::vector<std::string>(), /*enable_sframe_at_owner=*/nullptr,
+      &media_channel);
+
+  constexpr uint32_t kSsrc = 123;
+
+  EXPECT_CALL(media_channel, SetBaseMinimumPlayoutDelayMs(kSsrc, _));
+  EXPECT_CALL(media_channel, SetRawAudioSink(kSsrc, IsNull())).Times(1);
+  EXPECT_CALL(media_channel, SetRawAudioSink(kSsrc, NotNull())).Times(1);
+  EXPECT_CALL(media_channel, SetOutputVolume(kSsrc, _)).Times(1);
+
+  // Grab the callback object.
+  absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> level_callback;
+  EXPECT_CALL(media_channel,
+              SetAudioLevelCallback(std::optional<uint32_t>(kSsrc), _))
+      .WillRepeatedly(
+          [&](std::optional<uint32_t> ssrc,
+              absl::AnyInvocable<void(uint32_t, std::optional<uint8_t>)> cb) {
+            level_callback = std::move(cb);
+          });
+  auto setup_task = receiver->GetSetupForMediaChannel(kSsrc);
+  time_controller.GetMainThread()->BlockingCall(
+      [&]() { std::move(setup_task)(); });
+  ASSERT_TRUE(level_callback);
+
+  auto track = receiver->audio_track();
+  EXPECT_TRUE(track->enabled());
+  EXPECT_EQ(track->state(), AudioTrackInterface::kLive);
+  auto* source = track->GetSource();
+
+  // Mock class to verify that we get state change notifications from the track
+  // whenever the source state changes.
+  class MockObserver : public ObserverInterface {
+   public:
+    MOCK_METHOD(void, OnChanged, (), (override));
+  } observer;
+
+  track->RegisterObserver(&observer);
+
+  for (int i = 0; i < 2; ++i) {
+    // Simulate the first audio packet arriving.
+    level_callback(time_controller.GetClock()->CurrentTime().ms(), 30);
+    EXPECT_EQ(source->state(), AudioSourceInterface::kLive);
+    EXPECT_CALL(observer, OnChanged()).Times(0);
+    time_controller.AdvanceTime(TimeDelta::Millis(20));
+
+    // Now simulate no packets arriving. Passing `std::nullopt` is what
+    // SourceTracker will do when no packets have arrived from a remote source
+    // based on a timeout interval. See `SourceTracker::kTimeout`.
+    // The state of the source should transition to `kMuted`.
+    const auto muted_timestamp = time_controller.GetClock()->CurrentTime();
+    level_callback(muted_timestamp.ms(), std::nullopt);
+    EXPECT_CALL(observer, OnChanged()).Times(1);
+    time_controller.AdvanceTime(TimeDelta::Millis(20));
+    EXPECT_EQ(source->state(), AudioSourceInterface::kMuted);
+    testing::Mock::VerifyAndClearExpectations(&observer);
+
+    // Wake up the track again with a valid audio packet again.
+    const auto wakeup_timestamp = time_controller.GetClock()->CurrentTime();
+    level_callback(wakeup_timestamp.ms(), 50);
+    EXPECT_CALL(observer, OnChanged()).Times(1);
+    time_controller.AdvanceTime(TimeDelta::Millis(20));
+    EXPECT_EQ(source->state(), AudioSourceInterface::kLive);
+    testing::Mock::VerifyAndClearExpectations(&observer);
+
+    // Deliver an out-of-order 'muted' packet, pretend that we're back at the
+    // `muted_timestamp` point in time. This callback should now be ignored and
+    // the state should remain `kLive`.
+    level_callback(muted_timestamp.ms(), std::nullopt);
+    EXPECT_CALL(observer, OnChanged()).Times(0);
+    time_controller.AdvanceTime(TimeDelta::Millis(20));
+    EXPECT_EQ(source->state(), AudioSourceInterface::kLive);
+    testing::Mock::VerifyAndClearExpectations(&observer);
+
+    if (i == 0) {
+      // Skip a bit into the future, close to the point of max uint32_t
+      // (max-25ms), and do the same thing again. This time, the timestamp
+      // passed to the callback function, will wrap-around.
+      auto now = time_controller.GetClock()->CurrentTime();
+      time_controller.AdvanceTime(TimeDelta::Millis(
+          std::numeric_limits<uint32_t>::max() - now.ms() - 25));
+    }
+  }
+
+  track->UnregisterObserver(&observer);
+
+  EXPECT_CALL(media_channel, SetOutputVolume(kSsrc, kVolumeMuted));
+  receiver->SetMediaChannel(nullptr);
+  ASSERT_FALSE(level_callback);
 }
 
 }  // namespace webrtc
