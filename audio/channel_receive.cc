@@ -14,6 +14,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <map>
 #include <memory>
 #include <optional>
@@ -282,6 +283,7 @@ class ChannelReceive : public ChannelReceiveInterface,
   RTC_NO_UNIQUE_ADDRESS SequenceChecker worker_thread_checker_;
 
   const Environment env_;
+  const Timestamp construction_time_;
   TaskQueueBase* const worker_thread_;
   ScopedTaskSafety worker_safety_;
   TaskQueueBase* const network_thread_;
@@ -304,44 +306,40 @@ class ChannelReceive : public ChannelReceiveInterface,
   const uint32_t remote_ssrc_;
   SourceTracker source_tracker_ RTC_GUARDED_BY(&worker_thread_checker_);
 
-  std::optional<uint32_t> last_received_rtp_timestamp_
-      RTC_GUARDED_BY(ts_stats_lock_);
-  std::optional<Timestamp> last_received_rtp_system_time_
-      RTC_GUARDED_BY(ts_stats_lock_);
+  std::atomic<uint64_t> last_received_rtp_packed_{
+      0};  // packed: upper 32 bits rtp, lower 32 bits relative_ms
 
   mutable Mutex neteq_mutex_;
   const std::unique_ptr<NetEq> neteq_ RTC_GUARDED_BY(neteq_mutex_);
   acm2::ResamplerHelper resampler_helper_
       RTC_GUARDED_BY(audio_thread_race_checker_);
 
-  mutable Mutex call_stats_mutex_;
-  acm2::CallStatistics call_stats_ RTC_GUARDED_BY(call_stats_mutex_);
+  acm2::CallStatistics call_stats_;
 
   Mutex audio_sink_mutex_;
   AudioSinkInterface* audio_sink_ RTC_GUARDED_BY(audio_sink_mutex_) = nullptr;
 
   AudioLevel output_audio_level_;
 
-  RemoteNtpTimeEstimator ntp_estimator_ RTC_GUARDED_BY(ts_stats_lock_);
+  mutable Mutex ntp_estimator_mutex_;
+  RemoteNtpTimeEstimator ntp_estimator_ RTC_GUARDED_BY(ntp_estimator_mutex_);
 
   // Timestamp of the audio pulled from NetEq.
   std::optional<uint32_t> jitter_buffer_playout_timestamp_;
 
-  std::optional<Syncable::PlayoutInfo> playout_timestamp_
-      RTC_GUARDED_BY(ts_stats_lock_);
-  uint32_t playout_delay_ms_ RTC_GUARDED_BY(ts_stats_lock_);
-  std::optional<NtpTime> playout_timestamp_ntp_ RTC_GUARDED_BY(ts_stats_lock_);
-  std::optional<Timestamp> playout_timestamp_ntp_time_
-      RTC_GUARDED_BY(ts_stats_lock_);
-
-  mutable Mutex ts_stats_lock_;
+  std::atomic<uint64_t> playout_timestamp_packed_{
+      0};  // packed: upper 32 bits rtp, lower 32 bits relative_ms
+  std::atomic<uint32_t> playout_delay_ms_{0};
+  static constexpr int64_t kUninitializedOffset =
+      std::numeric_limits<int64_t>::min();
+  std::atomic<int64_t> ntp_to_local_offset_ms_{kUninitializedOffset};
 
   RtpTimestampUnwrapper rtp_ts_wraparound_handler_;
   // The rtp timestamp of the first played out audio frame.
   int64_t capture_start_rtp_time_stamp_;
   // The capture ntp time (in local timebase) of the first played out audio
   // frame.
-  int64_t capture_start_ntp_time_ms_ RTC_GUARDED_BY(ts_stats_lock_);
+  std::atomic<int64_t> capture_start_ntp_time_ms_{-1};
 
   AudioDeviceModule* const audio_device_module_;
   std::atomic<float> output_gain_;
@@ -359,7 +357,7 @@ class ChannelReceive : public ChannelReceiveInterface,
       RTC_GUARDED_BY(network_thread_);
 
   CaptureClockOffsetUpdater capture_clock_offset_updater_
-      RTC_GUARDED_BY(ts_stats_lock_);
+      RTC_GUARDED_BY(ntp_estimator_mutex_);
 
   scoped_refptr<ChannelReceiveFrameTransformerDelegate>
       frame_transformer_delegate_;
@@ -469,10 +467,7 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
 
   resampler_helper_.MaybeResample(sample_rate_hz, audio_frame);
 
-  {
-    MutexLock lock(&call_stats_mutex_);
-    call_stats_.DecodedByNetEq(audio_frame->speech_type_, audio_frame->muted());
-  }
+  call_stats_.DecodedByNetEq(audio_frame->speech_type_, audio_frame->muted());
 
   {
     // Pass the audio buffers to an optional sink callback, before applying
@@ -516,18 +511,19 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
         (unwrap_timestamp - capture_start_rtp_time_stamp_) /
         (GetRtpTimestampRateHz() / 1000);
 
+    int64_t ntp_time_ms = -1;
     {
-      MutexLock lock(&ts_stats_lock_);
-      // Compute ntp time.
-      audio_frame->ntp_time_ms_ =
-          ntp_estimator_.Estimate(audio_frame->timestamp_);
-      // `ntp_time_ms_` won't be valid until at least 2 RTCP SRs are received.
-      if (audio_frame->ntp_time_ms_ > 0) {
-        // Compute `capture_start_ntp_time_ms_` so that
-        // `capture_start_ntp_time_ms_` + `elapsed_time_ms_` == `ntp_time_ms_`
-        capture_start_ntp_time_ms_ =
-            audio_frame->ntp_time_ms_ - audio_frame->elapsed_time_ms_;
-      }
+      MutexLock lock(&ntp_estimator_mutex_);
+      ntp_time_ms = ntp_estimator_.Estimate(audio_frame->timestamp_);
+    }
+    audio_frame->ntp_time_ms_ = ntp_time_ms;
+    // `ntp_time_ms_` won't be valid until at least 2 RTCP SRs are received.
+    if (ntp_time_ms > 0) {
+      // Compute `capture_start_ntp_time_ms_` so that
+      // `capture_start_ntp_time_ms_` + `elapsed_time_ms_` == `ntp_time_ms_`
+      capture_start_ntp_time_ms_.store(
+          ntp_time_ms - audio_frame->elapsed_time_ms_,
+          std::memory_order_relaxed);
     }
   }
 
@@ -536,7 +532,7 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
   for (auto& packet_info : audio_frame->packet_infos_) {
     RtpPacketInfo new_packet_info(packet_info);
     if (packet_info.absolute_capture_time().has_value()) {
-      MutexLock lock(&ts_stats_lock_);
+      MutexLock lock(&ntp_estimator_mutex_);
       new_packet_info.set_local_capture_clock_offset(
           CaptureClockOffsetUpdater::ConvertToTimeDelta(
               capture_clock_offset_updater_.AdjustEstimatedCaptureClockOffset(
@@ -566,11 +562,7 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
         target_delay = neteq_->TargetDelayMs();
         jitter_buffer_delay = neteq_->FilteredCurrentDelayMs();
       }
-      int playout_delay_ms = 0;
-      {
-        MutexLock lock(&ts_stats_lock_);
-        playout_delay_ms = playout_delay_ms_;
-      }
+      int playout_delay_ms = playout_delay_ms_.load(std::memory_order_relaxed);
       RTC_HISTOGRAM_COUNTS_1000("WebRTC.Audio.TargetJitterBufferDelayMs",
                                 target_delay);
       RTC_HISTOGRAM_COUNTS_1000("WebRTC.Audio.ReceiverDelayEstimateMs",
@@ -616,6 +608,7 @@ ChannelReceive::ChannelReceive(
     PacketRouter* absl_nonnull packet_router,
     TaskQueueBase* absl_nonnull network_thread)
     : env_(env),
+      construction_time_(env_.clock().CurrentTime()),
       worker_thread_(TaskQueueBase::Current()),
       network_thread_(network_thread),
       network_safety_(
@@ -751,11 +744,10 @@ void ChannelReceive::OnRtpPacket(const RtpPacketReceived& packet) {
   env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
   Timestamp now = env_.clock().CurrentTime();
 
-  {
-    MutexLock lock(&ts_stats_lock_);
-    last_received_rtp_timestamp_ = packet.Timestamp();
-    last_received_rtp_system_time_ = now;
-  }
+  uint32_t rtp_ts = packet.Timestamp();
+  uint32_t relative_ms = static_cast<uint32_t>((now - construction_time_).ms());
+  uint64_t packed = (static_cast<uint64_t>(rtp_ts) << 32) | relative_ms;
+  last_received_rtp_packed_.store(packed, std::memory_order_relaxed);
 
   // Store playout timestamp for the received RTP packet
   UpdatePlayoutTimestamp(false, now);
@@ -879,7 +871,7 @@ void ChannelReceive::ReceivedRTCPPacket(const uint8_t* data, size_t length) {
   }
 
   {
-    MutexLock lock(&ts_stats_lock_);
+    MutexLock lock(&ntp_estimator_mutex_);
     ntp_estimator_.UpdateRtcpTimestamp(*rtt, last_sr->last_remote_ntp_timestamp,
                                        last_sr->last_remote_rtp_timestamp);
     std::optional<int64_t> remote_to_local_clock_offset =
@@ -943,10 +935,8 @@ ChannelReceiveStatistics ChannelReceive::GetRTCPStatistics() const {
   stats.nacks_sent = rtcp_packet_type_counter_.nack_packets;
 
   // Timestamps.
-  {
-    MutexLock lock(&ts_stats_lock_);
-    stats.capture_start_ntp_time_ms = capture_start_ntp_time_ms_;
-  }
+  stats.capture_start_ntp_time_ms =
+      capture_start_ntp_time_ms_.load(std::memory_order_relaxed);
 
   std::optional<RtpRtcpInterface::SenderReportStats> rtcp_sr_stats =
       rtp_rtcp_->GetSenderReportStats();
@@ -1112,7 +1102,6 @@ NetworkStatistics ChannelReceive::GetNetworkStatistics(
 
 AudioDecodingCallStats ChannelReceive::GetDecodingCallStatistics() const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  MutexLock lock(&call_stats_mutex_);
   return call_stats_.GetDecodingStatistics();
 }
 
@@ -1123,8 +1112,8 @@ uint32_t ChannelReceive::GetDelayEstimate() const {
     MutexLock lock(&neteq_mutex_);
     jitter_buffer_delay = neteq_->FilteredCurrentDelayMs();
   }
-  MutexLock lock(&ts_stats_lock_);
-  return jitter_buffer_delay + playout_delay_ms_;
+  return jitter_buffer_delay +
+         playout_delay_ms_.load(std::memory_order_relaxed);
 }
 
 bool ChannelReceive::SetMinimumPlayoutDelay(TimeDelta delay) {
@@ -1144,25 +1133,30 @@ bool ChannelReceive::SetMinimumPlayoutDelay(TimeDelta delay) {
 
 std::optional<Syncable::PlayoutInfo> ChannelReceive::GetPlayoutRtpTimestamp()
     const {
-  MutexLock lock(&ts_stats_lock_);
-  return playout_timestamp_;
+  uint64_t packed = playout_timestamp_packed_.load(std::memory_order_relaxed);
+  if (packed == 0) {
+    return std::nullopt;
+  }
+  uint32_t rtp = static_cast<uint32_t>(packed >> 32);
+  uint32_t relative_ms = static_cast<uint32_t>(packed & 0xFFFFFFFF);
+  return Syncable::PlayoutInfo{
+      .time = construction_time_ + TimeDelta::Millis(relative_ms),
+      .rtp_timestamp = rtp};
 }
 
 void ChannelReceive::SetEstimatedPlayoutNtpTimestamp(NtpTime ntp_time,
                                                      Timestamp time) {
-  MutexLock lock(&ts_stats_lock_);
-  playout_timestamp_ntp_ = ntp_time;
-  playout_timestamp_ntp_time_ = time;
+  int64_t offset = static_cast<int64_t>(ntp_time.ToMs()) - time.ms();
+  ntp_to_local_offset_ms_.store(offset, std::memory_order_relaxed);
 }
 
 std::optional<int64_t> ChannelReceive::GetCurrentEstimatedPlayoutNtpTimestampMs(
     int64_t now_ms) const {
-  MutexLock lock(&ts_stats_lock_);
-  if (!playout_timestamp_ntp_ || !playout_timestamp_ntp_time_)
+  int64_t offset = ntp_to_local_offset_ms_.load(std::memory_order_relaxed);
+  if (offset == kUninitializedOffset) {
     return std::nullopt;
-
-  int64_t elapsed_ms = now_ms - playout_timestamp_ntp_time_->ms();
-  return playout_timestamp_ntp_->ToMs() + elapsed_ms;
+  }
+  return now_ms + offset;
 }
 
 bool ChannelReceive::SetBaseMinimumPlayoutDelayMs(int delay_ms) {
@@ -1200,16 +1194,16 @@ std::optional<Syncable::Info> ChannelReceive::GetSyncInfo() const {
   info.capture_time_ntp = last_sr->last_remote_ntp_timestamp;
   info.capture_time_rtp = last_sr->last_remote_rtp_timestamp;
 
-  uint32_t playout_delay_ms = 0;
-  {
-    MutexLock lock(&ts_stats_lock_);
-    if (!last_received_rtp_timestamp_ || !last_received_rtp_system_time_) {
-      return std::nullopt;
-    }
-    info.latest_received_capture_rtp_timestamp = *last_received_rtp_timestamp_;
-    info.latest_receive_time = *last_received_rtp_system_time_;
-    playout_delay_ms = playout_delay_ms_;
+  uint64_t packed = last_received_rtp_packed_.load(std::memory_order_relaxed);
+  if (packed == 0) {
+    return std::nullopt;
   }
+  uint32_t last_rtp_ts = static_cast<uint32_t>(packed >> 32);
+  uint32_t relative_ms = static_cast<uint32_t>(packed & 0xFFFFFFFF);
+  info.latest_received_capture_rtp_timestamp = last_rtp_ts;
+  info.latest_receive_time =
+      construction_time_ + TimeDelta::Millis(relative_ms);
+  uint32_t playout_delay_ms = playout_delay_ms_.load(std::memory_order_relaxed);
 
   MutexLock lock(&neteq_mutex_);
   int jitter_buffer_delay = neteq_->FilteredCurrentDelayMs();
@@ -1245,12 +1239,19 @@ void ChannelReceive::UpdatePlayoutTimestamp(bool rtcp, Timestamp now) {
   // Remove the playout delay.
   playout_timestamp -= (delay_ms * (GetRtpTimestampRateHz() / 1000));
 
-  MutexLock lock(&ts_stats_lock_);
-  if (!rtcp && (!playout_timestamp_.has_value() ||
-                playout_timestamp_->rtp_timestamp != playout_timestamp)) {
-    playout_timestamp_ = {{.time = now, .rtp_timestamp = playout_timestamp}};
+  if (!rtcp) {
+    uint64_t old_packed =
+        playout_timestamp_packed_.load(std::memory_order_relaxed);
+    uint32_t old_rtp = static_cast<uint32_t>(old_packed >> 32);
+    if (old_packed == 0 || old_rtp != playout_timestamp) {
+      uint32_t relative_ms =
+          static_cast<uint32_t>((now - construction_time_).ms());
+      uint64_t new_packed =
+          (static_cast<uint64_t>(playout_timestamp) << 32) | relative_ms;
+      playout_timestamp_packed_.store(new_packed, std::memory_order_relaxed);
+    }
   }
-  playout_delay_ms_ = delay_ms;
+  playout_delay_ms_.store(delay_ms, std::memory_order_relaxed);
 }
 
 int ChannelReceive::GetRtpTimestampRateHz() const {
