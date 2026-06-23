@@ -1790,6 +1790,53 @@ TEST_F(TurnPortTest, TestConnectionFailedAndPrunedOnCreatePermissionFailure) {
   EXPECT_NE(nullptr, conn.connection());
 }
 
+// Test that a CreatePermission failure for one peer (e.g. an IP that is part of
+// the TURN server's denied-ip list) is handled per-connection: it prunes only
+// that single connection and is not escalated to an allocation-wide error, so
+// permissions for other peers still succeed and the allocation stays up.
+// See https://issues.chromium.org/issues/40773470 - a denied CreatePermission
+// flows through TurnCreatePermissionRequest::OnErrorResponse, not the allocate
+// error path in TurnAllocateRequest::OnErrorResponse.
+TEST_F(TurnPortTest, TestCreatePermissionFailureDoesNotAffectOtherConnections) {
+  turn_server_.AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
+  turn_server_.server()->set_reject_private_addresses(true);
+  CreateTurnPort(kTurnUsername, kTurnPassword, kTurnTcpProtoAddr);
+  turn_port_->PrepareAddress();
+  EXPECT_TRUE(
+      WaitUntil([&] { return turn_ready_; },
+                {.timeout = kSimulatedRtt * 3, .clock = &time_controller_}));
+
+  // A peer with a public IP is allowed by the TURN server; its CreatePermission
+  // should succeed.
+  Candidate allowed_candidate(ICE_CANDIDATE_COMPONENT_RTP, "udp", kLocalAddr2,
+                              0, "", "", IceCandidateType::kHost, 0,
+                              kCandidateFoundation);
+  TestConnectionWrapper allowed_conn(
+      turn_port_->CreateConnection(allowed_candidate, Port::ORIGIN_MESSAGE));
+  ASSERT_TRUE(allowed_conn.connection() != nullptr);
+  EXPECT_TRUE(
+      WaitUntil([&] { return turn_create_permission_success_; },
+                {.timeout = kSimulatedRtt, .clock = &time_controller_}));
+
+  // A peer with a private IP is in the server's denied range; its
+  // CreatePermission will fail with 403 Forbidden.
+  Candidate denied_candidate(ICE_CANDIDATE_COMPONENT_RTP, "udp",
+                             SocketAddress("10.0.0.10", 0), 0, "", "",
+                             IceCandidateType::kHost, 0, kCandidateFoundation);
+  TestConnectionWrapper denied_conn(
+      turn_port_->CreateConnection(denied_candidate, Port::ORIGIN_MESSAGE));
+  ASSERT_TRUE(denied_conn.connection() != nullptr);
+
+  // The denied connection is pruned and failed...
+  EXPECT_TRUE(WaitUntil(
+      [&] { return CheckConnectionFailedAndPruned(denied_conn.connection()); },
+      {.timeout = kSimulatedRtt, .clock = &time_controller_}));
+
+  // ...but the allowed connection and the TURN port itself are unaffected.
+  EXPECT_FALSE(CheckConnectionFailedAndPruned(allowed_conn.connection()));
+  EXPECT_FALSE(turn_port_destroyed_);
+}
+
 // Test that a TURN allocation is released when the port is closed.
 TEST_F(TurnPortTest, TestTurnReleaseAllocation) {
   CreateTurnPort(kTurnUsername, kTurnPassword, kTurnUdpProtoAddr);
