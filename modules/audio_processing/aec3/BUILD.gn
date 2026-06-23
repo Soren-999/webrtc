@@ -145,6 +145,7 @@ rtc_library("aec3") {
     "..:high_pass_filter",
     "../../../api:field_trials_view",
     "../../../api/audio:aec3_config",
+    "../../../api/audio:audio_frame_api",
     "../../../api/audio:echo_control",
     "../../../api/audio:neural_residual_echo_estimator_api",
     "../../../api/environment",
@@ -174,7 +175,10 @@ rtc_source_set("aec3_common") {
 
 rtc_source_set("aec3_block") {
   sources = [ "block.h" ]
-  deps = [ ":aec3_common" ]
+  deps = [
+    ":aec3_common",
+    "../../../rtc_base:checks",
+  ]
 }
 
 rtc_source_set("aec3_fft") {
@@ -198,6 +202,8 @@ rtc_source_set("render_buffer") {
     ":aec3_block",
     ":aec3_common",
     ":fft_data",
+    "../../../api:array_view",
+    "../../../api/audio:audio_frame_api",
     "../../../rtc_base:checks",
   ]
 }

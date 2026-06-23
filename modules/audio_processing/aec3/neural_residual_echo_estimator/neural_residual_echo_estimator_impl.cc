@@ -498,7 +498,7 @@ void NeuralResidualEchoEstimatorImpl::Estimate(
     std::span<std::array<float, kFftLengthBy2Plus1>> R2_unbounded) {
   DumpInputs(render, y, e);
   render_channels_.clear();
-  for (int i = 0; i < render.NumChannels(); ++i) {
+  for (size_t i = 0; i < render.NumChannels(); ++i) {
     render_channels_.emplace_back(render.View(/*band=*/0, i));
   }
   y_channels_.clear();

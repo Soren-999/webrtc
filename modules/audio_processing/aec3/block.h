@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "modules/audio_processing/aec3/aec3_common.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
 
@@ -25,23 +26,23 @@ namespace webrtc {
 // rate of 16 kHz.
 class Block {
  public:
-  Block(int num_bands, int num_channels, float default_value = 0.0f)
+  Block(size_t num_bands, size_t num_channels, float default_value = 0.0f)
       : num_bands_(num_bands),
         num_channels_(num_channels),
-        data_(num_bands * num_channels * kBlockSize, default_value) {}
+        data_(num_bands * num_channels * kBlockSize, default_value) {
+    RTC_DCHECK_NE(num_channels, 0u);
+    RTC_DCHECK_NE(num_bands, 0u);
+  }
+
+  Block(const Block& block) = default;
+  Block(Block&& block) = default;
+  Block& operator=(Block&& block) = default;
 
   // Returns the number of bands.
-  int NumBands() const { return num_bands_; }
+  size_t NumBands() const { return num_bands_; }
 
   // Returns the number of channels.
-  int NumChannels() const { return num_channels_; }
-
-  // Modifies the number of channels and sets all samples to zero.
-  void SetNumChannels(int num_channels) {
-    num_channels_ = num_channels;
-    data_.resize(num_bands_ * num_channels_ * kBlockSize);
-    std::fill(data_.begin(), data_.end(), 0.0f);
-  }
+  size_t NumChannels() const { return num_channels_; }
 
   // Iterators for accessing the data.
   auto begin(int band, int channel) {
@@ -59,21 +60,14 @@ class Block {
   }
 
   // Access data via std::span.
-  std::span<float, kBlockSize> View(int band, int channel) {
+  std::span<float, kBlockSize> View(size_t band, size_t channel) {
     return std::span<float, kBlockSize>(&data_[GetIndex(band, channel)],
                                         kBlockSize);
   }
 
-  std::span<const float, kBlockSize> View(int band, int channel) const {
+  std::span<const float, kBlockSize> View(size_t band, size_t channel) const {
     return std::span<const float, kBlockSize>(&data_[GetIndex(band, channel)],
                                               kBlockSize);
-  }
-
-  // Lets two Blocks swap audio data.
-  void Swap(Block& b) {
-    std::swap(num_bands_, b.num_bands_);
-    std::swap(num_channels_, b.num_channels_);
-    data_.swap(b.data_);
   }
 
  private:
@@ -83,8 +77,11 @@ class Block {
     return (band * num_channels_ + channel) * kBlockSize;
   }
 
-  int num_bands_;
-  int num_channels_;
+  // All members are set at construction and should for the most part be
+  // considered `const`. The reason for why they're not const is to allow for
+  // moving state out of the class, to [re]construct another instance.
+  size_t num_bands_;
+  size_t num_channels_;
   std::vector<float> data_;
 };
 
