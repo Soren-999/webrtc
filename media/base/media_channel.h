@@ -940,6 +940,11 @@ class VoiceMediaSendChannelInterface : public MediaSendChannelInterface {
   virtual bool SenderNackEnabled() const = 0;
   virtual bool SenderNonSenderRttEnabled() const = 0;
   virtual bool SetOptions(const AudioOptions& options) = 0;
+  virtual std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      uint32_t ssrc,
+      const RtpSenderInterface::TransformableAudioFrameInit& init) {
+    return nullptr;
+  }
 };
 
 class VoiceMediaReceiveChannelInterface : public MediaReceiveChannelInterface {

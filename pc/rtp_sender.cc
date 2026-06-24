@@ -1251,6 +1251,19 @@ RTCError AudioRtpSender::GenerateKeyFrame(
          << "Generating key frames for audio is not supported.";
 }
 
+std::unique_ptr<TransformableAudioFrameInterface> AudioRtpSender::CreateEncodedAudioFrame(
+    const TransformableAudioFrameInit& init) {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  uint32_t ssrc = ssrc_;
+  return worker_thread_->BlockingCall([&, ssrc]() -> std::unique_ptr<TransformableAudioFrameInterface> {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    if (!voice_media_channel()) {
+      return nullptr;
+    }
+    return voice_media_channel()->CreateEncodedAudioFrame(ssrc, init);
+  });
+}
+
 void AudioRtpSender::SetSend() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(!stopped_);

@@ -935,6 +935,12 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
     ReconfigureAudioSendStream(nullptr);
   }
 
+  std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      const RtpSenderInterface::TransformableAudioFrameInit& init) {
+    RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+    return stream_->CreateEncodedAudioFrame(init);
+  }
+
   void SetAudioNetworkAdaptorConfig(
       const std::optional<std::string>& audio_network_adaptor_config) {
     RTC_DCHECK_RUN_ON(&worker_thread_checker_);
@@ -1908,6 +1914,19 @@ void WebRtcVoiceSendChannel::SetEncoderToPacketizerFrameTransformer(
   }
   matching_stream->second->SetEncoderToPacketizerFrameTransformer(
       std::move(frame_transformer));
+}
+
+std::unique_ptr<TransformableAudioFrameInterface> WebRtcVoiceSendChannel::CreateEncodedAudioFrame(
+    uint32_t ssrc,
+    const RtpSenderInterface::TransformableAudioFrameInit& init) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  auto matching_stream = send_streams_.find(ssrc);
+  if (matching_stream == send_streams_.end()) {
+    RTC_LOG(LS_INFO) << "Attempting to create encoded audio frame for SSRC:" << ssrc
+                     << " which doesn't exist.";
+    return nullptr;
+  }
+  return matching_stream->second->CreateEncodedAudioFrame(init);
 }
 
 RtpParameters WebRtcVoiceSendChannel::GetRtpSendParameters(

@@ -495,6 +495,12 @@ webrtc::AudioSendStream::Stats AudioSendStream::GetStats(
   return stats;
 }
 
+std::unique_ptr<TransformableAudioFrameInterface> AudioSendStream::CreateEncodedAudioFrame(
+    const RtpSenderInterface::TransformableAudioFrameInit& init) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return channel_send_->CreateEncodedAudioFrame(init);
+}
+
 void AudioSendStream::DeliverRtcp(std::span<const uint8_t> packet) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   channel_send_->ReceivedRTCPPacket(packet.data(), packet.size());

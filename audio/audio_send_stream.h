@@ -102,6 +102,8 @@ class AudioSendStream final : public webrtc::AudioSendStream,
   webrtc::AudioSendStream::Stats GetStats() const override;
   webrtc::AudioSendStream::Stats GetStats(
       bool has_remote_tracks) const override;
+  std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      const RtpSenderInterface::TransformableAudioFrameInit& init) override;
 
   void DeliverRtcp(std::span<const uint8_t> packet);
 

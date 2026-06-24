@@ -30,6 +30,7 @@
 #include "api/scoped_refptr.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
+#include "api/rtp_sender_interface.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_rtcp_interface.h"
@@ -119,6 +120,9 @@ class ChannelSendInterface {
 
   // Registers per packet byte overhead.
   virtual void RegisterPacketOverhead(int packet_byte_overhead) = 0;
+
+  virtual std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      const RtpSenderInterface::TransformableAudioFrameInit& init) = 0;
 };
 
 std::unique_ptr<ChannelSendInterface> CreateChannelSend(

@@ -431,6 +431,8 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
 
   scoped_refptr<DtmfSenderInterface> GetDtmfSender() const override;
   RTCError GenerateKeyFrame(const std::vector<std::string>& rids) override;
+  std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      const TransformableAudioFrameInit& init) override;
 
  protected:
   AudioRtpSender(const Environment& env,

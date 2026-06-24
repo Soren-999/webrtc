@@ -229,6 +229,9 @@ class ChannelSend : public ChannelSendInterface,
     bitrate_accountant_.RegisterPacketOverhead(packet_byte_overhead);
   }
 
+  std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      const RtpSenderInterface::TransformableAudioFrameInit& init) override;
+
  private:
   // From AudioPacketizationCallback in the ACM
   int32_t SendData(AudioFrameType frameType,
@@ -950,6 +953,20 @@ void ChannelSend::SetFrameEncryptor(
     scoped_refptr<FrameEncryptorInterface> frame_encryptor) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   frame_encryptor_ = std::move(frame_encryptor);
+}
+
+std::unique_ptr<TransformableAudioFrameInterface> ChannelSend::CreateEncodedAudioFrame(
+    const RtpSenderInterface::TransformableAudioFrameInit& init) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+
+  uint32_t rtp_timestamp_with_offset =
+      init.rtp_timestamp_without_offset + rtp_rtcp_->StartTimestamp();
+
+  return CreateSenderAudioFrame(
+      init.frame_type, init.payload_type,
+      rtp_timestamp_with_offset, init.payload_data, init.payload_size,
+      init.absolute_capture_timestamp_ms, ssrc_, init.csrcs,
+      init.codec_mime_type, init.sequence_number, init.audio_level_dbov);
 }
 
 void ChannelSend::SetEncoderToPacketizerFrameTransformer(

@@ -72,6 +72,9 @@ PROXY_METHOD1(void,
               SetEncoderSelector,
               scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>)
 PROXY_METHOD1(RTCError, GenerateKeyFrame, const std::vector<std::string>&)
+PROXY_METHOD1(std::unique_ptr<TransformableAudioFrameInterface>,
+              CreateEncodedAudioFrame,
+              const TransformableAudioFrameInit&)
 END_PROXY_MAP(RtpSender)
 
 }  // namespace webrtc

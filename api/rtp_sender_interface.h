@@ -165,6 +165,24 @@ class RTC_EXPORT RtpSenderInterface : public RefCountInterface,
     return RTCError::OK();
   }
 
+  struct TransformableAudioFrameInit {
+    TransformableAudioFrameInterface::FrameType frame_type;
+    uint8_t payload_type;
+    uint32_t rtp_timestamp_without_offset;
+    const uint8_t* payload_data;
+    size_t payload_size;
+    std::optional<uint64_t> absolute_capture_timestamp_ms;
+    std::vector<uint32_t> csrcs;
+    std::string codec_mime_type;
+    std::optional<uint16_t> sequence_number;
+    std::optional<uint8_t> audio_level_dbov;
+  };
+
+  virtual std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      const TransformableAudioFrameInit& init) {
+    return nullptr;
+  }
+
  protected:
   ~RtpSenderInterface() override = default;
 };

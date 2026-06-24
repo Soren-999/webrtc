@@ -253,6 +253,10 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
       uint32_t ssrc,
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  std::unique_ptr<TransformableAudioFrameInterface> CreateEncodedAudioFrame(
+      uint32_t ssrc,
+      const RtpSenderInterface::TransformableAudioFrameInit& init) override;
+
   bool SenderNackEnabled() const override;
   bool SenderNonSenderRttEnabled() const override;
   bool SendCodecHasNack() const override { return SenderNackEnabled(); }
