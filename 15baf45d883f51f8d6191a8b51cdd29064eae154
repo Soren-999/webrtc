@@ -16,6 +16,96 @@
       "message": "the bucket is too big",
       "revId": "15baf45d883f51f8d6191a8b51cdd29064eae154",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925fd6b4_2a18a37f",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T19:28:26Z",
+      "side": 1,
+      "message": "this seems a bit strange, since it will trickle kIceOptionsTrickle if there are any other options in the transport_options. I would have expected this to be \"if created \u0026\u0026 !set removed, if !created \u0026\u0026 set added\".",
+      "fixSuggestions": [
+        {
+          "fixId": "f032dcb6_b9235700",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_munging_detector.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "      if (created_trickle \u0026\u0026 !set_trickle) {  // Trickle option removed\n"
+            },
+            {
+              "path": "pc/sdp_munging_detector.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      } else if (!created_trickle \u0026\u0026 set_trickle) {  // Trickle option added\n        // There is no specific enum for adding ICE_OPTION_TRICKLE.\n        // This falls under the general kIceOptions.\n        return SdpMungingType::kIceOptions;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15baf45d883f51f8d6191a8b51cdd29064eae154",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b294c5fb_009c89cf",
+        "filename": "pc/sdp_munging_detector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T19:28:26Z",
+      "side": 1,
+      "message": "This is not a trickle munge, it\u0027s a removal of trickle and the addition of something else.",
+      "fixSuggestions": [
+        {
+          "fixId": "4b57d5e2_504aad24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_munging_detector_unittest.cc",
+              "range": {
+                "startLine": 675,
+                "startChar": 0,
+                "endLine": 676,
+                "endChar": 0
+              },
+              "replacement": "              ElementsAre(\"trickle\"));`\n"
+            },
+            {
+              "path": "pc/sdp_munging_detector_unittest.cc",
+              "range": {
+                "startLine": 712,
+                "startChar": 0,
+                "endLine": 713,
+                "endChar": 0
+              },
+              "replacement": "  transport_infos[0].description.transport_options \u003d {\"unknown-ice-option\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15baf45d883f51f8d6191a8b51cdd29064eae154",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
