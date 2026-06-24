@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dba51d_24752fd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T20:44:48Z",
+      "side": 1,
+      "message": "this is logical until support for ICE option 2 is added. I think there are a few more defined, and more than that in drafts....",
+      "parentUuid": "7b68b75e_69c47c53",
+      "revId": "15baf45d883f51f8d6191a8b51cdd29064eae154",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "925fd6b4_2a18a37f",
