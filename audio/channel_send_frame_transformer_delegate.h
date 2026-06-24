@@ -39,7 +39,7 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
   using SendFrameCallback =
       std::function<int32_t(AudioFrameType frameType,
                             uint8_t payloadType,
-                            uint32_t rtp_timestamp_with_offset,
+                            RtpTimestampInfo rtp_timestamp,
                             std::span<const uint8_t> payload,
                             int64_t absolute_capture_timestamp_ms,
                             std::span<const uint32_t> csrcs,
