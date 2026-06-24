@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b824de5_364ab892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T19:30:56Z",
+      "side": 1,
+      "message": "Looks good.",
+      "revId": "4162c378482059cf6d0ef4631ff865f9453c2939",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6b7dba_fc90c020",
+        "filename": "pc/data_channel_controller_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T19:30:56Z",
+      "side": 1,
+      "message": "Should we also verify that the old channel has state \"closed\"?",
+      "fixSuggestions": [
+        {
+          "fixId": "e3b49c0f_afc95ecf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_controller_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Verify that the old channel is now in the kClosed state.\n  EXPECT_EQ(old_channel-\u003estate(), DataChannelInterface::DataState::kClosed);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4162c378482059cf6d0ef4631ff865f9453c2939",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
