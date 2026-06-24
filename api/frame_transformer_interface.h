@@ -129,6 +129,10 @@ class TransformableFrameInterface {
   // Returns RtpTimestampWithoutOffset if the offset is missing
   // (e.g. externally created frames).
   virtual RtpTimestampInfo GetRtpTimestampInfo() const = 0;
+
+  // Adds the RTP timestamp offset. Returns true if the offset was added,
+  // false if it was already present.
+  virtual bool AddRtpTimestampOffset(uint32_t offset) { return false; }
 };
 
 class TransformableVideoFrameInterface : public TransformableFrameInterface {
