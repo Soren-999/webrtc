@@ -22,6 +22,30 @@
       },
       "revId": "28fb47f07d3d420fe3b27751887a39a79ea8bd50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546b9adb_5a2486d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-24T11:08:41Z",
+      "side": 1,
+      "message": "The receiver may. The 1s interval is already precariously close to the \"no decoded frames in 3 seconds\" limit the receivers impose, and I don\u0027t want to get even closer due to this.",
+      "parentUuid": "fa596021_4a2358b3",
+      "range": {
+        "startLine": 12,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "28fb47f07d3d420fe3b27751887a39a79ea8bd50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
