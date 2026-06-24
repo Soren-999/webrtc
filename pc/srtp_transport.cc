@@ -38,7 +38,9 @@ namespace webrtc {
 SrtpTransport::SrtpTransport(bool rtcp_mux_enabled,
                              const FieldTrialsView& field_trials)
     : RtpTransport(rtcp_mux_enabled, field_trials),
-      field_trials_(field_trials) {}
+      field_trials_(field_trials),
+      include_srtp_overhead_in_network_route_(!field_trials.IsDisabled(
+          "WebRTC-IncludeSrtpOverheadInNetworkRoute")) {}
 
 bool SrtpTransport::SendRtpPacket(CopyOnWriteBuffer* packet,
                                   const AsyncSocketPacketOptions& options,
@@ -231,6 +233,7 @@ bool SrtpTransport::SetRtpParams(
                    << " recv crypto_suite " << recv_crypto_suite << " cryptex "
                    << enable_cryptex_ << "/" << require_cryptex_;
   MaybeUpdateWritableState();
+  MaybeUpdateNetworkRoute();
   return true;
 }
 
@@ -273,6 +276,7 @@ bool SrtpTransport::SetRtcpParams(
                    << " recv crypto_suite " << recv_crypto_suite << " cryptex "
                    << enable_cryptex_ << "/" << require_cryptex_;
   MaybeUpdateWritableState();
+  MaybeUpdateNetworkRoute();
   return true;
 }
 
@@ -290,6 +294,9 @@ void SrtpTransport::ResetParams() {
   send_rtcp_session_ = nullptr;
   recv_rtcp_session_ = nullptr;
   MaybeUpdateWritableState();
+  // Recalculate network route overhead (removing SRTP overhead) and notify
+  // subscribers since SRTP is now inactive.
+  MaybeUpdateNetworkRoute();
   RTC_LOG(LS_INFO) << "The params in SRTP transport are reset.";
 }
 
@@ -368,6 +375,12 @@ void SrtpTransport::MaybeUpdateWritableState() {
   if (writable_ != writable) {
     writable_ = writable;
     SendWritableState(writable_);
+  }
+}
+
+void SrtpTransport::MaybeUpdateNetworkRoute() {
+  if (include_srtp_overhead_in_network_route_ && rtp_packet_transport()) {
+    OnNetworkRouteChanged(rtp_packet_transport()->network_route());
   }
 }
 
