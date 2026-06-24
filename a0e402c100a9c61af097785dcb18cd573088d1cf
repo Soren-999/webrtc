@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b69305_847f98f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T11:00:37Z",
+      "side": 1,
+      "message": "Should we push this fix down a couple of levels?",
+      "revId": "a0e402c100a9c61af097785dcb18cd573088d1cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a1b336_1961fa3f",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-24T11:00:37Z",
+      "side": 1,
+      "message": "I wonder if this part should go inside CreateDataChannel. It seems like a hack to use CreateDataChannel twice; we could instead insert that into the \"sid.has_value()\" path inside ReserveOrAllocateSid - that\u0027s still inside DataChannelController, so it has access to sctp_data_channels_n_.\n\nGiven that it\u0027s possible to have a channel in kClosing state, I don\u0027t see a reason to assume that we can\u0027t have a local Datachannel open try to reopen the channel while we\u0027re in this state, which would hit the same error, but would not hit this fix.",
+      "revId": "a0e402c100a9c61af097785dcb18cd573088d1cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
