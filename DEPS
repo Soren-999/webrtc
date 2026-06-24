@@ -15,7 +15,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '35ac7eab8b8d501c9b6e21a7a2a5c94a73c68723',
+  'chromium_revision': 'adae83be3c054acae11e62dcd8125e8824494459',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -71,7 +71,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@0cd0da38e2c2014565c29d8fcbe0f9d893b41ce6',
+    'https://chromium.googlesource.com/chromium/src/build@80e96f4cb862933c46990ea96200149531fcfe9e',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@0d39be5a3f129cf1f35e7812108a2184e2193315',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -80,13 +80,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@74b0e069a32d608b705e6a0cae0f8fddc0c74d80',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@c9b7f1d11601919712310241140a0c168609dd50',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@fa465dc1691c4448b2fac4d66eb1aa43b2c32ccd',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@b9d56f2f8209b1676ea9efaef48fad9e23b27127',
+    'https://chromium.googlesource.com/chromium/src/third_party@b6fba280514566786c23518177130538b5895983',
 
   'src/buildtools/third_party/mold/cipd': {
       'packages': [
@@ -504,7 +504,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@9aebd3d8ef5a246deb2c929b5666aaba160ebce6',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@b7773c709812c6f967c6d4bf97befe5301cc8b0c',
+    'https://chromium.googlesource.com/catapult.git@6146421e05bbedf9d9f0fe94f16afdbfb6b8fef1',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@d127078cedef9c6642cbe592dacdd2292b50bb19',
   },
@@ -596,7 +596,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlinc',
-              'version': 'sK_DveKnfu2_RtILlaU_v3sbcNIxxphNaZRTZm2GuToC',
+              'version': '3LWEc1wDTELp2yjfOvYJ0Z489hp4g8K6-HpauVp3gcQC',
           },
       ],
       'condition': 'checkout_android',
@@ -621,7 +621,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'bdbea786f1b7e723633db93e3dfd84c139d71c16',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '18c127ccc48080cc38d8e52a6ba0a2e206a0f7fc',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -683,7 +683,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@da284fdfb50595bdf2aa3190d4dc9800e8738dcf',
+    'https://chromium.googlesource.com/chromium/src/tools@fd466951defe1a50682165f5db73ad1979941583',
 
   'src/third_party/espresso': {
       'packages': [
