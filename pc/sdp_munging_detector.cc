@@ -97,7 +97,9 @@ SdpMungingType DetermineTransportModification(
                        ICE_OPTION_TRICKLE) !=
           transport_infos_to_set[i].description.transport_options.end();
       if (created_trickle && !set_trickle) {
-        return SdpMungingType::kIceOptionsTrickle;
+        return transport_infos_to_set[i].description.transport_options.empty()
+                   ? SdpMungingType::kIceOptionsTrickleRemoved
+                   : SdpMungingType::kIceOptionsTrickle;
       }
       return SdpMungingType::kIceOptions;
     }
