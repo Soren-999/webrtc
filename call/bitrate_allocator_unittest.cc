@@ -70,6 +70,8 @@ class TestBitrateObserver : public BitrateAllocatorObserver {
         last_fraction_loss_(0),
         last_rtt_ms_(0),
         last_probing_interval_ms_(0),
+        last_packet_overhead_(DataSize::Zero()),
+        update_count_(0),
         protection_ratio_(0.0) {}
 
   void SetBitrateProtectionRatio(double protection_ratio) {
@@ -82,6 +84,8 @@ class TestBitrateObserver : public BitrateAllocatorObserver {
         dchecked_cast<uint8_t>(update.packet_loss_ratio * 256);
     last_rtt_ms_ = update.round_trip_time.ms();
     last_probing_interval_ms_ = update.bwe_period.ms();
+    last_packet_overhead_ = update.packet_overhead;
+    update_count_++;
     return update.target_bitrate.bps() * protection_ratio_;
   }
   std::optional<DataRate> GetUsedRate() const override { return std::nullopt; }
@@ -89,6 +93,8 @@ class TestBitrateObserver : public BitrateAllocatorObserver {
   uint8_t last_fraction_loss_;
   int64_t last_rtt_ms_;
   int last_probing_interval_ms_;
+  DataSize last_packet_overhead_;
+  int update_count_;
   double protection_ratio_;
 };
 
@@ -1192,6 +1198,46 @@ TEST_F(BitrateAllocatorTest, ElasticRateAllocationDontReduceAllocation) {
 
   allocator_->RemoveObserver(&observer_consume);
   allocator_->RemoveObserver(&observer_contribute);
+}
+
+TEST_F(BitrateAllocatorTest, OnTransportOverheadChanged) {
+  TestBitrateObserver observer;
+  AddObserver(&observer, 100000, 400000, 0, true, kDefaultBitratePriority);
+  EXPECT_EQ(1, observer.update_count_);
+  EXPECT_EQ(DataSize::Zero(), observer.last_packet_overhead_);
+
+  // When BWE is set (> 0), increasing transport overhead triggers an update immediately.
+  allocator_->OnNetworkEstimateChanged(
+      CreateTargetRateMessage(300000, 0, 0, kDefaultProbingIntervalMs));
+  EXPECT_EQ(2, observer.update_count_);
+
+  allocator_->OnTransportOverheadChanged(DataSize::Bytes(50));
+  EXPECT_EQ(3, observer.update_count_);
+  EXPECT_EQ(DataSize::Bytes(50), observer.last_packet_overhead_);
+
+  // Decreasing transport overhead should not trigger an immediate update.
+  allocator_->OnTransportOverheadChanged(DataSize::Bytes(20));
+  EXPECT_EQ(3, observer.update_count_);
+
+  // But the decreased overhead will be sent on the next BWE update.
+  allocator_->OnNetworkEstimateChanged(
+      CreateTargetRateMessage(300000, 0, 0, kDefaultProbingIntervalMs));
+  EXPECT_EQ(4, observer.update_count_);
+  EXPECT_EQ(DataSize::Bytes(20), observer.last_packet_overhead_);
+}
+
+TEST_F(BitrateAllocatorTest, OnTransportOverheadChangedIgnoredWhenNetworkDown) {
+  TestBitrateObserver observer;
+  AddObserver(&observer, 100000, 400000, 0, true, kDefaultBitratePriority);
+
+  // Set network down (target bitrate 0).
+  allocator_->OnNetworkEstimateChanged(
+      CreateTargetRateMessage(0, 0, 0, kDefaultProbingIntervalMs));
+  int count_before = observer.update_count_;
+
+  // Changing transport overhead while target rate is 0 should not notify observers.
+  allocator_->OnTransportOverheadChanged(DataSize::Bytes(50));
+  EXPECT_EQ(count_before, observer.update_count_);
 }
 
 }  // namespace webrtc
