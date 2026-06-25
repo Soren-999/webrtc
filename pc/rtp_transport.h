@@ -54,7 +54,9 @@ class RtpTransport : public RtpTransportInternal {
   RtpTransport& operator=(const RtpTransport&) = delete;
 
   RtpTransport(bool rtcp_mux_enabled, const FieldTrialsView& field_trials)
-      : rtcp_mux_enabled_(rtcp_mux_enabled) {}
+      : update_network_route_on_srtp_activation_(field_trials.IsEnabled(
+            "WebRTC-UpdateNetworkRouteOnSrtpActivation")),
+        rtcp_mux_enabled_(rtcp_mux_enabled) {}
 
   virtual DtlsSrtpTransport* AsDtlsSrtpTransport() { return nullptr; }
 
@@ -128,6 +130,9 @@ class RtpTransport : public RtpTransportInternal {
   virtual void OnRtcpPacketReceived(const ReceivedIpPacket& packet);
   // Overridden by SrtpTransport and DtlsSrtpTransport.
   virtual void OnWritableState(PacketTransportInternal* packet_transport);
+
+  // TODO(bugs.webrtc.org/461532446): Remove once the experiment is evaluated.
+  const bool update_network_route_on_srtp_activation_;
 
  private:
   bool SendPacket(bool rtcp,
