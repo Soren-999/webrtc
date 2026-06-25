@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c711c2f2_25c0ba4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-25T11:31:49Z",
+      "side": 1,
+      "message": "Cleaning out old cruft from my buglist.",
+      "revId": "d165453866d5ec8cd995ee3f3561ca35b527ca2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
