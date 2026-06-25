@@ -10,12 +10,16 @@
 
 #include "api/video_codecs/sdp_video_format.h"
 
+#include <initializer_list>
+#include <map>
 #include <optional>
 #include <span>
 #include <string>
+#include <utility>
 
 #include "absl/container/inlined_vector.h"
 #include "absl/strings/match.h"
+#include "absl/strings/string_view.h"
 #include "api/rtp_parameters.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/av1_profile.h"
@@ -110,20 +114,57 @@ bool IsSameCodecSpecific(const std::string& name1,
 
 }  // namespace
 
-SdpVideoFormat::SdpVideoFormat(const std::string& name) : name(name) {}
+SdpVideoFormat::SdpVideoFormat(absl::string_view name) : name(name) {}
 
-SdpVideoFormat::SdpVideoFormat(const std::string& name,
+SdpVideoFormat::SdpVideoFormat(absl::string_view name,
                                const CodecParameterMap& parameters)
-    : name(name), parameters(parameters) {}
+    : name(std::string(name)), parameters(parameters) {}
 
 SdpVideoFormat::SdpVideoFormat(
-    const std::string& name,
+    absl::string_view name,
+    const std::map<std::string, std::string>& parameters)
+    : name(std::string(name)),
+      parameters(parameters.begin(), parameters.end()) {}
+
+SdpVideoFormat::SdpVideoFormat(
+    absl::string_view name,
+    std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+        parameters)
+    : name(std::string(name)) {
+  for (const auto& p : parameters) {
+    this->parameters[std::string(p.first)] = std::string(p.second);
+  }
+}
+
+SdpVideoFormat::SdpVideoFormat(
+    absl::string_view name,
     const CodecParameterMap& parameters,
     const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
         scalability_modes)
-    : name(name),
+    : name(std::string(name)),
       parameters(parameters),
       scalability_modes(scalability_modes) {}
+
+SdpVideoFormat::SdpVideoFormat(
+    absl::string_view name,
+    const std::map<std::string, std::string>& parameters,
+    const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
+        scalability_modes)
+    : name(std::string(name)),
+      parameters(parameters.begin(), parameters.end()),
+      scalability_modes(scalability_modes) {}
+
+SdpVideoFormat::SdpVideoFormat(
+    absl::string_view name,
+    std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+        parameters,
+    const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
+        scalability_modes)
+    : name(std::string(name)), scalability_modes(scalability_modes) {
+  for (const auto& p : parameters) {
+    this->parameters[std::string(p.first)] = std::string(p.second);
+  }
+}
 
 SdpVideoFormat::SdpVideoFormat(
     const SdpVideoFormat& format,
@@ -236,20 +277,20 @@ const SdpVideoFormat SdpVideoFormat::VP9Profile3() {
 
 const SdpVideoFormat SdpVideoFormat::AV1Profile0() {
   // https://aomediacodec.github.io/av1-rtp-spec/#72-sdp-parameters
-  return SdpVideoFormat(
-      kAv1CodecName,
-      {{kAv1FmtpProfile, AV1ProfileToString(AV1Profile::kProfile0).data()},
-       {kAv1FmtpLevelIdx, "5"},
-       {kAv1FmtpTier, "0"}});
+  return SdpVideoFormat(kAv1CodecName,
+                        {{std::string(kAv1FmtpProfile),
+                          AV1ProfileToString(AV1Profile::kProfile0).data()},
+                         {std::string(kAv1FmtpLevelIdx), "5"},
+                         {std::string(kAv1FmtpTier), "0"}});
 }
 
 const SdpVideoFormat SdpVideoFormat::AV1Profile1() {
   // https://aomediacodec.github.io/av1-rtp-spec/#72-sdp-parameters
-  return SdpVideoFormat(
-      kAv1CodecName,
-      {{kAv1FmtpProfile, AV1ProfileToString(AV1Profile::kProfile1).data()},
-       {kAv1FmtpLevelIdx, "5"},
-       {kAv1FmtpTier, "0"}});
+  return SdpVideoFormat(kAv1CodecName,
+                        {{std::string(kAv1FmtpProfile),
+                          AV1ProfileToString(AV1Profile::kProfile1).data()},
+                         {std::string(kAv1FmtpLevelIdx), "5"},
+                         {std::string(kAv1FmtpTier), "0"}});
 }
 
 std::optional<SdpVideoFormat> FuzzyMatchSdpVideoFormat(
