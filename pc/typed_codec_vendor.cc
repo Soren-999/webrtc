@@ -190,14 +190,16 @@ Codecs CodecsFromConfigurations(
   for (const auto& config : configurations) {
     out.push_back(config.codec);
     if (type == MediaType::AUDIO) {
-      if (config.resiliency.red && shared_added.insert(kRedCodecName).second) {
+      if (config.resiliency.red &&
+          shared_added.insert(std::string(kRedCodecName)).second) {
         out.push_back(CreateAudioCodec({kRedCodecName, 48000, 2}));
       }
     } else {
       if (config.resiliency.rtx) {
         out.push_back(CreateVideoCodec(PayloadType::NotSet(), kRtxCodecName));
       }
-      if (config.resiliency.red && shared_added.insert(kRedCodecName).second) {
+      if (config.resiliency.red &&
+          shared_added.insert(std::string(kRedCodecName)).second) {
         out.push_back(CreateVideoCodec(kRedCodecName));
         // Video RED also gets an RTX codec.
         if (rtx_enabled) {
@@ -205,11 +207,11 @@ Codecs CodecsFromConfigurations(
         }
       }
       if (config.resiliency.ulpfec &&
-          shared_added.insert(kUlpfecCodecName).second) {
+          shared_added.insert(std::string(kUlpfecCodecName)).second) {
         out.push_back(CreateVideoCodec(kUlpfecCodecName));
       }
       if (config.resiliency.flexfec &&
-          shared_added.insert(kFlexfecCodecName).second) {
+          shared_added.insert(std::string(kFlexfecCodecName)).second) {
         out.push_back(CreateVideoCodec(kFlexfecCodecName));
       }
     }
