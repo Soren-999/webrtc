@@ -93,6 +93,7 @@ class SrtpTransport : public RtpTransport {
  protected:
   // If the writable state changed, fire the SignalWritableState.
   void MaybeUpdateWritableState();
+  void MaybeUpdateNetworkRoute();
 
  private:
   void ConnectToRtpTransport();
@@ -139,6 +140,7 @@ class SrtpTransport : public RtpTransport {
   bool require_cryptex_ = false;
 
   const FieldTrialsView& field_trials_;
+  const bool update_network_route_on_srtp_activation_;
 };
 
 }  // namespace webrtc
