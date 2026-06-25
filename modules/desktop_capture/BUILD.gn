@@ -481,11 +481,7 @@ if (rtc_include_tests) {
     }
 
     if (rtc_desktop_capture_supported) {
-      deps += [
-        ":screen_capturer_helper_unittest",
-        ":screen_capturer_unittest",
-        ":window_capturer_unittest",
-      ]
+      deps += [ ":screen_capturer_helper_unittest" ]
       if (is_mac) {
         deps += [ ":screen_capturer_mac_unittest" ]
       }

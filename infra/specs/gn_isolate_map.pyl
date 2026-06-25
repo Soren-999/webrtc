@@ -89,7 +89,7 @@
   },
   "modules_unittests": {
     "label": "//modules:modules_unittests",
-    "type": "windowed_test_launcher",
+    "type": "console_test_launcher",
   },
   "peerconnection_unittests": {
     "label": "//pc:peerconnection_unittests",
