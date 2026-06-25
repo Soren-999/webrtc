@@ -512,6 +512,7 @@ void BitrateAllocator::OnNetworkEstimateChanged(TargetTransferRate msg) {
     update.round_trip_time = TimeDelta::Millis(last_rtt_);
     update.bwe_period = TimeDelta::Millis(last_bwe_period_ms_);
     update.cwnd_reduce_ratio = msg.cwnd_reduce_ratio;
+    update.packet_overhead = transport_overhead_;
     uint32_t protection_bitrate = track.observer->OnBitrateUpdated(update);
 
     if (allocated_bitrate == 0 && track.allocated_bitrate_bps > 0) {
@@ -546,6 +547,34 @@ void BitrateAllocator::OnNetworkEstimateChanged(TargetTransferRate msg) {
   UpdateAllocationLimits();
 }
 
+void BitrateAllocator::OnTransportOverheadChanged(DataSize transport_overhead) {
+  RTC_DCHECK_RUN_ON(&sequenced_checker_);
+  if (transport_overhead_ == transport_overhead)
+    return;
+  bool overhead_increased = transport_overhead > transport_overhead_;
+  transport_overhead_ = transport_overhead;
+  if (overhead_increased && !allocatable_tracks_.empty() &&
+      last_target_bps_ > 0) {
+    auto allocation = AllocateBitrates(allocatable_tracks_, last_target_bps_,
+                                       upper_elastic_rate_limit_);
+    for (auto& track : allocatable_tracks_) {
+      uint32_t allocated_bitrate = allocation[track.observer];
+      BitrateAllocationUpdate update;
+      update.target_bitrate = DataRate::BitsPerSec(allocated_bitrate);
+      update.packet_loss_ratio = last_fraction_loss_ / 256.0;
+      update.round_trip_time = TimeDelta::Millis(last_rtt_);
+      update.bwe_period = TimeDelta::Millis(last_bwe_period_ms_);
+      update.packet_overhead = transport_overhead_;
+      uint32_t protection_bitrate = track.observer->OnBitrateUpdated(update);
+      track.allocated_bitrate_bps = allocated_bitrate;
+      track.last_used_bitrate = track.observer->GetUsedRate();
+      if (allocated_bitrate > 0)
+        track.media_ratio = MediaRatio(allocated_bitrate, protection_bitrate);
+    }
+    UpdateAllocationLimits();
+  }
+}
+
 void BitrateAllocator::AddObserver(BitrateAllocatorObserver* observer,
                                    MediaStreamAllocationConfig config) {
   RTC_DCHECK_RUN_ON(&sequenced_checker_);
@@ -573,6 +602,7 @@ void BitrateAllocator::AddObserver(BitrateAllocatorObserver* observer,
       update.packet_loss_ratio = last_fraction_loss_ / 256.0;
       update.round_trip_time = TimeDelta::Millis(last_rtt_);
       update.bwe_period = TimeDelta::Millis(last_bwe_period_ms_);
+      update.packet_overhead = transport_overhead_;
       uint32_t protection_bitrate = track.observer->OnBitrateUpdated(update);
       track.allocated_bitrate_bps = allocated_bitrate;
       track.last_used_bitrate = track.observer->GetUsedRate();
@@ -589,6 +619,7 @@ void BitrateAllocator::AddObserver(BitrateAllocatorObserver* observer,
     update.packet_loss_ratio = last_fraction_loss_ / 256.0;
     update.round_trip_time = TimeDelta::Millis(last_rtt_);
     update.bwe_period = TimeDelta::Millis(last_bwe_period_ms_);
+    update.packet_overhead = transport_overhead_;
     observer->OnBitrateUpdated(update);
   }
   UpdateAllocationLimits();
@@ -648,6 +679,7 @@ bool BitrateAllocator::RecomputeAllocationIfNeeded() {
       update.packet_loss_ratio = last_fraction_loss_ / 256.0;
       update.round_trip_time = TimeDelta::Millis(last_rtt_);
       update.bwe_period = TimeDelta::Millis(last_bwe_period_ms_);
+      update.packet_overhead = transport_overhead_;
       DataRate protection_bitrate =
           DataRate::BitsPerSec(track.observer->OnBitrateUpdated(update));
       track.allocated_bitrate_bps = allocated_bitrate.bps();
