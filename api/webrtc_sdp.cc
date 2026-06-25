@@ -2045,72 +2045,7 @@ void RemoveInvalidRidsFromSimulcast(
       RemoveRidsFromSimulcastLayerList(to_remove, simulcast->receive_layers());
 }
 
-// RFC 3551
-//  PT   encoding    media type  clock rate   channels
-//                      name                    (Hz)
-//  0    PCMU        A            8,000       1
-//  1    reserved    A
-//  2    reserved    A
-//  3    GSM         A            8,000       1
-//  4    G723        A            8,000       1
-//  5    DVI4        A            8,000       1
-//  6    DVI4        A           16,000       1
-//  7    LPC         A            8,000       1
-//  8    PCMA        A            8,000       1
-//  9    G722        A            8,000       1
-//  10   L16         A           44,100       2
-//  11   L16         A           44,100       1
-//  12   QCELP       A            8,000       1
-//  13   CN          A            8,000       1
-//  14   MPA         A           90,000       (see text)
-//  15   G728        A            8,000       1
-//  16   DVI4        A           11,025       1
-//  17   DVI4        A           22,050       1
-//  18   G729        A            8,000       1
-struct StaticPayloadAudioCodec {
-  const char* name;
-  int clockrate;
-  size_t channels;
-};
-const StaticPayloadAudioCodec kStaticPayloadAudioCodecs[] = {
-    {.name = "PCMU", .clockrate = 8000, .channels = 1},
-    {.name = "x-illegal-value-1", .clockrate = 8000, .channels = 0},
-    {.name = "x-illegal-value-2", .clockrate = 8000, .channels = 0},
-    {.name = "GSM", .clockrate = 8000, .channels = 1},
-    {.name = "G723", .clockrate = 8000, .channels = 1},
-    {.name = "DVI4", .clockrate = 8000, .channels = 1},
-    {.name = "DVI4", .clockrate = 16000, .channels = 1},
-    {.name = "LPC", .clockrate = 8000, .channels = 1},
-    {.name = "PCMA", .clockrate = 8000, .channels = 1},
-    {.name = "G722", .clockrate = 8000, .channels = 1},
-    {.name = "L16", .clockrate = 44100, .channels = 2},
-    {.name = "L16", .clockrate = 44100, .channels = 1},
-    {.name = "QCELP", .clockrate = 8000, .channels = 1},
-    {.name = "CN", .clockrate = 8000, .channels = 1},
-    {.name = "MPA", .clockrate = 90000, .channels = 1},
-    {.name = "G728", .clockrate = 8000, .channels = 1},
-    {.name = "DVI4", .clockrate = 11025, .channels = 1},
-    {.name = "DVI4", .clockrate = 22050, .channels = 1},
-    {.name = "G729", .clockrate = 8000, .channels = 1},
-};
 
-void MaybeCreateStaticPayloadAudioCodecs(const std::vector<int>& fmts,
-                                         MediaContentDescription* media_desc) {
-  if (!media_desc) {
-    return;
-  }
-  RTC_DCHECK(media_desc->codecs().empty());
-  for (int payload_type : fmts) {
-    if (!media_desc->HasCodec(payload_type) && payload_type >= 0 &&
-        payload_type < std::ssize(kStaticPayloadAudioCodecs)) {
-      std::string encoding_name = kStaticPayloadAudioCodecs[payload_type].name;
-      int clock_rate = kStaticPayloadAudioCodecs[payload_type].clockrate;
-      size_t channels = kStaticPayloadAudioCodecs[payload_type].channels;
-      media_desc->AddCodec(
-          CreateAudioCodec(payload_type, encoding_name, clock_rate, channels));
-    }
-  }
-}
 
 void BackfillCodecParameters(std::vector<Codec>& codecs) {
   for (auto& codec : codecs) {
@@ -2645,10 +2580,6 @@ bool ParseContent(absl::string_view message,
   RTC_DCHECK(media_desc != nullptr);
   RTC_DCHECK(content_name != nullptr);
   RTC_DCHECK(transport != nullptr);
-
-  if (media_type == MediaType::AUDIO) {
-    MaybeCreateStaticPayloadAudioCodecs(payload_types, media_desc);
-  }
 
   // The media level "ice-ufrag" and "ice-pwd".
   // The candidates before update the media level "ice-pwd" and "ice-ufrag".
