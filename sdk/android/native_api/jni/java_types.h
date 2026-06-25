@@ -21,6 +21,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <optional>
 #include <span>
@@ -183,11 +184,15 @@ std::vector<T> JavaListToNativeVector(JNIEnv* env,
   return native_list;
 }
 
-template <typename Key, typename T, typename Convert>
-std::map<Key, T> JavaToNativeMap(JNIEnv* env,
-                                 const jni_zero::JavaRef<jobject>& j_map,
-                                 Convert convert) {
-  std::map<Key, T> container;
+template <typename Key,
+          typename T,
+          typename Compare = std::less<Key>,
+          typename Convert>
+std::map<Key, T, Compare> JavaToNativeMap(
+    JNIEnv* env,
+    const jni_zero::JavaRef<jobject>& j_map,
+    Convert convert) {
+  std::map<Key, T, Compare> container;
   for (auto const& j_entry : GetJavaMapEntrySet(env, j_map)) {
     container.emplace(convert(env, GetJavaMapEntryKey(env, j_entry),
                               GetJavaMapEntryValue(env, j_entry)));
@@ -195,8 +200,9 @@ std::map<Key, T> JavaToNativeMap(JNIEnv* env,
   return container;
 }
 
-// Converts Map<String, String> to std::map<std::string, std::string>.
-std::map<std::string, std::string> JavaToNativeStringMap(
+// Converts Map<String, String> to std::map<std::string, std::string,
+// std::less<>>.
+std::map<std::string, std::string, std::less<>> JavaToNativeStringMap(
     JNIEnv* env,
     const jni_zero::JavaRef<jobject>& j_map);
 
@@ -372,7 +378,8 @@ std::vector<std::string> JavaToStdVectorStrings(
 inline std::map<std::string, std::string> JavaToStdMapStrings(
     JNIEnv* jni,
     const jni_zero::JavaRef<jobject>& j_map) {
-  return JavaToNativeStringMap(jni, j_map);
+  auto params = JavaToNativeStringMap(jni, j_map);
+  return std::map<std::string, std::string>(params.begin(), params.end());
 }
 
 // Deprecated. Use scoped jobjects instead.
