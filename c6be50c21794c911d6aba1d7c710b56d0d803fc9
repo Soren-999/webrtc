@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8549d5d_06072a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-25T10:41:50Z",
+      "side": 1,
+      "message": "Thanks - submitting this to get it into the repo.",
+      "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07b63b1_9179600f",
@@ -31,6 +48,30 @@
       "writtenOn": "2026-06-25T07:48:14Z",
       "side": 1,
       "message": "Add reference?",
+      "range": {
+        "startLine": 9,
+        "startChar": 74,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117df9f2_e1cd394f",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-25T10:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e07b63b1_9179600f",
       "range": {
         "startLine": 9,
         "startChar": 74,
@@ -78,6 +119,30 @@
           ]
         }
       ],
+      "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4380e562_9239c28e",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-25T10:41:50Z",
+      "side": 1,
+      "message": "I can name the UMAs (the names are open source), but putting links to the UMA in open source seems not advisable.\n\nAdded a section on how munges are measured.",
+      "parentUuid": "081c7637_1004957c",
+      "range": {
+        "startLine": 43,
+        "startChar": 57,
+        "endLine": 43,
+        "endChar": 70
+      },
       "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
