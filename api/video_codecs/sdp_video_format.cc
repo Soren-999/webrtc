@@ -13,6 +13,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <utility>
 
 #include "absl/container/inlined_vector.h"
 #include "absl/strings/match.h"
@@ -110,19 +111,37 @@ bool IsSameCodecSpecific(const std::string& name1,
 
 }  // namespace
 
-SdpVideoFormat::SdpVideoFormat(const std::string& name) : name(name) {}
+SdpVideoFormat::SdpVideoFormat(absl::string_view name)
+    : name(std::string(name)) {}
 
-SdpVideoFormat::SdpVideoFormat(const std::string& name,
+SdpVideoFormat::SdpVideoFormat(absl::string_view name,
                                const CodecParameterMap& parameters)
-    : name(name), parameters(parameters) {}
+    : name(std::string(name)), parameters(parameters) {}
 
 SdpVideoFormat::SdpVideoFormat(
-    const std::string& name,
+    absl::string_view name,
+    std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+        parameters)
+    : name(std::string(name)),
+      parameters(parameters.begin(), parameters.end()) {}
+
+SdpVideoFormat::SdpVideoFormat(
+    absl::string_view name,
     const CodecParameterMap& parameters,
     const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
         scalability_modes)
-    : name(name),
+    : name(std::string(name)),
       parameters(parameters),
+      scalability_modes(scalability_modes) {}
+
+SdpVideoFormat::SdpVideoFormat(
+    absl::string_view name,
+    std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+        parameters,
+    const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
+        scalability_modes)
+    : name(std::string(name)),
+      parameters(parameters.begin(), parameters.end()),
       scalability_modes(scalability_modes) {}
 
 SdpVideoFormat::SdpVideoFormat(
