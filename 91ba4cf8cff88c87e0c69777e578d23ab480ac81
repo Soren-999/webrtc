@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9db8774_e79158f6",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-25T12:14:39Z",
+      "side": 1,
+      "message": "do this outside the if statement. It should be done every time the overhead changes.",
+      "fixSuggestions": [
+        {
+          "fixId": "04cae95a_55da896e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  if (transport_overhead_bytes_per_packet_ !\u003d\n      static_cast\u003csize_t\u003e(network_route.packet_overhead)) {\n    transport_overhead_bytes_per_packet_ \u003d network_route.packet_overhead;\n    pacer_.SetTransportOverhead(\n        DataSize::Bytes(transport_overhead_bytes_per_packet_));\n    if (observer_) {\n      observer_-\u003eOnTransportOverheadChanged(\n          DataSize::Bytes(transport_overhead_bytes_per_packet_));\n    }\n  }\n\n"
+            },
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "91ba4cf8cff88c87e0c69777e578d23ab480ac81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1737bcb5_c41e9e81",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-25T12:14:39Z",
+      "side": 1,
+      "message": "do this always at the top of this function. No need to duplicate.",
+      "fixSuggestions": [
+        {
+          "fixId": "e3bfd56a_8d8b24cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  if (transport_overhead_bytes_per_packet_ !\u003d\n      static_cast\u003csize_t\u003e(network_route.packet_overhead)) {\n    transport_overhead_bytes_per_packet_ \u003d network_route.packet_overhead;\n    pacer_.SetTransportOverhead(\n        DataSize::Bytes(transport_overhead_bytes_per_packet_));\n    if (observer_) {\n      observer_-\u003eOnTransportOverheadChanged(\n          DataSize::Bytes(transport_overhead_bytes_per_packet_));\n    }\n  }\n"
+            },
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 358,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "call/rtp_transport_controller_send.cc",
+              "range": {
+                "startLine": 403,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "91ba4cf8cff88c87e0c69777e578d23ab480ac81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
