@@ -159,7 +159,7 @@ MATCHER_P2(MatchResolution, w, h, "") {
   return arg.resolution().width == w && arg.resolution().height == h;
 }
 
-MATCHER_P(RtpTimestamp, timestamp, "") {
+MATCHER_P(GetRtpTimestamp, timestamp, "") {
   if (arg.rtp_timestamp() != timestamp) {
     *result_listener->stream()
         << "rtp timestamp was " << arg.rtp_timestamp() << " != " << timestamp;
@@ -1150,9 +1150,9 @@ TEST_P(VideoReceiveStream2Test, FramesFastForwardOnSystemHalt) {
   video_receive_stream_->OnCompleteFrame(std::move(ffwd_frame));
   video_receive_stream_->OnCompleteFrame(std::move(rendered_frame));
   EXPECT_THAT(fake_renderer_.WaitForFrame(TimeDelta::Zero()),
-              RenderedFrameWith(RtpTimestamp(RtpTimestampForFrame(0))));
+              RenderedFrameWith(GetRtpTimestamp(RtpTimestampForFrame(0))));
   EXPECT_THAT(fake_renderer_.WaitForFrame(TimeDelta::Zero()),
-              RenderedFrameWith(RtpTimestamp(RtpTimestampForFrame(2))));
+              RenderedFrameWith(GetRtpTimestamp(RtpTimestampForFrame(2))));
 
   // Check stats show correct dropped frames.
   auto stats = video_receive_stream_->GetStats();
@@ -1288,7 +1288,7 @@ TEST_P(VideoReceiveStream2Test, PoorConnectionWithFpsChangeDuringLostFrame) {
           .AsLast()
           .Build());
   EXPECT_THAT(fake_renderer_.WaitForFrame(k30FpsDelay, /*advance_time=*/true),
-              RenderedFrameWith(RtpTimestamp(RtpTimestampForFrame(0))));
+              RenderedFrameWith(GetRtpTimestamp(RtpTimestampForFrame(0))));
 
   video_receive_stream_->OnCompleteFrame(
       test::FakeFrameBuilder()
@@ -1300,7 +1300,7 @@ TEST_P(VideoReceiveStream2Test, PoorConnectionWithFpsChangeDuringLostFrame) {
           .AsLast()
           .Build());
   EXPECT_THAT(fake_renderer_.WaitForFrame(k30FpsDelay, /*advance_time=*/true),
-              RenderedFrameWith(RtpTimestamp(RtpTimestampForFrame(1))));
+              RenderedFrameWith(GetRtpTimestamp(RtpTimestampForFrame(1))));
 
   // Simulate lost frame 2, followed by 2 second of frames at 30fps, followed by
   // 2 second of frames at 15 fps, and then a keyframe.
@@ -1359,7 +1359,7 @@ TEST_P(VideoReceiveStream2Test, PoorConnectionWithFpsChangeDuringLostFrame) {
   // If the framerate was not updated to be 15fps from the frames that arrived
   // previously, this will fail, as the delay will be longer.
   EXPECT_THAT(fake_renderer_.WaitForFrame(k15FpsDelay, /*advance_time=*/true),
-              RenderedFrameWith(RtpTimestamp(current_rtp)));
+              RenderedFrameWith(GetRtpTimestamp(current_rtp)));
 
   video_receive_stream_->Stop();
 }
@@ -1381,7 +1381,7 @@ TEST_P(VideoReceiveStream2Test, StreamShouldNotTimeoutWhileWaitingForFrame) {
           .AsLast()
           .Build());
   EXPECT_THAT(fake_renderer_.WaitForFrame(k30FpsDelay, /*advance_time=*/true),
-              RenderedFrameWith(RtpTimestamp(RtpTimestampForFrame(0))));
+              RenderedFrameWith(GetRtpTimestamp(RtpTimestampForFrame(0))));
 
   for (int id = 1; id < 30; ++id) {
     video_receive_stream_->OnCompleteFrame(
@@ -1394,7 +1394,7 @@ TEST_P(VideoReceiveStream2Test, StreamShouldNotTimeoutWhileWaitingForFrame) {
             .AsLast()
             .Build());
     EXPECT_THAT(fake_renderer_.WaitForFrame(k30FpsDelay, /*advance_time=*/true),
-                RenderedFrameWith(RtpTimestamp(RtpTimestampForFrame(id))));
+                RenderedFrameWith(GetRtpTimestamp(RtpTimestampForFrame(id))));
   }
 
   // Simulate a pause in the stream, followed by a decodable frame that is ready
@@ -1412,7 +1412,7 @@ TEST_P(VideoReceiveStream2Test, StreamShouldNotTimeoutWhileWaitingForFrame) {
           .Build());
   EXPECT_THAT(fake_renderer_.WaitForFrame(TimeDelta::Millis(100),
                                           /*advance_time=*/true),
-              RenderedFrameWith(RtpTimestamp(late_decode_rtp)));
+              RenderedFrameWith(GetRtpTimestamp(late_decode_rtp)));
 
   video_receive_stream_->Stop();
 }
