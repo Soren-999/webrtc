@@ -220,7 +220,8 @@ Codecs CodecsFromConfigurations(
   for (const auto& config : configurations) {
     out.push_back(config.codec);
     if (type == MediaType::AUDIO) {
-      if (config.resiliency.red && shared_added.insert(kRedCodecName).second) {
+      if (config.resiliency.red &&
+          shared_added.insert(std::string(kRedCodecName)).second) {
         out.push_back(CreateAudioCodec({kRedCodecName, 48000, 2}));
       }
     } else {
