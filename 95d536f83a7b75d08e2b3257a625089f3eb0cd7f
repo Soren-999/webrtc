@@ -16,6 +16,47 @@
       "message": "Great!",
       "revId": "95d536f83a7b75d08e2b3257a625089f3eb0cd7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07841747_bd4284d6",
+        "filename": "api/peer_connection_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-25T07:15:46Z",
+      "side": 1,
+      "message": "Please add a sentence here and also in the header file video_jitter_timing_interface.h that explains what it is and what it is used for.",
+      "range": {
+        "startLine": 1464,
+        "startChar": 44,
+        "endLine": 1464,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8791b8c_b4942c4e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/peer_connection_interface.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // Factory for creating VideoJitterTiming instances, used to track and\n  // manage video frame timing for rendering.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95d536f83a7b75d08e2b3257a625089f3eb0cd7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
