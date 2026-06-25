@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5ad172_22b9fa0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-25T07:21:51Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "825049a3_9f535af7",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1f2dcbba_6959c140",
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06930307_39e7f7e9",
+        "filename": "api/sframe/sframe_decryptor_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-25T07:21:51Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "938f2dd4_f39c6cc3",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8aa1b0c9_20bef09d",
         "filename": "api/sframe/sframe_decryptor_interface.h",
         "patchSetId": 4
@@ -83,6 +119,24 @@
       "writtenOn": "2026-06-19T07:27:01Z",
       "side": 1,
       "message": "The firing limitation makes sense from a DDoS perspective, but it\u0027s not in the spec. Add a comment linking to the PR or bug that adds it.",
+      "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6886c13_6c30f8a6",
+        "filename": "api/sframe/sframe_decryptor_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-06-25T07:21:51Z",
+      "side": 1,
+      "message": "Linked https://github.com/w3c/webrtc-encoded-transform/issues/307 which seems to address exactly this.",
+      "parentUuid": "8aa1b0c9_20bef09d",
       "revId": "115e1e1a95fcfa4251510d6935f0bbdf8ee3985d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
