@@ -38,7 +38,9 @@ namespace webrtc {
 SrtpTransport::SrtpTransport(bool rtcp_mux_enabled,
                              const FieldTrialsView& field_trials)
     : RtpTransport(rtcp_mux_enabled, field_trials),
-      field_trials_(field_trials) {}
+      field_trials_(field_trials),
+      update_network_route_on_srtp_activation_(!field_trials.IsDisabled(
+          "WebRTC-UpdateNetworkRouteOnSrtpActivation")) {}
 
 bool SrtpTransport::SendRtpPacket(CopyOnWriteBuffer* packet,
                                   const AsyncSocketPacketOptions& options,
@@ -148,6 +150,7 @@ void SrtpTransport::OnNetworkRouteChanged(
     if (IsSrtpActive()) {
       GetSrtpOverhead(&srtp_overhead);
     }
+    srtp_overhead_ = srtp_overhead;
     network_route->packet_overhead += srtp_overhead;
   }
   SendNetworkRouteChanged(network_route);
@@ -368,6 +371,20 @@ void SrtpTransport::MaybeUpdateWritableState() {
   if (writable_ != writable) {
     writable_ = writable;
     SendWritableState(writable_);
+  }
+  MaybeUpdateNetworkRoute();
+}
+
+void SrtpTransport::MaybeUpdateNetworkRoute() {
+  if (!update_network_route_on_srtp_activation_ || !rtp_packet_transport()) {
+    return;
+  }
+  int srtp_overhead = 0;
+  if (IsSrtpActive()) {
+    GetSrtpOverhead(&srtp_overhead);
+  }
+  if (srtp_overhead != srtp_overhead_) {
+    OnNetworkRouteChanged(rtp_packet_transport()->network_route());
   }
 }
 

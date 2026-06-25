@@ -234,6 +234,7 @@ class RtpTransportControllerSend final
 
   const bool add_pacing_to_cwin_;
   const bool reset_bwe_on_adapter_id_change_;
+  const bool update_network_route_on_srtp_activation_;
 
   size_t transport_overhead_bytes_per_packet_ RTC_GUARDED_BY(worker_thread_);
   bool network_available_ RTC_GUARDED_BY(worker_thread_);
