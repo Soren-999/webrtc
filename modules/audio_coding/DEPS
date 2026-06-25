@@ -5,4 +5,5 @@ include_rules = [
   "+logging/rtc_event_log",
   "+audio_coding/neteq/neteq_unittest.pb.h",  # Different path.
   "+system_wrappers",
+  "+media",
 ]

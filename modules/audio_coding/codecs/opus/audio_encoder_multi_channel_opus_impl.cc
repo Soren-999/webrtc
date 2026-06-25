@@ -36,6 +36,7 @@
 #include "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
 #include "api/units/time_delta.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/opus/audio_coder_opus_common.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
@@ -72,7 +73,8 @@ int GetBitrateBps(const AudioEncoderMultiChannelOpusConfig& config) {
   return config.bitrate_bps;
 }
 int GetMaxPlaybackRate(const SdpAudioFormat& format) {
-  const auto param = GetFormatParameter<int>(format, "maxplaybackrate");
+  const auto param =
+      GetFormatParameter<int>(format, kCodecParamMaxPlaybackRate);
   if (param && *param >= 8000) {
     return std::min(*param, kDefaultMaxPlaybackRate);
   }
@@ -80,7 +82,7 @@ int GetMaxPlaybackRate(const SdpAudioFormat& format) {
 }
 
 int GetFrameSizeMs(const SdpAudioFormat& format) {
-  const auto ptime = GetFormatParameter<int>(format, "ptime");
+  const auto ptime = GetFormatParameter<int>(format, kCodecParamPTime);
   if (ptime.has_value()) {
     // Pick the next highest supported frame length from
     // kOpusSupportedFrameLengths.
@@ -254,7 +256,7 @@ bool AudioEncoderMultiChannelOpusImpl::RecreateEncoderInstance() {
 
 std::optional<AudioEncoderMultiChannelOpusConfig>
 AudioEncoderMultiChannelOpusImpl::SdpToConfig(const SdpAudioFormat& format) {
-  if (!absl::EqualsIgnoreCase(format.name, "multiopus") ||
+  if (!absl::EqualsIgnoreCase(format.name, kMultiOpusCodecName) ||
       format.clockrate_hz != 48000) {
     return std::nullopt;
   }
@@ -263,12 +265,13 @@ AudioEncoderMultiChannelOpusImpl::SdpToConfig(const SdpAudioFormat& format) {
   config.num_channels = format.num_channels;
   config.frame_size_ms = GetFrameSizeMs(format);
   config.max_playback_rate_hz = GetMaxPlaybackRate(format);
-  config.fec_enabled = (GetFormatParameter(format, "useinbandfec") == "1");
-  config.dtx_enabled = (GetFormatParameter(format, "usedtx") == "1");
-  config.cbr_enabled = (GetFormatParameter(format, "cbr") == "1");
-  config.bitrate_bps =
-      CalculateBitrate(config.max_playback_rate_hz, config.num_channels,
-                       GetFormatParameter(format, "maxaveragebitrate"));
+  config.fec_enabled =
+      (GetFormatParameter(format, kCodecParamUseInbandFec) == "1");
+  config.dtx_enabled = (GetFormatParameter(format, kCodecParamUseDtx) == "1");
+  config.cbr_enabled = (GetFormatParameter(format, kCodecParamCbr) == "1");
+  config.bitrate_bps = CalculateBitrate(
+      config.max_playback_rate_hz, config.num_channels,
+      GetFormatParameter(format, kCodecParamMaxAverageBitrate));
   config.application =
       config.num_channels == 1
           ? AudioEncoderMultiChannelOpusConfig::ApplicationMode::kVoip
@@ -279,20 +282,21 @@ AudioEncoderMultiChannelOpusImpl::SdpToConfig(const SdpAudioFormat& format) {
             std::end(kOpusSupportedFrameLengths),
             std::back_inserter(config.supported_frame_lengths_ms));
 
-  auto num_streams = GetFormatParameter<int>(format, "num_streams");
+  auto num_streams = GetFormatParameter<int>(format, kCodecParamNumStreams);
   if (!num_streams.has_value()) {
     return std::nullopt;
   }
   config.num_streams = *num_streams;
 
-  auto coupled_streams = GetFormatParameter<int>(format, "coupled_streams");
+  auto coupled_streams =
+      GetFormatParameter<int>(format, kCodecParamCoupledStreams);
   if (!coupled_streams.has_value()) {
     return std::nullopt;
   }
   config.coupled_streams = *coupled_streams;
 
-  auto channel_mapping =
-      GetFormatParameter<std::vector<unsigned char>>(format, "channel_mapping");
+  auto channel_mapping = GetFormatParameter<std::vector<unsigned char>>(
+      format, kCodecParamChannelMapping);
   if (!channel_mapping.has_value()) {
     return std::nullopt;
   }
@@ -313,6 +317,10 @@ AudioCodecInfo AudioEncoderMultiChannelOpusImpl::QueryAudioEncoder(
   info.allow_comfort_noise = false;
   info.supports_network_adaption = false;
   return info;
+}
+
+const char* AudioEncoderMultiChannelOpusImpl::GetPayloadName() {
+  return kMultiOpusCodecName;
 }
 
 size_t AudioEncoderMultiChannelOpusImpl::Num10msFramesPerPacket() const {

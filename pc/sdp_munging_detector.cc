@@ -146,12 +146,12 @@ SdpMungingType DetermineAudioSdpModification(
   bool created_multiopus =
       absl::c_find_if(last_created_media_description->codecs(),
                       [](const Codec codec) {
-                        return codec.name == "multiopus";
+                        return codec.name == kMultiOpusCodecName;
                       }) != last_created_media_description->codecs().end();
   bool set_multiopus =
       absl::c_find_if(media_description_to_set->codecs(),
                       [](const Codec codec) {
-                        return codec.name == "multiopus";
+                        return codec.name == kMultiOpusCodecName;
                       }) != media_description_to_set->codecs().end();
   if (!created_multiopus && set_multiopus) {
     RTC_LOG(LS_WARNING) << "SDP munging: multiopus enabled.";

@@ -20,6 +20,7 @@
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/opus/audio_decoder_multi_channel_opus_config.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/opus/audio_coder_opus_common.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
@@ -66,20 +67,21 @@ std::optional<AudioDecoderMultiChannelOpusConfig>
 AudioDecoderMultiChannelOpusImpl::SdpToConfig(const SdpAudioFormat& format) {
   AudioDecoderMultiChannelOpusConfig config;
   config.num_channels = format.num_channels;
-  auto num_streams = GetFormatParameter<int>(format, "num_streams");
+  auto num_streams = GetFormatParameter<int>(format, kCodecParamNumStreams);
   if (!num_streams.has_value()) {
     return std::nullopt;
   }
   config.num_streams = *num_streams;
 
-  auto coupled_streams = GetFormatParameter<int>(format, "coupled_streams");
+  auto coupled_streams =
+      GetFormatParameter<int>(format, kCodecParamCoupledStreams);
   if (!coupled_streams.has_value()) {
     return std::nullopt;
   }
   config.coupled_streams = *coupled_streams;
 
-  auto channel_mapping =
-      GetFormatParameter<std::vector<unsigned char>>(format, "channel_mapping");
+  auto channel_mapping = GetFormatParameter<std::vector<unsigned char>>(
+      format, kCodecParamChannelMapping);
   if (!channel_mapping.has_value()) {
     return std::nullopt;
   }
