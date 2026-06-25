@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f447d3d8_02fbe598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "Mention that in this CL you are adding support for the non-offset version only for audio sender frames.",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87435110_caefbed1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "Add Bug reference",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f13985f_7e29095c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "Some preliminary non-owner comments.",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d1afbb_6bfdb7c7",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "rephrase with something like (owners might require further changes): \n\n  // The full RTP timestamp may not always be known. An example are frames not associated\n  // with a sender or receiver, where the random offset for RTP timestamp is not known.\n  // Use GetRtpTimestampInfo instead, which makes it possible to make a distinction\n  // between these two cases.\n  // TODO(https://bugs.webrtc.org/526671875): Deprecate and remove this method.\n  // [[deprecated(\"Use GetRtpTimestampInfo instead\")]]\n  \n or an alternative message if you choose to return 0 when the full RTP timestamp is not known.",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118e866e_efeb9cad",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "// Returns RtpTimestampWithOffset if the full RTP timestamp is known,\n// or RtpTimestampWithoutOffset if the offset for the RTP timestamp is not known.",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648ebf84_e003bfa9",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "Move this change to the next CL which is the one that concerns outgoing audio frames.",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8366d5ce_88fd51d7",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "returning 0 here contradicts your comment for `GetTimestamp()`, but see my other comment (I recommend keeping this unmodified in this CL).",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529a6e82_11da13bc",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "In this CL, keep this member as originally defined, since you\u0027re not really using the new functionality in any way.\nThis change can be moved to the next CL, which adds CreateOutgoingAudioFrame.",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2621f35_0887b8b2",
+        "filename": "video/video_receive_stream2_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-25T17:28:49Z",
+      "side": 1,
+      "message": "Why this rename?",
+      "revId": "fd7940d96f54466a4d416a34f96d3a79890d8b8b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
