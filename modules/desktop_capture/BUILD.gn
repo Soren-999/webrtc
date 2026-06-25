@@ -49,46 +49,72 @@ rtc_library("primitives") {
 }
 
 if (rtc_include_tests) {
-  rtc_library("desktop_capture_modules_tests") {
+  rtc_library("screen_capturer_integration_test") {
     testonly = true
-
-    defines = []
-    sources = []
+    sources = [ "screen_capturer_integration_test.cc" ]
     deps = [
       ":desktop_capture",
+      ":desktop_capture_mock",
+      ":primitives",
+      ":screen_drawer",
+      "../../rtc_base:base64",
+      "../../rtc_base:checks",
+      "../../rtc_base:logging",
+      "../../test:test_support",
+    ]
+    if (is_win) {
+      deps += [ "../../rtc_base/win:windows_version" ]
+    }
+    if ((is_linux || is_chromeos) && rtc_use_pipewire) {
+      configs += [ "../portal:gio" ]
+    }
+    public_configs = [ ":x11_config" ]
+  }
+
+  rtc_library("screen_drawer_unittest") {
+    testonly = true
+    sources = [ "screen_drawer_unittest.cc" ]
+    deps = [
+      ":desktop_capture",
+      ":primitives",
+      ":screen_drawer",
       "../../api:function_view",
-      "../../api:scoped_refptr",
       "../../rtc_base:checks",
       "../../rtc_base:logging",
       "../../rtc_base:platform_thread",
       "../../rtc_base:random",
+      "../../rtc_base:threading",
       "../../rtc_base:timeutils",
+      "../../test:test_support",
     ]
-    if (rtc_desktop_capture_supported) {
-      deps += [
-        ":desktop_capture_mock",
-        ":primitives",
-        ":screen_drawer",
-        "../../rtc_base:base64",
-        "../../rtc_base:threading",
-        "../../test:test_support",
-      ]
-      sources += [
-        "screen_capturer_integration_test.cc",
-        "screen_drawer_unittest.cc",
-        "window_finder_unittest.cc",
-      ]
-
-      if ((is_linux || is_chromeos) && rtc_use_pipewire) {
-        configs += [ "../portal:gio" ]
-      }
-
-      public_configs = [ ":x11_config" ]
-
-      if (is_win) {
-        deps += [ "../../rtc_base/win:windows_version" ]
-      }
+    if (is_win) {
+      deps += [ "../../rtc_base/win:windows_version" ]
     }
+    if ((is_linux || is_chromeos) && rtc_use_pipewire) {
+      configs += [ "../portal:gio" ]
+    }
+    public_configs = [ ":x11_config" ]
+  }
+
+  rtc_library("window_finder_unittest") {
+    testonly = true
+    sources = [ "window_finder_unittest.cc" ]
+    deps = [
+      ":desktop_capture",
+      ":primitives",
+      ":screen_drawer",
+      "../../api:scoped_refptr",
+      "../../rtc_base:checks",
+      "../../rtc_base:logging",
+      "../../test:test_support",
+    ]
+    if (is_win) {
+      deps += [ "../../rtc_base/win:windows_version" ]
+    }
+    if ((is_linux || is_chromeos) && rtc_use_pipewire) {
+      configs += [ "../portal:gio" ]
+    }
+    public_configs = [ ":x11_config" ]
   }
 
   if ((is_linux || is_chromeos) && rtc_use_pipewire) {
@@ -359,101 +385,97 @@ if (rtc_include_tests) {
     }
   }
 
-  if (rtc_desktop_capture_supported) {
-    rtc_library("screen_capturer_helper_unittest") {
-      testonly = true
-      sources = [ "screen_capturer_helper_unittest.cc" ]
-      deps = [
-        ":desktop_capture",
-        ":primitives",
-        "../../test:test_support",
-      ]
-      if ((is_linux || is_chromeos) && rtc_use_pipewire) {
-        configs += [ "../portal:gio" ]
-      }
-    }
-
-    rtc_library("screen_capturer_unittest") {
-      testonly = true
-      sources = [ "screen_capturer_unittest.cc" ]
-      deps = [
-        ":desktop_capture",
-        ":desktop_capture_mock",
-        ":primitives",
-        "../../rtc_base:logging",
-        "../../test:test_support",
-      ]
-      if ((is_linux || is_chromeos) && rtc_use_pipewire) {
-        configs += [ "../portal:gio" ]
-      }
-    }
-
-    rtc_library("window_capturer_unittest") {
-      testonly = true
-      sources = [ "window_capturer_unittest.cc" ]
-      deps = [
-        ":desktop_capture",
-        ":desktop_capture_mock",
-        ":primitives",
-        "../../test:test_support",
-      ]
-      if ((is_linux || is_chromeos) && rtc_use_pipewire) {
-        configs += [ "../portal:gio" ]
-      }
-    }
-
-    if (is_mac) {
-      rtc_library("screen_capturer_mac_unittest") {
-        testonly = true
-        sources = [ "screen_capturer_mac_unittest.cc" ]
-        deps = [
-          ":desktop_capture",
-          ":desktop_capture_mock",
-          ":primitives",
-          "../../test:test_support",
-        ]
-      }
-    }
-
-    if (rtc_enable_win_wgc) {
-      rtc_library("wgc_capture_source_unittest") {
-        testonly = true
-        sources = [ "win/wgc_capture_source_unittest.cc" ]
-        deps = [
-          ":desktop_capture",
-          ":primitives",
-          ":test_window",
-          "../../rtc_base:checks",
-          "../../rtc_base:logging",
-          "../../rtc_base/win:scoped_com_initializer",
-          "../../test:test_support",
-        ]
-      }
-
-      rtc_library("wgc_capturer_win_unittest") {
-        testonly = true
-        sources = [ "win/wgc_capturer_win_unittest.cc" ]
-        deps = [
-          ":desktop_capture",
-          ":primitives",
-          ":test_window",
-          "../../api:make_ref_counted",
-          "../../rtc_base:logging",
-          "../../rtc_base:task_queue_for_test",
-          "../../rtc_base:threading",
-          "../../rtc_base:timeutils",
-          "../../rtc_base/win:scoped_com_initializer",
-          "../../rtc_base/win:windows_version",
-          "../../system_wrappers:metrics",
-          "../../test:test_support",
-        ]
-      }
+  rtc_library("screen_capturer_helper_unittest") {
+    testonly = true
+    sources = [ "screen_capturer_helper_unittest.cc" ]
+    deps = [
+      ":desktop_capture",
+      ":primitives",
+      "../../test:test_support",
+    ]
+    if ((is_linux || is_chromeos) && rtc_use_pipewire) {
+      configs += [ "../portal:gio" ]
     }
   }
 
-  rtc_library("desktop_capture_unittests") {
+  rtc_library("screen_capturer_unittest") {
     testonly = true
+    sources = [ "screen_capturer_unittest.cc" ]
+    deps = [
+      ":desktop_capture",
+      ":desktop_capture_mock",
+      ":primitives",
+      "../../rtc_base:logging",
+      "../../test:test_support",
+    ]
+    if ((is_linux || is_chromeos) && rtc_use_pipewire) {
+      configs += [ "../portal:gio" ]
+    }
+  }
 
+  rtc_library("window_capturer_unittest") {
+    testonly = true
+    sources = [ "window_capturer_unittest.cc" ]
+    deps = [
+      ":desktop_capture",
+      ":desktop_capture_mock",
+      ":primitives",
+      "../../test:test_support",
+    ]
+    if ((is_linux || is_chromeos) && rtc_use_pipewire) {
+      configs += [ "../portal:gio" ]
+    }
+  }
+
+  if (is_mac) {
+    rtc_library("screen_capturer_mac_unittest") {
+      testonly = true
+      sources = [ "screen_capturer_mac_unittest.cc" ]
+      deps = [
+        ":desktop_capture",
+        ":desktop_capture_mock",
+        ":primitives",
+        "../../test:test_support",
+      ]
+    }
+  }
+
+  if (rtc_enable_win_wgc) {
+    rtc_library("wgc_capture_source_unittest") {
+      testonly = true
+      sources = [ "win/wgc_capture_source_unittest.cc" ]
+      deps = [
+        ":desktop_capture",
+        ":primitives",
+        ":test_window",
+        "../../rtc_base:checks",
+        "../../rtc_base:logging",
+        "../../rtc_base/win:scoped_com_initializer",
+        "../../test:test_support",
+      ]
+    }
+
+    rtc_library("wgc_capturer_win_unittest") {
+      testonly = true
+      sources = [ "win/wgc_capturer_win_unittest.cc" ]
+      deps = [
+        ":desktop_capture",
+        ":primitives",
+        ":test_window",
+        "../../api:make_ref_counted",
+        "../../rtc_base:logging",
+        "../../rtc_base:task_queue_for_test",
+        "../../rtc_base:threading",
+        "../../rtc_base:timeutils",
+        "../../rtc_base/win:scoped_com_initializer",
+        "../../rtc_base/win:windows_version",
+        "../../system_wrappers:metrics",
+        "../../test:test_support",
+      ]
+    }
+  }
+
+  rtc_test("desktop_capture_unittests") {
     deps = [
       ":blank_detector_desktop_capturer_wrapper_unittest",
       ":cropped_desktop_frame_unittest",
@@ -483,8 +505,11 @@ if (rtc_include_tests) {
     if (rtc_desktop_capture_supported) {
       deps += [
         ":screen_capturer_helper_unittest",
+        ":screen_capturer_integration_test",
         ":screen_capturer_unittest",
+        ":screen_drawer_unittest",
         ":window_capturer_unittest",
+        ":window_finder_unittest",
       ]
       if (is_mac) {
         deps += [ ":screen_capturer_mac_unittest" ]
