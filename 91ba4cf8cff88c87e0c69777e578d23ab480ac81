@@ -3,6 +3,110 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a07abd20_dbc360ef",
+        "filename": "call/bitrate_allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-25T12:29:22Z",
+      "side": 1,
+      "message": "or last_target_bps_ \u003d\u003d 0 ?",
+      "range": {
+        "startLine": 552,
+        "startChar": 29,
+        "endLine": 552,
+        "endChar": 47
+      },
+      "revId": "91ba4cf8cff88c87e0c69777e578d23ab480ac81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf7cb2a_0a3cc7c1",
+        "filename": "call/bitrate_allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-06-25T12:29:22Z",
+      "side": 1,
+      "message": "Can the same code as line 504 and onwards be reused to avoid code duplication?",
+      "range": {
+        "startLine": 560,
+        "startChar": 22,
+        "endLine": 560,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7b07f5b_ac73c470",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/bitrate_allocator.cc",
+              "range": {
+                "startLine": 506,
+                "startChar": 0,
+                "endLine": 547,
+                "endChar": 0
+              },
+              "replacement": "  ApplyBitrateAllocation(allocation, msg.cwnd_reduce_ratio);\n"
+            },
+            {
+              "path": "call/bitrate_allocator.cc",
+              "range": {
+                "startLine": 560,
+                "startChar": 0,
+                "endLine": 574,
+                "endChar": 0
+              },
+              "replacement": "    ApplyBitrateAllocation(allocation, /*cwnd_reduce_ratio\u003d*/0.0);\n"
+            },
+            {
+              "path": "call/bitrate_allocator.cc",
+              "range": {
+                "startLine": 598,
+                "startChar": 0,
+                "endLine": 612,
+                "endChar": 0
+              },
+              "replacement": "    ApplyBitrateAllocation(allocation, /*cwnd_reduce_ratio\u003d*/0.0);\n"
+            },
+            {
+              "path": "call/bitrate_allocator.cc",
+              "range": {
+                "startLine": 674,
+                "startChar": 0,
+                "endLine": 691,
+                "endChar": 0
+              },
+              "replacement": "    ApplyBitrateAllocation(allocation, /*cwnd_reduce_ratio\u003d*/0.0);\n"
+            },
+            {
+              "path": "call/bitrate_allocator.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "void BitrateAllocator::ApplyBitrateAllocation(\n    const std::map\u003cBitrateAllocatorObserver*, int\u003e\u0026 allocation,\n    double cwnd_reduce_ratio) {\n  for (auto\u0026 track : allocatable_tracks_) {\n    uint32_t allocated_bitrate \u003d allocation.at(track.observer);\n    BitrateAllocationUpdate update;\n    update.target_bitrate \u003d DataRate::BitsPerSec(allocated_bitrate);\n    update.packet_loss_ratio \u003d last_fraction_loss_ / 256.0;\n    update.round_trip_time \u003d TimeDelta::Millis(last_rtt_);\n    update.bwe_period \u003d TimeDelta::Millis(last_bwe_period_ms_);\n    update.cwnd_reduce_ratio \u003d cwnd_reduce_ratio;\n    update.packet_overhead \u003d transport_overhead_;\n    uint32_t protection_bitrate \u003d track.observer-\u003eOnBitrateUpdated(update);\n\n    if (allocated_bitrate \u003d\u003d 0 \u0026\u0026 track.allocated_bitrate_bps \u003e 0) {\n      if (last_target_bps_ \u003e 0) {\n        ++num_pause_events_;\n      }\n      // The protection bitrate is an estimate based on the ratio between media\n      // and protection used before this observer was muted.\n      uint32_t predicted_protection_bps \u003d\n          (1.0 - track.media_ratio) * track.config.min_bitrate_bps;\n      RTC_LOG(LS_INFO) \u003c\u003c \"Pausing observer \" \u003c\u003c track.observer\n                       \u003c\u003c \" with configured min bitrate \"\n                       \u003c\u003c track.config.min_bitrate_bps\n                       \u003c\u003c \" and current estimate of \" \u003c\u003c last_target_bps_\n                       \u003c\u003c \" and protection bitrate \"\n                       \u003c\u003c predicted_protection_bps;\n    } else if (allocated_bitrate \u003e 0 \u0026\u0026 track.allocated_bitrate_bps \u003d\u003d 0) {\n      if (last_target_bps_ \u003e 0) {\n        ++num_pause_events_;\n      }\n      RTC_LOG(LS_INFO) \u003c\u003c \"Resuming observer \" \u003c\u003c track.observer\n                       \u003c\u003c \", configured min bitrate \"\n                       \u003c\u003c track.config.min_bitrate_bps\n                       \u003c\u003c \", current allocation \" \u003c\u003c allocated_bitrate\n                       \u003c\u003c \" and protection bitrate \" \u003c\u003c protection_bitrate;\n    }\n\n    // Only update the media ratio if the observer got an allocation.\n    if (allocated_bitrate \u003e 0) {\n      track.media_ratio \u003d MediaRatio(allocated_bitrate, protection_bitrate);\n    }\n    track.allocated_bitrate_bps \u003d allocated_bitrate;\n    track.last_used_bitrate \u003d track.observer-\u003eGetUsedRate();\n  }\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "91ba4cf8cff88c87e0c69777e578d23ab480ac81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9db8774_e79158f6",
         "filename": "call/rtp_transport_controller_send.cc",
         "patchSetId": 1
