@@ -73,6 +73,7 @@
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/create_video_rtp_depacketizer.h"
+#include "modules/rtp_rtcp/source/rtcp_packet/fir.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
 #include "modules/rtp_rtcp/source/rtcp_sender.h"
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
@@ -90,7 +91,9 @@
 #include "modules/video_coding/svc/create_scalability_structure.h"
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "modules/video_coding/svc/scalable_video_controller.h"
+#include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/event.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/network_route.h"
@@ -166,6 +169,11 @@ class VideoSendStreamTest : public test::CallTest {
     RegisterRtpExtension(RtpExtension(RtpExtension::kTransportSequenceNumberUri,
                                       kTransportSequenceNumberExtensionId));
   }
+
+  const Environment& GetEnv() const { return env(); }
+  TaskQueueBase* GetTaskQueue() { return task_queue(); }
+  Call* GetSenderCall() { return sender_call_.get(); }
+  Thread* GetNetworkThread() const { return network_thread(); }
 
  protected:
   void TestNackRetransmission(uint32_t media_ssrc,
@@ -4160,6 +4168,218 @@ TEST_F(VideoSendStreamTest, TestTemporalLayersVp9) {
   TestTemporalLayers(&encoder_factory, "VP9",
                      /*num_temporal_layers=*/{2},
                      /*scalability_mode=*/{});
+}
+
+TEST_F(VideoSendStreamTest, PerSsrcKeyframeRequestRealtime) {
+  class PerSsrcKeyframeRequestTest : public test::SendTest,
+                                     public test::FakeEncoder {
+   public:
+    explicit PerSsrcKeyframeRequestTest(VideoSendStreamTest* test)
+        : SendTest(test::VideoTestConstants::kDefaultTimeout),
+          FakeEncoder(test->GetEnv()),
+          test_(test),
+          encoder_factory_(this) {}
+
+   private:
+    enum class State {
+      kWaitInitialKeyframe,
+      kWaitDeltaFrames,
+      kWaitPerSsrcKeyframe
+    };
+
+    size_t GetNumVideoStreams() const override { return 2; }
+
+    VideoEncoder::EncoderInfo GetEncoderInfo() const override {
+      VideoEncoder::EncoderInfo info = FakeEncoder::GetEncoderInfo();
+      info.supports_simulcast = true;
+      return info;
+    }
+
+    void ModifyVideoConfigs(
+        VideoSendStream::Config* send_config,
+        std::vector<VideoReceiveStreamInterface::Config>* receive_configs,
+        VideoEncoderConfig* encoder_config) override {
+      send_config->encoder_settings.encoder_factory = &encoder_factory_;
+      // Enable 2 streams
+      encoder_config->number_of_streams = 2;
+      encoder_config->simulcast_layers.clear();
+      encoder_config->simulcast_layers.push_back(VideoStream());
+      encoder_config->simulcast_layers.back().active = true;
+      encoder_config->simulcast_layers.back().width = 320;
+      encoder_config->simulcast_layers.back().height = 180;
+      encoder_config->simulcast_layers.push_back(VideoStream());
+      encoder_config->simulcast_layers.back().active = true;
+      encoder_config->simulcast_layers.back().width = 640;
+      encoder_config->simulcast_layers.back().height = 360;
+    }
+
+    int32_t Encode(const VideoFrame& input_image,
+                   const std::vector<VideoFrameType>* frame_types) override {
+      MutexLock lock(&test_mutex_);
+      if (frame_types) {
+        if (state_ == State::kWaitInitialKeyframe) {
+          bool all_keys = true;
+          for (auto type : *frame_types) {
+            if (type != VideoFrameType::kVideoFrameKey) {
+              all_keys = false;
+            }
+          }
+          if (all_keys && frame_types->size() == 2) {
+            state_ = State::kWaitDeltaFrames;
+          }
+        } else if (state_ == State::kWaitDeltaFrames) {
+          bool all_deltas = true;
+          for (auto type : *frame_types) {
+            if (type != VideoFrameType::kVideoFrameDelta) {
+              all_deltas = false;
+            }
+          }
+          if (all_deltas && frame_types->size() == 2) {
+            state_ = State::kWaitPerSsrcKeyframe;
+            InjectFir(test::VideoTestConstants::kVideoSendSsrcs[1]);
+          }
+        } else if (state_ == State::kWaitPerSsrcKeyframe) {
+          if (frame_types->size() == 2 &&
+              frame_types->at(0) == VideoFrameType::kVideoFrameDelta &&
+              frame_types->at(1) == VideoFrameType::kVideoFrameKey) {
+            observation_complete_.Set();
+          }
+        }
+      }
+      return FakeEncoder::Encode(input_image, frame_types);
+    }
+
+    void PerformTest() override {
+      EXPECT_TRUE(Wait()) << "Timed out waiting for per-SSRC keyframe request.";
+    }
+
+    void InjectFir(uint32_t target_ssrc) {
+      rtcp::Fir fir;
+      fir.SetSenderSsrc(test::VideoTestConstants::kReceiverLocalVideoSsrc);
+      fir.AddRequestTo(target_ssrc, 1);
+      Buffer packet = fir.Build();
+      CopyOnWriteBuffer buffer(packet.data(), packet.size());
+
+      SendTask(test_->GetNetworkThread(), [this, buffer] {
+        test_->GetSenderCall()->Receiver()->DeliverRtcpPacket(buffer);
+      });
+    }
+
+    VideoSendStreamTest* const test_;
+    test::VideoEncoderProxyFactory encoder_factory_;
+    Mutex test_mutex_;
+    State state_ RTC_GUARDED_BY(test_mutex_) = State::kWaitInitialKeyframe;
+  };
+
+  field_trials().Set("WebRTC-Video-PerSsrcKeyframes", "Enabled");
+  PerSsrcKeyframeRequestTest test(this);
+  RunBaseTest(&test);
+}
+
+TEST_F(VideoSendStreamTest, PerSsrcKeyframeRequestRealtimeDisabled) {
+  class PerSsrcKeyframeRequestTestDisabled : public test::SendTest,
+                                             public test::FakeEncoder {
+   public:
+    explicit PerSsrcKeyframeRequestTestDisabled(VideoSendStreamTest* test)
+        : SendTest(test::VideoTestConstants::kDefaultTimeout),
+          FakeEncoder(test->GetEnv()),
+          test_(test),
+          encoder_factory_(this) {}
+
+   private:
+    enum class State {
+      kWaitInitialKeyframe,
+      kWaitDeltaFrames,
+      kWaitKeyframeRequest
+    };
+
+    size_t GetNumVideoStreams() const override { return 2; }
+
+    VideoEncoder::EncoderInfo GetEncoderInfo() const override {
+      VideoEncoder::EncoderInfo info = FakeEncoder::GetEncoderInfo();
+      info.supports_simulcast = true;
+      return info;
+    }
+
+    void ModifyVideoConfigs(
+        VideoSendStream::Config* send_config,
+        std::vector<VideoReceiveStreamInterface::Config>* receive_configs,
+        VideoEncoderConfig* encoder_config) override {
+      send_config->encoder_settings.encoder_factory = &encoder_factory_;
+      // Enable 2 streams
+      encoder_config->number_of_streams = 2;
+      encoder_config->simulcast_layers.clear();
+      encoder_config->simulcast_layers.push_back(VideoStream());
+      encoder_config->simulcast_layers.back().active = true;
+      encoder_config->simulcast_layers.back().width = 320;
+      encoder_config->simulcast_layers.back().height = 180;
+      encoder_config->simulcast_layers.push_back(VideoStream());
+      encoder_config->simulcast_layers.back().active = true;
+      encoder_config->simulcast_layers.back().width = 640;
+      encoder_config->simulcast_layers.back().height = 360;
+    }
+
+    int32_t Encode(const VideoFrame& input_image,
+                   const std::vector<VideoFrameType>* frame_types) override {
+      MutexLock lock(&test_mutex_);
+      if (frame_types) {
+        if (state_ == State::kWaitInitialKeyframe) {
+          bool all_keys = true;
+          for (auto type : *frame_types) {
+            if (type != VideoFrameType::kVideoFrameKey) {
+              all_keys = false;
+            }
+          }
+          if (all_keys && frame_types->size() == 2) {
+            state_ = State::kWaitDeltaFrames;
+          }
+        } else if (state_ == State::kWaitDeltaFrames) {
+          bool all_deltas = true;
+          for (auto type : *frame_types) {
+            if (type != VideoFrameType::kVideoFrameDelta) {
+              all_deltas = false;
+            }
+          }
+          if (all_deltas && frame_types->size() == 2) {
+            state_ = State::kWaitKeyframeRequest;
+            InjectFir(test::VideoTestConstants::kVideoSendSsrcs[1]);
+          }
+        } else if (state_ == State::kWaitKeyframeRequest) {
+          if (frame_types->size() == 2 &&
+              frame_types->at(0) == VideoFrameType::kVideoFrameKey &&
+              frame_types->at(1) == VideoFrameType::kVideoFrameKey) {
+            observation_complete_.Set();
+          }
+        }
+      }
+      return FakeEncoder::Encode(input_image, frame_types);
+    }
+
+    void PerformTest() override {
+      EXPECT_TRUE(Wait()) << "Timed out waiting for fallback keyframe request.";
+    }
+
+    void InjectFir(uint32_t target_ssrc) {
+      rtcp::Fir fir;
+      fir.SetSenderSsrc(test::VideoTestConstants::kReceiverLocalVideoSsrc);
+      fir.AddRequestTo(target_ssrc, 1);
+      Buffer packet = fir.Build();
+      CopyOnWriteBuffer buffer(packet.data(), packet.size());
+
+      SendTask(test_->GetNetworkThread(), [this, buffer] {
+        test_->GetSenderCall()->Receiver()->DeliverRtcpPacket(buffer);
+      });
+    }
+
+    VideoSendStreamTest* const test_;
+    test::VideoEncoderProxyFactory encoder_factory_;
+    Mutex test_mutex_;
+    State state_ RTC_GUARDED_BY(test_mutex_) = State::kWaitInitialKeyframe;
+  };
+
+  field_trials().Set("WebRTC-Video-PerSsrcKeyframes", "Disabled");
+  PerSsrcKeyframeRequestTestDisabled test(this);
+  RunBaseTest(&test);
 }
 
 }  // namespace
