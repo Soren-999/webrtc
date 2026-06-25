@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc504df_12fb2512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-06-25T07:48:14Z",
+      "side": 1,
+      "message": "nits",
+      "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07b63b1_9179600f",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-06-25T07:48:14Z",
+      "side": 1,
+      "message": "Add reference?",
+      "range": {
+        "startLine": 9,
+        "startChar": 74,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081c7637_1004957c",
+        "filename": "g3doc/todo/sdp-munging.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-06-25T07:48:14Z",
+      "side": 1,
+      "message": "Can you point at the relevant UMAs as well?",
+      "range": {
+        "startLine": 43,
+        "startChar": 57,
+        "endLine": 43,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a0ddec0f_638f5818",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/todo/sdp-munging.md",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "1. **Block unused/rare munges:** Munges with low usage\n   (\\\u003c0.01% in UMA) or clear security risks are blocked first.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6be50c21794c911d6aba1d7c710b56d0d803fc9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
