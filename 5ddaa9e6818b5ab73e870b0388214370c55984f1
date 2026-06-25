@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e34d28_2549aa4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-25T13:38:46Z",
+      "side": 1,
+      "message": "Since you mentioned that doing things the currently-recommended way is more important than per-file consistently.... here\u0027s a CL for you.",
+      "revId": "5ddaa9e6818b5ab73e870b0388214370c55984f1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
