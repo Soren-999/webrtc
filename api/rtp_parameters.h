@@ -23,6 +23,7 @@
 #include <stdint.h>
 
 #include <cstddef>
+#include <functional>
 #include <map>
 #include <optional>
 #include <string>
@@ -47,7 +48,7 @@ namespace webrtc {
 
 class StringBuilder;
 
-using CodecParameterMap = std::map<std::string, std::string>;
+using CodecParameterMap = std::map<std::string, std::string, std::less<>>;
 
 enum class FecMechanism {
   RED,
@@ -207,7 +208,7 @@ struct RTC_EXPORT RtpCodec {
   //
   // Corresponds to "a=fmtp" parameters in SDP. The keys are lowercase strings.
   // Boolean values are represented by the string "1".
-  std::map<std::string, std::string> parameters;
+  CodecParameterMap parameters;
 
   bool operator==(const RtpCodec& o) const {
     return name == o.name && kind == o.kind && clock_rate == o.clock_rate &&
