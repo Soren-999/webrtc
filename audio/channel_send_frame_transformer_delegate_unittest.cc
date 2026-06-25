@@ -15,6 +15,7 @@
 #include <optional>
 #include <span>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #include "absl/memory/memory.h"
@@ -50,7 +51,7 @@ class MockChannelSend {
               SendFrame,
               (AudioFrameType frameType,
                uint8_t payloadType,
-               uint32_t rtp_timestamp,
+               RtpTimestampInfo rtp_timestamp,
                std::span<const uint8_t> payload,
                int64_t absolute_capture_timestamp_ms,
                std::span<const uint32_t> csrcs,
@@ -58,7 +59,8 @@ class MockChannelSend {
 
   ChannelSendFrameTransformerDelegate::SendFrameCallback callback() {
     return [this](AudioFrameType frameType, uint8_t payloadType,
-                  uint32_t rtp_timestamp, std::span<const uint8_t> payload,
+                  RtpTimestampInfo rtp_timestamp,
+                  std::span<const uint8_t> payload,
                   int64_t absolute_capture_timestamp_ms,
                   std::span<const uint32_t> csrcs,
                   std::optional<uint8_t> audio_level_dbov) {
@@ -185,8 +187,9 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   const uint8_t audio_level_dbov = 17;
   EXPECT_CALL(mock_channel, SendFrame).Times(0);
   EXPECT_CALL(mock_channel,
-              SendFrame(_, 0, 0, ElementsAreArray(mock_data), _,
-                        ElementsAreArray(csrcs), Optional(audio_level_dbov)));
+              SendFrame(_, 0, RtpTimestampInfo(RtpTimestampWithOffset{0u}),
+                        ElementsAreArray(mock_data), _, ElementsAreArray(csrcs),
+                        Optional(audio_level_dbov)));
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&](std::unique_ptr<TransformableFrameInterface> /* frame */) {
@@ -300,7 +303,7 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   std::unique_ptr<TransformableAudioFrameInterface> cloned_frame =
       CloneSenderAudioFrame(frame.get());
 
-  EXPECT_EQ(cloned_frame->GetTimestamp(), frame->GetTimestamp());
+  EXPECT_EQ(cloned_frame->GetRtpTimestampInfo(), frame->GetRtpTimestampInfo());
   EXPECT_EQ(cloned_frame->GetSsrc(), frame->GetSsrc());
   EXPECT_EQ(cloned_frame->Type(), frame->Type());
   EXPECT_EQ(cloned_frame->GetPayloadType(), frame->GetPayloadType());
@@ -317,7 +320,7 @@ TEST(ChannelSendFrameTransformerDelegateTest, CloningReceiverFrameWithCsrcs) {
   std::unique_ptr<TransformableAudioFrameInterface> cloned_frame =
       CloneSenderAudioFrame(frame.get());
 
-  EXPECT_EQ(cloned_frame->GetTimestamp(), frame->GetTimestamp());
+  EXPECT_EQ(cloned_frame->GetRtpTimestampInfo(), frame->GetRtpTimestampInfo());
   EXPECT_EQ(cloned_frame->GetSsrc(), frame->GetSsrc());
   EXPECT_EQ(cloned_frame->Type(), frame->Type());
   EXPECT_EQ(cloned_frame->GetPayloadType(), frame->GetPayloadType());
@@ -362,6 +365,23 @@ TEST(ChannelSendFrameTransformerDelegateTest, SetAudioLevelIsClamped) {
   EXPECT_TRUE(frame->CanSetAudioLevel());
   frame->SetAudioLevel(128u);
   EXPECT_EQ(frame->AudioLevel(), 127u);
+}
+
+TEST(ChannelSendFrameTransformerDelegateTest, GetAndSetRtpTimestampInfo) {
+  std::unique_ptr<TransformableAudioFrameInterface> audio_frame = CreateFrame();
+  ASSERT_TRUE(audio_frame);
+
+  // Test the setter first
+  uint32_t new_timestamp = 789012u;
+  audio_frame->SetRTPTimestamp(new_timestamp);
+
+  // Test the getter after
+  EXPECT_EQ(audio_frame->GetTimestamp(), new_timestamp);
+  EXPECT_TRUE(std::holds_alternative<RtpTimestampWithOffset>(
+      audio_frame->GetRtpTimestampInfo()));
+  EXPECT_EQ(
+      std::get<RtpTimestampWithOffset>(audio_frame->GetRtpTimestampInfo()),
+      new_timestamp);
 }
 
 }  // namespace
