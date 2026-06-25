@@ -30,9 +30,10 @@ TEST(JavaTypesTest, TestJavaToNativeStringMap) {
   ScopedJavaLocalRef<jobject> j_map =
       jni::Java_JavaTypesTestHelper_createTestStringMap(env);
 
-  std::map<std::string, std::string> output = JavaToNativeStringMap(env, j_map);
+  std::map<std::string, std::string, std::less<>> output =
+      JavaToNativeStringMap(env, j_map);
 
-  std::map<std::string, std::string> expected{
+  std::map<std::string, std::string, std::less<>> expected{
       {"one", "1"},
       {"two", "2"},
       {"three", "3"},
