@@ -16,18 +16,28 @@
 #include "media/base/media_constants.h"
 #include "rtc_base/checks.h"
 
-const NSString *const kRTCRtxCodecName = @(webrtc::kRtxCodecName);
-const NSString *const kRTCRedCodecName = @(webrtc::kRedCodecName);
-const NSString *const kRTCUlpfecCodecName = @(webrtc::kUlpfecCodecName);
-const NSString *const kRTCFlexfecCodecName = @(webrtc::kFlexfecCodecName);
-const NSString *const kRTCOpusCodecName = @(webrtc::kOpusCodecName);
-const NSString *const kRTCL16CodecName = @(webrtc::kL16CodecName);
-const NSString *const kRTCG722CodecName = @(webrtc::kG722CodecName);
-const NSString *const kRTCPcmuCodecName = @(webrtc::kPcmuCodecName);
-const NSString *const kRTCPcmaCodecName = @(webrtc::kPcmaCodecName);
-const NSString *const kRTCDtmfCodecName = @(webrtc::kDtmfCodecName);
+const NSString *const kRTCRtxCodecName =
+    [NSString stringForAbslStringView:webrtc::kRtxCodecName];
+const NSString *const kRTCRedCodecName =
+    [NSString stringForAbslStringView:webrtc::kRedCodecName];
+const NSString *const kRTCUlpfecCodecName =
+    [NSString stringForAbslStringView:webrtc::kUlpfecCodecName];
+const NSString *const kRTCFlexfecCodecName =
+    [NSString stringForAbslStringView:webrtc::kFlexfecCodecName];
+const NSString *const kRTCOpusCodecName =
+    [NSString stringForAbslStringView:webrtc::kOpusCodecName];
+const NSString *const kRTCL16CodecName =
+    [NSString stringForAbslStringView:webrtc::kL16CodecName];
+const NSString *const kRTCG722CodecName =
+    [NSString stringForAbslStringView:webrtc::kG722CodecName];
+const NSString *const kRTCPcmuCodecName =
+    [NSString stringForAbslStringView:webrtc::kPcmuCodecName];
+const NSString *const kRTCPcmaCodecName =
+    [NSString stringForAbslStringView:webrtc::kPcmaCodecName];
+const NSString *const kRTCDtmfCodecName =
+    [NSString stringForAbslStringView:webrtc::kDtmfCodecName];
 const NSString *const kRTCComfortNoiseCodecName =
-    @(webrtc::kComfortNoiseCodecName);
+    [NSString stringForAbslStringView:webrtc::kComfortNoiseCodecName];
 const NSString *const kRTCVp8CodecName = @(webrtc::kVp8CodecName);
 const NSString *const kRTCVp9CodecName = @(webrtc::kVp9CodecName);
 const NSString *const kRTCH264CodecName = @(webrtc::kH264CodecName);

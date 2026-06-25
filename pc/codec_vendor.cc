@@ -527,7 +527,7 @@ RTCError MergeCodecsLegacy(const CodecList& reference_codecs,
         }
         sb << matching_codec->id;
       }
-      red_codec.params[kCodecParamNotInNameValueFormat] = sb.Release();
+      red_codec.SetParam(kCodecParamNotInNameValueFormat, sb.Release());
       RTCErrorOr<PayloadType> suggestion = pt_suggester.SuggestPayloadType(
           mid, red_codec, pick_from_top_of_range);
       if (!suggestion.ok()) {
@@ -693,8 +693,8 @@ void NegotiateVideoCodecLevelsForOffer(
 
           if (it != supported_h265_profiles.end() &&
               filtered_ptl->level != it->second) {
-            filtered_codec.params[kH265FmtpLevelId] =
-                H265LevelToString(it->second);
+            filtered_codec.SetParam(kH265FmtpLevelId,
+                                    H265LevelToString(it->second));
           }
         }
       }
