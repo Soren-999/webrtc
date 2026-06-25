@@ -13,6 +13,7 @@
 
 #include <stddef.h>
 
+#include "absl/strings/string_view.h"
 #include "rtc_base/system/rtc_export.h"
 
 // This file contains constants related to media.
@@ -45,6 +46,7 @@ extern const char kCodecParamAssociatedCodecName[];
 extern const char kCodecParamNotInNameValueFormat[];
 
 extern const char kOpusCodecName[];
+inline constexpr absl::string_view kMultiOpusCodecName = "multiopus";
 extern const char kL16CodecName[];
 extern const char kG722CodecName[];
 extern const char kPcmuCodecName[];
@@ -64,6 +66,11 @@ extern const char kCodecParamUseDtx[];
 extern const char kCodecParamCbr[];
 extern const char kCodecParamMaxAverageBitrate[];
 extern const char kCodecParamMaxPlaybackRate[];
+inline constexpr absl::string_view kCodecParamChannelMapping =
+    "channel_mapping";
+inline constexpr absl::string_view kCodecParamNumStreams = "num_streams";
+inline constexpr absl::string_view kCodecParamCoupledStreams =
+    "coupled_streams";
 extern const char kCodecParamPerLayerPictureLossIndication[];
 
 extern const char kParamValueTrue[];

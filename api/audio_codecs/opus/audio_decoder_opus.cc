@@ -22,6 +22,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/opus/audio_decoder_opus.h"
 #include "rtc_base/checks.h"
 
@@ -37,7 +38,7 @@ int GetDefaultNumChannels(const FieldTrialsView& field_trials) {
 
 std::optional<AudioDecoderOpus::Config> AudioDecoderOpus::SdpToConfig(
     const SdpAudioFormat& format) {
-  if (!absl::EqualsIgnoreCase(format.name, "opus") ||
+  if (!absl::EqualsIgnoreCase(format.name, kOpusCodecName) ||
       format.clockrate_hz != 48000 || format.num_channels != 2) {
     return std::nullopt;
   }
@@ -46,7 +47,7 @@ std::optional<AudioDecoderOpus::Config> AudioDecoderOpus::SdpToConfig(
 
   // Parse the "stereo" codec parameter. If set, it overrides the default number
   // of channels.
-  const auto stereo_param = format.parameters.find("stereo");
+  const auto stereo_param = format.parameters.find(kCodecParamStereo);
   if (stereo_param != format.parameters.end()) {
     if (stereo_param->second == "0") {
       config.num_channels = 1;
@@ -71,7 +72,10 @@ void AudioDecoderOpus::AppendSupportedDecoders(
   opus_info.allow_comfort_noise = false;
   opus_info.supports_network_adaption = true;
   SdpAudioFormat opus_format(
-      {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}});
+      {kOpusCodecName,
+       48000,
+       2,
+       {{kCodecParamMinPTime, "10"}, {kCodecParamUseInbandFec, "1"}}});
   specs->push_back({.format = std::move(opus_format), .info = opus_info});
 }
 
