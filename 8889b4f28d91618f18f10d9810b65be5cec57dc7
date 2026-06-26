@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c17b882d_e27d7190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-26T09:11:38Z",
+      "side": 1,
+      "message": "I\u0027m not really worried about anyone having adopted the adopted the `x-google-per-layer-pli` flag - it\u0027s people having deployed SFUs that treat all simulcast layers as \"one stream\" and just issue one keyframe request when they in fact expect it on all layers. This has been the libwebrtc way for many many years and I\u0027m afraid people have built dependencies on that expectation.\n\nBut sure, perhaps a PSA and careful rollout is enough.",
+      "parentUuid": "ce4700fa_979a0fb0",
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a5c18e_7349d9e8",
         "filename": "media/engine/simulcast_encoder_adapter.cc",
         "patchSetId": 6
