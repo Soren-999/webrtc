@@ -14,6 +14,9 @@ specific_include_rules = {
   "multiplex_encoder_adapter\\.cc": [
     "+media/base",
   ],
+  "default_video_jitter_timing\\.(h|cc)": [
+    "+video/timing/timestamp_extrapolator.h",
+  ],
   "av1_qp_parser\\.cc": [
     "+third_party/libgav1",
   ],

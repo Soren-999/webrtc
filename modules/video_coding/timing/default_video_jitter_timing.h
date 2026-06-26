@@ -21,8 +21,8 @@
 #include "api/video/timing/video_jitter_timing_interface.h"
 #include "modules/video_coding/timing/inter_frame_delay_variation_calculator.h"
 #include "modules/video_coding/timing/jitter_estimator.h"
-#include "modules/video_coding/timing/timestamp_extrapolator.h"
 #include "system_wrappers/include/clock.h"
+#include "video/timing/timestamp_extrapolator.h"
 
 namespace webrtc {
 
