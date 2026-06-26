@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa2cc601_e30c23b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-06-26T09:19:42Z",
+      "side": 1,
+      "message": "I understand the risks. However, this is a standard feature and it would be good to enable it by default. PSA will follow after team/dogfood.",
+      "parentUuid": "c17b882d_e27d7190",
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a5c18e_7349d9e8",
         "filename": "media/engine/simulcast_encoder_adapter.cc",
         "patchSetId": 6
@@ -67,6 +85,30 @@
       "writtenOn": "2026-06-26T08:57:27Z",
       "side": 1,
       "message": "This does not appear to be true, since `SupportsPerLayerPictureLossIndication()` wasn\u0027t updated. You have a separate check when creating the encoder feedback object only.",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 73
+      },
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3568ec8_e44bd1da",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-06-26T09:19:42Z",
+      "side": 1,
+      "message": "in SEA per_layer_pli_ is only enabled based on SupportsPerLayerPictureLossIndication() in L332, not on WebRTC-Video-PerSsrcKeyframes",
+      "parentUuid": "b9a5c18e_7349d9e8",
       "range": {
         "startLine": 440,
         "startChar": 0,
