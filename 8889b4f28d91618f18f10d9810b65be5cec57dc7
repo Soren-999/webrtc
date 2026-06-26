@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93504678_28087ecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-26T08:57:27Z",
+      "side": 1,
+      "message": "In theory I think this is good, however...\n\nShould this really be a field trial? I have memories of us trying this in the past and ending up with problems due to backends assuming clients will issue keyframes on all simulcast layers. With a field trial we force this behavior on everyone. Perhaps we can experiment for our own purposes with the experiment SDP flag instead, and if that turns out successfully we discuss a wider rollout (either as new defaults or by creating a proper standard for negotiating this behavior). At the lest I think this would warrant a PSA to the wider community.",
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a5c18e_7349d9e8",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-26T08:57:27Z",
+      "side": 1,
+      "message": "This does not appear to be true, since `SupportsPerLayerPictureLossIndication()` wasn\u0027t updated. You have a separate check when creating the encoder feedback object only.",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 73
+      },
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3989a6_2eb74298",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2258,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-26T08:57:27Z",
+      "side": 1,
+      "message": "This part should be fine to land regardless of the issue above, right? Could land this as a separate CL.",
+      "range": {
+        "startLine": 2256,
+        "startChar": 0,
+        "endLine": 2258,
+        "endChar": 7
+      },
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
