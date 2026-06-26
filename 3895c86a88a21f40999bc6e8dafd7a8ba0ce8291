@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71128259_dcccc259",
+        "filename": "modules/video_coding/timing/default_video_jitter_timing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-06-26T10:20:13Z",
+      "side": 1,
+      "message": "This is good in this change, but let\u0027s follow up with a change that removes the field trial completely? AFAIK, it was never used. It was just checked in as a kill switch.",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "3895c86a88a21f40999bc6e8dafd7a8ba0ce8291",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
