@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dded116_1e462df8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-26T09:01:24Z",
+      "side": 1,
+      "message": "You can just refer to this as b/523234169",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "e76f2fcb4d752a3b7aacb6d6e78fab79309d6a66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daa6d0f_a47d74fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-06-26T09:01:24Z",
+      "side": 1,
+      "message": "Looks good, but would you mind adding a unit test as well?",
+      "revId": "e76f2fcb4d752a3b7aacb6d6e78fab79309d6a66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
