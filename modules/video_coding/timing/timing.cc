@@ -138,25 +138,20 @@ void VCMTiming::SetMinimumDelay(TimeDelta minimum_delay) {
   }
 }
 
-void VCMTiming::OnDecodableTemporalUnit(uint32_t rtp_timestamp,
-                                        DataSize superframe_size,
-                                        Timestamp max_receive_time,
-                                        bool was_retransmitted) {
+void VCMTiming::OnDecodableTemporalUnit(
+    const VideoJitterTimingInterface::TemporalUnitInfo& info) {
   RTC_DCHECK_RUN_ON(&worker_sequence_checker_);
   std::optional<TimeDelta> minimum_delay =
-      video_jitter_timing_->OnDecodableTemporalUnit(
-          {.rtp_timestamp = rtp_timestamp,
-           .size = superframe_size,
-           .time = max_receive_time,
-           .was_retransmitted = was_retransmitted});
+      video_jitter_timing_->OnDecodableTemporalUnit(info);
   if (minimum_delay.has_value()) {
     SetMinimumDelay(*minimum_delay);
   }
 }
 
-void VCMTiming::UpdateRtt(TimeDelta rtt) {
+void VCMTiming::OnNetworkUpdate(
+    const VideoJitterTimingInterface::NetworkInfo& info) {
   RTC_DCHECK_RUN_ON(&worker_sequence_checker_);
-  video_jitter_timing_->OnNetworkUpdate({.rtt = rtt});
+  video_jitter_timing_->OnNetworkUpdate(info);
 }
 
 void VCMTiming::UpdateCurrentDelay(Timestamp render_time,

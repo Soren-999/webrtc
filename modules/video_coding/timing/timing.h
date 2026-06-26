@@ -92,11 +92,9 @@ class VCMTiming {
 
   // Methods used by video jitter timing.
   void OnCompleteFrame(const VideoJitterTimingInterface::FrameInfo& info);
-  void OnDecodableTemporalUnit(uint32_t rtp_timestamp,
-                               DataSize superframe_size,
-                               Timestamp max_receive_time,
-                               bool was_retransmitted);
-  void UpdateRtt(TimeDelta rtt);
+  void OnDecodableTemporalUnit(
+      const VideoJitterTimingInterface::TemporalUnitInfo& info);
+  void OnNetworkUpdate(const VideoJitterTimingInterface::NetworkInfo& info);
 
   // Increases or decreases the current delay to get closer to the target delay.
   // Given the actual decode time and the render time for a frame, this function
