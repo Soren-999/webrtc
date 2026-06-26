@@ -13,10 +13,14 @@
 #include <jni.h>
 
 #include <cstdint>
+#include <memory>
+#include <string>
 
 #include "api/scoped_refptr.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/rtc_certificate_generator.h"
+#include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_identity.h"
 #include "sdk/android/generated_peerconnection_jni/RtcCertificatePem_jni.h"
 #include "sdk/android/native_api/jni/java_types.h"
@@ -26,6 +30,25 @@
 
 namespace webrtc {
 namespace jni {
+
+namespace {
+
+// The RFC 4572 fingerprint is not part of the PEM representation, so it is
+// derived from the certificate's SSLCertificate via ComputeDigest (wrapped by
+// SSLFingerprint) using the same digest algorithm as the certificate signature.
+std::string ComputeRtcCertificateFingerprint(
+    const RTCCertificate& certificate) {
+  const SSLCertificate& ssl_certificate = certificate.GetSSLCertificate();
+  std::string algorithm;
+  if (!ssl_certificate.GetSignatureDigestAlgorithm(&algorithm)) {
+    return "";
+  }
+  std::unique_ptr<SSLFingerprint> fingerprint =
+      SSLFingerprint::Create(algorithm, ssl_certificate);
+  return fingerprint ? fingerprint->ToString() : "";
+}
+
+}  // namespace
 
 RTCCertificatePEM JavaToNativeRTCCertificatePEM(
     JNIEnv* jni,
@@ -40,10 +63,12 @@ RTCCertificatePEM JavaToNativeRTCCertificatePEM(
 
 ScopedJavaLocalRef<jobject> NativeToJavaRTCCertificatePEM(
     JNIEnv* jni,
-    const RTCCertificatePEM& certificate) {
+    const RTCCertificate& certificate) {
+  RTCCertificatePEM pem = certificate.ToPEM();
   return Java_RtcCertificatePem_Constructor(
-      jni, NativeToJavaString(jni, certificate.private_key()),
-      NativeToJavaString(jni, certificate.certificate()));
+      jni, NativeToJavaString(jni, pem.private_key()),
+      NativeToJavaString(jni, pem.certificate()),
+      NativeToJavaString(jni, ComputeRtcCertificateFingerprint(certificate)));
 }
 
 static jni_zero::ScopedJavaLocalRef<jobject>
@@ -56,10 +81,7 @@ JNI_RtcCertificatePem_GenerateCertificate(
   scoped_refptr<RTCCertificate> certificate =
       RTCCertificateGenerator::GenerateCertificate(KeyParams(key_type),
                                                    expires);
-  RTCCertificatePEM pem = certificate->ToPEM();
-  return Java_RtcCertificatePem_Constructor(
-      jni, NativeToJavaString(jni, pem.private_key()),
-      NativeToJavaString(jni, pem.certificate()));
+  return NativeToJavaRTCCertificatePEM(jni, *certificate);
 }
 
 }  // namespace jni

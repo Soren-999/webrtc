@@ -25,7 +25,7 @@ RTCCertificatePEM JavaToNativeRTCCertificatePEM(
 
 ScopedJavaLocalRef<jobject> NativeToJavaRTCCertificatePEM(
     JNIEnv* env,
-    const RTCCertificatePEM& certificate);
+    const RTCCertificate& certificate);
 
 }  // namespace jni
 }  // namespace webrtc

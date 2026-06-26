@@ -32,6 +32,17 @@ public class RtcCertificatePemTest {
     RtcCertificatePem recreated = new RtcCertificatePem(original.privateKey, original.certificate);
     assertThat(original.privateKey).isEqualTo(recreated.privateKey);
     assertThat(original.certificate).isEqualTo(recreated.certificate);
+    // The fingerprint is not part of the PEM strings, so a certificate recreated from them has no
+    // fingerprint.
+    assertThat(recreated.fingerprint).isNull();
+  }
+
+  @Test
+  @SmallTest
+  public void testGenerateCertificateHasFingerprint() {
+    RtcCertificatePem rtcCertificate = RtcCertificatePem.generateCertificate();
+    // The fingerprint follows the RFC 4572 format, e.g. "sha-256 AB:CD:...".
+    assertThat(rtcCertificate.fingerprint).matches("[\\w-]+ ([0-9A-F]{2}:)+[0-9A-F]{2}");
   }
 
   @Test

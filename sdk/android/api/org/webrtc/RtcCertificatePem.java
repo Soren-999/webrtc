@@ -20,14 +20,24 @@ public class RtcCertificatePem {
   public final String privateKey;
   /** PEM string representation of the certificate. */
   public final String certificate;
+  /**
+   * RFC 4572 fingerprint (e.g. "sha-256 AB:CD:...") of the certificate, derived from its DER
+   * representation. May be null for certificates that were deserialized from stored strings.
+   */
+  public final String fingerprint;
   /** Default expiration time of 30 days. */
   private static final long DEFAULT_EXPIRY = 60 * 60 * 24 * 30;
 
   /** Instantiate an RtcCertificatePem object from stored strings. */
-  @CalledByNative
   public RtcCertificatePem(String privateKey, String certificate) {
+    this(privateKey, certificate, null);
+  }
+
+  @CalledByNative
+  public RtcCertificatePem(String privateKey, String certificate, String fingerprint) {
     this.privateKey = privateKey;
     this.certificate = certificate;
+    this.fingerprint = fingerprint;
   }
 
   @CalledByNative

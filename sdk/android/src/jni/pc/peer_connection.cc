@@ -590,7 +590,7 @@ static jni_zero::ScopedJavaLocalRef<jobject> JNI_PeerConnection_GetCertificate(
   const PeerConnectionInterface::RTCConfiguration rtc_config =
       ExtractNativePC(jni, j_pc)->GetConfiguration();
   scoped_refptr<RTCCertificate> certificate = rtc_config.certificates[0];
-  return NativeToJavaRTCCertificatePEM(jni, certificate->ToPEM());
+  return NativeToJavaRTCCertificatePEM(jni, *certificate);
 }
 
 static jni_zero::ScopedJavaLocalRef<jobject>
