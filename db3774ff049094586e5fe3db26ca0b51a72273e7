@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa23a932_6c8c0660",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-26T10:30:57Z",
+      "side": 1,
+      "message": "Leave a blank line after the first line.\n\nExplain what CreateOutgoingAudioFrame does.",
+      "revId": "db3774ff049094586e5fe3db26ca0b51a72273e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac77e118_8ac962a7",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5725
+      },
+      "writtenOn": "2026-06-26T10:30:57Z",
+      "side": 1,
+      "message": "Make sure that returning 0 is consistent with the documentation you left in the previous CL.",
+      "revId": "db3774ff049094586e5fe3db26ca0b51a72273e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
