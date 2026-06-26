@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cd49eb_59ae9e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-26T11:42:22Z",
+      "side": 1,
+      "message": "problem is we don\u0027t even know why folks munge trickle. From what I can see this *also* gets triggered if the ice-options line is removed entirely.",
+      "revId": "fb51790905f1a74ff552c82b88decf5c1dd330c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49d1d93a_4d419de5",
@@ -48,6 +65,24 @@
       "writtenOn": "2026-06-26T11:23:50Z",
       "side": 1,
       "message": "If renomination is set and unchanged (test above), the result will be kIceOptionsTrickle. If renomination is not set and not added, it will be kIceOptionsTrickleRemoved. Why does this make sense?",
+      "revId": "fb51790905f1a74ff552c82b88decf5c1dd330c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b4e410_662e962e",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-26T11:42:22Z",
+      "side": 1,
+      "message": "we never set renominiation in the browser, the default is false and https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/peer_connection_interface.h;l\u003d551;drc\u003d299b0d151f818cad463a503ad9715037d2c6d41d;bpv\u003d1;bpt\u003d1 isn\u0027t web-exposed.",
+      "parentUuid": "49d1d93a_4d419de5",
       "revId": "fb51790905f1a74ff552c82b88decf5c1dd330c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
