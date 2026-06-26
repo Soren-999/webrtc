@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9187bc_ef0e632f",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-06-26T12:51:51Z",
+      "side": 1,
+      "message": "Is this complexity really necessary? Can we just remove the offset completely from the transformer instead? Or does the spec mandate that it must have the offset?",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 9
+      },
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
