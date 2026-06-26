@@ -14,26 +14,59 @@
 
 #include "rtc_base/logging.h"
 #include "rtc_base/rtc_certificate_generator.h"
+#include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_identity.h"
+
+namespace {
+
+// The RFC 4572 fingerprint is not part of the PEM representation, so it is
+// derived from the certificate's SSLCertificate via ComputeDigest (wrapped by
+// SSLFingerprint) using the same digest algorithm as the certificate signature.
+NSString *RTCFingerprintForCertificate(
+    const webrtc::RTCCertificate &certificate) {
+  const webrtc::SSLCertificate &ssl_certificate =
+      certificate.GetSSLCertificate();
+  std::string algorithm;
+  if (!ssl_certificate.GetSignatureDigestAlgorithm(&algorithm)) {
+    return nil;
+  }
+  std::unique_ptr<webrtc::SSLFingerprint> fingerprint =
+      webrtc::SSLFingerprint::Create(algorithm, ssl_certificate);
+  return fingerprint ? @(fingerprint->ToString().c_str()) : nil;
+}
+
+}  // namespace
 
 @implementation RTC_OBJC_TYPE (RTCCertificate)
 
 @synthesize private_key = _private_key;
 @synthesize certificate = _certificate;
+@synthesize fingerprint = _fingerprint;
 
 - (id)copyWithZone:(NSZone *)zone {
   id copy = [[[self class] alloc]
       initWithPrivateKey:[self.private_key copyWithZone:zone]
-             certificate:[self.certificate copyWithZone:zone]];
+             certificate:[self.certificate copyWithZone:zone]
+             fingerprint:[self.fingerprint copyWithZone:zone]];
   return copy;
 }
 
 - (instancetype)initWithPrivateKey:(NSString *)private_key
                        certificate:(NSString *)certificate {
+  return [self initWithPrivateKey:private_key
+                      certificate:certificate
+                      fingerprint:nil];
+}
+
+- (instancetype)initWithPrivateKey:(NSString *)private_key
+                       certificate:(NSString *)certificate
+                       fingerprint:(nullable NSString *)fingerprint {
   self = [super init];
   if (self) {
     _private_key = [private_key copy];
     _certificate = [certificate copy];
+    _fingerprint = [fingerprint copy];
   }
   return self;
 }
@@ -69,7 +102,8 @@
 
   RTC_OBJC_TYPE(RTCCertificate) *cert = [[RTC_OBJC_TYPE(RTCCertificate) alloc]
       initWithPrivateKey:@(pem_private_key.c_str())
-             certificate:@(pem_certificate.c_str())];
+             certificate:@(pem_certificate.c_str())
+             fingerprint:RTCFingerprintForCertificate(*cc_certificate)];
   return cert;
 }
 

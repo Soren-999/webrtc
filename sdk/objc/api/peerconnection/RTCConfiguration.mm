@@ -19,8 +19,30 @@
 
 #include "rtc_base/checks.h"
 #include "rtc_base/rtc_certificate_generator.h"
+#include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/system/plan_b_only.h"
+
+namespace {
+
+// The RFC 4572 fingerprint is not part of the PEM representation, so it is
+// derived from the certificate's SSLCertificate via ComputeDigest (wrapped by
+// SSLFingerprint) using the same digest algorithm as the certificate signature.
+NSString *RTCFingerprintForCertificate(
+    const webrtc::RTCCertificate &certificate) {
+  const webrtc::SSLCertificate &ssl_certificate =
+      certificate.GetSSLCertificate();
+  std::string algorithm;
+  if (!ssl_certificate.GetSignatureDigestAlgorithm(&algorithm)) {
+    return nil;
+  }
+  std::unique_ptr<webrtc::SSLFingerprint> fingerprint =
+      webrtc::SSLFingerprint::Create(algorithm, ssl_certificate);
+  return fingerprint ? @(fingerprint->ToString().c_str()) : nil;
+}
+
+}  // namespace
 
 @implementation RTC_OBJC_TYPE (RTCConfiguration)
 
@@ -92,7 +114,8 @@
       webrtc::RTCCertificatePEM native_pem = native_cert->ToPEM();
       _certificate = [[RTC_OBJC_TYPE(RTCCertificate) alloc]
           initWithPrivateKey:@(native_pem.private_key().c_str())
-                 certificate:@(native_pem.certificate().c_str())];
+                 certificate:@(native_pem.certificate().c_str())
+                 fingerprint:RTCFingerprintForCertificate(*native_cert)];
     }
     _iceTransportPolicy =
         [[self class] transportPolicyForTransportsType:config.type];

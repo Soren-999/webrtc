@@ -81,6 +81,35 @@
   // Check that the original certificate and retrieved certificate match.
   EXPECT_EQ(originalPrivateKeyField, retrievedPrivateKeyField);
   EXPECT_EQ(retrievedCertificateField, retrievedCertificateField);
+
+  // The fingerprint is derived from the certificate, so it survives the round
+  // trip through the configuration.
+  XCTAssertNotNil(originalCertificate.fingerprint);
+  XCTAssertEqualObjects(originalCertificate.fingerprint,
+                        retrievedCertificate.fingerprint);
+}
+
+- (void)testGeneratedCertificateHasFingerprint {
+  RTC_OBJC_TYPE(RTCCertificate) *certificate = [RTC_OBJC_TYPE(RTCCertificate)
+      generateCertificateWithParams:@{@"name" : @"RSASSA-PKCS1-v1_5"}];
+
+  // The fingerprint follows the RFC 4572 format, e.g. "sha-256 AB:CD:...".
+  XCTAssertNotNil(certificate.fingerprint);
+  NSPredicate *predicate = [NSPredicate
+      predicateWithFormat:@"SELF MATCHES %@",
+                          @"[a-z0-9\\-]+ ([0-9A-F]{2}:)+[0-9A-F]{2}"];
+  XCTAssertTrue([predicate evaluateWithObject:certificate.fingerprint],
+                @"Unexpected fingerprint format: %@",
+                certificate.fingerprint);
+}
+
+- (void)testCertificateFromPemStringsHasNoFingerprint {
+  // A certificate initialized directly from PEM strings has no known
+  // fingerprint, since it is not part of the PEM representation.
+  RTC_OBJC_TYPE(RTCCertificate) *certificate =
+      [[RTC_OBJC_TYPE(RTCCertificate) alloc] initWithPrivateKey:@"private"
+                                                    certificate:@"certificate"];
+  XCTAssertNil(certificate.fingerprint);
 }
 
 @end

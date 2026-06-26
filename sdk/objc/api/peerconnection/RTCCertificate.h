@@ -24,11 +24,26 @@ RTC_OBJC_EXPORT
 @property(nonatomic, readonly, copy) NSString *certificate;
 
 /**
+ * RFC 4572 fingerprint (e.g. "sha-256 AB:CD:...") of the certificate, derived
+ * from its DER representation. May be nil for certificates initialized from PEM
+ * strings without a known fingerprint.
+ */
+@property(nonatomic, readonly, copy, nullable) NSString *fingerprint;
+
+/**
  * Initialize an RTCCertificate with PEM strings for private_key and
  * certificate.
  */
 - (instancetype)initWithPrivateKey:(NSString *)private_key
+                       certificate:(NSString *)certificate;
+
+/**
+ * Initialize an RTCCertificate with PEM strings for private_key and
+ * certificate, along with its RFC 4572 fingerprint.
+ */
+- (instancetype)initWithPrivateKey:(NSString *)private_key
                        certificate:(NSString *)certificate
+                       fingerprint:(nullable NSString *)fingerprint
     NS_DESIGNATED_INITIALIZER;
 
 - (instancetype)init NS_UNAVAILABLE;
