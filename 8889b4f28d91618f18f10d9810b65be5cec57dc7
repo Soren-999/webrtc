@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce4700fa_979a0fb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-06-26T09:05:26Z",
+      "side": 1,
+      "message": "the big unknown is if SFUs rely on the current behavior - but why would they send a PLI for SSRC 1 if they want a keyframe on SSRC 2.\n\nGiven that I don\u0027t know of anyone who adopted x-google-per-layer-pli I would say the \"community\" does not care and do a rollout with killswitch and PSA.",
+      "parentUuid": "93504678_28087ecd",
+      "revId": "8889b4f28d91618f18f10d9810b65be5cec57dc7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a5c18e_7349d9e8",
         "filename": "media/engine/simulcast_encoder_adapter.cc",
         "patchSetId": 6
