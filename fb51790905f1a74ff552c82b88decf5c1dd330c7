@@ -16,6 +16,40 @@
       "message": "will update the chromium side enum as time permits.",
       "revId": "fb51790905f1a74ff552c82b88decf5c1dd330c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66444b98_7f97a502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T11:23:50Z",
+      "side": 1,
+      "message": "Still think the logic is wrong.",
+      "revId": "fb51790905f1a74ff552c82b88decf5c1dd330c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d1d93a_4d419de5",
+        "filename": "pc/sdp_munging_detector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T11:23:50Z",
+      "side": 1,
+      "message": "If renomination is set and unchanged (test above), the result will be kIceOptionsTrickle. If renomination is not set and not added, it will be kIceOptionsTrickleRemoved. Why does this make sense?",
+      "revId": "fb51790905f1a74ff552c82b88decf5c1dd330c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
