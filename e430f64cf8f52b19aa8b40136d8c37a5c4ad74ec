@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c41a1e4_228f7133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "seems to make sense (there isn\u0027t actually much code here, but lots of tests, that\u0027s good).\n\nSome commentary on comments, and I really want you to use PayloadType for payload types (the 1-127 value that should really be left at kNotSet everywhere in these tests!)",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e9187bc_ef0e632f",
@@ -20,6 +37,350 @@
         "endLine": 999,
         "endChar": 9
       },
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f657218_5c087044",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "PayloadType",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de757df7_835d58e4",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "Yes, you should migrate this one too. Possibly make that a CL that precedes this one.",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7377df_7d44f7b7",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "Use PayloadType.",
+      "fixSuggestions": [
+        {
+          "fixId": "3aa9616e_83ea23f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send_frame_transformer_delegate.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/units/payload_type.h\"\n"
+            },
+            {
+              "path": "audio/channel_send_frame_transformer_delegate.cc",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "    PayloadType payload_type,\n"
+            },
+            {
+              "path": "audio/channel_send_frame_transformer_delegate.cc",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "      InterfaceFrameTypeToInternalFrameType(frame_type), payload_type.value(),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b39568_b5f68c70",
+        "filename": "audio/channel_send_frame_transformer_delegate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "Use PayloadType.",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b22f98_0d4f19f9",
+        "filename": "audio/channel_send_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "This comment seems to belong to line 461, not 460.",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6909fe1c_e4faef76",
+        "filename": "audio/channel_send_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "what\u0027s the significance of \"false\" in the name?",
+      "fixSuggestions": [
+        {
+          "fixId": "c88a1b85_14406562",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send_frame_transformer_delegate_unittest.cc",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cTransformableAudioFrameInterface\u003e frame_with_offset \u003d\n"
+            },
+            {
+              "path": "audio/channel_send_frame_transformer_delegate_unittest.cc",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "      frame_with_offset-\u003eGetRtpTimestampInfo()));\n"
+            },
+            {
+              "path": "audio/channel_send_frame_transformer_delegate_unittest.cc",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "      std::get\u003cRtpTimestampWithOffset\u003e(frame_with_offset-\u003eGetRtpTimestampInfo()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ece5119_0c44fe55",
+        "filename": "audio/channel_send_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "is that (intialization and registration) task or is it \"initialization and then registration task\"? Suggest rephrase.",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acb72c6_4a5cb4b5",
+        "filename": "audio/channel_send_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "Here you\u0027re comparing a scoped_refptr with a boolean. That\u0027s unclear. Be explicit.",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f111bd7_c3d0205a",
+        "filename": "audio/channel_send_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "You\u0027re mentioning a variable that isn\u0027t there. Update comment.",
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0b166c_3fe7b97e",
+        "filename": "audio/channel_send_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "Ghost variable mentioned here too. Seems good to describe what the outcome should be, not how it\u0027s done internally (mentioning \"subtracted\" and \"added\" is not API, it\u0027s internals)",
+      "fixSuggestions": [
+        {
+          "fixId": "14cb36b4_f6591c05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send_unittest.cc",
+              "range": {
+                "startLine": 598,
+                "startChar": 0,
+                "endLine": 600,
+                "endChar": 0
+              },
+              "replacement": "  // Call with RtpTimestampWithoutOffset. The provided timestamp is treated as\n  // relative to the channel\u0027s start timestamp.\n"
+            },
+            {
+              "path": "audio/channel_send_unittest.cc",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 614,
+                "endChar": 0
+              },
+              "replacement": "  // The sent timestamp should be the provided timestamp plus the channel\u0027s\n  // start timestamp.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5122a1dc_7df1889a",
+        "filename": "modules/rtp_rtcp/source/frame_transformer_factory_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "Why is this test here and not in api/test/frame_transformer_factory_unittest.cc?",
+      "fixSuggestions": [
+        {
+          "fixId": "1d91b7ea_4940c1d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/frame_transformer_factory_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "/*\n * The tests for FrameTransformerFactory are located here because the\n * implementation of the factory functions (e.g., CreateOutgoingAudioFrame)\n * resides within the rtp_rtcp module, even though the API is defined in\n * api/frame_transformer_factory.h.\n */\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a1ab4d_08b8ed2e",
+        "filename": "modules/rtp_rtcp/source/frame_transformer_factory_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-06-26T12:56:32Z",
+      "side": 1,
+      "message": "I think 111 and 222 deserve name tags too.",
+      "fixSuggestions": [
+        {
+          "fixId": "4cca13a7_7e706330",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/frame_transformer_factory_unittest.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "      TransformableAudioFrameInterface::FrameType::kAudioFrameSpeech,\n      /*payload_type\u003d*/111, /*rtp_timestamp\u003d*/222, data, sizeof(data),\n      /*absolute_capture_timestamp_ms\u003d*/333, /*ssrc\u003d*/444, csrcs, \"audio/opus\",\n      /*sequence_number\u003d*/555, /*audio_level_dbov\u003d*/67);\n"
+            }
+          ]
+        }
+      ],
       "revId": "e430f64cf8f52b19aa8b40136d8c37a5c4ad74ec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
