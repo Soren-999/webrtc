@@ -223,9 +223,8 @@ VideoConfig::VideoConfig(absl::string_view stream_label,
 VideoCodecConfig::VideoCodecConfig(absl::string_view name)
     : name(name), required_params() {}
 
-VideoCodecConfig::VideoCodecConfig(
-    absl::string_view name,
-    std::map<std::string, std::string> required_params)
+VideoCodecConfig::VideoCodecConfig(absl::string_view name,
+                                   CodecParameterMap required_params)
     : name(name), required_params(std::move(required_params)) {}
 
 std::optional<VideoResolution> VideoSubscription::GetMaxResolution(
