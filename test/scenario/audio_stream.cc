@@ -27,6 +27,7 @@
 #include "call/audio_receive_stream.h"
 #include "call/audio_send_stream.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/network_route.h"
 #include "rtc_base/strings/string_builder.h"
 #include "test/scenario/call_client.h"
 #include "test/scenario/column_printer.h"
@@ -156,8 +157,6 @@ SendAudioStream::SendAudioStream(
 
   sender_->SendTask([&] {
     send_stream_ = sender_->call_->CreateAudioSendStream(send_config);
-    sender->call_->OnAudioTransportOverheadChanged(
-        sender_->transport_->packet_overhead().bytes());
   });
 }
 
