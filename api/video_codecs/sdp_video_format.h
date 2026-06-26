@@ -11,12 +11,15 @@
 #ifndef API_VIDEO_CODECS_SDP_VIDEO_FORMAT_H_
 #define API_VIDEO_CODECS_SDP_VIDEO_FORMAT_H_
 
+#include <initializer_list>
 #include <map>
 #include <optional>
 #include <span>
 #include <string>
+#include <utility>
 
 #include "absl/container/inlined_vector.h"
+#include "absl/strings/string_view.h"
 #include "api/rtp_parameters.h"
 #include "api/video_codecs/scalability_mode.h"
 #include "rtc_base/system/rtc_export.h"
@@ -29,11 +32,21 @@ struct RTC_EXPORT SdpVideoFormat {
   using Parameters [[deprecated("Use CodecParameterMap")]] =
       std::map<std::string, std::string>;
 
-  explicit SdpVideoFormat(const std::string& name);
-  SdpVideoFormat(const std::string& name, const CodecParameterMap& parameters);
+  explicit SdpVideoFormat(absl::string_view name);
+  SdpVideoFormat(absl::string_view name, const CodecParameterMap& parameters);
   SdpVideoFormat(
-      const std::string& name,
+      absl::string_view name,
+      std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+          parameters);
+  SdpVideoFormat(
+      absl::string_view name,
       const CodecParameterMap& parameters,
+      const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
+          scalability_modes);
+  SdpVideoFormat(
+      absl::string_view name,
+      std::initializer_list<std::pair<absl::string_view, absl::string_view>>
+          parameters,
       const absl::InlinedVector<ScalabilityMode, kScalabilityModeCount>&
           scalability_modes);
   // Creates a new SdpVideoFormat object identical to the supplied
