@@ -402,5 +402,25 @@ TEST(RtpExtensionTest, ToStringAndStringifySanitize) {
   EXPECT_EQ(absl::StrCat(ext), "[1 http://example.com/test\\r\\n\\\\foo]");
 }
 
+TEST(CodecParameterMapTest, InitializerListWithAbslStringView) {
+  absl::string_view key1 = "key1";
+  absl::string_view val1 = "val1";
+  absl::string_view key2 = "key2";
+  absl::string_view val2 = "val2";
+
+  // Test constructor
+  CodecParameterMap map1 = {{key1, val1}, {key2, val2}};
+  EXPECT_EQ(2u, map1.size());
+  EXPECT_EQ("val1", map1["key1"]);
+  EXPECT_EQ("val2", map1["key2"]);
+
+  // Test assignment
+  CodecParameterMap map2;
+  map2 = {{key1, val2}, {key2, val1}};
+  EXPECT_EQ(2u, map2.size());
+  EXPECT_EQ("val2", map2["key1"]);
+  EXPECT_EQ("val1", map2["key2"]);
+}
+
 }  // namespace
 }  // namespace webrtc
