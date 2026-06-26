@@ -4057,10 +4057,11 @@ TEST_F(WebRtcSdpTest, SdpBandwidthMetrics) {
     return sb.Release();
   };
 
-  // kSdpBandwidthNegativeOne
+  // This used to be kSdpBandwidthNegativeOne, but special
+  // treatment is removed.
   SdpDeserialize(get_sdp("-1"));
   EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.PeerConnection.SdpBandwidth",
-                                         kSdpBandwidthNegativeOne));
+                                         kSdpBandwidthNegative));
 
   // kSdpBandwidthZero
   SdpDeserialize(get_sdp("0"));
@@ -4079,7 +4080,7 @@ TEST_F(WebRtcSdpTest, SdpBandwidthMetrics) {
 
   // kSdpBandwidthNegative
   SdpDeserialize(get_sdp("-1000"));
-  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.PeerConnection.SdpBandwidth",
+  EXPECT_METRIC_EQ(2, metrics::NumEvents("WebRTC.PeerConnection.SdpBandwidth",
                                          kSdpBandwidthNegative));
 
   // kSdpBandwidthParseFailure
